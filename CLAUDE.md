@@ -28,6 +28,11 @@ No he tenido el cargo de Design Engineer: es hacia donde voy. Nunca me presentes
 - Nunca reescribas copy de content/ sin que te lo pida.
 - Todo lo que está dentro de <Visual>…</Visual> es nota de producción: nunca se muestra como texto.
   Los atributos caption y alt sí son copy.
+- La estructura de los MDX expresa contenido, no diseño. Los niveles de
+  encabezado indican jerarquía, no tamaño. Las tablas, listas, divisores (---)
+  y negritas organizan información; su forma visual la decide el diseño, no el
+  Markdown. No dibujes una tabla, una línea o un tamaño solo porque el Markdown
+  lo tenga: pregúntate qué significa y diséñalo a partir de eso.
 
 ## Arquitectura (resumen)
 - Next.js App Router, TypeScript estricto, Tailwind CSS v4, shadcn/ui, MDX, Vercel.
