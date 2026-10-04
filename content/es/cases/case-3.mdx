@@ -53,7 +53,7 @@ Lo que no tiene es color picker ni nada que obligue al PM a decidir estética. E
 
 | El reto | **Ya no podíamos estar más desorganizados.**<br />Cada producto que vendía Datamart necesitaba su propio Backoffice, y había que diseñarlo y construirlo entero cada vez. El listado, los filtros, el detalle con sus pestañas. Y cada equipo lo resolvía a su manera, con su propio vocabulario. |
 | --- | --- |
-| Mi rol | **Diseñé el producto entero, de la arquitectura de la información a las interfaces.** El PO estandarizaba el negocio con la empresa mientras que yo lo traducía al producto. La implementación del esquema fue del arquitecto. |
+| Mi rol | **Diseñé el producto entero, de la arquitectura de la información a las interfaces.**<br /> El PO estandarizaba el negocio con la empresa mientras que yo lo traducía al producto. La implementación del esquema fue del arquitecto. |
 | Qué hice | **No empecé diseñando. Empecé por una auditoría de lo que la empresa ya había construido.**<br />Abrí en Figma los diseños de Backoffice que la empresa ya había construido y busqué patrones. De ahí salió la separación entre los datos que tiene cualquier solicitud de un producto financiero, como el identificador, las fechas o la etapa, y los que cambian según el negocio. Y con qué jerarquía y en qué orden aparecían. |
 | Qué descubrimos | **No todo se podía estandarizar, y eso definió el alcance.**<br />Cada banco extrae la información de fuentes distintas, así que el detalle de cada solicitud tuvo que armarse a la medida de cada cliente. |
 | Qué cambió | **Se acabó rehacer el Backoffice cada vez.**<br />Un PM arma el Backoffice de cada cliente sin tocar código, y pasó a configurarse en horas lo que antes se diseñaba y se construía entero. |
@@ -129,7 +129,7 @@ El detalle de una solicitud necesitaba funcionalidades específicas. Diseñé la
 
 Cada pestaña se alimenta de dos formas. Si el dato viene de una fuente que el sistema ya sabe consultar, se conecta esa API y su contenido se renderiza dentro de la pestaña. Si varía demasiado de un banco a otro, se diseña una maqueta HTML a la medida, que recibe los datos dinámicos y se muestra ahí mismo.
 
-<Visual id="c3-pestanas-del-detalle" caption="Recreación de las pestañas del detalle se crean desde un modal. El contenido de cada una se conecta a una fuente o tiene una maqueta propia.">
+<Visual id="c3-pestanas-del-detalle" caption="Recreación de cómo se crean las pestañas del detalle desde un modal. El contenido de cada una se conecta a una fuente o tiene una maqueta propia.">
 
 **Pieza visual.**
 **Formato.** Vídeo mudo, en bucle, cinco segundos y medio. Sin zoom: el prototipo lo dibujas tú, así que el modal se hace grande desde el principio.
@@ -152,7 +152,7 @@ El configurador salió a producción. Seguí diseñando funcionalidades que lo a
 
 Ahí decidí cómo se verían las etapas y estados en el Backoffice. El PM elige entre siete colores y cuatro jerarquías visuales, al final ve un preview antes de guardar. Con dos clics podía elegir entre veintiocho combinaciones.
 
-<Visual id="c3-estilos-de-etapa" caption="Recreación de un color y una jerarquía. El PM ve cómo queda la etapa antes de guardarla">
+<Visual id="c3-estilos-de-etapa" caption="Recreación de un color y una jerarquía. El PM ve cómo queda la etapa antes de guardarla.">
 
 **Pieza visual.**
 **Qué muestra.** Las siete opciones de color en una fila, las cuatro jerarquías en otra, una elegida en cada una, y el badge resultante.
