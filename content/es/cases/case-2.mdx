@@ -1,0 +1,140 @@
+---
+slug: case-2
+order: 2
+title: "La marca de un banco, traducida desde su propia web"
+context: "Claude Skills · Datamart, originación digital para bancos"
+year: 2026
+tags: ["IA aplicada al diseño", "Automatización de flujos de trabajo", "Design tokens"]
+---
+
+<Visual id="c2-portada">
+
+**Pieza visual.** Portada bonita, preguntar a claude
+
+</Visual>
+
+| Rol | Cuándo | Equipo | Qué hice yo |
+| --- | --- | --- | --- |
+| Product Designer | Primer semestre de 2026 | Solo yo | La skill entera. La estructura del sistema de diseño sobre el que escribe no es mía |
+
+## Overview
+
+Datamart desarrolla aplicaciones que los bancos publican en su web para que sus clientes pidan crédito, abran cuentas o firmen contratos.
+
+Para venderle ese desarrollo a un banco nuevo, le presentábamos antes el diseño del flujo completo, con los colores y la tipografía exactas de su marca para que discutieran lo que iban a comprar. Adaptar ese diseño a cada banco eran dos días de trabajo manual en Figma, escribiendo a mano más de cien valores. Antes de que las pantallas fueran componentes reutilizables, era una semana. Y cuando aparecía una oportunidad de venta había que presentar enseguida, muchas veces para el día siguiente. Construí una skill que dejó cada propuesta lista en dos o tres horas.
+
+<Visual id="c2-skill-a-modo-figma" caption="Demostración con datos ficticios. La skill lee el sitio del banco y devuelve sus estilos como un modo de variables importable en Figma. Al aplicarlo, todos los componentes cambian a la vez.">
+
+**Pieza visual.**
+**Uno, el encargo. Nueve segundos.** Primer fotograma con todo cargado: el sitio del banco a la izquierda y Claude a la derecha, sin pantallas de inicio ni navegación. El cursor escribe el nombre del banco y el país, y envía.
+**Dos, la respuesta. Nueve segundos.** Claude devuelve el JSON. Aquí va la decisión de edición más importante: el JSON no se lee entero, se acelera y se hace punch-in sobre tres o cuatro valores reconocibles, un color primario, un radio y una tipografía. Que el lector vea que son valores de diseño y no código genérico.
+**Tres, la importación. Diez segundos.** Figma, archivo de variables, y el modo nuevo aparece en la colección junto al que ya estaba. Esta importacion tiene que verse manual, porque lo era, y porque es lo que justifica tu límite.
+**Cuatro, el repintado. Doce segundos.** Se cambia al modo nuevo y los componentes se repintan a la vez. Pausa larga al final para que el ojo recorra todo antes de que el bucle reinicie.
+
+**Una sola velocidad para el cursor, suavizado.** Cuando grabas algo que conoces de memoria, la mano va rápido y en zigzag. Para quien mira por primera vez eso se ve caótico. Las herramientas de grabación actuales convierten ese movimiento en un desplazamiento suave, y es de las cosas que más cambian la percepción de calidad.
+**Cero notificaciones y escritorio limpio.** Un mensaje que entra, una carpeta con tus archivos personales o un fondo desordenado arruinan la sensación de profesionalidad. Modo no molestar, escritorio vacío, ventana limpia.
+**Nada de cortes cada segundo.** El consejo es cortar las pausas de carga y el cursor deambulando, pero sin picar tanto que el vídeo se sienta entrecortado. Hay que dejar respirar.
+**Y lo de móvil es el riesgo real de este vídeo.** El panel de variables de Figma es texto pequeño y denso. En un teléfono, grabado a pantalla completa, no se lee nada. Por eso hay que hacer punch-in sobre la zona que importa. Si la interfaz es demasiado densa para donde va a vivir el vídeo, se enseña menos o se amplía el momento relevante.
+
+**punch in**
+**Plano dos, sobre el JSON.** No sobre todo, sobre tres o cuatro líneas reconocibles: un color primario, un radio y una tipografía. Que quepan grandes y se lean en un teléfono. El resto del JSON se queda fuera de cuadro o desenfocado.
+**Plano tres, sobre la colección de variables**, justo cuando aparece el modo nuevo al lado del que ya estaba. Tiene que leerse el nombre del banco.
+**Plano cuatro, sin zoom.** Ahí lo que importa es que cambian todos los componentes a la vez, y ampliar sobre uno mata la idea
+Dos zooms en cuarenta segundos. Ni uno más.
+
+![q1_storyboard_skill_modo_figma.svg](case-2/q1_storyboard_skill_modo_figma.svg)
+
+</Visual>
+
+## Impacto
+
+### 1 semana
+
+Rediseñando el flujo entero en Figma, pantalla por pantalla
+
+### 2 días
+
+Instanciando los componentes ya creados y escribiendo a mano los valores del nuevo modo del banco
+
+### 2-3 horas
+
+Ejecutando la skill, importando el modo y propagando los cambios entre archivos
+
+## Cien valores escritos a mano, banco por banco
+
+En 2025 propuse la arquitectura de plantillas que cambió cómo se construían estas aplicaciones. De ahí nació el sistema de diseño multimarca que construyó otro diseñador: las pantallas pasaron a ser componentes reutilizables, y los colores, tipografías y textos de cada banco se volvieron variables dentro de un archivo central con un modo por banco. Ese archivo se publicaba como librería y los archivos de cada proyecto lo consumían, así que al cambiar un valor cambiaban todos los diseños que lo usaban. Entre propuestas y proyectos llegué a crear alrededor de ocho modos.
+
+Para armar propuestas a bancos nuevos había que crear el modo de cada uno en el archivo central, y eso me tocaba a mí. Significaba duplicar el modo de otro banco y cambiar más de cien valores de estilo. Había que analizar el sistema de diseño del banco, entender sus fundamentos, componentes y tokens, y traducirlo a la arquitectura del nuestro. En eso se iba un día entero. El otro se iba en dejar la propuesta como si ya estuviera lista para producción, revisando la localización campo por campo.
+
+Cuando el banco no nos compartía su sistema de diseño había que deducirlo de su sitio web. Yo inspeccionaba elementos y archivos en el navegador, leía el CSS y traducía los estilos de los componentes y sus estados.
+
+## El diseño de la skill
+
+Antes de pedirle a Claude que generara un modo, le fui dando el contexto por partes y comprobando qué entendía de cada una. Primero la documentación de MUI, que era la base de la estructura del sistema de diseño. Después el JSON del modo default para ver qué tanto entendía la estructura, desde la jerarquía de los colores hasta los valores que se asignan a un componente concreto.
+
+Le di los modos de bancos que ya existían en el archivo central, explicándole con qué criterio había decidido yo cada valor. Después le pasé los sitios de varios bancos, para medir hasta dónde podía llegar analizando cada web, qué estilos conseguía extraer y cómo los relacionaba con el JSON y con la documentación de MUI.
+
+Solo cuando supe su alcance le pedí a Claude que escribiera la skill.
+
+<Visual id="c2-contexto-de-la-skill" caption="Diagrama de lo que le di a Claude antes de pedirle la skill, y para qué servía cada cosa.">
+
+**Pieza visual.**
+**Qué muestra.** Cuatro entradas a la izquierda, una flecha, y la salida a la derecha.
+Cada entrada lleva su nombre y debajo, en gris, para qué servía. La documentación de MUI, que era el origen de los estilos. El modo default de Figma, que aportaba la estructura sin marca. Los modos de bancos ya hechos, con tu criterio explicado. Y los sitios de varios bancos, para medir qué sacaba de cada uno.
+A la derecha, el JSON que devuelve, insinuado en cuatro o cinco líneas en monoespaciada, con una nota debajo que diga que es el mismo modo con los valores del banco nuevo.
+**El detalle que importa.** La cuarta entrada es la única que no es un archivo. Si quieres marcarlo, un borde punteado la separa sin romper la alineación, porque las tres primeras son material fijo y esa era la fase de pruebas.
+**Y el JSON solo insinuado.** El héroe ya lo enseña de verdad, así que aquí basta con que se reconozca.
+
+![q3a_contexto_con_porques.svg](case-2/q3a_contexto_con_porques.svg)
+
+</Visual>
+
+Le di bastantes restricciones. No podía alterar la estructura, solo los valores. Si tenía duda de qué valores asignar, debía preguntarme. Si aun así la duda seguía, tenía que dejar los del modo default. Si la fuente tipográfica del banco había que instalarla y no se podía leer desde Figma, también debía dejar la del modo default. No podía inventar.
+
+La skill iba a fallar en algo, porque cada sitio está construido distinto. Lo que decidí fue en qué forma quería que fallara. Si devolvía un padding de 9px donde iban 8px, el error no se notaba y me obligaba a revisar los cien valores otra vez. Si dejaba los valores del modo default sabía enseguida qué había hecho y qué no. Cambiaba diez valores en lugar de cien.
+
+> **No la diseñé para que acertara siempre. La diseñé para que, cuando fallara, yo pudiera identificar el error rápido.**
+
+<Visual id="c2-restricciones" caption="Las reglas que le puse a la skill.">
+
+**Pieza visual.**
+**Qué muestra.** Un recuadro con tres reglas numeradas, separadas por líneas finas: la estructura no se toca, solo los valores; ante la duda, preguntarme; si la duda sigue, dejar el valor del modo default.
+Y fuera del recuadro, debajo y en pequeño, la cuarta: que no inventara nunca.
+**Por qué esa está fuera.** Las tres primeras son condiciones; la última es la que las resume. Si va como cuarta fila, se iguala con las demás y pierde peso. Fuera y en pequeño, funciona como firma.
+**Formato.** Estática, y el recuadro con el color de acento, porque es lo único de la pieza que pusiste tú.
+
+![q3b_las_restricciones.svg](case-2/q3b_las_restricciones.svg)
+
+</Visual>
+
+## Los límites de la skill
+
+Con la skill, en una hora tenía el modo aplicado y la mayoría de los valores ajustados al branding del banco. Solo quedaban detalles concretos, como la tipografía y algunos espaciados. La skill escribía la colección de estilos y nada más. La localización seguía siendo trabajo manual, aunque se resolvía una vez por país y las propuestas siguientes de ese país la reutilizaban.
+
+Aun así necesitaba exactitud. Si el banco contrataba, ese mismo modo era el punto de partida del desarrollo y la venta prometía la aplicación funcionando en uno o dos meses. Dos de las cinco propuestas que armé con la skill terminaron en contrato, y cuanto más cerca estuviera el modo de la identidad real del banco, más rápido salía a producción.
+
+La skill no la llegó a usar nadie más. Era un concepto demasiado nuevo y nadie tenía tiempo de aprenderlo, así que los modos me los seguían pidiendo a mí.
+
+## El precio de tener el diseño repartido
+
+Comprobar esa exactitud costaba el resto del tiempo. Un proyecto tenía tres archivos encadenados que consumían las variables del archivo central, y unos estaban anidados dentro de otros, así que para ver si un color había quedado bien había que publicar el archivo central, actualizar la librería en el archivo que lo consumía, publicar ese, actualizar el siguiente, y así hasta el último. La mitad de esas dos o tres horas se iba ahí.
+
+<Visual id="c2-cadena-de-publicacion" caption="Diagrama de la cadena de archivos que había que publicar y actualizar para comprobar un solo valor.">
+
+**Pieza visual.**
+**Qué muestra.** Cuatro archivos de Figma en cascada. Arriba el archivo central, destacado porque es el origen. Debajo, los archivos de proyecto anidados unos en otros, cada uno con una sangría mayor que el anterior.
+Entre cada par, una flecha con la etiqueta de los dos gestos: publicar y actualizar. Esa etiqueta se repite tres veces, y esa repetición es el argumento.
+Y al final, debajo del último, una nota que diga que recién ahí veías si el color había quedado bien. **El rótulo.** Arriba, "Archivos de Figma", que es donde va el logo si quieres ponerlo. Una sola vez, no en cada caja.
+**Lo que no puede pasar.** Que los nombres digan plantilla. El texto de este caso no usa esa palabra, así que las cajas llevan solo el nombre del proyecto.
+
+![q4_cadena_publicacion_movil.svg](case-2/q4_cadena_publicacion_movil.svg)
+
+</Visual>
+
+## Lo que la skill no podía deducir
+
+La skill entendía MUI y las variables de forma perfecta, lo que le costaba era entender la intención del sistema visual del banco y sus fundamentos. A ella le tocaba leer un sistema y escribirlo en otro. Interpretar ese sistema seguía siendo trabajo mío.
+
+---
+
+Las imágenes de este caso son recreaciones hechas desde cero con datos y marcas ficticios. No conservo archivos de mi trabajo en Datamart. Por criterio propio no me llevé material de la empresa.

@@ -1,0 +1,190 @@
+---
+slug: case-3
+order: 3
+title: "De un Backoffice por producto a uno configurable"
+context: "Backoffice · Datamart, originación digital para bancos"
+year: 2024
+tags: ["Diseño schema-driven", "Arquitectura de información", "Herramientas de configuración"]
+---
+
+<Visual id="c3-portada">
+
+**Pieza visual.** Portada bonita, preguntar a claude
+
+</Visual>
+
+| Rol | Cuándo | Equipo | Qué hice yo |
+| --- | --- | --- | --- |
+| Product Designer | Agosto y septiembre de 2024 | Un product owner y yo | De la arquitectura de la información a las interfaces. La estandarización del negocio fue del PO y la implementación del esquema del arquitecto |
+
+## Overview
+
+Cuando una empresa solicita un producto financiero, un ejecutivo del banco que lo ofrece tiene que revisar esa solicitud. Quién es la empresa, de dónde se extrae la información, qué producto solicita y en qué punto del proceso está el solicitante. Esa es la información que proporciona el Backoffice, y Datamart construía uno nuevo para cada producto que vendía.
+
+Diseñé un configurador para que un PM pudiera armar el Backoffice de cada cliente sin escribir una línea de código, en vez de que la empresa construyera uno nuevo cada vez.
+
+<Visual id="c3-tres-paneles" caption="Recreación. Se configura encima de la propia tabla, y cualquier cambio en uno de los tres paneles aparece en los otros dos.">
+
+**Pieza visual.**
+Mudo, en bucle, nueve segundos. Sin cambios de encuadre y sin zoom: el dibujo lo haces tú, así que los paneles se dibujan grandes desde el principio, igual que hicimos con P1 y P8 en el caso 1.
+**Uno, dos segundos.** Los tres paneles cargados y quietos. Izquierda el listado con sus grupos, centro la tabla con sus filtros arriba, derecha el panel vacío o cerrado. Tiempo para que el ojo entienda la estructura.
+**Dos, dos segundos y medio.** El cursor arrastra la cabecera de Etapa a otra posición. Al soltar, la tabla se recompone **y al mismo tiempo el elemento sube o baja en la lista de la izquierda**. Dos segundos y medio, con el reordenamiento de los dos paneles ocurriendo a la vez.
+**Tres, tres segundos.** El cursor hace clic en un elemento del panel izquierdo. Tres cosas ocurren a la vez: ese elemento se marca en la lista, la columna correspondiente recibe un outline en la tabla, y el panel derecho se abre con su configuración. Pausa de un segundo con todo en pantalla.
+**panel derecho:**
+Arriba, el nombre visible de la columna, que es lo que se ve en la cabecera. Solicitante. Editable, porque es el displayName.
+Debajo, la lista de los datos que esa columna muestra. Dos filas: el nombre de la empresa y su documento de identificación, en el orden en que aparecen, con la posibilidad de reordenarlos y de añadir uno más desde ahí. Cada uno con su propio nombre visible, aunque en esta columna no se vean porque están apilados sin etiqueta.
+Después, cómo se muestra cada dato. El nombre como texto principal, el documento como texto secundario. Ahí es donde vive el mapeo de tipo de dato a componente: si en vez del documento pusieras la etapa, el control cambiaría a badge y aparecerían los colores.
+Y abajo, las opciones de la columna en sí. Si se puede ordenar por ella, si se fija al hacer scroll, y su ancho.
+Lo que no tiene es color picker ni nada que obligue al PM a decidir estética. Elige el dato, elige cómo se muestra de una lista corta, y el resto ya viene resuelto.
+
+**Cuatro, un segundo y medio de reposo**, y reinicia.
+
+![b1_storyboard_tres_paneles_configurador.svg](case-3/b1_storyboard_tres_paneles_configurador.svg)
+
+</Visual>
+
+## Impacto
+
+**01** Salió a producción y siguió creciendo con funcionalidades nuevas durante los dos años siguientes.
+
+**02** Lo configuraban los PM y lo usaban los ejecutivos de los bancos que compraban el producto.
+
+**03** A partir de ahí todos los Backoffice se armaron con el configurador. Ninguno hubo que construirlo con código desde cero.
+
+| El reto | **Ya no podíamos estar más desorganizados.**<br />Cada producto que vendía Datamart necesitaba su propio Backoffice, y había que diseñarlo y construirlo entero cada vez. El listado, los filtros, el detalle con sus pestañas. Y cada equipo lo resolvía a su manera, con su propio vocabulario. |
+| --- | --- |
+| Mi rol | **Diseñé el producto entero, de la arquitectura de la información a las interfaces.** El PO estandarizaba el negocio con la empresa mientras que yo lo traducía al producto. La implementación del esquema fue del arquitecto. |
+| Qué hice | **No empecé diseñando. Empecé por una auditoría de lo que la empresa ya había construido.**<br />Abrí en Figma los diseños de Backoffice que la empresa ya había construido y busqué patrones. De ahí salió la separación entre los datos que tiene cualquier solicitud de un producto financiero, como el identificador, las fechas o la etapa, y los que cambian según el negocio. Y con qué jerarquía y en qué orden aparecían. |
+| Qué descubrimos | **No todo se podía estandarizar, y eso definió el alcance.**<br />Cada banco extrae la información de fuentes distintas, así que el detalle de cada solicitud tuvo que armarse a la medida de cada cliente. |
+| Qué cambió | **Se acabó rehacer el Backoffice cada vez.**<br />Un PM arma el Backoffice de cada cliente sin tocar código, y pasó a configurarse en horas lo que antes se diseñaba y se construía entero. |
+
+## No había nada que reutilizar
+
+Una solicitud de un producto financiero pasa por etapas. El solicitante se registra, se evalúa su información, recibe una oferta y firma. Puede estancarse en alguna o repetirla.
+
+Hasta entonces se construía un Backoffice nuevo por cada producto, y cada equipo lo resolvía a su manera. No solo cambiaba cómo se veía, cambiaba cómo se llamaban las cosas. Una etapa que un equipo llamaba evaluación, otro equipo podía llamarla sincronización, siendo el mismo paso del mismo proceso. Cuando había que construir un Backoffice nuevo no había nada reutilizable, porque no había nada bien establecido.
+
+## La línea que hace posible un configurador
+
+Para que existiera algo reutilizable primero había que encontrar qué se repetía en todos. Lo encontré mirando de dónde venía cada dato.
+
+Hay datos que genera el propio sistema al atender una solicitud: el identificador, las fechas de creación y de finalización, la etapa, el estado, y el momento exacto en que pasa de una etapa a otra. Esos existen en cualquier producto financiero y no dependen de ningún negocio.
+
+El resto son antecedentes que se extraen de fuentes externas, como el registro tributario o los sistemas del propio banco, y no todos los productos los piden. Un producto sin contrato no tiene firmantes. Una solicitud de una persona natural no tiene socios ni apoderados.
+
+Sobre los primeros se podía construir algo estándar, con su jerarquía, su orden y sus filtros ya puestos. Los segundos había que configurarlos según el producto.
+
+<Visual id="c3-origen-de-los-datos" caption="Diagrama de dónde viene cada dato, lo que existe en cualquier solicitud y lo que depende del producto.">
+
+**Pieza visual.**
+**Qué muestra.** Dos bloques lado a lado, con una pregunta arriba: de dónde viene el dato.
+A la izquierda, los datos que están en cualquier solicitud, con su clave y un valor de ejemplo cada uno. Arriba el solicitante, su nombre y su documento, separados por una línea fina del resto. Debajo, los que genera el sistema: el identificador de la solicitud, la fecha de creación, la etapa, el estado y el momento del último cambio.
+A la derecha, los antecedentes, solo con sus nombres y sin valores: antecedentes financieros, socios, apoderados, firmantes, compliance.
+**El detalle que hace la pieza.** El bloque de la izquierda tiene borde sólido y el de la derecha punteado. Y la columna de la derecha no lleva valores de ejemplo a propósito, porque esos datos no tienen forma fija. Si les pones un valor, la imagen contradice al texto. **Formato.** Estática. Las claves en monoespaciada, los valores en monoespaciada y más claros.
+
+![b3_datos_con_valores_de_ejemplo.svg](case-3/b3_datos_con_valores_de_ejemplo.svg)
+
+</Visual>
+
+## Un Backoffice armado con los nombres del cliente
+
+Esa misma separación de los datos decidía qué venía armado por defecto en cada Backoffice nuevo.
+
+Un PM le carga el modelo de datos del producto y lo primero que ve es una tabla con sus columnas y sus filtros ya ordenados. No empieza por una tabla vacía a la que hay que añadirle su primera columna, porque se usan desde el inicio los datos estandarizados. 
+
+La primera columna tiene el identificador de la solicitud, que es lo que distingue un flujo de otro. La segunda, los datos del solicitante con su nombre y su documento de identificación uno debajo del otro.
+
+Cada filtro se comporta según el tipo de dato que se le asigne. Un rango para un número, un calendario para una fecha, un campo de búsqueda para un texto. El PM elige el dato y el filtro ya sabe cómo mostrarse.
+
+Esos datos, sin embargo, no los entendía un ejecutivo. En el modelo cada dato tenía su llave, por eso funcionaba sin importar el negocio o la localización, pero era nuestro modelo, no suyo. Propuse que cada dato tuviera además un nombre visible y editable. En Perú la identidad de una empresa es RUC y en Chile es RUT, y en la configuración de cada Backoffice se podía llamar a los datos como los llamaba su ejecutivo.
+
+<Visual id="c3-backoffice-chile" caption="Recreación con datos ficticios. El Backoffice de un cliente en Chile, tal como lo usa su ejecutivo. Las columnas y los filtros son los que el PM dejó configurados.">
+
+**Pieza visual.**
+**Qué muestra.** El Backoffice de un cliente en Chile, tal como lo ve un ejecutivo. Una fila de filtros arriba, con el de fecha desplegado y su calendario. Debajo, la tabla de solicitudes.
+Las columnas, en su orden: el número de solicitud, el solicitante con su nombre y su documento uno debajo del otro, el producto, la etapa y la situación. Y al final de cada fila un enlace para entrar a la solicitud. **Lo que hace la pieza.** Las cabeceras están escritas en el vocabulario del cliente, no en el del sistema. Solicitante, no `applicantName`. Eso son los displayName funcionando, sin que el texto tenga que señalarlo.
+Y el filtro de fecha abierto con un calendario prueba el párrafo del mapeo, que dice que el filtro ya sabe cómo mostrarse según el dato. **Lo que no puede aparecer.** Ni un panel lateral, ni un outline de selección, ni nada que sugiera que se puede configurar desde ahí. Esto es el resultado, no la herramienta. Si se cuela cualquier rastro del configurador, la pieza y su pie se contradicen.
+
+![b4_backoffice_configurado_filtro_abierto.svg](case-3/b4_backoffice_configurado_filtro_abierto.svg)
+
+</Visual>
+
+## Configurar sobre el objeto real
+
+Entre el modelo de datos y el Backoffice que experimenta el ejecutivo hay una herramienta, y la primera decisión fue cómo se usaba.
+
+Nada de wizards ni formularios extensos. Antes de diseñar revisé los patrones que ya existían en productos enterprise, con análisis como [Data Table Design UX Patterns](https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-data-tables) y [Filter UX Design Patterns](https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-filtering), de Fanny Vassilatos y Ceara Crawshaw en Pencil & Paper. Y diseñé la experiencia para que se trabajara encima del propio Backoffice. En la tabla de solicitudes arrastras una columna y se mueve, la seleccionas y se abre un panel a la derecha donde puedes añadir más de un dato, ordenarlos y decidir cómo se muestran.
+
+<Visual id="c3-panel-de-columna" caption="Recreación del panel de una columna. El PM elige qué datos lleva, en qué orden y cómo se ven.">
+
+**Pieza visual.**
+**Qué muestra.** El panel de configuración de la columna del solicitante, estático y de cerca. Arriba el nombre visible de la columna. Debajo, los dos datos que lleva, en su orden, con un control para reordenarlos y otro para añadir uno más. Y para cada dato, cómo se muestra.
+**Qué tiene que entenderse.** Que una columna no es un dato, es un contenedor de datos con su propio orden y su propia presentación.
+
+![u6_panel_columna_solicitante.svg](case-3/u6_panel_columna_solicitante.svg)
+
+</Visual>
+
+El detalle de una solicitud necesitaba funcionalidades específicas. Diseñé la configuración para que la información se organizara en pestañas, y que el PM decidiera cuáles hay, cómo se llaman y en qué orden van.
+
+Cada pestaña se alimenta de dos formas. Si el dato viene de una fuente que el sistema ya sabe consultar, se conecta esa API y su contenido se renderiza dentro de la pestaña. Si varía demasiado de un banco a otro, se diseña una maqueta HTML a la medida, que recibe los datos dinámicos y se muestra ahí mismo.
+
+<Visual id="c3-pestanas-del-detalle" caption="Recreación de las pestañas del detalle se crean desde un modal. El contenido de cada una se conecta a una fuente o tiene una maqueta propia.">
+
+**Pieza visual.**
+**Formato.** Vídeo mudo, en bucle, cinco segundos y medio. Sin zoom: el prototipo lo dibujas tú, así que el modal se hace grande desde el principio.
+**Uno, un segundo y medio.** El detalle de una solicitud. Arriba la cabecera con los datos del sistema. Debajo, un solo tab, Información general, seleccionado, con contenido dummy. A la derecha de los tabs, el botón de editar.
+**Dos, un segundo.** Clic en editar. Se abre el modal con la lista de tabs, que de momento tiene uno.
+**Tres, dos segundos.** Se añade un tab. Se escribe el nombre y se elige el tipo entre las dos opciones. Aquí hay que dar tiempo: es lo único que el vídeo tiene que enseñar de verdad.
+**Cuatro, un segundo.** Guardar. El modal se cierra y aparece el segundo tab al lado del primero. El primero sigue seleccionado y su contenido no cambia.
+**Reposo, un segundo, y reinicia.**
+**Lo que arruina la pieza.** Que el tab nuevo se seleccione solo al crearse, porque entonces el lector cree que configurar es navegar. Que el modal tarde en abrirse. Y que aparezca cualquier rastro del editor visual.
+
+![u6_storyboard_tabs_detalle.svg](case-3/u6_storyboard_tabs_detalle.svg)
+
+![Screenshot 2026-09-29 at 9.38.05 PM.png](case-3/Screenshot_2026-09-29_at_9.38.05_PM.png)
+
+</Visual>
+
+## Lo que vino después del lanzamiento
+
+El configurador salió a producción. Seguí diseñando funcionalidades que lo ampliaron, como los permisos por roles, la configuración de acciones, y el constructor de etapas y estados.
+
+Ahí decidí cómo se verían las etapas y estados en el Backoffice. El PM elige entre siete colores y cuatro jerarquías visuales, al final ve un preview antes de guardar. Con dos clics podía elegir entre veintiocho combinaciones.
+
+<Visual id="c3-estilos-de-etapa" caption="Recreación de un color y una jerarquía. El PM ve cómo queda la etapa antes de guardarla">
+
+**Pieza visual.**
+**Qué muestra.** Las siete opciones de color en una fila, las cuatro jerarquías en otra, una elegida en cada una, y el badge resultante.
+**Qué tiene que entenderse.** Que son dos clics y que el resultado se ve antes de guardar.
+
+![u7_configurador_estilos_etapa.svg](case-3/u7_configurador_estilos_etapa.svg)
+
+</Visual>
+
+## Lo que el configurador no resolvía
+
+Según el modelo de datos del producto, una etapa podía tener subetapas y cualquiera de las dos podía apuntar a cualquier otra del esquema, sin importar de quién fuera hija ni si iba antes o después. Es lo que hace falta cuando una solicitud puede volver atrás.
+
+Eso se construía con un selector por cada conexión. Cuando tenías muchas etapas conectadas era fácil equivocarse y difícil entender lo que habías armado. Sabía que eso tenía que ser visual, y no se pudo pagar.
+
+<Visual id="c3-etapas-y-estados" caption="Las etapas son un recorrido que puede volver atrás. Los estados son transversales y cualquier etapa puede tener cualquiera.">
+
+**Pieza visual.**
+**Qué muestra.** Las etapas en una fila, con sus conexiones, incluida una que vuelve atrás. Y los estados como una banda transversal, sin secuencia.
+**Qué tiene que entenderse.** Que son dos ejes distintos: uno es un recorrido que puede ir y volver, el otro es una condición que puede darse en cualquier punto.
+esta es la que menos margen tiene: si le añades más etapas o más conexiones se convierte en el desastre que el visualizador vino a resolver, y entonces la pieza contradice al párrafo. Cuatro etapas, una subetapa y un retorno es el máximo.
+
+![u7_etapas_estados_con_otp.svg](case-3/u7_etapas_estados_con_otp.svg)
+
+</Visual>
+
+## Dejé de entregar diseños
+
+En mis últimos meses en la empresa me pidieron el diseño de un visualizador de ese flujo. En vez de diseñar en Figma pedí el esquema del producto más enredado que existía y le pedí a Claude que me lo renderizara, para ver si el problema era tan grave como creía. Lo era.
+
+El front levantó una prueba de concepto con React Flow y a partir de ahí la iteré yo. Puse una fórmula para posicionar los nodos, de modo que ninguno tapara a otro, y les di los mismos estilos que el PM había elegido en el configurador. No llegué a ver si se desarrolló.
+
+---
+
+Las imágenes de este caso son recreaciones hechas desde cero con datos y marcas ficticios. No conservo archivos de mi trabajo en Datamart. Por criterio propio no me llevé material de la empresa.
