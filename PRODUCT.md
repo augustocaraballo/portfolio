@@ -45,7 +45,7 @@ Diseña sistemas antes que pantallas y se mueve entre Figma y el código. Propus
 - Mientras no existan las piezas visuales, el sitio se publica igual: cada `<Visual>` sin archivo muestra un bloque neutro con su caption. Nunca una imagen genérica, de stock ni generada.
 - Tema claro y oscuro: los dos existen siempre y el sitio sigue la configuración del sistema. No hay botón para cambiarlo; para revisar un tema se fuerza en el código.
 - El CV en PDF es un archivo propio, optimizado para ATS, que Augusto audita y sube a mano: uno en español y otro en inglés. El sitio descarga el del idioma activo. El sitio nunca genera el PDF.
-- Analítica: Vercel Analytics, sin cookies. Hotjar se evaluará después del lanzamiento, con aviso de consentimiento.
+- Analítica: Umami, sin cookies, desde el lanzamiento y de forma permanente. Mide las visitas y las tres acciones de éxito (correo, LinkedIn y CV). Después del lanzamiento, Hotjar para mapas de calor y grabaciones; se carga solo si el visitante acepta el aviso de consentimiento.
 - **Sin decidir:** la URL de producción. El enlace al portafolio está comentado en el CV hasta que el despliegue esté vivo.
 
 ## Fuera de alcance

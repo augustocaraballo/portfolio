@@ -1,0 +1,959 @@
+# Arquitectura del portafolio
+
+Plan técnico del sitio. Define estructura, contratos y orden de trabajo. No define
+colores, tipografías, espaciados ni tokens: eso sale de Impeccable en `DESIGN.md`.
+
+Fuentes que mandan sobre este documento, en este orden: `docs/esencia-de-marca.md`,
+`PRODUCT.md` y `CLAUDE.md`. Las decisiones que salen de aquí se registran en
+`DECISIONS.md`.
+
+**Vocabulario.** "Inicio" es la página principal (`/es`). "Portada" es solo la imagen
+que encabeza cada caso.
+
+---
+
+## 1. Stack
+
+| Pieza | Para qué |
+| --- | --- |
+| Next.js 16 (App Router) | Rutas, generación estática y metadata. |
+| React 19 | Componentes. Por defecto, componentes de servidor. |
+| TypeScript estricto | Ya activo en `tsconfig.json`. Los contratos de contenido y de piezas visuales se expresan en tipos. |
+| Tailwind CSS v4 | Estilos. Los tokens vienen de `DESIGN.md`. |
+| shadcn/ui | Primitivas accesibles (botón, separador, etc.). Se copian al repo y se adaptan; no es una dependencia que se actualice sola. |
+| MDX | Copy de About y de los casos, con componentes semánticos. |
+| Vercel | Despliegue. |
+
+### Librería de MDX: `@mdx-js/mdx` directo, con un cargador propio
+
+El cargador lee el archivo, separa el frontmatter, lo valida y compila el MDX con
+`evaluate()` dentro de un componente de servidor. Como todas las páginas se generan
+estáticamente, eso ocurre una sola vez, en el build.
+
+Por qué esta y no las otras:
+
+- **`@next/mdx`** (la oficial de Next) no lee frontmatter sin plugins extra. Además ata
+  el contenido al bundler de Next, y con Turbopack solo acepta plugins con opciones
+  serializables, lo que bloquea nuestros plugins propios. Es la opción menos portable.
+- **Velite o Content Collections** validan colecciones con buenos tipos, pero agregan
+  una capa con su propio ciclo de build y su propia configuración para resolver algo que
+  aquí son tres casos y un About.
+- **`@mdx-js/mdx`** es el compilador oficial del proyecto MDX, sobre el que están
+  construidas todas las demás. Funciona igual en Next, en Astro o en un script de Node.
+  El costo es escribir unas 60 líneas de cargador, y ese cargador es un buen ejercicio.
+
+Plugins: `remark-gfm` (las tablas de Markdown), `remark-frontmatter` + `yaml` (leer
+el frontmatter), `rehype-slug` (ids en los encabezados para el índice) y dos plugins
+propios: `remarkVisuals` y `rehypeSectionIndex` (ver secciones 4 y 5).
+
+### i18n: sin librería, con el patrón que documenta Next
+
+Diccionarios por idioma, una función `getDictionary()` y el idioma leído con
+`next/root-params`. Son unas 40 líneas.
+
+`next/root-params` es estable desde Next 16.3.0 y no requiere ninguna opción
+experimental (verificado en la documentación y en el código de la 16.3.7 instalada). Es
+reciente, por eso vive detrás del adaptador `lib/platform/locale.ts`.
+
+Por qué no `next-intl`: resuelve plurales, formatos de fecha, traducciones en
+componentes de cliente y negociación de idioma. Aquí hay dos idiomas, un puñado de
+textos de interfaz y ningún plural. Además mete un proxy y un provider propios de Next,
+justo lo que la sección 6 quiere aislar. Si algún día hace falta, se cambia detrás del
+mismo `getDictionary()`.
+
+### Dependencias nuevas
+
+Ninguna se instala sin aprobación, fase por fase.
+
+| Paquete | Tipo | Para qué |
+| --- | --- | --- |
+| `@mdx-js/mdx` | runtime (build) | Compilar el MDX. |
+| `remark-gfm`, `remark-frontmatter`, `yaml` | runtime (build) | Tablas y frontmatter. |
+| `rehype-slug`, `unist-util-visit` | runtime (build) | Ids de encabezados y recorrer el árbol en los plugins propios. |
+| `zod` | runtime (build) | Validar frontmatter y propiedades de componentes MDX. |
+| `prettier`, `prettier-plugin-tailwindcss` | dev | Formato uniforme y clases de Tailwind ordenadas. |
+| `@playwright/test`, `@axe-core/playwright` | dev | Prueba de humo y accesibilidad por página. |
+| `@lhci/cli` | dev | Lighthouse en CI con umbral de 90. |
+
+**Limpieza pendiente.** `components/ui/*` importa `cn` desde el paquete `cn` de npm, no
+desde la utilidad habitual de shadcn (`clsx` + `tailwind-merge`). Hay que revisarlo en
+la fase 0: si no es lo que parece, se reemplaza.
+
+---
+
+## 2. Mapa del sitio y rutas
+
+```
+/                         → redirección a /es
+/es                       inicio
+/es/about                 About
+/es/work/plantillas       caso 1  (id interno: case-1)
+/es/work/skill-de-marca   caso 2  (id interno: case-2)
+/es/work/backoffice-configurable   caso 3  (id interno: case-3)
+/es/resume                → redirección al PDF en español
+
+/en                       inicio
+/en/about
+/en/work/templates
+/en/work/brand-skill
+/en/work/configurable-backoffice
+/en/resume                → PDF en inglés; mientras no exista, al de español
+
+/sitemap.xml, /robots.txt
+```
+
+Estructura de `app/`:
+
+```
+app/
+  [lang]/
+    layout.tsx            <html lang>, header, footer, skip link, analítica
+    page.tsx              inicio
+    not-found.tsx         404 por idioma
+    about/page.tsx
+    work/[slug]/page.tsx
+  sitemap.ts
+  robots.ts
+```
+
+- `generateStaticParams` en `[lang]/layout.tsx` devuelve `es` y `en`; en
+  `work/[slug]` devuelve los seis pares idioma–slug. `dynamicParams = false` en ambos:
+  cualquier otra ruta da 404 sin llegar a renderizar. *Por qué: todo el sitio queda
+  como HTML estático en el CDN, y una URL mal escrita no ejecuta código.*
+- El segmento `work` es igual en los dos idiomas. Traducirlo (`/es/casos/...`) exigiría
+  reescrituras en un proxy. Se puede hacer después sin tocar componentes.
+- `/` → `/es` y `/[lang]/resume` → PDF se declaran en `redirects()` de `next.config.ts`,
+  no en un proxy. *Por qué: una redirección fija no necesita código que corra en cada
+  petición, y Vercel la sirve desde el borde.* Son 307 (temporales), porque el nombre
+  del PDF puede cambiar.
+- `/` siempre va a `/es` mientras el inglés esté incompleto. Cuando esté completo, se
+  evalúa negociar con `Accept-Language`.
+
+---
+
+## 3. Internacionalización
+
+### Qué se resuelve por idioma
+
+| Qué | Dónde vive | Cómo se resuelve |
+| --- | --- | --- |
+| Copy de páginas | `content/<lang>/about.mdx`, `content/<lang>/cases/*.mdx` | Cargador de contenido, con respaldo al español. |
+| Textos de interfaz (nav, skip link, etiquetas) | `content/<lang>/ui.ts` | `getDictionary()`. El inglés **debe** estar completo: falla al compilar si falta una clave. |
+| Datos del sitio (nombre, rol, contactos) | `content/site.ts` | Igual en los dos idiomas. Ver "Datos del sitio" en la sección 4. |
+| Slugs | `content/routes.ts` | Mapa `id → { es, en }`. |
+| Assets con texto | `visuals/registry.ts` | Una fuente por idioma opcional, con respaldo al español. |
+| PDF del CV | `public/cv/` | `content/site.ts` declara el archivo de cada idioma; si falta el inglés, se usa el español. |
+
+Nada se traduce automáticamente. Si falta algo en inglés, se usa el original en español
+y se marca, nunca se rellena.
+
+### Cuando falta la versión en inglés
+
+Un archivo en `content/en/` que no existe, o que está vacío como hoy, cuenta como
+faltante. En ese caso:
+
+1. La ruta `/en/...` existe igual y la interfaz (header, footer, etiquetas) está en
+   inglés.
+2. El cuerpo se carga desde `content/es/` y su contenedor lleva `lang="es"`, para que
+   los lectores de pantalla lo pronuncien bien.
+3. Arriba del cuerpo, un aviso breve **en inglés** dice que la traducción está
+   pendiente. El texto vive en `content/en/ui.ts` y lo escribe Augusto.
+4. `<link rel="canonical">` apunta a la versión en español. La página no entra en el
+   sitemap en inglés ni en el `hreflang`.
+5. `/en/resume` entrega el PDF en español hasta que exista el inglés.
+
+*Por qué: el sitio en inglés sigue siendo navegable y nunca muestra una página rota ni
+una traducción automática. Para los buscadores no hay contenido duplicado, porque la
+versión original queda declarada como canónica.*
+
+### Toggle de idioma
+
+- Es un enlace, no un botón: lleva a la misma página en el otro idioma. Abre en la misma
+  pestaña y tiene `hreflang` y `lang` en el propio enlace.
+- Calcula el destino con `content/routes.ts` y el id de la página actual. En un caso,
+  `/es/work/plantillas` ↔ `/en/work/templates`. Como el respaldo al español garantiza que
+  la página equivalente siempre existe, el toggle nunca lleva a un 404.
+- Es un componente de cliente pequeño, porque necesita `usePathname()`. El layout le
+  pasa como prop el mapa de rutas ya resuelto, que son unas diez entradas.
+
+---
+
+## 4. Modelo de contenido
+
+### Frontmatter
+
+Se valida con `zod` al cargar. Un campo inválido rompe el build con el nombre del
+archivo y del campo.
+
+Los ids válidos no se escriben a mano en el esquema: salen de `content/routes.ts`. Para
+agregar un caso basta con agregarlo ahí y escribir su MDX.
+
+```ts
+// content/routes.ts — única lista de páginas con contenido
+export const routes = {
+  about: { es: "about", en: "about" },
+  cases: {
+    "case-1": { es: "plantillas", en: "templates" },
+    "case-2": { es: "skill-de-marca", en: "brand-skill" },
+    "case-3": { es: "backoffice-configurable", en: "configurable-backoffice" },
+  },
+} as const;
+
+export type CaseId = keyof typeof routes.cases;
+export const caseIds = Object.keys(routes.cases) as [CaseId, ...CaseId[]];
+```
+
+```ts
+// lib/content/schemas.ts
+const caseFrontmatter = z.object({
+  id: z.enum(caseIds),
+  order: z.number().int().positive(),
+  title: z.string().min(1),
+  context: z.string().min(1),
+  year: z.number().int(),
+  tags: z.array(z.string().min(1)).min(1),
+});
+
+const aboutFrontmatter = z.object({
+  id: z.literal("about"),
+  title: z.string().min(1),
+});
+```
+
+**Cambio en los MDX, aprobado para la fase 2:** el campo `slug: case-1` pasa a llamarse
+`id: case-1`, y `slug: about` pasa a `id: about`. Los slugs públicos viven en
+`content/routes.ts` porque tienen que conocerse incluso cuando el archivo en inglés está
+vacío. *Por qué: el id no cambia nunca y enlaza los idiomas. El slug es parte de la URL y
+cambia por idioma.* No toca copy.
+
+### Validación entre rutas y contenido
+
+El cargador cruza `content/routes.ts` con los archivos de `content/` antes de compilar
+nada. Si algo no coincide, el build falla con un mensaje que dice qué archivo, qué id y
+qué hacer:
+
+| Regla | Ejemplo de mensaje |
+| --- | --- |
+| Cada id de un MDX existe en `routes.ts`. | `content/es/cases/case-4.mdx: el id "case-4" no está en content/routes.ts. Agrégalo ahí con sus slugs.` |
+| Cada id de `routes.ts` tiene su MDX en español. | `content/routes.ts: "case-3" no tiene content/es/cases/case-3.mdx.` |
+| El nombre del archivo coincide con su `id`. | `content/es/cases/case-2.mdx declara id "case-1".` |
+| Los slugs no se repiten dentro de un idioma. | `content/routes.ts: el slug "plantillas" está repetido en es.` |
+
+Un MDX en inglés que falta o está vacío no es un error: activa el respaldo de la
+sección 3. Corre en el build y en `npm run content:check`.
+
+**Hueco marcado: `description`.** La descripción de cada página para buscadores y Open
+Graph no existe todavía; Augusto la escribe al final. El esquema la acepta como
+opcional (`description: z.string().min(1).optional()`). Mientras falte, la metadata sale
+sin `description` y `content:check` lista las páginas que no la tienen, como aviso y sin
+fallar. No se genera ni se rellena con el primer párrafo.
+
+### Datos del sitio
+
+`content/site.ts` es la única fuente de nombre, rol, contactos y del override de tema. El inicio y el footer los
+leen de ahí.
+
+```ts
+// content/site.ts
+export const site = {
+  name: "Augusto Caraballo",
+  role: "Product Designer",
+  email: "augustocaraballo116@gmail.com",           // se enlaza como mailto:
+  linkedin: "https://www.linkedin.com/in/augustocaraballo",
+  resume: { es: "/cv/<archivo-es>.pdf", en: null }, // hueco: los PDF aún no existen
+  theme: "system",                                  // ver sección 8
+} as const;
+```
+
+### Carga
+
+```ts
+// lib/content/load.ts — API pública
+getCase(lang, id)      → { frontmatter, Content, sections, contentLang }
+getCases(lang)         → frontmatter de los tres, ordenados por `order`
+getAbout(lang)         → { frontmatter, Content, contentLang }
+```
+
+- `contentLang` dice de qué idioma salió de verdad el contenido. Si es distinto de
+  `lang`, la página aplica las reglas de respaldo de la sección 3.
+- `sections` es la lista de `##` del caso (texto e id) que arma `rehypeSectionIndex`. Es
+  la fuente del índice de secciones.
+- El cargador no importa nada de Next. Lee archivos con `node:fs` y se puede probar con
+  un script.
+- Nunca se usa `#` en el MDX: el `<h1>` de la página sale de `title` en el frontmatter.
+
+### Componentes semánticos para las tablas
+
+Hoy la ficha de rol y el resumen son tablas de Markdown. Abajo está la propuesta de
+firma. **La conversión de los MDX ocurre solo cuando Augusto apruebe el diseño de estos
+componentes, y sin cambiar una palabra del copy.**
+
+**Ficha de rol** (los tres casos; la tabla `Rol | Cuándo | Equipo | Qué hice yo`):
+
+```mdx
+<CaseFacts
+  role="Product Designer"
+  period="2025"
+  team="Dos diseñadores. Lo implementó el equipo de tecnología."
+  ownership="La propuesta y el diseño de la funcionalidad. La tecnología que extraía los valores de Figma y el sistema de variables no son míos"
+/>
+```
+
+- Las cuatro propiedades son obligatorias y son copy literal del caso.
+- Las etiquetas visibles ("Rol", "Cuándo", "Equipo", "Qué hice yo") salen del
+  diccionario de interfaz, copiadas tal cual.
+- Semánticamente es una lista de definiciones (`<dl>`), no una tabla: son cuatro pares
+  etiqueta–valor de una sola fila.
+- `ownership` incluye lo que no es suyo. Ese límite es parte del dato y nunca se recorta.
+
+**Resumen del caso** (casos 1 y 3; el caso 2 no lo tiene y no se le agrega):
+
+```mdx
+<CaseSummary>
+  <SummaryItem kind="challenge" headline="Nos dieron la solución antes que el problema.">
+    La dirección de tecnología propuso construir un editor de temas…
+  </SummaryItem>
+  <SummaryItem kind="role" headline="…">…</SummaryItem>
+  <SummaryItem kind="approach" headline="…">…</SummaryItem>
+  <SummaryItem kind="insight" headline="…">…</SummaryItem>
+  <SummaryItem kind="outcome" headline="…">…</SummaryItem>
+</CaseSummary>
+```
+
+- `kind` ∈ `challenge | role | approach | insight | outcome`, que corresponden a El
+  reto, Mi rol, Qué hice, Qué descubrimos y Qué cambió. Las etiquetas visibles salen del
+  diccionario.
+- Las cinco van, en ese orden y sin repetirse. Si falta o sobra alguna, el build falla.
+- `headline` es el texto en negrita de hoy y el cuerpo es lo que va después del `<br />`.
+  El `<br />` desaparece porque la separación ya la expresa la estructura.
+
+---
+
+## 5. Sistema de piezas visuales
+
+### Principio
+
+**El registro sabe qué es la pieza; el MDX sabe qué dice.**
+
+| Dónde | Qué sabe |
+| --- | --- |
+| `visuals/registry.ts` | Tipo (`image`, `video`, `component`), fuente y proporción. |
+| MDX | `caption`, `alt` y la nota de producción (los hijos de `<Visual>`). |
+
+Así, una misma pieza se describe en cada idioma sin duplicar su fuente, y cambiar un
+archivo no toca el copy.
+
+### Registro
+
+```ts
+// visuals/types.ts — sin imports de Next
+type Ratio = `${number}/${number}`;
+type ImageAsset = { src: string; width: number; height: number; blurDataURL?: string };
+type VideoAsset = { mp4: string; webm?: string; poster: ImageAsset };
+type Localized<T> = T | { es: T; en?: T };
+
+type VisualEntry =
+  | { kind: "image"; ratio: Ratio; source?: Localized<ImageAsset> }
+  | { kind: "video"; ratio: Ratio; source?: Localized<VideoAsset> }
+  | { kind: "component"; ratio: Ratio; designWidth: number;
+      source?: () => Promise<{ default: ComponentType<RecreationProps> }> }
+  | { kind: "gallery"; ratio: Ratio;                           // previsto, sin implementar
+      source?: { key: string; image: Localized<ImageAsset> }[] }
+  | { kind?: undefined; ratio?: Ratio; source?: undefined }; // pendiente, tipo por decidir
+
+// visuals/registry.ts
+export const registry = {
+  "c1-portada": {},
+  "c1-instanciar-y-cambiar-banco": { kind: "video", ratio: "16/9" },
+  // …
+} as const satisfies Record<string, VisualEntry>;
+
+export type VisualId = keyof typeof registry;
+export function getVisual(id: VisualId): VisualEntry { return registry[id]; }
+```
+
+- **Sin `source` = pendiente.** Mientras no hay archivo, una entrada puede no tener
+  tipo. Las proporciones de arriba son ejemplos de sintaxis, no decisiones: cada
+  proporción se fija al producir la pieza o la decide `DESIGN.md`.
+- `ImageAsset` es un tipo propio. Una imagen importada con `import` en Next cumple ese
+  tipo, pero el registro nunca importa tipos de Next.
+- `Localized` permite una versión por idioma para piezas que contienen texto. Si falta
+  el inglés, se usa el español.
+- **`gallery` está previsto para la galería del About y no se implementa hasta
+  producirla.** Mientras tanto, `<Visual>` la trata como pendiente. Es una lista de
+  imágenes, cada una con una `key`. El alt de cada imagen vive en el MDX, por clave
+  (`<Visual id="about-galeria-amigos" alts={{ "foto-1": "…" }}>`), porque el alt es copy y
+  cambia por idioma. El registro solo sabe qué imágenes son. `remarkVisuals` exige un alt
+  por cada `key` con imagen.
+
+### Ids tipados: cómo falla un id mal escrito
+
+- **En código TypeScript**, `getVisual("c1-portda")` no compila, porque `VisualId` es la
+  unión literal de las claves del registro.
+- **En MDX**, TypeScript no lee los archivos `.mdx`, así que "fallar al compilar"
+  significa fallar el build. El plugin `remarkVisuals` recorre cada `<Visual>` al compilar
+  el MDX y:
+  1. exige que `id` sea un texto literal y exista en el registro;
+  2. exige `alt` si la entrada ya tiene `source`; sin `source` no lo exige;
+  3. nunca exige `caption`, porque algunas piezas no llevan pie por decisión editorial.
+
+  El mismo chequeo corre sin build completo con `npm run content:check`, en local y en
+  CI. Ese script también avisa, sin fallar, si hay entradas del registro que ningún MDX
+  usa.
+
+### Componentes
+
+**`<Visual id caption? alt?>notas</Visual>`.** Es el único que usa el MDX. Es un
+componente de servidor: busca la entrada y decide qué pintar.
+
+| Estado de la entrada | Qué pinta |
+| --- | --- |
+| Sin `source` | `<VisualFrame pending>`. En desarrollo muestra las notas. En producción, un bloque neutro con el caption. Sin caption (por ejemplo, las portadas), está por decidir con Impeccable: ver sección 11. |
+| `gallery` | Se trata como pendiente hasta que se implemente. |
+| `image` | `<VisualFrame>` + imagen optimizada (adaptador `<Image>`) con `alt`. |
+| `video` | `<VisualFrame>` + `<VisualVideo>`. |
+| `component` | `<VisualFrame>` + `<ScaledRecreation>` con la recreación cargada bajo demanda. |
+
+**`<VisualFrame ratio caption? pending?>`.** Contenedor con proporción fija,
+`<figure>` + `<figcaption>`. La proporción reserva el espacio antes de que llegue el
+contenido, así nada salta al cargar (CLS 0). Un bloque pendiente es decorativo
+(`aria-hidden`); el caption sigue siendo legible.
+
+**`<ScaledRecreation designWidth label>`.** Renderiza un componente de React a un ancho
+de diseño fijo (por ejemplo, 1440 px) y lo escala al ancho del contenedor con
+`transform: scale()`, para que se vea como una captura.
+
+- **Accesibilidad.** El envoltorio exterior lleva `role="img"` y `aria-label={alt}`.
+  El contenido escalado lleva `inert`. *Por qué en capas distintas: `inert` también
+  saca su contenido del árbol de accesibilidad. Si estuviera en el mismo nodo que el
+  `aria-label`, el lector de pantalla no anunciaría nada.*
+- **Escala.** Un `ResizeObserver` actualiza una variable CSS `--scale`. Es lo único de
+  la pieza que necesita JavaScript. Hasta que mide, el marco ya tiene su proporción.
+- **Las recreaciones son componentes de servidor por defecto**: HTML estático, cero
+  JavaScript. Solo una recreación animada se marca como cliente.
+
+**`<VisualVideo>`.** Video de cliente con las reglas de la sección 9 (presupuesto de
+video).
+
+### Notas de producción
+
+Los hijos de `<Visual>` son notas para producir la pieza, nunca copy.
+
+- **En desarrollo** se muestran dentro del marco pendiente, distinguibles del contenido.
+  Las imágenes dentro de las notas (los storyboards SVG, que no están en el repo a
+  propósito) se pintan como su nombre de archivo, no como `<img>` rotas.
+- **En producción**, `remarkVisuals` las elimina del árbol al compilar. No es que se
+  oculten: no llegan al HTML. *Por qué en compilación y no con CSS: una nota oculta sigue
+  en el código fuente y la puede leer un buscador o un lector de pantalla.*
+- Los previews de Vercel son builds de producción, así que tampoco muestran notas.
+
+### Dónde viven los archivos
+
+```
+visuals/
+  registry.ts
+  types.ts
+  assets/<case-id>/          imágenes y pósters (se importan: Next calcula tamaño y blur)
+  recreations/<case-id>/     componentes React de las recreaciones
+public/
+  media/<case-id>/           videos (no se pueden importar; se sirven por URL)
+  cv/                        PDF del CV, uno por idioma
+```
+
+### Carga diferida
+
+- **Imágenes:** `loading="lazy"` por defecto. La portada de cada caso es la única
+  prioritaria (`priority`), porque está arriba.
+- **Videos:** `preload="none"`. Se cargan y se reproducen cuando entran en pantalla
+  (IntersectionObserver) y se pausan al salir.
+- **Recreaciones:** `source` es un `import()` dinámico, así que solo se carga el código
+  de las que la página usa. Como son HTML de servidor, el marco usa
+  `content-visibility: auto` para que el navegador no las pinte hasta acercarse a ellas.
+
+### Por qué no un Context de React
+
+- **Los componentes de servidor no pueden leer Context.** `<Visual>` tendría que ser de
+  cliente, y con él todo el registro viajaría al navegador como JavaScript.
+- **El registro es un dato estático, no estado.** No cambia durante la visita ni depende
+  del usuario. Importarlo directamente es más simple y deja visible de dónde viene.
+- **Un import se tipa y se verifica en compilación**; un Context se resuelve en ejecución
+  y oculta la dependencia.
+- **Es portable**: un módulo que exporta un objeto funciona igual en Astro.
+
+---
+
+## 6. Portabilidad
+
+### Capas
+
+```
+content/        copy, datos del sitio y rutas     → no conoce React ni Next
+lib/content/    cargador, esquemas, plugins MDX    → no conoce Next
+visuals/        registro y recreaciones           → solo React
+components/     UI y componentes MDX              → solo React + lib/platform
+lib/platform/   adaptadores de Next               → el único lugar con imports de next/*
+app/            rutas, metadata, layouts          → Next, delgado: carga datos y compone
+```
+
+### Adaptadores (`lib/platform/`)
+
+| Adaptador | Envuelve | Lo que exporta |
+| --- | --- | --- |
+| `image.tsx` | `next/image` | `<Image>` con la firma mínima que usamos (`asset`, `alt`, `sizes`, `priority`). |
+| `link.tsx` | `next/link` | `<Link>`. |
+| `fonts.ts` | `next/font` | Las variables CSS de las fuentes que defina `DESIGN.md`. |
+| `locale.ts` | `next/root-params` | `getLocale()` para servidor. |
+| `navigation.ts` | `next/navigation` | `usePathname()` y `notFound()`. |
+| `analytics.tsx` | `next/script` | `<Analytics>` (carga el script de Umami), `track()` y `trackAttrs()`. |
+
+Una regla de ESLint (`no-restricted-imports`) prohíbe importar `next/*` fuera de `app/` y
+`lib/platform/`. *Por qué: la frontera se rompe sin que nadie lo note; así la detecta el
+lint.*
+
+### Qué cambiaría si migro a Astro
+
+| Hoy (Next) | En Astro | Esfuerzo |
+| --- | --- | --- |
+| `app/[lang]/...` + `generateStaticParams` | `src/pages/[lang]/...astro` + `getStaticPaths` | Reescribir las páginas; son delgadas. |
+| `lib/platform/image.tsx` | `<Image>` de `astro:assets` en páginas `.astro`; dentro de islas React, `<img>` con `srcset` generado en build | Medio: es el adaptador con más diferencias. |
+| `lib/platform/fonts.ts` | API de fuentes de Astro o `@fontsource` | Bajo. |
+| `lib/platform/locale.ts` | `Astro.params.lang` pasado como prop | Bajo. |
+| `redirects()` en `next.config.ts` | `redirects` en `astro.config.mjs` | Bajo. |
+| Metadata con `generateMetadata` | `<head>` en el layout de Astro | Bajo. |
+| Cargador MDX propio | Se queda igual, o se pasa a Content Collections reusando los esquemas `zod` (Astro también usa `zod`) | Bajo. |
+| Componentes de servidor | Componentes React renderizados en build sin hidratar | Ninguno. |
+| Componentes de cliente | Islas con `client:visible` (toggle, índice de secciones, video, `ScaledRecreation`) | Bajo. |
+| `content/`, `visuals/`, `components/` | Sin cambios | Ninguno. |
+
+---
+
+## 7. Navegación
+
+**Header persistente** (en todas las páginas):
+- Nombre, que enlaza al inicio del idioma activo.
+- Work, About y Resume. Work lleva al inicio, donde está el índice de casos. Resume
+  enlaza directo al PDF del idioma activo con el atributo `download`; `/[lang]/resume`
+  existe como URL para compartir.
+- Toggle de idioma (sección 3).
+- La página actual se marca con `aria-current="page"`. En un caso, Work se marca como
+  activo.
+
+**En cada caso:**
+- **Índice de secciones**, generado de los `##` del MDX. Es un `<nav>` con su propio
+  `aria-label`, y cada entrada es un enlace a `#id`. El estado activo lo calcula un
+  componente de cliente con IntersectionObserver y lo expresa con `aria-current="true"`.
+  Sin JavaScript sigue funcionando como lista de enlaces.
+- **Al final, los otros dos casos**, según `order`: título y contexto, enlazados.
+
+**Footer:** LinkedIn y correo (`mailto:augustocaraballo116@gmail.com`), desde
+`content/site.ts`.
+
+---
+
+## 8. Temas claro y oscuro
+
+Los dos temas existen siempre y el sitio sigue la configuración del sistema. No hay
+librería ni botón.
+
+- **Variables CSS + `prefers-color-scheme`.** Los tokens de color de `DESIGN.md` se
+  declaran como variables en `:root` (claro) y se redefinen dentro de
+  `@media (prefers-color-scheme: dark)`. Los componentes usan las variables, nunca colores
+  sueltos, así que casi nunca necesitan la variante `dark:` de Tailwind. *Por qué sin
+  librería: el navegador elige el tema antes de pintar, así que no hay parpadeo ni
+  JavaScript. Las librerías de temas existen para el botón, y aquí no hay botón.*
+- **`color-scheme: light dark`** en `:root`, para que las barras de scroll, los controles
+  nativos y el fondo inicial también cambien.
+- **Override para revisar**, en `content/site.ts`:
+
+  ```ts
+  theme: "system", // "system" | "light" | "dark"
+  ```
+
+  Con `"light"` o `"dark"`, el layout pone `data-theme` en `<html>` y el CSS lo prioriza
+  sobre la preferencia del sistema:
+
+  ```css
+  :root { /* claro */ }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { /* oscuro */ } }
+  :root[data-theme="dark"] { /* oscuro */ }
+  ```
+
+- **En producción siempre es `"system"`**, por dos candados:
+  1. el layout solo aplica el override cuando `NODE_ENV === "development"`; cualquier
+     build lo ignora;
+  2. `content:check` falla en CI si `theme` no es `"system"`, para que no se quede
+     commiteado por olvido.
+- shadcn trae por defecto una clase `.dark`. Se adapta a este esquema en la fase 0, para
+  que haya un solo mecanismo.
+- Las pruebas de axe revisan los dos temas emulando `prefers-color-scheme` desde
+  Playwright, no con el override.
+
+---
+
+## 9. Buenas prácticas
+
+### Servidor por defecto
+
+Todo es componente de servidor salvo estas islas de cliente, cada una con su motivo:
+
+| Componente | Por qué necesita cliente |
+| --- | --- |
+| `LanguageToggle` | `usePathname()`. |
+| `SectionIndex` (estado activo) | IntersectionObserver. |
+| `ScaledRecreation` | ResizeObserver. |
+| `VisualVideo` | Reproducir y pausar según visibilidad y `prefers-reduced-motion`. |
+| `Analytics` | Script de Umami. |
+
+Las islas reciben los textos ya traducidos como props desde su padre de servidor.
+Ningún diccionario viaja al cliente.
+
+### Accesibilidad (WCAG 2.2 AA)
+
+- **Semántica:** `header`, `nav`, `main`, `footer`, `article` y un solo `h1` por página.
+  Los niveles de encabezado siguen la jerarquía del MDX, sin saltos.
+- **Skip link** al `<main>`: es lo primero enfocable de cada página.
+- **Foco visible** en todo lo interactivo, sin ser tapado por el header pegajoso
+  (2.4.11): `scroll-padding-top` igual a la altura del header.
+- **Teclado:** orden de tabulación igual al visual. Sin trampas de foco. Las recreaciones
+  son `inert`, así que no roban tabulaciones.
+- **Objetivos de clic** de al menos 24 × 24 px (2.5.8).
+- **`prefers-reduced-motion`:** sin autoplay de video y transiciones reducidas a cambios
+  de opacidad o a ninguna.
+- **Contraste:** AA en tema claro y oscuro. Los valores salen de `DESIGN.md` y se
+  verifican con axe en los dos temas.
+- **Idioma:** `<html lang>` según la ruta, más `lang="es"` en el bloque que cae al
+  español.
+
+### Rendimiento
+
+- Generación estática de todas las rutas (`dynamicParams = false`).
+- Imágenes por el adaptador de `next/image`: AVIF/WebP, `sizes` correctos y blur desde
+  el import.
+- Fuentes por `next/font`: alojadas en el propio sitio, con subconjunto latino y sin
+  saltos de diseño al cargar.
+- Lighthouse ≥ 90 en Performance, Accessibility, Best Practices y SEO, en móvil, en todas
+  las páginas de los dos idiomas. Se verifica en CI.
+- El inicio no tiene video.
+
+### SEO por idioma
+
+- `generateMetadata` en cada página: título con plantilla (`%s · Augusto Caraballo`),
+  `alternates.canonical` y `alternates.languages` (es, en, `x-default` → es). Solo se
+  listan los idiomas con contenido propio.
+- Open Graph con `locale` por idioma. La imagen OG es diseño, así que queda pendiente.
+- `app/sitemap.ts` genera las URLs desde `content/routes.ts` con sus alternos de idioma,
+  y excluye las páginas que caen al español.
+- `metadataBase` sale de una variable de entorno (`SITE_URL`), porque la URL de
+  producción aún no está decidida.
+
+### Calidad
+
+- ESLint (config de Next + regla de frontera de la sección 6), Prettier y
+  `tsc --noEmit`.
+- Scripts: `lint`, `format:check`, `typecheck`, `content:check`, `test:e2e`.
+- CI en GitHub Actions para cada push y PR, en este orden: lint → formato → typecheck →
+  contenido → build → Playwright → Lighthouse.
+
+### Verificación
+
+- **Playwright, prueba de humo.** Recorre todas las rutas de los dos idiomas sobre un
+  build de producción (`next start`) y comprueba en cada una:
+  - responde 200 y tiene un solo `h1`;
+  - `<html lang>` es correcto;
+  - el toggle apunta a la equivalente;
+  - no hay notas de producción en el HTML;
+  - no hay errores de consola.
+
+  Comprueba también que `/` y `/[lang]/resume` redirigen.
+- **axe por página**, con las etiquetas `wcag2a`, `wcag2aa`, `wcag21aa` y `wcag22aa`, en
+  tema claro y oscuro (emulando `prefers-color-scheme`).
+- **Movimiento reducido:** una prueba emula `prefers-reduced-motion: reduce` y verifica
+  que ningún video arranca solo.
+
+### Contrato de componentes MDX
+
+Sale de lo que se repite en los tres casos y en About. Nada fuera de esto.
+
+| Componente | Dónde aparece hoy | Firma | Reglas |
+| --- | --- | --- | --- |
+| `<Visual>` | Los tres casos y About | `id: VisualId`, `caption?: string`, `alt?: string`, hijos = notas | Ver sección 5. `alt` es obligatorio cuando la pieza tiene fuente. |
+| `<CaseFacts>` | Los tres casos, tras la portada | `role`, `period`, `team`, `ownership` (todos `string`) | Una vez por caso. Copy literal. |
+| `<CaseSummary>` + `<SummaryItem>` | Casos 1 y 3 | `kind`, `headline: string`, hijos = cuerpo | Las cinco claves, en orden, sin repetir. Opcional por caso. |
+| `<Impact variant>` + `<ImpactItem>` | Los tres, bajo `## Impacto` | `variant: "facts" \| "comparison"`; en `comparison`, cada ítem lleva `value: string` | Ver abajo. |
+| `<Provenance>` | Los tres, al final (hoy `---` + párrafo) | hijos = el aviso | Una vez, al final. Reemplaza el `---`: la separación la expresa el componente. |
+| `<Recollection>` | Caso 1 ("Había leído en algún sitio…", hoy `>` con cursiva) | hijos = el recuerdo | Lo que Augusto pensó en ese momento. Se pinta como `<blockquote>`. Ver abajo. |
+| `<Lesson>` | Caso 2 ("No la diseñé para que acertara siempre…", hoy `>` con negrita) | hijos = la conclusión | Lo que Augusto concluye hoy. Se pinta como un párrafo destacado, no como `<blockquote>`. Como máximo una por caso. |
+| Tabla de datos con pie | Caso 1 (reacciones de la reunión) | `<TableFigure caption>` envolviendo la tabla Markdown | El `>` que hoy sigue a la tabla es su pie: pasa a `caption`. Se pinta como `<table>` con `<caption>`. |
+
+**`<Impact>`: un concepto, dos variantes.**
+
+```mdx
+<Impact variant="facts">
+  <ImpactItem>Dos equipos construían el mismo producto en paralelo. …</ImpactItem>
+  <ImpactItem>…</ImpactItem>
+</Impact>
+
+<Impact variant="comparison">
+  <ImpactItem value="1 semana">Rediseñando el flujo entero en Figma, pantalla por pantalla</ImpactItem>
+  <ImpactItem value="2 días">…</ImpactItem>
+  <ImpactItem value="2-3 horas">…</ImpactItem>
+</Impact>
+```
+
+- `facts` (casos 1 y 3) es una lista ordenada. Los números 01, 02 y 03 los genera el
+  componente según la posición; hoy están escritos a mano con `**01**`.
+- `comparison` (caso 2): cada ítem tiene un `value` obligatorio. Los `###` de hoy pasan a
+  `value`, porque no son secciones: no deben aparecer en el índice ni en el árbol de
+  encabezados.
+- `value` en `facts` o su ausencia en `comparison` rompe el build.
+- Cómo se ve cada variante lo decide Impeccable.
+
+**Recuerdo y lección: dos componentes, no uno con variantes.**
+
+La regla es la misma que separa `<Impact>`. **Si cambia solo la forma del dato pero la
+función es la misma, es una variante. Si cambia la función, es otro componente.**
+
+- `<Impact>` cumple siempre la misma función, mostrar lo que salió, con datos de forma
+  distinta. Por eso es un componente con variantes.
+- El recuerdo y la lección tienen la misma forma (una frase en su voz) pero hacen cosas
+  distintas, y eso se nota en el HTML:
+  - **El recuerdo es una cita.** Reproduce lo que pensó en otro momento, así que es un
+    `<blockquote>`: el lector de pantalla lo anuncia como cita.
+  - **La lección no cita a nadie.** Es lo que el texto afirma ahora, así que es parte del
+    cuerpo: un párrafo destacado. Si fuera un `<blockquote>`, se anunciaría como algo
+    dicho por otro.
+
+  Un solo componente con `variant` tendría que cambiar de elemento HTML según la
+  variante. Eso indica que son dos cosas. Además las reglas difieren: la lección es una
+  por caso como máximo y el recuerdo no tiene ese límite.
+
+Que se vean emparentados visualmente, por ser la misma voz, es decisión de Impeccable y
+no necesita que sean el mismo componente.
+
+**Lo que se queda en Markdown:** párrafos, `##`, listas, enlaces, código en línea (es
+rastro de código y va en monoespaciada) y los dos subtítulos en negrita numerados del
+caso 1 (`**1 · …**`, `**2 · …**`). Esos dos acompañan cada uno a una pieza visual; ver
+preguntas abiertas.
+
+Igual que las tablas, `<Provenance>`, `<Recollection>`, `<Lesson>`, `<TableFigure>` e
+`<Impact>` se
+aplican a los MDX solo después de aprobar su diseño, sin cambiar el copy.
+
+### Presupuesto de video
+
+Hay dos tipos de regla:
+
+- **Advertencias:** duración, peso y resolución. Si un video las supera, `content:check`
+  y el build lo avisan con el nombre del archivo y el valor medido, pero no bloquean la
+  publicación. El peso se lee del archivo y la duración de la cabecera del MP4 (la caja
+  `mvhd`), sin dependencias nuevas.
+- **Obligatorias:** todo lo demás. Casi todas las aplica `<VisualVideo>` siempre, sin
+  depender del archivo. El póster lo exige el tipo `VideoAsset` del registro, así que
+  falta un póster y no compila. La prueba de Playwright verifica que el botón de pausa
+  existe.
+
+| Regla | Valor | Tipo |
+| --- | --- | --- |
+| Duración | ≤ 45 s. El más largo de los storyboards, el del caso 2, suma unos 40 s. | Advertencia |
+| Peso | ≤ 150 KB por segundo de video, con un tope de 6 MB por archivo. | Advertencia |
+| Resolución | Ancho máximo de 1600 px, 30 fps. | Advertencia |
+| Formato | MP4 H.264 como base; WebM/AV1 opcional como primera `<source>`. | Obligatoria (`VideoAsset` exige el MP4) |
+| Audio | Sin pista de audio: se elimina al exportar. Aunque la tenga, `<VisualVideo>` siempre lo reproduce en `muted`. | Advertencia |
+| Atributos | `muted`, `loop`, `playsInline`, `preload="none"`. | Obligatoria |
+| Póster | Imagen estática de un fotograma representativo, importada (en `visuals/assets/`). | Obligatoria |
+| Movimiento reducido | Sin autoplay. Se muestra el póster con un control para reproducir. | Obligatoria |
+| Pausa (WCAG 2.2.2) | Todo video que dura más de 5 s y arranca solo lleva un botón visible de pausa. | Obligatoria, sin excepciones |
+| Inicio | Sin videos. | Obligatoria |
+| Texto alternativo | `alt` del MDX como `aria-label`. El `caption` acompaña. | Obligatoria |
+
+### Inventario de páginas
+
+| Página | Contenido mínimo | Enlaces |
+| --- | --- | --- |
+| Inicio `/[lang]` | 1. **Espacio de la bienvenida.** Su contenido provisional es el nombre (`h1`), el rol (Product Designer) y los contactos (correo, LinkedIn y CV), desde `content/site.ts`. 2. **Índice de casos**, generado del frontmatter: portada (pendiente), título, contexto, año y etiquetas, en el orden de `order`. | Cada caso, correo, LinkedIn y CV. |
+| About `/[lang]/about` | `h1` desde `title` y el cuerpo MDX con sus piezas. | Header y footer. |
+| Caso `/[lang]/work/[slug]` | `h1`, contexto, año y etiquetas desde el frontmatter; cuerpo MDX (portada, ficha de rol, secciones); aviso de procedencia. | Índice de secciones, los otros dos casos, header y footer. |
+| Resume `/[lang]/resume` | Sin página: redirige al PDF. | — |
+| 404 `/[lang]/...` | Mensaje breve (copy pendiente). | Inicio, header y footer. |
+
+Sobre el inicio: el espacio de la bienvenida es un componente propio
+(`<WelcomeSlot>`), no un `<Visual>`, porque su contenido provisional es texto real y
+enlaces, no un bloque neutro. Cuando se diseñe la bienvenida, se reemplaza lo que hay
+dentro del espacio sin mover el índice de casos. Los contactos del espacio y los del
+footer salen del mismo `content/site.ts`, así que nunca se desincronizan. La bienvenida y
+las portadas se diseñan al final.
+
+### Analítica
+
+Umami responde el qué (visitas y las tres acciones de éxito) y Hotjar, después del
+lanzamiento, el porqué (mapas de calor y grabaciones).
+
+**Umami Cloud, plan Hobby: desde el lanzamiento y de forma permanente.**
+- Es gratis hasta 100 000 eventos al mes, para un sitio, con 6 meses de retención. No usa
+  cookies, así que no necesita aviso de consentimiento.
+- Cuenta las visitas y tres eventos: `contact_email`, `contact_linkedin` y
+  `resume_download`, cada uno con la página y el idioma de origen.
+- Un clic en el correo es una intención, no un correo enviado. El panel debe leerse así.
+- Solo se carga en producción: el id del sitio sale de una variable de entorno
+  (`NEXT_PUBLIC_UMAMI_WEBSITE_ID`) que solo existe en el entorno de producción de Vercel.
+  Ni el desarrollo local ni los previews ensucian los datos.
+
+**El adaptador `lib/platform/analytics.tsx`**
+- `<Analytics>` carga el script de Umami en el layout.
+- `trackAttrs(event, props)` devuelve los atributos `data-umami-event` para un enlace.
+  *Por qué: los enlaces de contacto y del CV son HTML de servidor. Con atributos, Umami
+  registra el clic sin convertirlos en componentes de cliente ni agregar JavaScript.*
+- `track(event, props)` es para el código de cliente que lo necesite.
+- Ningún componente llama a Umami directamente. Si algún día cambia la herramienta, se
+  cambia solo el adaptador.
+
+**Descartadas**
+- **Vercel Analytics:** los eventos personalizados solo existen en los planes Pro y
+  Enterprise, según su documentación. En el plan gratuito no mediría las tres acciones de
+  éxito.
+- **Amplitude:** sus funciones (cohortes, retención) necesitan un volumen de usuarios que
+  un portafolio no tiene.
+
+**Después del lanzamiento: aviso de consentimiento y Hotjar**
+- Hotjar usa cookies, así que necesita consentimiento. `components/consent/` queda vacío
+  en el MVP.
+- Un `ConsentGate` de cliente muestra el aviso, guarda la decisión del visitante e
+  inyecta el script de Hotjar solo si acepta. Si rechaza o no responde, Hotjar no se
+  carga. Umami sigue funcionando igual, porque no depende del consentimiento.
+- El aviso es copy e interfaz: lo escribe Augusto y lo diseña Impeccable. Tiene que
+  respetar la navegación familiar y no tapar el contenido de la primera pantalla.
+
+---
+
+## 10. Plan por fases
+
+Cada viñeta es un commit pequeño (Conventional Commits, en español). Antes de cada
+commit, Augusto ve el diff. ✍️ marca lo que conviene que escriba Augusto para aprender;
+yo lo reviso después.
+
+### Línea de lanzamiento
+
+**MVP publicable:** fases 0 a 6. **Después del lanzamiento:** fases 7 a 9.
+
+Coincido con el corte propuesto, con tres ajustes:
+
+1. **El CI básico (lint, formato y typecheck) entra en el MVP.** Es una hora de trabajo y
+   evita que un error de tipos llegue a producción justo cuando se publica rápido. La
+   verificación automática (Playwright y axe) sí va después.
+2. **Antes de publicar, una revisión manual de accesibilidad.** Lighthouse y la extensión
+   de axe en cada página, en los dos temas, son unos 30 minutos. *Por qué no esperar: la
+   accesibilidad es un compromiso de `PRODUCT.md`, y un Product Lead puede correr
+   Lighthouse sobre el portafolio de un diseñador. Automatizarla sí puede esperar.*
+3. **`ScaledRecreation` y `VisualVideo` van después.** Al lanzar, todas las piezas son
+   pendientes, así que no hay recreaciones ni videos que pintar. Se construyen cuando
+   llegue la primera pieza de ese tipo, antes de publicarla.
+
+### MVP
+
+**Fase 0. Base de calidad**
+- `chore: agrega Prettier y scripts de formato y typecheck`
+- `chore: revisa el paquete cn de los componentes de shadcn`
+- `chore: adapta el tema oscuro de shadcn a prefers-color-scheme`
+- `chore: agrega regla de frontera para imports de next`
+- `ci: agrega workflow con lint, formato y typecheck` ✍️ *el YAML de GitHub Actions es
+  corto y enseña cómo corre CI.*
+
+**Fase 1. Rutas por idioma**
+- `feat: mueve el layout a app/[lang] con generateStaticParams`
+- `feat: agrega diccionarios de interfaz y getDictionary` ✍️ *`hasLocale` y el tipo
+  `Dictionary`: el ejemplo más claro de "falla al compilar".*
+- `feat: agrega redirecciones de / y de resume`
+- `feat: agrega 404 por idioma`
+
+**Fase 2. Capa de contenido**
+- `feat: agrega content/routes.ts y content/site.ts`
+- `feat: agrega esquemas zod del frontmatter con ids derivados de routes` ✍️
+- `chore: renombra slug a id en el frontmatter`
+- `feat: agrega Visual provisional`. Los MDX ya contienen `<Visual>` y el compilador
+  fallaría sin él. En producción no pinta nada; en desarrollo muestra las notas. La fase
+  4 lo reemplaza por el definitivo.
+- `feat: agrega el cargador de MDX con respaldo al español`
+- `feat: valida que rutas y contenido coincidan`
+
+**Fase 3. Páginas en crudo** (sin diseño: solo estructura semántica)
+- `feat: agrega header, footer y skip link`
+- `feat: agrega toggle de idioma`
+- `feat: agrega página de caso con índice de secciones`
+- `feat: agrega enlaces a los otros casos` ✍️ *filtrar y ordenar una lista en un
+  componente de servidor.*
+- `feat: agrega About`
+- `feat: agrega inicio con el espacio de bienvenida y el índice de casos`
+- `feat: agrega override de tema en site.ts`
+
+**Fase 4. Sistema visual con pendientes**
+- `feat: agrega registro de piezas visuales y getVisual` ✍️ *los tipos de `VisualEntry`
+  y `VisualId`.*
+- `feat: reemplaza el Visual provisional por Visual y VisualFrame`
+- `feat: agrega remarkVisuals (ids, alt y notas)`
+- `feat: agrega script content:check` (ids, rutas, alt, tema y avisos de `description`)
+
+**Fase 5. Diseño** (en paralelo desde la fase 3: Impeccable produce `DESIGN.md`)
+- `feat: aplica tokens y tipografías de DESIGN.md`
+- Diseño de los componentes MDX → aprobación de Augusto. Su conversión va después del
+  lanzamiento; al lanzar, las tablas de Markdown se pintan con los estilos de
+  `DESIGN.md`.
+
+**Fase 6. SEO básico, analítica y lanzamiento**
+- `feat: agrega generateMetadata con alternates por idioma`
+- `feat: agrega sitemap y robots` ✍️
+- `feat: agrega Umami y el adaptador de analítica`
+- `feat: marca los enlaces de correo, LinkedIn y CV como eventos`
+- Revisión manual de accesibilidad y Lighthouse en los dos temas.
+- Decisión de la URL, `SITE_URL` y `NEXT_PUBLIC_UMAMI_WEBSITE_ID` en Vercel, y despliegue.
+
+### Después del lanzamiento
+
+**Fase 7. Verificación automática**
+- `test: agrega prueba de humo con Playwright` ✍️ *una prueba sobre una ruta; yo
+  completo el recorrido.*
+- `test: agrega axe por página en los dos temas`
+- `ci: agrega Playwright y Lighthouse al workflow`
+
+**Fase 8. Componentes MDX** (solo después de aprobar el diseño)
+- `feat: agrega CaseFacts y CaseSummary`
+- `feat: agrega Impact con variantes facts y comparison`
+- `feat: agrega Provenance, Recollection, Lesson y TableFigure`
+- `refactor: convierte las tablas del caso 1 a componentes`
+- `refactor: convierte las tablas del caso 3` ✍️ *repetir lo del caso 1 sin cambiar una
+  palabra.*
+- `refactor: convierte el caso 2`
+
+**Fase 9. Piezas con comportamiento** (cuando llegue la primera de cada tipo)
+- `feat: agrega ScaledRecreation` ✍️ *el hook con ResizeObserver.*
+- `feat: agrega VisualVideo con movimiento reducido y pausa`
+- `feat: agrega avisos de presupuesto de video a content:check`
+- `feat: agrega aviso de consentimiento y Hotjar`
+- `feat: agrega tipo gallery` (cuando se produzca la galería)
+- Al final: bienvenida del inicio, portadas de los casos e imagen Open Graph.
+
+---
+
+## 11. Preguntas abiertas y huecos
+
+Nada de esto se rellena sin Augusto.
+
+**Por decidir con Impeccable**
+- **Pieza pendiente sin caption, en producción** (por ejemplo, las portadas). Dos
+  opciones:
+  1. **No se renderiza** hasta tener archivo. La página queda limpia, pero el diseño se
+     revisa sin el hueco y puede cambiar al llegar la pieza.
+  2. **Se muestra como bloque neutro** sin texto. El diseño final se ve desde ya, pero
+     hay un bloque vacío que no dice nada.
+
+**Huecos marcados**
+- **Descripción por página** para buscadores y Open Graph: la escribe Augusto al final.
+- **PDF del CV** en español e inglés, y sus nombres de archivo para `content/site.ts`.
+- **Textos de interfaz** en los dos idiomas: skip link, etiqueta del índice de secciones,
+  "otros casos", aviso de traducción pendiente, 404, control de pausa del video y aviso
+  de consentimiento.
+- **Imagen Open Graph:** es diseño; pendiente.
+- **Caso 1, subtítulos `**1 · …**` y `**2 · …**`:** ¿son subtítulos de las dos piezas que
+  acompañan, o un `###`? Se quedan en Markdown hasta decidirlo.
+- **Recreaciones en inglés:** tienen datos ficticios en español. ¿Se traducen o se dejan
+  en español con datos neutros?
+- **URL de producción:** sin decidir; se resuelve en la fase 6.
