@@ -7,3 +7,4 @@
 - 2026-10-06 · El CV en PDF lo subo a mano: está optimizado para ATS y lo audito antes de publicarlo. Un PDF generado por el sitio no pasaría esa revisión.
 - 2026-10-06 · Vercel Analytics en el MVP, sin cookies. Hotjar después del lanzamiento, para practicar UX Research con visitantes reales.
 - 2026-10-06 · Todas las piezas visuales son recreaciones: no conservo material de la empresa, por criterio propio. Cada pie lleva su etiqueta de procedencia.
+- 2026-10-06 · Los pies de figura no llevan etiqueta de procedencia: repetirla en cada pie es redundante, y los pies que la omiten lo hacen por criterio editorial mío. El aviso al final de cada caso declara que todo son recreaciones.

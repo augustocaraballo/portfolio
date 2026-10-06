@@ -61,7 +61,7 @@ La fuente de verdad es `docs/esencia-de-marca.md` y gana sobre este archivo. Lo 
 - **Palabras prohibidas:** apasionado, user-centric, impacto significativo, soluciones innovadoras, storytelling visual, pixel perfect, "me encanta resolver problemas complejos", experiencias memorables, transformar ideas.
 - **Antirreferencias:** no es un sitio gamer, no es el portafolio genérico de IA, no es frío ni corporativo, no es extravagante. El detalle visual de cada una está en la esencia de marca. Tampoco es un portafolio que obliga a aprender a navegarlo.
 - **Confidencialidad:** ningún nombre, logo ni dato de bancos o clientes. Las interfaces son recreaciones con datos ficticios evidentes. Datamart, su empleador, sí se nombra.
-- **Procedencia:** todas las piezas visuales son recreaciones nuevas; ninguna viene de la empresa. Cada pie empieza con su etiqueta: Recreación, Diagrama o Demostración con datos ficticios. Ninguna pieza queda sin etiqueta. El aviso de recreación va al final de cada caso, en texto pequeño y sin recuadro.
+- **Procedencia:** todas las piezas visuales son recreaciones nuevas; ninguna viene de la empresa. Lo declara el aviso al final de cada caso. Los pies de figura son copy de Augusto y no se modifican para agregar etiquetas.
 - **Privacidad:** no se menciona su país de origen ni su historia migratoria; se dice que vive en Bogotá. No se nombra a amigos ni familiares.
 
 ## Evidence on Hand
