@@ -40,7 +40,7 @@ Cada rasgo tiene una prueba real y una consecuencia de diseño. Si un rasgo no s
 | Contracorriente sin ego | Llevó la contraria al CTO y a todo el equipo, y acertó. Cuenta los desacuerdos defendiendo los motivos del otro. | Seguridad tranquila, no arrogante. Nada de mayúsculas gritonas ni titulares heroicos. |
 | Realista, oscuro y con bondad | "El grim dark, pero con bondad." El que se preocupa por los demás. | Base sobria y algo oscura, con un punto de calidez. |
 | Honesto hasta corregirse a la baja | Siete veces corrigió versiones que lo favorecían. | Nada de exageración visual: sin cifras infladas ni efectos que prometan más de lo que hay. |
-| Explica con objetos físicos | La bicicleta, la lavadora, el local de Rappi, las piezas de LEGO. Su libro favorito es *The Design of Everyday Things*. | Lo tangible antes que lo abstracto: materiales, objetos, texturas sutiles en lugar de efectos digitales. |
+| Explica con objetos físicos | La primera vez que tuvo que diseñar un producto que no entendía, lo redujo a objetos (muchas cosas que se procesan, una que las procesa) y se preguntó qué objeto del mundo real hacía lo mismo: una lavadora. Trasladó cómo se siente usarla al flujo digital y funcionó. Pasó una sola vez: es el origen de su forma de pensar, no un método repetido; su método sostenido es OOUX. También explica con la bicicleta, el local de Rappi o las piezas de LEGO. Su libro favorito es *The Design of Everyday Things*. | Lo complejo se explica con lo conocido. Cuando una pieza del sitio sea abstracta (una arquitectura, un flujo, un sistema), se apoya en un diagrama simple o en una comparación cotidiana antes que en jerga. Controles que se entienden por su forma, como pide Norman, y nada que obligue a leer instrucciones. |
 
 ## Cómo habla
 
@@ -60,6 +60,7 @@ Frases suyas que se pueden usar tal cual en microcopy, separadores o citas:
 - "Curiosamente le hacíamos piezas de LEGO."
 - "Ya no veía primero los colores: veía cómo un humano interactuaba con una cosa digital."
 - "No pienses en la solución. Es muy obvia, ¿verdad?"
+- "La creatividad fluye cuando juntas dos conceptos que en teoría no son lógicos de juntar pero que terminan funcionando."
 
 Palabras prohibidas en cualquier texto del sitio: apasionado, user-centric, impacto significativo, soluciones innovadoras, storytelling visual, pixel perfect, "me encanta resolver problemas complejos", experiencias memorables, transformar ideas.
 
