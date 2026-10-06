@@ -33,6 +33,10 @@ No he tenido el cargo de Design Engineer: es hacia donde voy. Nunca me presentes
   y negritas organizan información; su forma visual la decide el diseño, no el
   Markdown. No dibujes una tabla, una línea o un tamaño solo porque el Markdown
   lo tenga: pregúntate qué significa y diséñalo a partir de eso.
+- Nada de copy, cifras, nombres, testimonios ni imágenes inventados, tampoco como
+  ejemplo o relleno. Eso incluye el texto alternativo: no describas lo que no has
+  visto. Si falta contenido, deja el hueco marcado y pregúntame.
+- Código, nombres de variables y comentarios en inglés. Commits en español.
 
 ## Arquitectura (resumen)
 - Next.js App Router, TypeScript estricto, Tailwind CSS v4, shadcn/ui, MDX, Vercel.
