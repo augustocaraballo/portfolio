@@ -143,11 +143,11 @@ Esta lista manda sobre todo lo anterior. Si una propuesta cae en cualquiera de e
 ## Restricciones duras y privacidad
 
 - **Lectura en 15 a 30 segundos.** La primera pantalla dice quién es, qué hace y cómo contactarlo. La personalidad nunca retrasa esa información.
-- **El trabajo va primero.** Los videojuegos y lo personal viven en la página About, debajo de lo profesional y en una proporción menor. Nunca en la portada ni en el titular.
+- **El trabajo va primero.** Los videojuegos y lo personal viven en la página About, debajo de lo profesional y en una proporción menor. Nunca en el inicio ni en el titular.
 - **Confidencialidad.** Ningún logo, nombre ni dato de bancos o clientes. Las interfaces son recreaciones conceptuales con datos ficticios evidentes.
 - **Privacidad.** No se menciona su país de origen ni su historia migratoria. Se dice que vive en Bogotá y nada más. Tampoco se nombran amigos ni familiares en el sitio.
 - **Stack.** El sitio se construye en Next.js (App Router) con Tailwind CSS v4 y shadcn/ui, y se publica en Vercel. El sistema debe expresarse en tokens que se puedan llevar a CSS y a variables de Figma.
-- **Accesibilidad y rendimiento.** Contraste AA, navegación por teclado, respeto por `prefers-reduced-motion`, imágenes optimizadas y nada de vídeos pesados en la portada.
+- **Accesibilidad y rendimiento.** Contraste AA, navegación por teclado, respeto por `prefers-reduced-motion`, imágenes optimizadas y nada de vídeos pesados en el inicio.
 - **Idioma.** Español primero; la versión en inglés llega después y debe sostener el mismo sistema sin cambios.
 
 ## Prueba final para el design.md

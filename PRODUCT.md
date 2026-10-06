@@ -27,12 +27,12 @@ Diseña sistemas antes que pantallas y se mueve entre Figma y el código. Propus
 
 ## Operating Context
 
-- Se puede llegar desde LinkedIn, el CV o un enlace directo a un caso. Cualquier página puede ser la primera: la portada dice quién es Augusto y cómo contactarlo, y las demás lo dejan a un clic, desde el header o el footer.
-- Estructura del contenido: portada, About y tres casos de estudio (`content/es/cases/`), todos de su trabajo en Datamart:
+- Se puede llegar desde LinkedIn, el CV o un enlace directo a un caso. Cualquier página puede ser la primera: el inicio dice quién es Augusto y cómo contactarlo, y las demás lo dejan a un clic, desde el header o el footer.
+- Estructura del contenido: inicio, About y tres casos de estudio (`content/es/cases/`), todos de su trabajo en Datamart:
   1. La misma aplicación para dos bancos, construida una vez (arquitectura de plantillas, 2025).
   2. La marca de un banco, traducida desde su propia web (skill de Claude, 2026).
   3. De un Backoffice por producto a uno configurable (diseño schema-driven, 2024).
-- Lo personal (videojuegos, amigos) vive en el About, debajo de lo profesional y en menor proporción. Nunca en la portada ni en el titular.
+- Lo personal (videojuegos, amigos) vive en el About, debajo de lo profesional y en menor proporción. Nunca en el inicio ni en el titular.
 
 ## Capabilities and Constraints
 
@@ -74,7 +74,7 @@ La fuente de verdad es `docs/esencia-de-marca.md` y gana sobre este archivo. Lo 
 
 ## Product Principles
 
-1. **La portada dice quién es, qué hace y cómo contactarlo en la primera pantalla.** Cualquier otra página lo deja a un clic, desde el header o el footer. La personalidad nunca retrasa esa información.
+1. **El inicio dice quién es, qué hace y cómo contactarlo en la primera pantalla.** Cualquier otra página lo deja a un clic, desde el header o el footer. La personalidad nunca retrasa esa información.
 2. **El trabajo va primero.** Lo personal acompaña, no compite.
 3. **Mostrar la estructura, no solo el resultado.** Los casos explican el sistema antes que las pantallas, y lo complejo se apoya en un diagrama o en un objeto cotidiano antes que en jerga.
 4. **Nada promete más de lo que hay.** Cada cifra, cargo y crédito es real y está acotado ("lo que no es mío" se dice).
@@ -87,4 +87,4 @@ La fuente de verdad es `docs/esencia-de-marca.md` y gana sobre este archivo. Lo 
 - Contraste de texto WCAG AA como mínimo, en modo claro y en modo oscuro (los dos son de primera clase).
 - Navegación completa por teclado.
 - Respeto por `prefers-reduced-motion`.
-- Imágenes optimizadas y nada de videos pesados en la portada.
+- Imágenes optimizadas y nada de videos pesados en el inicio.
