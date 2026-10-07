@@ -879,6 +879,7 @@ Coincido con el corte propuesto, con tres ajustes:
 - `chore: agrega Prettier y scripts de formato y typecheck`
 - `chore: revisa el paquete cn de los componentes de shadcn`
 - `chore: adapta el tema oscuro de shadcn a prefers-color-scheme`
+- `chore: excluye del lint y del formato las herramientas de los agentes`
 - `chore: agrega regla de frontera para imports de next`
 - `ci: agrega workflow con lint, formato y typecheck` ✍️ *el YAML de GitHub Actions es
   corto y enseña cómo corre CI.*

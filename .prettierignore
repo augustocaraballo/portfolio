@@ -9,6 +9,7 @@ docs/
 .claude/
 .cursor/
 .codex/
+.impeccable/
 
 # Generated
 package-lock.json
