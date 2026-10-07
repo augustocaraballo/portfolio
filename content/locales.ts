@@ -1,0 +1,15 @@
+export const locales = ["es", "en"] as const;
+
+export type Locale = (typeof locales)[number];
+
+/**
+ * Where "/" redirects. Switch to "en" the day the English version is published
+ * (see DECISIONS.md).
+ */
+export const entryLocale: Locale = "es";
+
+/**
+ * Where page content falls back when a translation is missing. Spanish is the
+ * original, so this does not change when the entry locale does.
+ */
+export const fallbackLocale: Locale = "es";

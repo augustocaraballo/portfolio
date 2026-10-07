@@ -1,5 +1,6 @@
-# Copy and documentation: formatting is an editorial decision, not Prettier's
-content/
+# Copy and documentation: formatting is an editorial decision, not Prettier's.
+# TypeScript in content/ (locales, routes, dictionaries) is still checked:
+# Prettier changes spacing and quotes, never the text inside strings.
 *.md
 *.mdx
 docs/
