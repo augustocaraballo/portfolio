@@ -275,8 +275,9 @@ Graph no existe todavía; Augusto la escribe al final. El esquema la acepta como
 opcional (`description: z.string().min(1).optional()`). El inicio no tiene MDX: su
 descripción vive en `content/site.ts`, en `homeDescription`, por idioma y también
 opcional. Mientras falte, la metadata sale sin `description` y `content:check` lista las
-páginas que no la tienen, como aviso y sin fallar. No se genera ni se rellena con el
-primer párrafo.
+páginas que no la tienen, como aviso y sin fallar. El About no lleva `description` a
+propósito (sección 9, SEO), así que `content:check` no lo reporta como faltante. No se
+genera ni se rellena con el primer párrafo.
 
 ### Datos del sitio
 
@@ -707,7 +708,19 @@ Ningún diccionario viaja al cliente.
 - `generateMetadata` en cada página: título con plantilla (`%s · Augusto Caraballo`),
   `alternates.canonical` y `alternates.languages` (es, en, `x-default` → es). Solo se
   listan los idiomas con contenido propio.
-- Open Graph con `locale` por idioma. La imagen OG es diseño, así que queda pendiente.
+- Open Graph con `locale` por idioma.
+- **Portada = imagen Open Graph.** La portada de cada caso y su imagen Open Graph son el
+  mismo archivo. Se diseña en 1200 × 630 px, y la tarjeta del índice de casos en el
+  inicio respeta esa proporción. Peso objetivo: menos de 300 KB. El archivo es JPG o
+  PNG, porque LinkedIn y otras plataformas no muestran AVIF ni WebP en las vistas
+  previas. `generateMetadata` de cada caso usa la portada registrada (`c1-portada`,
+  etc.) como imagen Open Graph y apunta al archivo original, no a la versión optimizada
+  por `next/image`; nada de imágenes generadas con código. Las portadas se producen al
+  final, después de todas las piezas visuales.
+- **El About no lleva `description` ni imagen Open Graph**, a propósito: es para quien
+  ya está en el sitio y no se comparte.
+- **La `description` y la imagen Open Graph del inicio** se deciden después de diseñar
+  los casos, junto con el copy de la bienvenida.
 - `app/sitemap.ts` genera las URLs desde `content/routes.ts` con sus alternos de idioma,
   y excluye las páginas que caen al español.
 - `metadataBase` sale de una variable de entorno (`SITE_URL`), porque la URL de
@@ -987,6 +1000,8 @@ Coincido con el corte propuesto, con tres ajustes:
 - Los PDF del CV están en `public/cv/` con los nombres que declara `content/site.ts`.
   Sin ellos, `/es/cv` y `/en/cv` terminan en el 404.
 - Revisión manual de accesibilidad y Lighthouse en los dos temas.
+- El sitio se puede desplegar, pero no se comparte con nadie hasta tener todas las
+  piezas visuales y las portadas (ver `DECISIONS.md`).
 - Decisión de la URL, `SITE_URL` y `NEXT_PUBLIC_UMAMI_WEBSITE_ID` en Vercel, y despliegue.
 
 ### Después del lanzamiento
@@ -1012,7 +1027,9 @@ Coincido con el corte propuesto, con tres ajustes:
 - `feat: agrega avisos de presupuesto de video a content:check`
 - `feat: agrega aviso de consentimiento y Hotjar`
 - `feat: agrega tipo gallery` (cuando se produzca la galería)
-- Al final: bienvenida del inicio, portadas de los casos e imagen Open Graph.
+- Al final, después de todas las piezas visuales: las portadas de los casos (que son
+  también su imagen Open Graph) y la bienvenida del inicio, con su `description` e
+  imagen Open Graph.
 
 ---
 
@@ -1041,7 +1058,8 @@ Nada de esto se rellena sin Augusto.
 - **Textos de interfaz** en los dos idiomas: skip link, etiqueta del índice de secciones,
   "otros casos", aviso de traducción pendiente, 404, control de pausa del video y aviso
   de consentimiento.
-- **Imagen Open Graph:** es diseño; pendiente.
+- **Imagen Open Graph del inicio:** se decide después de diseñar los casos, junto con
+  la bienvenida. La de cada caso es su portada (sección 9, SEO).
 - **Caso 1, subtítulos `**1 · …**` y `**2 · …**`:** ¿son subtítulos de las dos piezas que
   acompañan, o un `###`? Se quedan en Markdown hasta decidirlo.
 - **Recreaciones en inglés:** tienen datos ficticios en español. ¿Se traducen o se dejan
