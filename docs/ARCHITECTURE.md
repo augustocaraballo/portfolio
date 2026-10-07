@@ -973,6 +973,8 @@ Coincido con el corte propuesto, con tres ajustes:
 - Umami cuenta las visitas al 404, para validar que casi nadie llega ahí (ver
   `DECISIONS.md`). `global-not-found.tsx` no pasa por el layout, así que carga el
   script de Umami por su cuenta.
+- Los PDF del CV están en `public/cv/` con los nombres que declara `content/site.ts`.
+  Sin ellos, `/es/cv` y `/en/cv` terminan en el 404.
 - Revisión manual de accesibilidad y Lighthouse en los dos temas.
 - Decisión de la URL, `SITE_URL` y `NEXT_PUBLIC_UMAMI_WEBSITE_ID` en Vercel, y despliegue.
 

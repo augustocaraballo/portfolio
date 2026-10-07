@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
-import { entryLocale } from "./content/locales";
+import { entryLocale, locales } from "./content/locales";
+import { site } from "./content/site";
 
 const nextConfig: NextConfig = {
   // Enables app/global-not-found.tsx (see docs/ARCHITECTURE.md, section 2).
@@ -13,6 +14,14 @@ const nextConfig: NextConfig = {
         destination: `/${entryLocale}`,
         permanent: false,
       },
+      // /es/cv and /en/cv lead to that language's PDF; while a language has no
+      // PDF (null in site.ts), its URL serves the Spanish one. 307, because
+      // file names can change.
+      ...locales.map((locale) => ({
+        source: `/${locale}/cv`,
+        destination: site.cv[locale] ?? site.cv.es,
+        permanent: false,
+      })),
     ];
   },
 };
