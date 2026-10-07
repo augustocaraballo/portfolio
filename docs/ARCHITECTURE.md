@@ -225,20 +225,27 @@ export const caseIds = Object.keys(routes.cases) as [CaseId, ...CaseId[]];
 
 ```ts
 // lib/content/schemas.ts
-const caseFrontmatter = z.object({
+const description = z.string().min(1).optional(); // hueco marcado, ver abajo
+
+const caseFrontmatter = z.strictObject({
   id: z.enum(caseIds),
   order: z.number().int().positive(),
   title: z.string().min(1),
   context: z.string().min(1),
   year: z.number().int(),
   tags: z.array(z.string().min(1)).min(1),
+  description,
 });
 
-const aboutFrontmatter = z.object({
+const aboutFrontmatter = z.strictObject({
   id: z.literal("about"),
   title: z.string().min(1),
+  description,
 });
 ```
+
+`z.strictObject` rechaza los campos que no conoce. *Por qué: un campo mal escrito
+(`titel:`) falla en el build en vez de ignorarse en silencio.*
 
 **Cambio en los MDX, aprobado para la fase 2:** el campo `slug: case-1` pasa a llamarse
 `id: case-1`, y `slug: about` pasa a `id: about`. Los slugs públicos viven en
@@ -264,9 +271,11 @@ sección 3. Corre en el build y en `npm run content:check`.
 
 **Hueco marcado: `description`.** La descripción de cada página para buscadores y Open
 Graph no existe todavía; Augusto la escribe al final. El esquema la acepta como
-opcional (`description: z.string().min(1).optional()`). Mientras falte, la metadata sale
-sin `description` y `content:check` lista las páginas que no la tienen, como aviso y sin
-fallar. No se genera ni se rellena con el primer párrafo.
+opcional (`description: z.string().min(1).optional()`). El inicio no tiene MDX: su
+descripción vive en `content/site.ts`, en `homeDescription`, por idioma y también
+opcional. Mientras falte, la metadata sale sin `description` y `content:check` lista las
+páginas que no la tienen, como aviso y sin fallar. No se genera ni se rellena con el
+primer párrafo.
 
 ### Datos del sitio
 
@@ -284,6 +293,7 @@ export const site: Site = {
     es: "/cv/Augusto-Caraballo-Product-Designer-CV-ES.pdf",
     en: null, // hasta que exista el PDF en inglés
   },
+  homeDescription: {}, // hueco: descripción del inicio por idioma, la escribe Augusto
   theme: "system", // "system" | "light" | "dark"; ver sección 8
 };
 ```
