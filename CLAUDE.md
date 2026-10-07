@@ -10,7 +10,9 @@ No he tenido el cargo de Design Engineer: es hacia donde voy. Nunca me presentes
 - Estoy aprendiendo Git, React y Next.js. Explícame cada decisión técnica en una o dos frases.
   Cuando una tarea sea un buen ejercicio para mí, propón que la escriba yo y revísala después.
 - Planifica antes de ejecutar. Nada de código de la aplicación sin que yo apruebe el plan.
-- Commits pequeños, en español, con Conventional Commits (feat:, fix:, docs:, chore:).
+- Commits pequeños, en español, con Conventional Commits (feat:, fix:, docs:, chore:, content:).
+  content: son cambios de copy del sitio: textos de los MDX, descriptions, textos de
+  interfaz y traducciones.
   Muéstrame el diff antes de cada commit.
 - No instales dependencias sin decirme para qué sirven.
 
