@@ -1,0 +1,14 @@
+# Copy and documentation: formatting is an editorial decision, not Prettier's
+content/
+*.md
+*.mdx
+docs/
+
+# Third-party tooling (Impeccable skills and agent configs)
+.agents/
+.claude/
+.cursor/
+.codex/
+
+# Generated
+package-lock.json
