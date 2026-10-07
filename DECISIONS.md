@@ -5,8 +5,8 @@
 - 2026-10-06 · Mercado remoto internacional y Colombia/LatAm por igual: uno paga más y el otro da beneficios. Por eso las rutas /es y /en existen desde el inicio.
 - 2026-10-06 · El tema sigue al sistema, sin botón: respeto la preferencia del visitante y evito un control más en la navegación. Para revisar un tema lo fuerzo en el código.
 - 2026-10-06 · El CV en PDF lo subo a mano: está optimizado para ATS y lo audito antes de publicarlo. Un PDF generado por el sitio no pasaría esa revisión.
-- 2026-10-06 · Vercel Analytics en el MVP, sin cookies. Hotjar después del lanzamiento, para practicar UX Research con visitantes reales.
-- 2026-10-06 · Todas las piezas visuales son recreaciones: no conservo material de la empresa, por criterio propio. Cada pie lleva su etiqueta de procedencia.
+- 2026-10-06 · Vercel Analytics en el MVP, sin cookies. Hotjar después del lanzamiento, para practicar UX Research con visitantes reales. (Reemplazada: ver la decisión de Umami y Hotjar más abajo.)
+- 2026-10-06 · Todas las piezas visuales son recreaciones: no conservo material de la empresa, por criterio propio. Cada pie lleva su etiqueta de procedencia. (Reemplazada esta última frase: ver la decisión de pies de figura más abajo.)
 - 2026-10-06 · Los pies de figura no llevan etiqueta de procedencia: repetirla en cada pie es redundante, y los pies que la omiten lo hacen por criterio editorial mío. El aviso al final de cada caso declara que todo son recreaciones.
 - 2026-10-06 · "Inicio" es la página principal y "portada" solo la imagen que encabeza cada caso. Por qué: la misma palabra para dos cosas confundía el plan.
 - 2026-10-06 · El inicio no tiene copy propio ni home.mdx todavía: un espacio pendiente para la bienvenida y después el índice de casos generado del frontmatter. Por qué: la bienvenida se diseña al final, cuando el resto del sitio exista.
