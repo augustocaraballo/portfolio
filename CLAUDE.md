@@ -8,7 +8,9 @@ No he tenido el cargo de Design Engineer: es hacia donde voy. Nunca me presentes
 ## Cómo trabajamos
 - Responde en español.
 - Estoy aprendiendo Git, React y Next.js. Explícame cada decisión técnica en una o dos frases.
-  Cuando una tarea sea un buen ejercicio para mí, propón que la escriba yo y revísala después.
+- Tú escribes todo el código, incluidos los pasos marcados con ✍️ en docs/ARCHITECTURE.md.
+  ✍️ significa que, antes del diff, me explicas el concepto: qué problema resuelve, cómo
+  funciona y por qué se hace así.
 - Planifica antes de ejecutar. Nada de código de la aplicación sin que yo apruebe el plan.
 - Commits pequeños, en español, con Conventional Commits (feat:, fix:, docs:, chore:, content:).
   content: son cambios de copy del sitio: textos de los MDX, descriptions, textos de
@@ -17,11 +19,18 @@ No he tenido el cargo de Design Engineer: es hacia donde voy. Nunca me presentes
 - No instales dependencias sin decirme para qué sirven.
 
 ## Fuentes de verdad
-- docs/esencia-de-marca.md: personalidad, voz y antirreferencias. Gana sobre cualquier otra fuente.
-- PRODUCT.md: verdad de producto para Impeccable.
-- docs/ARCHITECTURE.md: decisiones técnicas.
-- content/: copy del sitio, por idioma.
-- DECISIONS.md: bitácora de decisiones. Agrega una línea con fecha y porqué cada vez que decidamos algo.
+Si dos fuentes se contradicen, manda la primera de su lista.
+
+Marca, voz y copy:
+1. docs/esencia-de-marca.md: personalidad, voz y antirreferencias.
+2. PRODUCT.md: verdad de producto para Impeccable.
+
+Lo técnico:
+1. DECISIONS.md: bitácora de decisiones. Dentro de ella, manda la entrada más reciente.
+   Agrega una línea con fecha y porqué cada vez que decidamos algo.
+2. docs/ARCHITECTURE.md: el plan. Se ajusta a DECISIONS.md y a la esencia de marca.
+
+content/ es el copy del sitio, por idioma, y solo cambia cuando yo lo pido.
 
 ## Reglas de contenido
 - No inventes experiencia, métricas, clientes ni cargos. Si falta un dato, pregúntame.

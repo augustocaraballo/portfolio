@@ -3,12 +3,14 @@
 Plan técnico del sitio. Define estructura, contratos y orden de trabajo. No define
 colores, tipografías, espaciados ni tokens: eso sale de Impeccable en `DESIGN.md`.
 
-Fuentes que mandan sobre este documento, en este orden: `docs/esencia-de-marca.md`,
-`PRODUCT.md` y `CLAUDE.md`. Las decisiones que salen de aquí se registran en
-`DECISIONS.md`.
+Este documento es el plan y se ajusta a dos órdenes de fuentes. Para marca, voz y copy
+mandan `docs/esencia-de-marca.md` y, después, `PRODUCT.md`. Para lo técnico manda
+`DECISIONS.md` (y dentro de él, la entrada más reciente); si este plan la contradice, se
+corrige el plan. `content/` es el copy y solo cambia cuando Augusto lo pide. `CLAUDE.md`
+define cómo trabajamos. Las decisiones que salen de aquí se registran en `DECISIONS.md`.
 
-**Vocabulario.** "Inicio" es la página principal (`/es`). "Portada" es solo la imagen
-que encabeza cada caso.
+**Vocabulario.** "Inicio" es la página principal (`/es`). "Portada" es solo la pieza
+que encabeza cada caso; también aparece en su tarjeta del índice de casos.
 
 ---
 
@@ -270,14 +272,17 @@ qué hacer:
 Un MDX en inglés que falta o está vacío no es un error: activa el respaldo de la
 sección 3. Corre en el build y en `npm run content:check`.
 
-**Hueco marcado: `description`.** La descripción de cada página para buscadores y Open
-Graph no existe todavía; Augusto la escribe al final. El esquema la acepta como
-opcional (`description: z.string().min(1).optional()`). El inicio no tiene MDX: su
-descripción vive en `content/site.ts`, en `homeDescription`, por idioma y también
-opcional. Mientras falte, la metadata sale sin `description` y `content:check` lista las
-páginas que no la tienen, como aviso y sin fallar. El About no lleva `description` a
-propósito (sección 9, SEO), así que `content:check` no lo reporta como faltante. No se
-genera ni se rellena con el primer párrafo.
+**`description`.** La descripción para buscadores y Open Graph vive en el frontmatter.
+Las de los tres casos en español están escritas. El esquema la acepta como opcional
+(`description: z.string().min(1).optional()`); si falta, la metadata sale sin
+`description`, y nunca se genera ni se rellena con el primer párrafo. `content:check`
+avisa, sin fallar, cuando a un caso le falta. No avisa por el About, que no lleva por
+decisión (sección 9, SEO), ni por el inicio mientras no exista la bienvenida: así el
+aviso no queda encendido para siempre.
+
+La `description` del inicio es copy, una por idioma, y vive en `content/<lang>/` como el
+resto del copy (no en `content/site.ts`, que guarda datos iguales en los dos idiomas). El
+archivo exacto se decide al final, junto con la bienvenida.
 
 ### Datos del sitio
 
@@ -295,7 +300,6 @@ export const site: Site = {
     es: "/cv/Augusto-Caraballo-Product-Designer-CV-ES.pdf",
     en: null, // hasta que exista el PDF en inglés
   },
-  homeDescription: {}, // hueco: descripción del inicio por idioma, la escribe Augusto
   theme: "system", // "system" | "light" | "dark"; ver sección 8
 };
 ```
@@ -425,6 +429,42 @@ export function getVisual(id: VisualId): VisualEntry { return registry[id]; }
   (`<Visual id="about-galeria-amigos" alts={{ "foto-1": "…" }}>`), porque el alt es copy y
   cambia por idioma. El registro solo sabe qué imágenes son. `remarkVisuals` exige un alt
   por cada `key` con imagen.
+
+### Portadas
+
+La portada de cada caso es una entrada más del registro (`c1-portada`, etc.), pero
+declara tres campos además de su tipo y su fuente:
+
+```ts
+type CoverFields = {
+  placeholder: `#${string}`;      // color dominante: el bloque que se ve mientras carga
+  still: Localized<ImageAsset>;   // fotograma fijo en PNG o JPG
+  og?: Localized<ImageAsset>;     // adaptación para Open Graph (sección 9, SEO)
+};
+// Una portada pendiente no tiene fuente ni estos campos; con fuente, placeholder y
+// still son obligatorios.
+```
+
+- **Puede ser cualquier tipo de pieza:** imagen, SVG, video o componente animado. Sin GIF:
+  para ese efecto, video.
+- **`still`** es obligatorio para toda portada con fuente. En un video es el mismo
+  póster; en un SVG o un componente animado, la imagen de respaldo. Es también la base
+  de la imagen Open Graph.
+- **`og`** es opcional y por idioma, como el resto de las fuentes. Si existe,
+  `generateMetadata` lo usa; si no, usa la portada (su `still`, si la portada se mueve).
+- **Formato de archivo:** una portada fija o un `still` se guardan en PNG o JPG;
+  `next/image` los convierte a AVIF o WebP para la web. Nunca se exportan directamente en
+  AVIF ni WebP.
+- **Movimiento.** Las reglas valen para toda portada animada: video, SVG animado, CSS
+  animado o shader.
+  - Se carga cuando la tarjeta se acerca a la pantalla (en video, `preload="none"` +
+    IntersectionObserver) y se detiene al salir. Una sola portada se mueve a la vez.
+  - Mientras carga se ve el bloque de `placeholder`, con un fundido al aparecer.
+  - Con `prefers-reduced-motion`, sin JavaScript o sin WebGL se muestra `still`, sin
+    reproducción.
+  - WCAG 2.2.2: cada animación dura 5 s o menos y se queda en el último cuadro, o, si es
+    en bucle, hay un solo control de pausa para todas las portadas del inicio. Cuál de las
+    dos se decide al diseñar las tarjetas (sección 11).
 
 ### Ids tipados: cómo falla un id mal escrito
 
@@ -701,7 +741,8 @@ Ningún diccionario viaja al cliente.
   saltos de diseño al cargar.
 - Lighthouse ≥ 90 en Performance, Accessibility, Best Practices y SEO, en móvil, en todas
   las páginas de los dos idiomas. Se verifica en CI.
-- El inicio no tiene video.
+- Las portadas del inicio pueden moverse, con las reglas de la sección 5 (Portadas):
+  carga al acercarse, una sola en movimiento a la vez, `still` con movimiento reducido.
 
 ### SEO por idioma
 
@@ -709,14 +750,15 @@ Ningún diccionario viaja al cliente.
   `alternates.canonical` y `alternates.languages` (es, en, `x-default` → es). Solo se
   listan los idiomas con contenido propio.
 - Open Graph con `locale` por idioma.
-- **Portada = imagen Open Graph.** La portada de cada caso y su imagen Open Graph son el
-  mismo archivo. Se diseña en 1200 × 630 px, y la tarjeta del índice de casos en el
-  inicio respeta esa proporción. Peso objetivo: menos de 300 KB. El archivo es JPG o
-  PNG, porque LinkedIn y otras plataformas no muestran AVIF ni WebP en las vistas
-  previas. `generateMetadata` de cada caso usa la portada registrada (`c1-portada`,
-  etc.) como imagen Open Graph y apunta al archivo original, no a la versión optimizada
-  por `next/image`; nada de imágenes generadas con código. Las portadas se producen al
-  final, después de todas las piezas visuales.
+- **La imagen Open Graph se adapta de la portada, nunca al revés.** La portada se diseña
+  libre: su proporción y la de la tarjeta del índice las decide el diseño, sin ninguna
+  restricción por Open Graph. La imagen Open Graph es una adaptación de la portada a
+  1200 × 630 px, en JPG o PNG (LinkedIn y otras plataformas no muestran AVIF ni WebP en
+  las vistas previas), de menos de 300 KB; puede recortarse o recomponerse a partir de la
+  misma pieza. `generateMetadata` de cada caso usa el campo `og` de la portada si existe
+  y, si no, la portada (sección 5, Portadas). Apunta al archivo original, no a la versión
+  optimizada por `next/image`; nada de imágenes generadas con código. Las portadas se
+  producen al final, después de todas las piezas visuales.
 - **El About no lleva `description` ni imagen Open Graph**, a propósito: es para quien
   ya está en el sitio y no se comparte.
 - **La `description` y la imagen Open Graph del inicio** se deciden después de diseñar
@@ -841,9 +883,10 @@ Hay dos tipos de regla:
 | Audio | Sin pista de audio: se elimina al exportar. Aunque la tenga, `<VisualVideo>` siempre lo reproduce en `muted`. | Advertencia |
 | Atributos | `muted`, `loop`, `playsInline`, `preload="none"`. | Obligatoria |
 | Póster | Imagen estática de un fotograma representativo, importada (en `visuals/assets/`). | Obligatoria |
-| Movimiento reducido | Sin autoplay. Se muestra el póster con un control para reproducir. | Obligatoria |
-| Pausa (WCAG 2.2.2) | Todo video que dura más de 5 s y arranca solo lleva un botón visible de pausa. | Obligatoria, sin excepciones |
-| Inicio | Sin videos. | Obligatoria |
+| Movimiento reducido | Sin autoplay. Se muestra el póster con un control para reproducir, salvo las portadas del inicio (fila Portadas). | Obligatoria |
+| Pausa (WCAG 2.2.2) | Todo video que dura más de 5 s y arranca solo lleva un botón visible de pausa, salvo las portadas del inicio (fila Portadas). | Obligatoria, sin excepciones |
+| Portadas del inicio | Video MP4 corto. Se carga al acercarse a la pantalla (`preload="none"` + IntersectionObserver), se pausa al salir y solo se reproduce uno a la vez. Mientras carga, el bloque de `placeholder` con fundido. Con movimiento reducido, `still`. WCAG 2.2.2 según la opción que se elija (sección 11). | Obligatoria |
+| Exportación | MP4 con `faststart`: los metadatos van al inicio del archivo, para que empiece a reproducirse antes de descargarse completo. | Obligatoria |
 | Texto alternativo | `alt` del MDX como `aria-label`. El `caption` acompaña. | Obligatoria |
 
 ### Inventario de páginas
@@ -908,8 +951,9 @@ lanzamiento, el porqué (mapas de calor y grabaciones).
 ## 10. Plan por fases
 
 Cada viñeta es un commit pequeño (Conventional Commits, en español). Antes de cada
-commit, Augusto ve el diff. ✍️ marca lo que conviene que escriba Augusto para aprender;
-yo lo reviso después.
+commit, Augusto ve el diff. Todo el código lo escribe Claude. ✍️ marca los pasos en los
+que, antes del diff, Claude explica el concepto: qué problema resuelve, cómo funciona y
+por qué se hace así.
 
 ### Línea de lanzamiento
 
@@ -1045,6 +1089,11 @@ Nada de esto se rellena sin Augusto.
   2. **Se muestra como bloque neutro** sin texto. El diseño final se ve desde ya, pero
      hay un bloque vacío que no dice nada.
 
+**Por decidir al diseñar las tarjetas del inicio**
+- **WCAG 2.2.2 en las portadas animadas:** o cada animación dura 5 s o menos y se queda en
+  el último cuadro, o se repite en bucle con un solo control de pausa para todas las
+  portadas del inicio.
+
 **Por decidir en la fase 6**
 - **¿El build de producción falla si queda algún texto de interfaz pendiente?** (valores
   creados con `pending()` en `content/<lang>/ui.ts`). Si la respuesta es sí, los textos
@@ -1053,13 +1102,13 @@ Nada de esto se rellena sin Augusto.
   `[PENDIENTE: …]`.
 
 **Huecos marcados**
-- **Descripción por página** para buscadores y Open Graph: la escribe Augusto al final.
-- **PDF del CV** en español e inglés, y sus nombres de archivo para `content/site.ts`.
+- **Descripción del inicio** para buscadores y Open Graph, una por idioma: la escribe
+  Augusto al final, junto con la bienvenida, en `content/<lang>/`.
 - **Textos de interfaz** en los dos idiomas: skip link, etiqueta del índice de secciones,
   "otros casos", aviso de traducción pendiente, 404, control de pausa del video y aviso
   de consentimiento.
 - **Imagen Open Graph del inicio:** se decide después de diseñar los casos, junto con
-  la bienvenida. La de cada caso es su portada (sección 9, SEO).
+  la bienvenida. La de cada caso sale de su portada (sección 9, SEO).
 - **Caso 1, subtítulos `**1 · …**` y `**2 · …**`:** ¿son subtítulos de las dos piezas que
   acompañan, o un `###`? Se quedan en Markdown hasta decidirlo.
 - **Recreaciones en inglés:** tienen datos ficticios en español. ¿Se traducen o se dejan
