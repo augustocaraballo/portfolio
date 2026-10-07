@@ -93,14 +93,14 @@ Reemplaza a `clsx` + `tailwind-merge` sin dependencias y resuelve conflictos:
 /es/work/plantillas       caso 1  (id interno: case-1)
 /es/work/skill-de-marca   caso 2  (id interno: case-2)
 /es/work/backoffice-configurable   caso 3  (id interno: case-3)
-/es/resume                → redirección al PDF en español
+/es/cv                    → redirección al PDF en español
 
 /en                       inicio
 /en/about
 /en/work/templates
 /en/work/brand-skill
 /en/work/configurable-backoffice
-/en/resume                → PDF en inglés; mientras no exista, al de español
+/en/cv                    → PDF en inglés; mientras no exista, al de español
 
 /sitemap.xml, /robots.txt
 ```
@@ -125,14 +125,15 @@ app/
   como HTML estático en el CDN, y una URL mal escrita no ejecuta código.*
 - El segmento `work` es igual en los dos idiomas. Traducirlo (`/es/casos/...`) exigiría
   reescrituras en un proxy. Se puede hacer después sin tocar componentes.
-- `/` → idioma de entrada y `/[lang]/resume` → PDF se declaran en `redirects()` de
+- `/` → idioma de entrada y `/[lang]/cv` → PDF se declaran en `redirects()` de
   `next.config.ts`, no en un proxy. *Por qué: una redirección fija no necesita código que
   corra en cada petición, y Vercel la sirve desde el borde.* Son 307 (temporales), porque
   el idioma de entrada y el nombre del PDF pueden cambiar.
 - **Idioma de entrada.** `/` redirige a `/en`, sin detectar el idioma del navegador
   (`Accept-Language`); quien prefiera español usa el toggle del header. Mientras la
   versión en inglés no esté publicada, `/` redirige a `/es`, y el cambio a `/en` se hace
-  el día que se publique. Una URL con idioma nunca se redirige. Ver `DECISIONS.md`.
+  el día que se publique. Una URL con idioma nunca se redirige a otro idioma. Ver
+  `DECISIONS.md`.
 - **404: `app/global-not-found.tsx`, en el idioma de entrada.** Un mensaje y un botón
   que lleva a `/`. Los textos salen del diccionario de `entryLocale` y `<html lang>` lo
   sigue, así que el 404 cambia de idioma solo cuando cambia la entrada. Requiere
@@ -179,7 +180,7 @@ faltante. En ese caso:
    pendiente. El texto vive en `content/en/ui.ts` y lo escribe Augusto.
 4. `<link rel="canonical">` apunta a la versión en español. La página no entra en el
    sitemap en inglés ni en el `hreflang`.
-5. `/en/resume` entrega el PDF en español hasta que exista el inglés.
+5. `/en/cv` entrega el PDF en español hasta que exista el inglés.
 
 *Por qué: el sitio en inglés sigue siendo navegable y nunca muestra una página rota ni
 una traducción automática. Para los buscadores no hay contenido duplicado, porque la
@@ -279,7 +280,7 @@ export const site = {
   role: "Product Designer",
   email: "augustocaraballo116@gmail.com",           // se enlaza como mailto:
   linkedin: "https://www.linkedin.com/in/augustocaraballo",
-  resume: { es: "/cv/<archivo-es>.pdf", en: null }, // hueco: los PDF aún no existen
+  cv: { es: "/cv/<archivo-es>.pdf", en: null },     // hueco: los PDF aún no existen
   theme: "system",                                  // ver sección 8
 } as const;
 ```
@@ -556,8 +557,8 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
 
 **Header persistente** (en todas las páginas):
 - Nombre, que enlaza al inicio del idioma activo.
-- Work, About y Resume. Work lleva al inicio, donde está el índice de casos. Resume
-  enlaza directo al PDF del idioma activo con el atributo `download`; `/[lang]/resume`
+- Work, About y CV. Work lleva al inicio, donde está el índice de casos. CV
+  enlaza directo al PDF del idioma activo con el atributo `download`; `/[lang]/cv`
   existe como URL para compartir.
 - Toggle de idioma (sección 3).
 - La página actual se marca con `aria-current="page"`. En un caso, Work se marca como
@@ -711,7 +712,7 @@ Ningún diccionario viaja al cliente.
   - no hay notas de producción en el HTML;
   - no hay errores de consola.
 
-  Comprueba también que `/` y `/[lang]/resume` redirigen.
+  Comprueba también que `/` y `/[lang]/cv` redirigen.
 - **axe por página**, con las etiquetas `wcag2a`, `wcag2aa`, `wcag21aa` y `wcag22aa`, en
   tema claro y oscuro (emulando `prefers-color-scheme`).
 - **Movimiento reducido:** una prueba emula `prefers-reduced-motion: reduce` y verifica
@@ -820,7 +821,7 @@ Hay dos tipos de regla:
 | Inicio `/[lang]` | 1. **Espacio de la bienvenida.** Su contenido provisional es el nombre (`h1`), el rol (Product Designer) y los contactos (correo, LinkedIn y CV), desde `content/site.ts`. 2. **Índice de casos**, generado del frontmatter: portada (pendiente), título, contexto, año y etiquetas, en el orden de `order`. | Cada caso, correo, LinkedIn y CV. |
 | About `/[lang]/about` | `h1` desde `title` y el cuerpo MDX con sus piezas. | Header y footer. |
 | Caso `/[lang]/work/[slug]` | `h1`, contexto, año y etiquetas desde el frontmatter; cuerpo MDX (portada, ficha de rol, secciones); aviso de procedencia. | Índice de secciones, los otros dos casos, header y footer. |
-| Resume `/[lang]/resume` | Sin página: redirige al PDF. | — |
+| CV `/[lang]/cv` | Sin página: redirige al PDF. | — |
 | 404 (cualquier URL desconocida) | Un mensaje y un botón, en el idioma de entrada (copy pendiente). Sin header ni footer: no pasa por el layout. | Botón a `/`. |
 
 Sobre el inicio: el espacio de la bienvenida es un componente propio
@@ -839,7 +840,7 @@ lanzamiento, el porqué (mapas de calor y grabaciones).
 - Es gratis hasta 100 000 eventos al mes, para un sitio, con 6 meses de retención. No usa
   cookies, así que no necesita aviso de consentimiento.
 - Cuenta las visitas y tres eventos: `contact_email`, `contact_linkedin` y
-  `resume_download`, cada uno con la página y el idioma de origen.
+  `cv_download`, cada uno con la página y el idioma de origen.
 - Un clic en el correo es una intención, no un correo enviado. El panel debe leerse así.
 - Solo se carga en producción: el id del sitio sale de una variable de entorno
   (`NEXT_PUBLIC_UMAMI_WEBSITE_ID`) que solo existe en el entorno de producción de Vercel.
@@ -915,7 +916,7 @@ Coincido con el corte propuesto, con tres ajustes:
 
 **Fase 2. Capa de contenido**
 - `feat: agrega content/routes.ts y content/site.ts`
-- `feat: agrega redirección de resume al PDF de cada idioma`. Va después de `site.ts`,
+- `feat: agrega redirección de cv al PDF de cada idioma`. Va después de `site.ts`,
   que declara los archivos.
 - `feat: agrega esquemas zod del frontmatter con ids derivados de routes` ✍️
 - `chore: renombra slug a id en el frontmatter`
