@@ -75,9 +75,12 @@ Ninguna se instala sin aprobación, fase por fase.
 | `@playwright/test`, `@axe-core/playwright` | dev | Prueba de humo y accesibilidad por página. |
 | `@lhci/cli` | dev | Lighthouse en CI con umbral de 90. |
 
-**Limpieza pendiente.** `components/ui/*` importa `cn` desde el paquete `cn` de npm, no
-desde la utilidad habitual de shadcn (`clsx` + `tailwind-merge`). Hay que revisarlo en
-la fase 0: si no es lo que parece, se reemplaza.
+**`cn`, revisado en la fase 0.** El paquete `cn` de npm es la utilidad actual de shadcn:
+lo publica la cuenta `shadcn`, su repositorio es `github.com/shadcn-ui/cn` y la
+instalación manual de shadcn/ui genera `export { cn } from "cn"` en `lib/utils.ts`.
+Reemplaza a `clsx` + `tailwind-merge` sin dependencias y resuelve conflictos:
+`cn("p-2", "p-4")` devuelve `"p-4"`. Se queda. Los componentes lo importan desde
+`@/lib/utils`, así un cambio de paquete toca un solo archivo.
 
 ---
 
