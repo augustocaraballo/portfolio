@@ -87,7 +87,7 @@ Reemplaza a `clsx` + `tailwind-merge` sin dependencias y resuelve conflictos:
 ## 2. Mapa del sitio y rutas
 
 ```
-/                         → redirección a /es
+/                         → redirección al idioma de entrada (hoy /es; /en al publicar el inglés)
 /es                       inicio
 /es/about                 About
 /es/work/plantillas       caso 1  (id interno: case-1)
@@ -125,12 +125,14 @@ app/
   como HTML estático en el CDN, y una URL mal escrita no ejecuta código.*
 - El segmento `work` es igual en los dos idiomas. Traducirlo (`/es/casos/...`) exigiría
   reescrituras en un proxy. Se puede hacer después sin tocar componentes.
-- `/` → `/es` y `/[lang]/resume` → PDF se declaran en `redirects()` de `next.config.ts`,
-  no en un proxy. *Por qué: una redirección fija no necesita código que corra en cada
-  petición, y Vercel la sirve desde el borde.* Son 307 (temporales), porque el nombre
-  del PDF puede cambiar.
-- `/` siempre va a `/es` mientras el inglés esté incompleto. Cuando esté completo, se
-  evalúa negociar con `Accept-Language`.
+- `/` → idioma de entrada y `/[lang]/resume` → PDF se declaran en `redirects()` de
+  `next.config.ts`, no en un proxy. *Por qué: una redirección fija no necesita código que
+  corra en cada petición, y Vercel la sirve desde el borde.* Son 307 (temporales), porque
+  el idioma de entrada y el nombre del PDF pueden cambiar.
+- **Idioma de entrada.** `/` redirige a `/en`, sin detectar el idioma del navegador
+  (`Accept-Language`); quien prefiera español usa el toggle del header. Mientras la
+  versión en inglés no esté publicada, `/` redirige a `/es`, y el cambio a `/en` se hace
+  el día que se publique. Una URL con idioma nunca se redirige. Ver `DECISIONS.md`.
 
 ---
 
@@ -894,11 +896,13 @@ Coincido con el corte propuesto, con tres ajustes:
 - `feat: mueve el layout a app/[lang] con generateStaticParams`
 - `feat: agrega diccionarios de interfaz y getDictionary` ✍️ *`hasLocale` y el tipo
   `Dictionary`: el ejemplo más claro de "falla al compilar".*
-- `feat: agrega redirecciones de / y de resume`
+- `feat: agrega redirección de / al idioma de entrada`
 - `feat: agrega 404 por idioma`
 
 **Fase 2. Capa de contenido**
 - `feat: agrega content/routes.ts y content/site.ts`
+- `feat: agrega redirección de resume al PDF de cada idioma`. Va después de `site.ts`,
+  que declara los archivos.
 - `feat: agrega esquemas zod del frontmatter con ids derivados de routes` ✍️
 - `chore: renombra slug a id en el frontmatter`
 - `feat: agrega Visual provisional`. Los MDX ya contienen `<Visual>` y el compilador
