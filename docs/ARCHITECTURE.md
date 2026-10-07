@@ -558,27 +558,42 @@ lint.*
 Los dos temas existen siempre y el sitio sigue la configuración del sistema. No hay
 librería ni botón.
 
-- **Variables CSS + `prefers-color-scheme`.** Los tokens de color de `DESIGN.md` se
-  declaran como variables en `:root` (claro) y se redefinen dentro de
-  `@media (prefers-color-scheme: dark)`. Los componentes usan las variables, nunca colores
-  sueltos, así que casi nunca necesitan la variante `dark:` de Tailwind. *Por qué sin
-  librería: el navegador elige el tema antes de pintar, así que no hay parpadeo ni
-  JavaScript. Las librerías de temas existen para el botón, y aquí no hay botón.*
-- **`color-scheme: light dark`** en `:root`, para que las barras de scroll, los controles
-  nativos y el fondo inicial también cambien.
+- **Variables CSS con `light-dark()`.** Cada token de color de `DESIGN.md` se declara una
+  sola vez en `:root`, con sus dos valores:
+
+  ```css
+  --primary: light-dark(<claro>, <oscuro>);
+  ```
+
+  Los componentes usan las variables, nunca colores sueltos, así que casi nunca
+  necesitan la variante `dark:` de Tailwind. Lo que no es color (radios, espacios,
+  fuentes) no entra en `light-dark()`: si no cambia entre temas, lleva un solo valor.
+  *Por qué sin librería: el navegador elige el tema antes de pintar, así que no hay
+  parpadeo ni JavaScript. Las librerías de temas existen para el botón, y aquí no hay
+  botón. Por qué `light-dark()`: cada color vive en una línea con sus dos valores, en vez
+  de repartir el claro y el oscuro en dos bloques duplicados.*
+- **`color-scheme: light dark`** en `:root` es el interruptor del tema. Sigue la
+  preferencia del sistema, decide qué valor de cada `light-dark()` se usa y hace que las
+  barras de scroll, los controles nativos y el fondo inicial también cambien.
+- **Ninguna sección fija su propio `color-scheme`.** `light-dark()` obedece al
+  `color-scheme` del elemento donde se usa y la variante `dark:` solo al de la página: una
+  sección con su propio `color-scheme` cambiaría los tokens pero no las clases `dark:`.
+- **La variante `dark:`** se redefine en `app/globals.css` con las mismas dos condiciones
+  que el tema: preferencia oscura del sistema sin override claro, u override oscuro. Es
+  para lo que no es color.
 - **Override para revisar**, en `content/site.ts`:
 
   ```ts
   theme: "system", // "system" | "light" | "dark"
   ```
 
-  Con `"light"` o `"dark"`, el layout pone `data-theme` en `<html>` y el CSS lo prioriza
-  sobre la preferencia del sistema:
+  Con `"light"` o `"dark"`, el layout pone `data-theme` en `<html>` y el CSS fija el
+  `color-scheme`, que manda sobre la preferencia del sistema:
 
   ```css
-  :root { /* claro */ }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { /* oscuro */ } }
-  :root[data-theme="dark"] { /* oscuro */ }
+  :root { color-scheme: light dark; }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
   ```
 
 - **En producción siempre es `"system"`**, por dos candados:
@@ -586,8 +601,15 @@ librería ni botón.
      build lo ignora;
   2. `content:check` falla en CI si `theme` no es `"system"`, para que no se quede
      commiteado por olvido.
-- shadcn trae por defecto una clase `.dark`. Se adapta a este esquema en la fase 0, para
+- shadcn traía por defecto una clase `.dark`. En la fase 0 se adaptó a este esquema, para
   que haya un solo mecanismo.
+- **Soporte de navegadores.** `light-dark()` funciona desde Chrome y Edge 123, Firefox 120
+  y Safari 17.5, pero el build de Next compila para navegadores más antiguos (Chrome 111,
+  Safari 16.4) y traduce `light-dark()` a variables auxiliares
+  (`--lightningcss-light` y `--lightningcss-dark`), también en el override. El CSS
+  publicado no contiene `light-dark()` y los dos temas funcionan en esos navegadores, sin
+  respaldo escrito a mano. Si algún día cambian los navegadores objetivo, hay que revisar
+  que la traducción siga ocurriendo.
 - Las pruebas de axe revisan los dos temas emulando `prefers-color-scheme` desde
   Playwright, no con el override.
 
@@ -896,7 +918,11 @@ Coincido con el corte propuesto, con tres ajustes:
 - `feat: agrega script content:check` (ids, rutas, alt, tema y avisos de `description`)
 
 **Fase 5. Diseño** (en paralelo desde la fase 3: Impeccable produce `DESIGN.md`)
-- `feat: aplica tokens y tipografías de DESIGN.md`
+- `feat: aplica tokens y tipografías de DESIGN.md`. `DESIGN.md` debe definir cada color
+  como pareja claro/oscuro, porque cada token se escribe con `light-dark()` (sección 8).
+  Al aplicar las tipografías, corregir `--font-sans` en el `@theme` de
+  `app/globals.css`: hoy se apunta a sí misma (`--font-sans: var(--font-sans)`), así que
+  es inválida y el navegador usa su fuente por defecto.
 - Diseño de los componentes MDX → aprobación de Augusto. Su conversión va después del
   lanzamiento; al lanzar, las tablas de Markdown se pintan con los estilos de
   `DESIGN.md`.
