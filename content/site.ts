@@ -1,0 +1,24 @@
+type Site = {
+  name: string;
+  role: string;
+  /** Linked as mailto:. */
+  email: string;
+  linkedin: string;
+  /** Path of each CV PDF in public/; null while that language does not exist. */
+  cv: { es: string; en: string | null };
+  /** Review override (section 8 of ARCHITECTURE.md); only "system" ships. */
+  theme: "system" | "light" | "dark";
+};
+
+/** Single source for name, role, contacts, CV files and the theme override. */
+export const site: Site = {
+  name: "Augusto Caraballo",
+  role: "Product Designer",
+  email: "augustocaraballo116@gmail.com",
+  linkedin: "https://www.linkedin.com/in/augustocaraballo",
+  cv: {
+    es: "/cv/Augusto-Caraballo-Product-Designer-CV-ES.pdf",
+    en: null,
+  },
+  theme: "system",
+};

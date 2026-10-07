@@ -275,15 +275,23 @@ leen de ahí.
 
 ```ts
 // content/site.ts
-export const site = {
+export const site: Site = {
   name: "Augusto Caraballo",
   role: "Product Designer",
-  email: "augustocaraballo116@gmail.com",           // se enlaza como mailto:
+  email: "augustocaraballo116@gmail.com", // se enlaza como mailto:
   linkedin: "https://www.linkedin.com/in/augustocaraballo",
-  cv: { es: "/cv/<archivo-es>.pdf", en: null },     // hueco: los PDF aún no existen
-  theme: "system",                                  // ver sección 8
-} as const;
+  cv: {
+    es: "/cv/Augusto-Caraballo-Product-Designer-CV-ES.pdf",
+    en: null, // hasta que exista el PDF en inglés
+  },
+  theme: "system", // "system" | "light" | "dark"; ver sección 8
+};
 ```
+
+`site` lleva un tipo explícito (`Site`) en vez de `as const`. *Por qué: con `as const`,
+TypeScript fijaría `theme` al literal `"system"` y el layout no podría compararlo con
+`"light"` o `"dark"`; lo mismo con `cv.en`, que pasará de `null` a un texto. El tipo
+explícito admite esos valores y sigue fallando si un campo falta o está mal escrito.*
 
 ### Carga
 
