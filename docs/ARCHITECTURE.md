@@ -927,6 +927,8 @@ Coincido con el corte propuesto, con tres ajustes:
 - `feat: reemplaza el Visual provisional por Visual y VisualFrame`
 - `feat: agrega remarkVisuals (ids, alt y notas)`
 - `feat: agrega script content:check` (ids, rutas, alt, tema y avisos de `description`)
+  También avisa, sin fallar, si queda algún texto de interfaz pendiente en
+  `content/<lang>/ui.ts` (los valores creados con `pending()`).
 
 **Fase 5. Diseño** (en paralelo desde la fase 3: Impeccable produce `DESIGN.md`)
 - `feat: aplica tokens y tipografías de DESIGN.md`. `DESIGN.md` debe definir cada color
@@ -984,6 +986,13 @@ Nada de esto se rellena sin Augusto.
      revisa sin el hueco y puede cambiar al llegar la pieza.
   2. **Se muestra como bloque neutro** sin texto. El diseño final se ve desde ya, pero
      hay un bloque vacío que no dice nada.
+
+**Por decidir en la fase 6**
+- **¿El build de producción falla si queda algún texto de interfaz pendiente?** (valores
+  creados con `pending()` en `content/<lang>/ui.ts`). Si la respuesta es sí, los textos
+  de interfaz en inglés tienen que estar escritos antes del lanzamiento: `/en` existe
+  desde el inicio aunque `/` lleve a `/es`, y sin ellos mostraría los marcadores
+  `[PENDIENTE: …]`.
 
 **Huecos marcados**
 - **Descripción por página** para buscadores y Open Graph: la escribe Augusto al final.

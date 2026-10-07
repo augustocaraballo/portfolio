@@ -13,3 +13,8 @@ export const entryLocale: Locale = "es";
  * original, so this does not change when the entry locale does.
  */
 export const fallbackLocale: Locale = "es";
+
+/** Narrows any string (a URL segment, for example) to a supported locale. */
+export function hasLocale(value: string): value is Locale {
+  return (locales as readonly string[]).includes(value);
+}
