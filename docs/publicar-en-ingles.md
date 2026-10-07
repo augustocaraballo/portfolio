@@ -1,0 +1,27 @@
+# Lista para publicar en inglés
+
+Lo que tiene que estar listo el día que publique la versión en inglés. Hasta entonces,
+`/` lleva a `/es` (ver `DECISIONS.md` y la sección 2 de `ARCHITECTURE.md`).
+
+- [ ] Practicar los tres casos por escrito y en voz alta hasta poder explicarlos y
+      defenderlos en inglés.
+- [ ] Traducir los tres casos y el About: `content/en/cases/case-1.mdx`, `case-2.mdx`,
+      `case-3.mdx` y `content/en/about.mdx`.
+- [ ] Escribir las descriptions en inglés (campo `description` del frontmatter) y revisar
+      las de español junto con ellas.
+- [ ] Textos de interfaz en inglés, sin pendientes: ningún `pending()` en
+      `content/en/ui.ts`.
+- [ ] Subir el PDF en inglés a `public/cv/` y declararlo en `cv.en` de
+      `content/site.ts`.
+- [ ] Cambiar `entryLocale` a `"en"` en `content/locales.ts`.
+
+## Borradores de las descriptions en inglés
+
+Punto de partida, no versión final: se revisan junto con las de español.
+
+- **case-1:** I proposed turning a finished banking app into a template so it wouldn't
+  be built twice. That architecture gave rise to a multi-brand design system.
+- **case-2:** I built a Claude skill that adapts each sales proposal to a bank's brand.
+  It went from two days of work in Figma to two or three hours.
+- **case-3:** I designed a configurator so a PM could set up each client's back office
+  without code. Since then, none has been built from scratch.

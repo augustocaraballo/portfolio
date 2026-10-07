@@ -133,7 +133,8 @@ app/
   (`Accept-Language`); quien prefiera español usa el toggle del header. Mientras la
   versión en inglés no esté publicada, `/` redirige a `/es`, y el cambio a `/en` se hace
   el día que se publique. Una URL con idioma nunca se redirige a otro idioma. Ver
-  `DECISIONS.md`.
+  `DECISIONS.md`. Lo que tiene que estar listo ese día está en
+  [`docs/publicar-en-ingles.md`](publicar-en-ingles.md).
 - **404: `app/global-not-found.tsx`, en el idioma de entrada.** Un mensaje y un botón
   que lleva a `/`. Los textos salen del diccionario de `entryLocale` y `<html lang>` lo
   sigue, así que el 404 cambia de idioma solo cuando cambia la entrada. Requiere
