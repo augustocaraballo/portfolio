@@ -509,9 +509,15 @@ app/            rutas, metadata, layouts          → Next, delgado: carga datos
 | `navigation.ts` | `next/navigation` | `usePathname()` y `notFound()`. |
 | `analytics.tsx` | `next/script` | `<Analytics>` (carga el script de Umami), `track()` y `trackAttrs()`. |
 
-Una regla de ESLint (`no-restricted-imports`) prohíbe importar `next/*` fuera de `app/` y
-`lib/platform/`. *Por qué: la frontera se rompe sin que nadie lo note; así la detecta el
-lint.*
+Una regla de ESLint (`no-restricted-imports`) prohíbe importar `next`, `next/*` y
+`@next/*` fuera de `app/` y `lib/platform/`. *Por qué: la frontera se rompe sin que nadie
+lo note; así la detecta el lint.* `@next/*` entra porque esos paquetes (por ejemplo
+`@next/third-parties`) atan el sitio a Next igual que `next/*`.
+
+`next.config.ts` queda fuera de la regla: es la configuración del propio Next y tiene que
+importar de `next`. Si aparece otro archivo de Next en la raíz (por ejemplo `proxy.ts`
+para las redirecciones de la fase 1), necesita la misma excepción en `ignores` de
+`eslint.config.mjs`.
 
 ### Qué cambiaría si migro a Astro
 
