@@ -109,10 +109,10 @@ Estructura de `app/`:
 
 ```
 app/
+  global-not-found.tsx    404 de todo el sitio, en el idioma de entrada
   [lang]/
     layout.tsx            <html lang>, header, footer, skip link, analítica
     page.tsx              inicio
-    not-found.tsx         404 por idioma
     about/page.tsx
     work/[slug]/page.tsx
   sitemap.ts
@@ -133,6 +133,20 @@ app/
   (`Accept-Language`); quien prefiera español usa el toggle del header. Mientras la
   versión en inglés no esté publicada, `/` redirige a `/es`, y el cambio a `/en` se hace
   el día que se publique. Una URL con idioma nunca se redirige. Ver `DECISIONS.md`.
+- **404: `app/global-not-found.tsx`, en el idioma de entrada.** Un mensaje y un botón
+  que lleva a `/`. Los textos salen del diccionario de `entryLocale` y `<html lang>` lo
+  sigue, así que el 404 cambia de idioma solo cuando cambia la entrada. Requiere
+  `experimental: { globalNotFound: true }` en `next.config.ts`.
+  *Por qué no un 404 por idioma: con el layout raíz en `app/[lang]`, Next decide el 404
+  de una URL desconocida antes de llegar a ese layout. Probado en el build de la fase 1:
+  `app/[lang]/not-found.tsx`, solo o con una ruta comodín `app/[lang]/[...rest]` (con y
+  sin `dynamicParams`), nunca se usó; siempre salió el 404 genérico de Next, en inglés y
+  sin `lang`. Quitar `dynamicParams = false` del layout además hacía que `/fr`
+  respondiera 200. `global-not-found` sí cubre toda URL desconocida y queda estático,
+  pero no recibe la URL, así que no puede saber el idioma de quien llega.*
+  Riesgo: es experimental y puede cambiar en una versión futura de Next; vive en un solo
+  archivo. Como no pasa por el layout, carga `globals.css` por su cuenta y, en la fase
+  3, también tendrá que aplicar el override de tema (`data-theme`).
 
 ---
 
@@ -807,7 +821,7 @@ Hay dos tipos de regla:
 | About `/[lang]/about` | `h1` desde `title` y el cuerpo MDX con sus piezas. | Header y footer. |
 | Caso `/[lang]/work/[slug]` | `h1`, contexto, año y etiquetas desde el frontmatter; cuerpo MDX (portada, ficha de rol, secciones); aviso de procedencia. | Índice de secciones, los otros dos casos, header y footer. |
 | Resume `/[lang]/resume` | Sin página: redirige al PDF. | — |
-| 404 `/[lang]/...` | Mensaje breve (copy pendiente). | Inicio, header y footer. |
+| 404 (cualquier URL desconocida) | Un mensaje y un botón, en el idioma de entrada (copy pendiente). Sin header ni footer: no pasa por el layout. | Botón a `/`. |
 
 Sobre el inicio: el espacio de la bienvenida es un componente propio
 (`<WelcomeSlot>`), no un `<Visual>`, porque su contenido provisional es texto real y
@@ -897,7 +911,7 @@ Coincido con el corte propuesto, con tres ajustes:
 - `feat: agrega diccionarios de interfaz y getDictionary` ✍️ *`hasLocale` y el tipo
   `Dictionary`: el ejemplo más claro de "falla al compilar".*
 - `feat: agrega redirección de / al idioma de entrada`
-- `feat: agrega 404 por idioma`
+- `feat: agrega 404 global en el idioma de entrada`
 
 **Fase 2. Capa de contenido**
 - `feat: agrega content/routes.ts y content/site.ts`
@@ -936,6 +950,8 @@ Coincido con el corte propuesto, con tres ajustes:
   Al aplicar las tipografías, corregir `--font-sans` en el `@theme` de
   `app/globals.css`: hoy se apunta a sí misma (`--font-sans: var(--font-sans)`), así que
   es inválida y el navegador usa su fuente por defecto.
+  `app/global-not-found.tsx` no pasa por el layout, así que también tiene que recibir
+  las variables de las fuentes (las de `lib/platform/fonts.ts`) en su `<html>`.
 - Diseño de los componentes MDX → aprobación de Augusto. Su conversión va después del
   lanzamiento; al lanzar, las tablas de Markdown se pintan con los estilos de
   `DESIGN.md`.
@@ -945,6 +961,9 @@ Coincido con el corte propuesto, con tres ajustes:
 - `feat: agrega sitemap y robots` ✍️
 - `feat: agrega Umami y el adaptador de analítica`
 - `feat: marca los enlaces de correo, LinkedIn y CV como eventos`
+- Umami cuenta las visitas al 404, para validar que casi nadie llega ahí (ver
+  `DECISIONS.md`). `global-not-found.tsx` no pasa por el layout, así que carga el
+  script de Umami por su cuenta.
 - Revisión manual de accesibilidad y Lighthouse en los dos temas.
 - Decisión de la URL, `SITE_URL` y `NEXT_PUBLIC_UMAMI_WEBSITE_ID` en Vercel, y despliegue.
 

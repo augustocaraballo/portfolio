@@ -7,7 +7,9 @@ export type Dictionary = {
   sectionIndexLabel: string;
   otherCases: string;
   translationPending: string;
-  notFound: string;
+  notFoundTitle: string;
+  notFoundMessage: string;
+  notFoundAction: string;
   videoPause: string;
   consentNotice: string;
 };

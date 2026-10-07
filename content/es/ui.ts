@@ -6,7 +6,9 @@ export const ui: Dictionary = {
   sectionIndexLabel: pending("etiqueta del índice de secciones del caso"),
   otherCases: pending("título de los enlaces a los otros casos"),
   translationPending: pending("aviso de que la traducción está pendiente"),
-  notFound: pending("texto de la página 404"),
+  notFoundTitle: pending("título de la pestaña en la página 404"),
+  notFoundMessage: pending("mensaje de la página 404"),
+  notFoundAction: pending("botón de la página 404 que lleva al inicio"),
   videoPause: pending("etiqueta del control de pausa del video"),
   consentNotice: pending("aviso de consentimiento de cookies"),
 };

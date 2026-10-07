@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 import { entryLocale } from "./content/locales";
 
 const nextConfig: NextConfig = {
+  // Enables app/global-not-found.tsx (see docs/ARCHITECTURE.md, section 2).
+  experimental: { globalNotFound: true },
   async redirects() {
     return [
       {

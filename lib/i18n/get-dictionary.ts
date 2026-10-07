@@ -9,5 +9,10 @@ const dictionaries: Record<Locale, Dictionary> = { es, en };
 
 /** Interface texts in the locale of the current route. */
 export async function getDictionary(): Promise<Dictionary> {
-  return dictionaries[await getLocale()];
+  return getDictionaryFor(await getLocale());
+}
+
+/** Interface texts in a given locale, for code outside app/[lang]. */
+export function getDictionaryFor(locale: Locale): Dictionary {
+  return dictionaries[locale];
 }
