@@ -859,13 +859,13 @@ Sale de lo que se repite en los tres casos y en About. Nada fuera de esto.
 | `<Visual>` | Los tres casos y About | `id: VisualId`, `caption?: string`, `alt?: string`, hijos = notas | Ver sección 5. `alt` es obligatorio cuando la pieza tiene fuente. |
 | `<CaseFacts>` | Los tres casos, tras la portada | `role`, `period`, `team`, `ownership` (todos `string`) | Una vez por caso. Copy literal. |
 | `<CaseSummary>` + `<SummaryItem>` | Casos 1 y 3 | `kind`, `headline: string`, hijos = cuerpo | Las cinco claves, en orden, sin repetir. Opcional por caso. |
-| `<Impact variant>` + `<ImpactItem>` | Los tres, bajo `## Impacto` | `variant: "facts" \| "comparison"`; en `comparison`, cada ítem lleva `value: string` | Ver abajo. |
+| `<Impact variant>` + `<ImpactItem>` | Los tres, bajo `## Impacto` | `variant: "facts" \| "comparison" \| "before-after"`; en `comparison`, cada ítem lleva `value: string`; en `before-after`, `phase: "before" \| "after"` | Ver abajo. |
 | `<Provenance>` | Los tres, al final (hoy `---` + párrafo) | hijos = el aviso | Una vez, al final. Reemplaza el `---`: la separación la expresa el componente. |
 | `<Recollection>` | Caso 1 ("Había leído en algún sitio…", hoy `>` con cursiva) | hijos = el recuerdo | Lo que Augusto pensó en ese momento. Se pinta como `<blockquote>`. Ver abajo. |
 | `<Lesson>` | Caso 2 ("No la diseñé para que acertara siempre…", hoy `>` con negrita) | hijos = la conclusión | Lo que Augusto concluye hoy. Se pinta como un párrafo destacado, no como `<blockquote>`. Como máximo una por caso. |
 | Tabla de datos con pie | Caso 1 (reacciones de la reunión) | `<TableFigure caption>` envolviendo la tabla Markdown | El `>` que hoy sigue a la tabla es su pie: pasa a `caption`. Se pinta como `<table>` con `<caption>`. |
 
-**`<Impact>`: un concepto, dos variantes.**
+**`<Impact>`: un concepto, tres variantes.**
 
 ```mdx
 <Impact variant="facts">
@@ -878,6 +878,11 @@ Sale de lo que se repite en los tres casos y en About. Nada fuera de esto.
   <ImpactItem value="2 días">…</ImpactItem>
   <ImpactItem value="2-3 horas">…</ImpactItem>
 </Impact>
+
+<Impact variant="before-after">
+  <ImpactItem phase="before">Dos equipos construían el mismo producto en paralelo.</ImpactItem>
+  <ImpactItem phase="after">Las dos aplicaciones salieron como instancias de una misma plantilla.</ImpactItem>
+</Impact>
 ```
 
 - `facts` (casos 1 y 3) es una lista ordenada. Los números 01, 02 y 03 los genera el
@@ -885,7 +890,14 @@ Sale de lo que se repite en los tres casos y en About. Nada fuera de esto.
 - `comparison` (caso 2): cada ítem tiene un `value` obligatorio. Los `###` de hoy pasan a
   `value`, porque no son secciones: no deben aparecer en el índice ni en el árbol de
   encabezados.
-- `value` en `facts` o su ausencia en `comparison` rompe el build.
+- `before-after` (casos 1 y 3; hoy `**Antes**` y `**Después**`): exactamente un ítem
+  `before` y uno `after`, en ese orden. Puede convivir con `facts` en la misma sección:
+  en los casos 1 y 3, el antes y después va primero y los hechos numerados después.
+  *Por qué: el antes y después cuenta el cambio de forma más directa que una lista de
+  hechos.* Las etiquetas "Antes" / "Después" se resuelven al construir el componente.
+- `value` en `facts` o su ausencia en `comparison` rompe el build. Lo mismo un `phase`
+  fuera de `before-after`, o un `before-after` que no tenga exactamente un `before` y un
+  `after`.
 - Cómo se ve cada variante lo decide Impeccable.
 
 **Recuerdo y lección: dos componentes, no uno con variantes.**
@@ -1117,7 +1129,7 @@ Coincido con el corte propuesto, con tres ajustes:
 
 **Fase 8. Componentes MDX** (solo después de aprobar el diseño)
 - `feat: agrega CaseFacts y CaseSummary`
-- `feat: agrega Impact con variantes facts y comparison`
+- `feat: agrega Impact con variantes facts, comparison y before-after`
 - `feat: agrega Provenance, Recollection, Lesson y TableFigure`
 - `refactor: convierte las tablas del caso 1 a componentes`
 - `refactor: convierte las tablas del caso 3` ✍️ *repetir lo del caso 1 sin cambiar una
