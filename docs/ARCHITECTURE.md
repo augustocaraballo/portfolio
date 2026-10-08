@@ -243,8 +243,7 @@ const caseFrontmatter = z.strictObject({
 const aboutFrontmatter = z.strictObject({
   id: z.literal("about"),
   title: z.string().min(1),
-  description,
-});
+}); // sin description: el About no la lleva (sección 9, SEO)
 ```
 
 `z.strictObject` rechaza los campos que no conoce. *Por qué: un campo mal escrito

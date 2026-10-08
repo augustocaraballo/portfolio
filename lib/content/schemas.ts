@@ -17,10 +17,11 @@ export const caseFrontmatter = z.strictObject({
   description,
 });
 
+// No description: the About is for visitors already on the site, so it is not
+// shared or indexed for search (see DECISIONS.md).
 export const aboutFrontmatter = z.strictObject({
   id: z.literal("about"),
   title: z.string().min(1),
-  description,
 });
 
 export type CaseFrontmatter = z.infer<typeof caseFrontmatter>;
