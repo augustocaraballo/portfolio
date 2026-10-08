@@ -558,7 +558,7 @@ visuals/
   recreations/<case-id>/     componentes React de las recreaciones
 public/
   media/<case-id>/           videos (no se pueden importar; se sirven por URL)
-  cv/                        PDF del CV, uno por idioma
+  cv/                        PDF del CV, uno por idioma, sin teléfono
 ```
 
 ### Carga diferida
@@ -1063,7 +1063,8 @@ Coincido con el corte propuesto, con tres ajustes:
   `DECISIONS.md`). `global-not-found.tsx` no pasa por el layout, así que carga el
   script de Umami por su cuenta.
 - Los PDF del CV están en `public/cv/` con los nombres que declara `content/site.ts`.
-  Sin ellos, `/es/cv` y `/en/cv` terminan en el 404.
+  Sin ellos, `/es/cv` y `/en/cv` terminan en el 404. Van sin teléfono: Augusto los
+  exporta desde su versión pública.
 - Revisión manual de accesibilidad y Lighthouse en los dos temas.
 - El sitio se puede desplegar, pero no se comparte con nadie hasta tener todas las
   piezas visuales y las portadas (ver `DECISIONS.md`).
@@ -1114,6 +1115,14 @@ Nada de esto se rellena sin Augusto.
 - **WCAG 2.2.2 en las portadas animadas:** o cada animación dura 5 s o menos y se queda en
   el último cuadro, o se repite en bucle con un solo control de pausa para todas las
   portadas del inicio.
+
+**Antes de hacer público el repo**
+- **El número de celular sigue en el historial de git.** Lo agregó `73de68d` con
+  `docs/cv.html`, y está en el contenido de todos los commits posteriores hasta que se
+  quitó, incluido `4028f27`. Antes de cambiar la visibilidad del repo hay que limpiarlo
+  de todo el historial (por ejemplo, con `git filter-repo --replace-text`) y subir el
+  historial nuevo. Es irreversible: cambian los hashes de todos los commits. Se hace una
+  sola vez, con aprobación explícita de Augusto en ese momento.
 
 **Por decidir en la fase 6**
 - **¿El build de producción falla si queda algún texto de interfaz pendiente?** (valores
