@@ -1168,6 +1168,10 @@ Nada de esto se rellena sin Augusto.
   el último cuadro, o se repite en bucle con un solo control de pausa para todas las
   portadas del inicio.
 
+**Por decidir cuando exista el inicio** (con su bienvenida y su índice de casos)
+- **¿"Casos de estudio" / "Work" se queda en la navegación o se quita?** El nombre ya
+  lleva al inicio, y el enlace solo agrega el ancla al índice de casos (sección 7).
+
 **Antes de hacer público el repo**
 - **El número de celular sigue en el historial de git.** Lo agregó `73de68d` con
   `docs/cv.html`, y está en el contenido de todos los commits posteriores hasta que se
