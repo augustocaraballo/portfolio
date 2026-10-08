@@ -381,7 +381,7 @@ componentes, y sin cambiar una palabra del copy.**
 
 | Dónde | Qué sabe |
 | --- | --- |
-| `visuals/registry.ts` | Tipo (`image`, `video`, `component`), fuente y proporción. |
+| `visuals/registry.ts` | Tipo (`image`, `video`, `component`), fuente y proporción, y su versión para celular si la tiene. |
 | MDX | `caption`, `alt` y la nota de producción (los hijos de `<Visual>`). |
 
 Así, una misma pieza se describe en cada idioma sin duplicar su fuente, y cambiar un
@@ -465,6 +465,24 @@ type CoverFields = {
   - WCAG 2.2.2: cada animación dura 5 s o menos y se queda en el último cuadro, o, si es
     en bucle, hay un solo control de pausa para todas las portadas del inicio. Cuál de las
     dos se decide al diseñar las tarjetas (sección 11).
+
+### Versión para celular
+
+Cada pieza puede tener, opcionalmente, una versión para celular con su propia fuente y
+su propia proporción. *Por qué: hay piezas, como flujos y diagramas, que necesitan otra
+composición para leerse en un celular, no solo achicarse.* Si una pieza no la tiene, se
+usa la de escritorio, escalada.
+
+- **Imágenes y videos:** una fuente distinta según el ancho de pantalla, con `<picture>`
+  y `<source media>`.
+- **Recreaciones (`ScaledRecreation`):** pueden declarar un componente o un
+  `designWidth` para celular. *Por qué: escalar una recreación de 1440 px al ancho de un
+  celular deja el texto ilegible.*
+- **El `alt` y el `caption` son los mismos:** cambia la composición, no lo que dice la
+  pieza. Por eso la versión para celular vive solo en el registro, nunca en el MDX.
+- **El punto de corte** entre celular y escritorio lo decide `DESIGN.md`.
+
+Solo está documentado: se implementa en la fase 4, con el registro.
 
 ### Ids tipados: cómo falla un id mal escrito
 
@@ -884,7 +902,7 @@ Hay dos tipos de regla:
 | Atributos | `muted`, `loop`, `playsInline`, `preload="none"`. | Obligatoria |
 | Póster | Imagen estática de un fotograma representativo, importada (en `visuals/assets/`). | Obligatoria |
 | Movimiento reducido | Sin autoplay. Se muestra el póster con un control para reproducir, salvo las portadas del inicio (fila Portadas). | Obligatoria |
-| Pausa (WCAG 2.2.2) | Todo video que dura más de 5 s y arranca solo lleva un botón visible de pausa, salvo las portadas del inicio (fila Portadas). | Obligatoria, sin excepciones |
+| Pausa (WCAG 2.2.2) | Todo video que dura más de 5 s y arranca solo lleva un botón visible de pausa, salvo las portadas del inicio (fila Portadas). | Obligatoria |
 | Portadas del inicio | Video MP4 corto. Se carga al acercarse a la pantalla (`preload="none"` + IntersectionObserver), se pausa al salir y solo se reproduce uno a la vez. Mientras carga, el bloque de `placeholder` con fundido. Con movimiento reducido, `still`. WCAG 2.2.2 según la opción que se elija (sección 11). | Obligatoria |
 | Exportación | MP4 con `faststart`: los metadatos van al inicio del archivo, para que empiece a reproducirse antes de descargarse completo. | Obligatoria |
 | Texto alternativo | `alt` del MDX como `aria-label`. El `caption` acompaña. | Obligatoria |
