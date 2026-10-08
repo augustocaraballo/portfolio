@@ -11,6 +11,7 @@ import {
   type AboutFrontmatter,
   type CaseFrontmatter,
 } from "./schemas";
+import { validateContent } from "./validate";
 
 type Source = {
   /** Path relative to the project root, for error messages. */
@@ -26,12 +27,34 @@ export type Page<F> = {
   contentLang: Locale;
 };
 
+async function checkContent(): Promise<void> {
+  const problems = await validateContent();
+  if (problems.length > 0) {
+    throw new Error(
+      `El contenido no coincide con content/routes.ts:\n- ${problems.join("\n- ")}`,
+    );
+  }
+}
+
+let checked: Promise<void> | undefined;
+
+/**
+ * Validates content/ against routes.ts before any page is read. In a build it
+ * runs once per process (each build worker is its own process), not once per
+ * page. In development it runs once per request, so edits are checked again.
+ */
+const assertValidContent =
+  process.env.NODE_ENV === "development"
+    ? cache(checkContent)
+    : () => (checked ??= checkContent());
+
 /**
  * Reads content/<lang>/<name>.mdx. A missing or empty file counts as an
  * untranslated page and falls back to Spanish.
  */
 const readSource = cache(
   async (lang: Locale, name: string): Promise<Source> => {
+    await assertValidContent();
     const file = `content/${lang}/${name}.mdx`;
     const source = await readFile(path.join(process.cwd(), file), "utf8").catch(
       (error: NodeJS.ErrnoException) => {

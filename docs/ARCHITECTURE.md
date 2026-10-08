@@ -269,7 +269,9 @@ qué hacer:
 | Los slugs no se repiten dentro de un idioma. | `content/routes.ts: el slug "plantillas" está repetido en es.` |
 
 Un MDX en inglés que falta o está vacío no es un error: activa el respaldo de la
-sección 3. Corre en el build y en `npm run content:check`.
+sección 3. Corre en el build y en `npm run content:check`. En el build corre en el
+cargador, antes de leer cualquier página, una vez por proceso y no una por página, y
+lista todos los problemas a la vez.
 
 **`description`.** La descripción para buscadores y Open Graph vive en el frontmatter.
 Las de los tres casos en español están escritas. El esquema la acepta como opcional
