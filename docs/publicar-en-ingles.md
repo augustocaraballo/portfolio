@@ -13,7 +13,8 @@ Lo que tiene que estar listo el día que publique la versión en inglés. Hasta 
       `content/en/ui.ts`.
 - [ ] Subir el PDF en inglés a `public/cv/` y declararlo en `cv.en` de
       `content/site.ts`.
-- [ ] Cambiar `entryLocale` a `"en"` en `content/locales.ts`.
+- [ ] Cambiar `entryLocale` a `"en"` en `content/locales.ts`. Esto también muestra el
+      selector de idioma.
 
 ## Borradores de las descriptions en inglés
 

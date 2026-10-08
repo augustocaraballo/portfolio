@@ -7,6 +7,7 @@ export const ui: Dictionary = {
   navWork: "Casos de estudio",
   navAbout: "Sobre mí",
   navCv: "CV",
+  languageLabel: "Idioma",
   footerLinkedin: "LinkedIn",
   footerSource: "Código del sitio",
   newTabNotice: "(se abre en una pestaña nueva)",

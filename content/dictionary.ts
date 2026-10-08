@@ -8,6 +8,8 @@ export type Dictionary = {
   navWork: string;
   navAbout: string;
   navCv: string;
+  /** Accessible name of the language selector. */
+  languageLabel: string;
   footerLinkedin: string;
   footerSource: string;
   /** Hidden from sight, read after links that open a new tab. */

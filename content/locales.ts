@@ -18,3 +18,12 @@ export const fallbackLocale: Locale = "es";
 export function hasLocale(value: string): value is Locale {
   return (locales as readonly string[]).includes(value);
 }
+
+/**
+ * The language selector, in a fixed order on every page so it never moves:
+ * English first, the future entry locale. Each name is written in itself.
+ */
+export const languageNames: { lang: Locale; name: string }[] = [
+  { lang: "en", name: "English" },
+  { lang: "es", name: "Español" },
+];

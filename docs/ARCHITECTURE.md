@@ -180,7 +180,8 @@ faltante. En ese caso:
 2. El cuerpo se carga desde `content/es/` y su contenedor lleva `lang="es"`, para que
    los lectores de pantalla lo pronuncien bien.
 3. Arriba del cuerpo, un aviso breve **en inglés** dice que la traducción está
-   pendiente. El texto vive en `content/en/ui.ts` y lo escribe Augusto.
+   pendiente y enlaza a la versión en español de esa página. El texto vive en
+   `content/en/ui.ts` y lo escribe Augusto. Se implementa con la página de caso.
 4. `<link rel="canonical">` apunta a la versión en español. La página no entra en el
    sitemap en inglés ni en el `hreflang`.
 5. `/en/cv` entrega el PDF en español hasta que exista el inglés.
@@ -191,13 +192,32 @@ versión original queda declarada como canónica.*
 
 ### Toggle de idioma
 
-- Es un enlace, no un botón: lleva a la misma página en el otro idioma. Abre en la misma
-  pestaña y tiene `hreflang` y `lang` en el propio enlace.
-- Calcula el destino con `content/routes.ts` y el id de la página actual. En un caso,
+- **Qué muestra.** Los dos idiomas, en orden fijo: "English · Español", igual en `/es`
+  y en `/en`. Nombres completos y escritos en su propio idioma, sin siglas ni banderas.
+  Los nombres y el orden viven en `languageNames` de `content/locales.ts`.
+- **El actual** no es enlace: es texto con `aria-current="true"`. **El otro** es un
+  enlace a la misma página en ese idioma, en la misma pestaña, con `hreflang` y `lang`.
+  Cada nombre lleva su `lang` (`"en"` o `"es"`), para que el lector de pantalla lo
+  pronuncie bien. El punto que los separa es decorativo (`aria-hidden`).
+- **Contenedor.** Un `<nav>` con nombre accesible ("Idioma" / "Language", clave
+  `languageLabel` de `ui.ts`). Va en el `<header>`, después de la navegación principal.
+- **Destino.** Se calcula con `content/routes.ts` y la ruta actual. En un caso,
   `/es/work/plantillas` ↔ `/en/work/templates`. Como el respaldo al español garantiza que
-  la página equivalente siempre existe, el toggle nunca lleva a un 404.
-- Es un componente de cliente pequeño, porque necesita `usePathname()`. El layout le
-  pasa como prop el mapa de rutas ya resuelto, que son unas diez entradas.
+  la página equivalente siempre existe, el toggle nunca lleva a un 404. Si una ruta no
+  estuviera en el mapa, lleva al inicio del otro idioma.
+- Es un componente de cliente pequeño, porque necesita `usePathname()`. El header le
+  pasa como prop el mapa de rutas ya resuelto (`lib/i18n/paths.ts`), que son unas diez
+  entradas. Las páginas se prerenderizan con su ruta, así que el `href` ya está en el
+  HTML estático.
+- **Cuándo se muestra.** Solo cuando `entryLocale` es `"en"`, es decir, el día que se
+  publique el inglés. Mientras sea `"es"`, no se renderiza, y el inglés se publica con
+  un solo cambio. *Por qué: mientras el inglés no esté traducido, el toggle llevaría a
+  páginas con el cuerpo en español.*
+- **Override para revisar**, en `content/site.ts`: `showLanguageToggle: false`. Con
+  `true`, el toggle aparece en `npm run dev` aunque `entryLocale` sea `"es"`, para
+  diseñarlo en la fase 5. Tiene los mismos dos candados que `theme` (sección 8):
+  cualquier build lo ignora y manda `entryLocale`, y `content:check` falla en CI si
+  queda en `true`.
 
 ---
 
@@ -302,6 +322,7 @@ export const site: Site = {
     en: null, // hasta que exista el PDF en inglés
   },
   theme: "system", // "system" | "light" | "dark"; ver sección 8
+  showLanguageToggle: false, // solo en desarrollo; ver sección 3
 };
 ```
 
@@ -717,6 +738,8 @@ librería ni botón.
      build lo ignora;
   2. `content:check` falla en CI si `theme` no es `"system"`, para que no se quede
      commiteado por olvido.
+- `showLanguageToggle` (sección 3) tiene los mismos dos candados: solo cuenta en
+  desarrollo, y `content:check` falla si queda en `true`.
 - shadcn traía por defecto una clase `.dark`. En la fase 0 se adaptó a este esquema, para
   que haya un solo mecanismo.
 - **Soporte de navegadores.** `light-dark()` funciona desde Chrome y Edge 123, Firefox 120
@@ -739,7 +762,7 @@ Todo es componente de servidor salvo estas islas de cliente, cada una con su mot
 
 | Componente | Por qué necesita cliente |
 | --- | --- |
-| `LanguageToggle` | `usePathname()`. |
+| `LanguageToggle` | `usePathname()`, para enlazar a la misma página en el otro idioma. |
 | `NavLink` | `usePathname()`, para marcar `aria-current` en la navegación del header. |
 | `SectionIndex` (estado activo) | IntersectionObserver. |
 | `ScaledRecreation` | ResizeObserver. |
