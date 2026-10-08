@@ -313,12 +313,14 @@ explícito admite esos valores y sigue fallando si un campo falta o está mal es
 ```ts
 // lib/content/load.ts — API pública
 getCase(lang, id)      → { frontmatter, Content, sections, contentLang }
-getCases(lang)         → frontmatter de los tres, ordenados por `order`
+getCases(lang)         → [{ frontmatter, contentLang }] de los tres, ordenados por `order`
 getAbout(lang)         → { frontmatter, Content, contentLang }
 ```
 
 - `contentLang` dice de qué idioma salió de verdad el contenido. Si es distinto de
   `lang`, la página aplica las reglas de respaldo de la sección 3.
+- `getCases` devuelve el `contentLang` de cada caso, no solo su frontmatter. *Por qué: el
+  índice del inicio marca con `lang="es"` un título que cae al español.*
 - `sections` es la lista de `##` del caso (texto e id) que arma `rehypeSectionIndex`. Es
   la fuente del índice de secciones.
 - El cargador no importa nada de Next. Lee archivos con `node:fs` y se puede probar con
