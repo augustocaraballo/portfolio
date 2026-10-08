@@ -20,9 +20,11 @@ description: "Construí una skill de Claude que adapta cada propuesta de venta a
 
 ## Overview
 
-Datamart desarrolla aplicaciones que los bancos publican en su web para que sus clientes pidan crédito, abran cuentas o firmen contratos.
+Datamart desarrollaba aplicaciones que los bancos publican en su web para que sus clientes pidan crédito o abran cuentas. Para venderle una a un banco nuevo, presentábamos el flujo completo con los colores y la tipografía exactas de su marca. Adaptar esa propuesta podía tomar dos días de trabajo manual en Figma, escribiendo a mano más de cien valores. Antes de que las pantallas fueran componentes reutilizables, era una semana.
 
-Para venderle ese desarrollo a un banco nuevo, le presentábamos antes el diseño del flujo completo, con los colores y la tipografía exactas de su marca para que discutieran lo que iban a comprar. Adaptar ese diseño a cada banco eran dos días de trabajo manual en Figma, escribiendo a mano más de cien valores. Antes de que las pantallas fueran componentes reutilizables, era una semana. Y cuando aparecía una oportunidad de venta había que presentar enseguida, muchas veces para el día siguiente. Construí una skill que dejó cada propuesta lista en dos o tres horas.
+Además, muchas oportunidades de venta llegaban con muy poco margen: había que tener la propuesta lista, a veces para el día siguiente.
+
+Construí una skill de Claude que analizaba el sitio del banco y generaba los valores necesarios para crear su modo de variables en Figma. El trabajo pasó de dos días a dos o tres horas.
 
 <Visual id="c2-skill-a-modo-figma" caption="Demostración con datos ficticios. La skill lee el sitio del banco y devuelve sus estilos como un modo de variables importable en Figma. Al aplicarlo, todos los componentes cambian a la vez.">
 
@@ -65,9 +67,11 @@ Ejecutando la skill, importando el modo y propagando los cambios entre archivos
 
 En 2025 propuse la arquitectura de plantillas que cambió cómo se construían estas aplicaciones. De ahí nació el sistema de diseño multimarca que construyó otro diseñador: las pantallas pasaron a ser componentes reutilizables, y los colores, tipografías y textos de cada banco se volvieron variables dentro de un archivo central con un modo por banco. Ese archivo se publicaba como librería y los archivos de cada proyecto lo consumían, así que al cambiar un valor cambiaban todos los diseños que lo usaban. Entre propuestas y proyectos llegué a crear alrededor de ocho modos.
 
-Para armar propuestas a bancos nuevos había que crear el modo de cada uno en el archivo central, y eso me tocaba a mí. Significaba duplicar el modo de otro banco y cambiar más de cien valores de estilo. Había que analizar el sistema de diseño del banco, entender sus fundamentos, componentes y tokens, y traducirlo a la arquitectura del nuestro. En eso se iba un día entero. El otro se iba en dejar la propuesta como si ya estuviera lista para producción, revisando la localización campo por campo.
+Para armar una propuesta había que crear el modo de cada banco en el archivo central, y eso me tocaba a mí. Significaba duplicar un modo existente y traducir el sistema visual del banco, sus fundamentos, componentes y tokens, a la arquitectura del nuestro. Más de cien valores entre colores, tipografías, radios y otros estilos. En eso se iba un día entero. El otro se iba en dejar la propuesta como si ya estuviera lista para producción, revisando la localización campo por campo.
 
-Cuando el banco no nos compartía su sistema de diseño había que deducirlo de su sitio web. Yo inspeccionaba elementos y archivos en el navegador, leía el CSS y traducía los estilos de los componentes y sus estados.
+Cuando el banco no compartía su sistema de diseño, esa traducción empezaba en su propia web. Inspeccionaba elementos y archivos en el navegador, leía el CSS y trataba de reconstruir cómo funcionaban sus componentes y sus estados.
+
+El trabajo no era copiar colores. Era interpretar un sistema visual y expresarlo dentro de otro.
 
 ## El diseño de la skill
 
@@ -75,7 +79,7 @@ Antes de pedirle a Claude que generara un modo, le fui dando el contexto por par
 
 Le di los modos de bancos que ya existían en el archivo central, explicándole con qué criterio había decidido yo cada valor. Después le pasé los sitios de varios bancos, para medir hasta dónde podía llegar analizando cada web, qué estilos conseguía extraer y cómo los relacionaba con el JSON y con la documentación de MUI.
 
-Solo cuando supe su alcance le pedí a Claude que escribiera la skill.
+Solo cuando supe hasta dónde llegaba y en qué empezaba a equivocarse le pedí a Claude que escribiera la skill. De ahí salieron las reglas.
 
 <Visual id="c2-contexto-de-la-skill" caption="Diagrama de lo que le di a Claude antes de pedirle la skill, y para qué servía cada cosa.">
 

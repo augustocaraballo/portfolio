@@ -16,13 +16,13 @@ description: "Diseñé un configurador para que un PM armara el Backoffice de ca
 
 | Rol | Cuándo | Equipo | Qué hice yo |
 | --- | --- | --- | --- |
-| Product Designer | Agosto y septiembre de 2024 | Un product owner y yo | De la arquitectura de la información a las interfaces. La estandarización del negocio fue del PO y la implementación del esquema del arquitecto |
+| Product Designer | Agosto y septiembre de 2024 | Un product owner y yo | Diseñé el producto, desde la arquitectura de información hasta las interfaces. El PO estandarizó el negocio y el arquitecto implementó el esquema. |
 
 ## Overview
 
-Cuando una empresa solicita un producto financiero, un ejecutivo del banco que lo ofrece tiene que revisar esa solicitud. Quién es la empresa, de dónde se extrae la información, qué producto solicita y en qué punto del proceso está el solicitante. Esa es la información que proporciona el Backoffice, y Datamart construía uno nuevo para cada producto que vendía.
+Cuando una empresa solicita un producto financiero, un ejecutivo del banco tiene que revisar esa solicitud. Necesita saber quién es la empresa, de dónde viene la información, qué producto solicita y en qué punto del proceso está. Eso es lo que proporciona el Backoffice. El problema era que Datamart construía uno nuevo para cada producto que vendía.
 
-Diseñé un configurador para que un PM pudiera armar el Backoffice de cada cliente sin escribir una línea de código, en vez de que la empresa construyera uno nuevo cada vez.
+Diseñé un configurador para que un PM pudiera armar el Backoffice de cada cliente sin escribir una línea de código, en vez de construirlo de nuevo cada vez.
 
 <Visual id="c3-tres-paneles" caption="Recreación. Se configura encima de la propia tabla, y cualquier cambio en uno de los tres paneles aparece en los otros dos.">
 
@@ -46,11 +46,13 @@ Lo que no tiene es color picker ni nada que obligue al PM a decidir estética. E
 
 ## Impacto
 
-**01** Salió a producción y siguió creciendo con funcionalidades nuevas durante los dos años siguientes.
+**Antes** Cada nuevo producto requería un Backoffice construido desde cero.
 
-**02** Lo configuraban los PM y lo usaban los ejecutivos de los bancos que compraban el producto.
+**Después** Todos los Backoffice posteriores se construyeron con el configurador, sin tener que empezar de cero.
 
-**03** A partir de ahí todos los Backoffice se armaron con el configurador. Ninguno hubo que construirlo con código desde cero.
+**01** Salió a producción y siguió creciendo con nuevas funcionalidades durante los dos años siguientes.
+
+**02** Los PM configuraban el producto y los ejecutivos de los bancos usaban el resultado.
 
 | El reto | **Ya no podíamos estar más desorganizados.**<br />Cada producto que vendía Datamart necesitaba su propio Backoffice, y había que diseñarlo y construirlo entero cada vez. El listado, los filtros, el detalle con sus pestañas. Y cada equipo lo resolvía a su manera, con su propio vocabulario. |
 | --- | --- |
@@ -61,17 +63,19 @@ Lo que no tiene es color picker ni nada que obligue al PM a decidir estética. E
 
 ## No había nada que reutilizar
 
-Una solicitud de un producto financiero pasa por etapas. El solicitante se registra, se evalúa su información, recibe una oferta y firma. Puede estancarse en alguna o repetirla.
+Una solicitud de un producto financiero pasa por etapas. El solicitante se registra, se evalúa su información, recibe una oferta y firma. Puede estancarse en alguna etapa o repetirla.
 
-Hasta entonces se construía un Backoffice nuevo por cada producto, y cada equipo lo resolvía a su manera. No solo cambiaba cómo se veía, cambiaba cómo se llamaban las cosas. Una etapa que un equipo llamaba evaluación, otro equipo podía llamarla sincronización, siendo el mismo paso del mismo proceso. Cuando había que construir un Backoffice nuevo no había nada reutilizable, porque no había nada bien establecido.
+Hasta entonces, cada equipo de desarrollo resolvía el Backoffice a su manera. No solo cambiaba cómo se veía, cambiaba cómo se llamaban las cosas. Una etapa que un equipo llamaba evaluación, otro equipo podía llamarla sincronización, aunque fuera el mismo paso del mismo proceso.
+
+Por eso cada producto nuevo empezaba desde cero. No había nada reutilizable porque tampoco había nada bien establecido.
 
 ## La línea que hace posible un configurador
 
 Para que existiera algo reutilizable primero había que encontrar qué se repetía en todos. Lo encontré mirando de dónde venía cada dato.
 
-Hay datos que genera el propio sistema al atender una solicitud: el identificador, las fechas de creación y de finalización, la etapa, el estado, y el momento exacto en que pasa de una etapa a otra. Esos existen en cualquier producto financiero y no dependen de ningún negocio.
+Hay datos que genera el propio sistema al atender una solicitud: el identificador, las fechas de creación y de finalización, la etapa, el estado, y el momento exacto en que pasa de una etapa a otra. Estos datos existen en cualquier producto financiero y no dependen de ningún negocio.
 
-El resto son antecedentes que se extraen de fuentes externas, como el registro tributario o los sistemas del propio banco, y no todos los productos los piden. Un producto sin contrato no tiene firmantes. Una solicitud de una persona natural no tiene socios ni apoderados.
+El resto son antecedentes que se extraen de fuentes externas, como el registro tributario o los sistemas del propio banco, y no todos los productos los tienen. Un producto sin contrato no tiene firmantes. Una solicitud de una persona natural no tiene socios ni apoderados.
 
 Sobre los primeros se podía construir algo estándar, con su jerarquía, su orden y sus filtros ya puestos. Los segundos había que configurarlos según el producto.
 
@@ -112,9 +116,11 @@ Y el filtro de fecha abierto con un calendario prueba el párrafo del mapeo, que
 
 ## Configurar sobre el objeto real
 
-Entre el modelo de datos y el Backoffice que experimenta el ejecutivo hay una herramienta, y la primera decisión fue cómo se usaba.
+Entre el modelo de datos y el Backoffice que usa el ejecutivo hay una herramienta, y mi primera decisión fue cómo se iba a configurar.
 
-Nada de wizards ni formularios extensos. Antes de diseñar revisé los patrones que ya existían en productos enterprise, con análisis como [Data Table Design UX Patterns](https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-data-tables) y [Filter UX Design Patterns](https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-filtering), de Fanny Vassilatos y Ceara Crawshaw en Pencil & Paper. Y diseñé la experiencia para que se trabajara encima del propio Backoffice. En la tabla de solicitudes arrastras una columna y se mueve, la seleccionas y se abre un panel a la derecha donde puedes añadir más de un dato, ordenarlos y decidir cómo se muestran.
+Descarté un wizard secuencial porque obligaría al PM a seguir un orden de configuración. Preferí que pudiera trabajar directamente sobre el Backoffice y empezar por la parte que necesitara en cada momento.
+
+Antes de diseñar revisé patrones de productos enterprise, especialmente de tablas y filtros, con análisis como [Data Table Design UX Patterns](https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-data-tables) y [Filter UX Design Patterns](https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-filtering), de Fanny Vassilatos y Ceara Crawshaw en Pencil & Paper. A partir de ahí diseñé la experiencia para que se trabajara encima del propio Backoffice. En la tabla de solicitudes, el PM puede arrastrar una columna para moverla, seleccionarla para abrir su configuración y decidir qué datos contiene, en qué orden aparecen y cómo se muestran.
 
 <Visual id="c3-panel-de-columna" caption="Recreación del panel de una columna. El PM elige qué datos lleva, en qué orden y cómo se ven.">
 

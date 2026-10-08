@@ -22,9 +22,9 @@ description: "Propuse convertir una aplicación bancaria terminada en una planti
 
 Datamart desarrolla aplicaciones que los bancos publican en su web para que sus clientes pidan crédito, abran cuentas o firmen contratos.
 
-En 2025 tuvimos dos proyectos en marcha para dos bancos distintos, cada uno con su propio equipo de desarrollo. El recorrido del usuario era el mismo. Registrarse, ser evaluado, solicitar el mismo producto y firmar. Las mismas etapas, las mismas pantallas y la misma lógica. La diferencia estaba en los estilos de branding de cada banco y algunos textos, y aun así la única forma de entregarlos era desarrollar la aplicación entera dos veces.
+En 2025 tuvimos dos proyectos para dos bancos distintos, cada uno con su propio equipo de desarrollo. El recorrido, las pantallas y la lógica eran esencialmente los mismos. Cambiaban principalmente el branding y algunos textos. Aun así, cada equipo tenía que desarrollar la aplicación completa por separado.
 
-Propuse convertir una aplicación ya desarrollada en una plantilla que otros equipos pueden instanciar. Cada equipo trabaja sobre su propia instancia y le cambia los estilos y los textos sin volver a escribir la lógica, o la usa como una pieza dentro de una aplicación más grande.
+Propuse convertir una aplicación terminada en una plantilla reutilizable, para que el segundo equipo pudiera instanciarla en lugar de reconstruirla.
 
 <Visual id="c1-instanciar-y-cambiar-banco" caption="Recreación de cómo un equipo instancia una aplicación entera que hizo otro equipo, y la adapta a otro banco cambiando estilos y textos.">
 
@@ -44,11 +44,13 @@ Propuse convertir una aplicación ya desarrollada en una plantilla que otros equ
 
 ## Impacto
 
-**01** Dos equipos construían el mismo producto en paralelo. Las dos aplicaciones salieron como instancias distintas de la misma plantilla.
+**Antes** Dos equipos construían el mismo producto en paralelo.
 
-**02** Mientras se desarrollaba la funcionalidad, había un equipo detenido esperándola para empezar el primero de los dos proyectos.
+**Después** Las dos aplicaciones salieron como instancias de una misma plantilla.
 
-**03** De esta arquitectura nació el sistema de diseño multimarca de la empresa.
+**01** La arquitectura de plantillas se convirtió en un pilar de la producción de aplicaciones de la empresa.
+
+**02** De esta arquitectura nació el sistema de diseño multimarca y, después, se empezaron a vender aplicaciones plug and play.
 
 | El reto | **Nos dieron la solución antes que el problema.**<br />La dirección de tecnología propuso construir un editor de temas dentro de nuestra herramienta, con el reloj corriendo y cada semana sin resolverlo costando dinero. |
 | --- | --- |
@@ -107,7 +109,7 @@ Fleet UI existía para que el desarrollador dejara de ajustar cómo se ve un bot
 
 Apartarse de la tarea era arriesgado y el proyecto se necesitaba para ayer.
 
-> *"Había leído en algún sitio que es mejor concentrarse en el problema antes que en la solución. Y me dije: no pienses en la solución, que es muy obvia, ¿verdad? Copias la referencia, te la aprueban, sigues la corriente y sales del problema. No lo hice. Ignoré la referencia por completo, casi ni entré a verla."*
+> *"Había leído en algún sitio que es mejor concentrarse en el problema antes que en la solución. La solución era obvia: copias la referencia, te la aprueban y sales del problema. No lo hice."*
 
 <Visual id="c1-estilos-vs-logica" caption="Diagrama de lo que resolvía la propuesta que llegó, frente a lo que de verdad costaba.">
 
@@ -143,7 +145,7 @@ De ahí salió la idea para una primera propuesta. Que una instancia trajera la 
 
 ## Preferí equivocarme en dos días, no en una semana
 
-Llevé la propuesta como un modelo de objetos y relaciones, al estilo de OOUX, porque lo que tenía que explicar era cómo un flujo construido en Fleet UI se compartía como plantilla y qué pasaba cuando otro equipo la instanciaba. No llevé ni una pantalla ni un flujo bonito en FigJam. Si la idea no convencía prefería que el error saliera barato.
+Llevé la propuesta como un modelo de objetos y relaciones, al estilo de OOUX, porque lo que tenía que explicar era cómo un flujo construido en Fleet UI se compartía como plantilla y qué pasaba cuando otro equipo la instanciaba. No llevé ni una pantalla ni un flujo bonito en FigJam. No estaba validando una interfaz, estaba validando si el modelo de plantilla podía funcionar dentro de la arquitectura existente de Fleet. Si la idea no convencía prefería que el error saliera barato.
 
 <Visual id="c1-diagrama-de-la-reunion" caption="Recreación del diagrama que llevé a la reunión, sin pulir a propósito. Un flujo se marca como plantilla, otros equipos la instancian y solo cambian sus valores.">
 
