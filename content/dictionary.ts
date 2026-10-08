@@ -4,6 +4,14 @@
  */
 export type Dictionary = {
   skipLink: string;
+  navLabel: string;
+  navWork: string;
+  navAbout: string;
+  navCv: string;
+  footerLinkedin: string;
+  footerSource: string;
+  /** Hidden from sight, read after links that open a new tab. */
+  newTabNotice: string;
   sectionIndexLabel: string;
   otherCases: string;
   translationPending: string;

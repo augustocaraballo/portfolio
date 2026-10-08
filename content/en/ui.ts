@@ -2,7 +2,14 @@ import type { Dictionary } from "../dictionary";
 import { pending } from "../pending";
 
 export const ui: Dictionary = {
-  skipLink: pending("enlace para saltar al contenido principal"),
+  skipLink: "Skip to content",
+  navLabel: "Main",
+  navWork: "Work",
+  navAbout: "About",
+  navCv: "Resume",
+  footerLinkedin: "LinkedIn",
+  footerSource: "Site source",
+  newTabNotice: "(opens in a new tab)",
   sectionIndexLabel: pending("etiqueta del índice de secciones del caso"),
   otherCases: pending("título de los enlaces a los otros casos"),
   translationPending: pending("aviso de que la traducción está pendiente"),

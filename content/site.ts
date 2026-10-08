@@ -4,6 +4,8 @@ type Site = {
   /** Linked as mailto:. */
   email: string;
   linkedin: string;
+  /** This site's repository, linked from the footer. */
+  source: string;
   /** Path of each CV PDF in public/; null while that language does not exist. */
   cv: { es: string; en: string | null };
   /** Review override (section 8 of ARCHITECTURE.md); only "system" ships. */
@@ -16,6 +18,7 @@ export const site: Site = {
   role: "Product Designer",
   email: "augustocaraballo116@gmail.com",
   linkedin: "https://www.linkedin.com/in/augustocaraballo",
+  source: "https://github.com/augustocaraballo116-code/mi-portafolio",
   cv: {
     es: "/cv/Augusto-Caraballo-Product-Designer-CV-ES.pdf",
     en: null,

@@ -1,3 +1,5 @@
+import type { Locale } from "./locales";
+
 /**
  * The only list of pages with content. Ids are stable and link both languages;
  * slugs are the public URL segment in each language.
@@ -14,3 +16,12 @@ export const routes = {
 export type CaseId = keyof typeof routes.cases;
 
 export const caseIds = Object.keys(routes.cases) as [CaseId, ...CaseId[]];
+
+/**
+ * Anchor of the case index on the home page. "Work" in the header links to it,
+ * so it does not lead to the same place as the name.
+ */
+export const casesAnchor: Record<Locale, string> = {
+  es: "casos-de-estudio",
+  en: "work",
+};

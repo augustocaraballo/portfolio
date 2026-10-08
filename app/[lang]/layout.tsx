@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
+import { mainId, SkipLink } from "@/components/layout/skip-link";
 import { locales } from "@/content/locales";
+import { getDictionaryFor } from "@/lib/i18n/get-dictionary";
+import { getLocale } from "@/lib/platform/locale";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -25,18 +30,21 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export default async function RootLayout({
-  children,
-  params,
-}: LayoutProps<"/[lang]">) {
-  const { lang } = await params;
+export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
+  const lang = await getLocale();
+  const dict = getDictionaryFor(lang);
 
   return (
     <html
       lang={lang}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <SkipLink label={dict.skipLink} />
+        <SiteHeader lang={lang} dict={dict} />
+        <main id={mainId}>{children}</main>
+        <SiteFooter dict={dict} />
+      </body>
     </html>
   );
 }

@@ -638,12 +638,19 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
 
 **Header persistente** (en todas las páginas):
 - Nombre, que enlaza al inicio del idioma activo.
-- Work, About y CV. Work lleva al inicio, donde está el índice de casos. CV
-  enlaza directo al PDF del idioma activo con el atributo `download`; `/[lang]/cv`
-  existe como URL para compartir.
+- Una `<nav>` con `aria-label` ("Principal" / "Main") y tres enlaces:
+  - **Casos de estudio / Work** lleva al índice de casos del inicio con un ancla
+    (`/es#casos-de-estudio`, `/en#work`), para que no haga lo mismo que el nombre. Las
+    anclas viven en `content/routes.ts`, junto a los slugs.
+  - **Sobre mí / About** lleva al About.
+  - **CV / Resume** enlaza directo al PDF del idioma activo (o al español, si no existe)
+    con el atributo `download`, y `hreflang="es"` cuando cae al español; `/[lang]/cv`
+    existe como URL para compartir. Rutas, código y eventos usan `cv` en los dos idiomas.
 - Toggle de idioma (sección 3).
-- La página actual se marca con `aria-current="page"`. En un caso, Work se marca como
-  activo.
+- **Página actual.** En el inicio, Casos de estudio lleva `aria-current="page"`; en un
+  caso, `aria-current="true"`, porque se está dentro de la sección pero no en su página.
+  En el About, Sobre mí lleva `aria-current="page"`. El nombre nunca se marca: es la
+  identidad del sitio, no una opción del menú.
 
 **En cada caso:**
 - **Índice de secciones**, generado de los `##` del MDX. Es un `<nav>` con su propio
@@ -652,8 +659,13 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
   Sin JavaScript sigue funcionando como lista de enlaces.
 - **Al final, los otros dos casos**, según `order`: título y contexto, enlazados.
 
-**Footer:** LinkedIn y correo (`mailto:augustocaraballo116@gmail.com`), desde
-`content/site.ts`.
+**Footer:** desde `content/site.ts`.
+- El correo, con la dirección misma como texto y `mailto:`.
+- LinkedIn y el código del sitio (el repositorio del portafolio, no el perfil de
+  GitHub). Los dos abren en pestaña nueva (`target="_blank"` y
+  `rel="noopener noreferrer"`) y llevan un aviso oculto para lectores de pantalla ("se
+  abre en una pestaña nueva"). El enlace al repositorio requiere que el repo sea
+  público: ver "Antes de hacer público el repo" en la sección 11.
 
 ---
 
@@ -728,6 +740,7 @@ Todo es componente de servidor salvo estas islas de cliente, cada una con su mot
 | Componente | Por qué necesita cliente |
 | --- | --- |
 | `LanguageToggle` | `usePathname()`. |
+| `NavLink` | `usePathname()`, para marcar `aria-current` en la navegación del header. |
 | `SectionIndex` (estado activo) | IntersectionObserver. |
 | `ScaledRecreation` | ResizeObserver. |
 | `VisualVideo` | Reproducir y pausar según visibilidad y `prefers-reduced-motion`. |
@@ -741,8 +754,9 @@ Ningún diccionario viaja al cliente.
 - **Semántica:** `header`, `nav`, `main`, `footer`, `article` y un solo `h1` por página.
   Los niveles de encabezado siguen la jerarquía del MDX, sin saltos.
 - **Skip link** al `<main>`: es lo primero enfocable de cada página.
-- **Foco visible** en todo lo interactivo, sin ser tapado por el header pegajoso
-  (2.4.11): `scroll-padding-top` igual a la altura del header.
+- **Foco visible** en todo lo interactivo. Si `DESIGN.md` define un header pegajoso, el
+  foco no puede quedar tapado por él (2.4.11): `scroll-padding-top` igual a la altura
+  del header. Ver sección 11.
 - **Teclado:** orden de tabulación igual al visual. Sin trampas de foco. Las recreaciones
   son `inert`, así que no roban tabulaciones.
 - **Objetivos de clic** de al menos 24 × 24 px (2.5.8).
@@ -1104,6 +1118,9 @@ Coincido con el corte propuesto, con tres ajustes:
 Nada de esto se rellena sin Augusto.
 
 **Por decidir con Impeccable**
+- **¿Header pegajoso?** Si `DESIGN.md` lo define, se agrega `scroll-padding-top` igual a
+  su altura, para que el foco y las anclas (por ejemplo, `#casos-de-estudio`) no queden
+  tapados (sección 9, accesibilidad).
 - **Pieza pendiente sin caption, en producción** (por ejemplo, las portadas). Dos
   opciones:
   1. **No se renderiza** hasta tener archivo. La página queda limpia, pero el diseño se
