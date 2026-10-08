@@ -11,9 +11,11 @@ export const ui: Dictionary = {
   footerLinkedin: "LinkedIn",
   footerSource: "Site source",
   newTabNotice: "(opens in a new tab)",
-  sectionIndexLabel: pending("etiqueta del índice de secciones del caso"),
+  sectionIndexLabel: "On this page",
   otherCases: pending("título de los enlaces a los otros casos"),
-  translationPending: pending("aviso de que la traducción está pendiente"),
+  translationPending:
+    "This page hasn't been translated into English yet, so the text below is in Spanish.",
+  translationPendingLink: "Go to the Spanish version",
   notFoundTitle: pending("título de la pestaña en la página 404"),
   notFoundMessage: pending("mensaje de la página 404"),
   notFoundAction: pending("botón de la página 404 que lleva al inicio"),

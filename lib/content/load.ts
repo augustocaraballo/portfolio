@@ -5,6 +5,7 @@ import { z } from "zod";
 import { fallbackLocale, type Locale } from "@/content/locales";
 import { caseIds, type CaseId } from "@/content/routes";
 import { compileMdx, readFrontmatter, type MDXContent } from "./compile";
+import type { Section } from "./rehype-section-index";
 import {
   aboutFrontmatter,
   caseFrontmatter,
@@ -88,11 +89,16 @@ function parseFrontmatter<T extends z.ZodType>(
 }
 
 export const getCase = cache(
-  async (lang: Locale, id: CaseId): Promise<Page<CaseFrontmatter>> => {
+  async (
+    lang: Locale,
+    id: CaseId,
+  ): Promise<Page<CaseFrontmatter> & { sections: Section[] }> => {
     const source = await readSource(lang, `cases/${id}`);
+    const { Content, sections } = await compileMdx(source.source, source.file);
     return {
       frontmatter: parseFrontmatter(caseFrontmatter, source),
-      Content: await compileMdx(source.source, source.file),
+      Content,
+      sections,
       contentLang: source.contentLang,
     };
   },
@@ -115,9 +121,10 @@ export const getCases = cache(async (lang: Locale) => {
 export const getAbout = cache(
   async (lang: Locale): Promise<Page<AboutFrontmatter>> => {
     const source = await readSource(lang, "about");
+    const { Content } = await compileMdx(source.source, source.file);
     return {
       frontmatter: parseFrontmatter(aboutFrontmatter, source),
-      Content: await compileMdx(source.source, source.file),
+      Content,
       contentLang: source.contentLang,
     };
   },

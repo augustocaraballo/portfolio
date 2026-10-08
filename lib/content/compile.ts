@@ -3,6 +3,7 @@ import * as runtime from "react/jsx-runtime";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkGfm from "remark-gfm";
 import { parse as parseYaml } from "yaml";
+import { rehypeSectionIndex, type Section } from "./rehype-section-index";
 
 /** The component an MDX file compiles to. */
 export type MDXContent = Awaited<ReturnType<typeof evaluate>>["default"];
@@ -18,19 +19,26 @@ export function readFrontmatter(source: string): unknown {
   return parseYaml(match[1]);
 }
 
+export type Compiled = { Content: MDXContent; sections: Section[] };
+
 /**
- * Compiles a whole MDX file into a component. The frontmatter stays in the
- * source so error line numbers match the file; remark-frontmatter keeps it
- * out of the output.
+ * Compiles a whole MDX file into a component, plus its ## sections. The
+ * frontmatter stays in the source so error line numbers match the file;
+ * remark-frontmatter keeps it out of the output.
  */
 export async function compileMdx(
   source: string,
   file: string,
-): Promise<MDXContent> {
+): Promise<Compiled> {
+  const sections: Section[] = [];
   const { default: Content } = await evaluate(
     // The path makes compile errors name the file.
     { value: source, path: file },
-    { ...runtime, remarkPlugins: [remarkFrontmatter, remarkGfm] },
+    {
+      ...runtime,
+      remarkPlugins: [remarkFrontmatter, remarkGfm],
+      rehypePlugins: [[rehypeSectionIndex, { sections }]],
+    },
   );
-  return Content;
+  return { Content, sections };
 }

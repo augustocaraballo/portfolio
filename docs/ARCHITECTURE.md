@@ -45,8 +45,10 @@ Por qué esta y no las otras:
   El costo es escribir unas 60 líneas de cargador, y ese cargador es un buen ejercicio.
 
 Plugins: `remark-gfm` (las tablas de Markdown), `remark-frontmatter` + `yaml` (leer
-el frontmatter), `rehype-slug` (ids en los encabezados para el índice) y dos plugins
-propios: `remarkVisuals` y `rehypeSectionIndex` (ver secciones 4 y 5).
+el frontmatter) y dos plugins propios: `remarkVisuals` y `rehypeSectionIndex` (ver
+secciones 4 y 5). `rehypeSectionIndex` también pone los ids de los encabezados, sin
+acentos ni diacríticos (`#donde-estaba-el-trabajo-de-verdad`), en vez de `rehype-slug`,
+que los conserva. Ver `DECISIONS.md`.
 
 ### i18n: sin librería, con el patrón que documenta Next
 
@@ -71,7 +73,8 @@ Ninguna se instala sin aprobación, fase por fase.
 | --- | --- | --- |
 | `@mdx-js/mdx` | runtime (build) | Compilar el MDX. |
 | `remark-gfm`, `remark-frontmatter`, `yaml` | runtime (build) | Tablas y frontmatter. |
-| `rehype-slug`, `unist-util-visit` | runtime (build) | Ids de encabezados y recorrer el árbol en los plugins propios. |
+| `unist-util-visit` | runtime (build) | Recorrer el árbol en los plugins propios. |
+| `@types/hast` | dev | Tipos del árbol HTML que recorren los plugins de rehype. |
 | `zod` | runtime (build) | Validar frontmatter y propiedades de componentes MDX. |
 | `prettier`, `prettier-plugin-tailwindcss` | dev | Formato uniforme y clases de Tailwind ordenadas. |
 | `@playwright/test`, `@axe-core/playwright` | dev | Prueba de humo y accesibilidad por página. |
@@ -345,7 +348,9 @@ getAbout(lang)         → { frontmatter, Content, contentLang }
 - `getCases` devuelve el `contentLang` de cada caso, no solo su frontmatter. *Por qué: el
   índice del inicio marca con `lang="es"` un título que cae al español.*
 - `sections` es la lista de `##` del caso (texto e id) que arma `rehypeSectionIndex`. Es
-  la fuente del índice de secciones.
+  la fuente del índice de secciones. El plugin les pone id a todos los encabezados: en
+  minúsculas, sin acentos ni diacríticos y con guiones; si se repite, sigue con `-1`,
+  `-2`, como en GitHub.
 - El cargador no importa nada de Next. Lee archivos con `node:fs` y se puede probar con
   un script.
 - Nunca se usa `#` en el MDX: el `<h1>` de la página sale de `title` en el frontmatter.
@@ -1190,9 +1195,8 @@ Nada de esto se rellena sin Augusto.
 **Huecos marcados**
 - **Descripción del inicio** para buscadores y Open Graph, una por idioma: la escribe
   Augusto al final, junto con la bienvenida, en `content/<lang>/`.
-- **Textos de interfaz** en los dos idiomas: skip link, etiqueta del índice de secciones,
-  "otros casos", aviso de traducción pendiente, 404, control de pausa del video y aviso
-  de consentimiento.
+- **Textos de interfaz** en los dos idiomas: "otros casos", 404, control de pausa del
+  video y aviso de consentimiento.
 - **Imagen Open Graph del inicio:** se decide después de diseñar los casos, junto con
   la bienvenida. La de cada caso sale de su portada (sección 9, SEO).
 - **Caso 1, subtítulos `**1 · …**` y `**2 · …**`:** ¿son subtítulos de las dos piezas que

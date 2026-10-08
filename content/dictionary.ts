@@ -16,7 +16,10 @@ export type Dictionary = {
   newTabNotice: string;
   sectionIndexLabel: string;
   otherCases: string;
+  /** Above a page whose body fell back to the other language. */
   translationPending: string;
+  /** Link in that notice to the page in the language of its body. */
+  translationPendingLink: string;
   notFoundTitle: string;
   notFoundMessage: string;
   notFoundAction: string;
