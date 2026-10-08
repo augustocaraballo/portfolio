@@ -15,7 +15,8 @@ No he tenido el cargo de Design Engineer: es hacia donde voy. Nunca me presentes
 - Commits pequeños, en español, con Conventional Commits (feat:, fix:, docs:, chore:, content:).
   content: son cambios de copy del sitio: textos de los MDX, descriptions, textos de
   interfaz y traducciones.
-  Muéstrame el diff antes de cada commit.
+  Antes de cada commit, resume en una o dos frases qué cambia y por qué. Los diffs los
+  reviso en GitHub después del push.
 - No instales dependencias sin decirme para qué sirven.
 
 ## Fuentes de verdad
