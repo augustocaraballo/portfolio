@@ -1131,6 +1131,11 @@ Coincido con el corte propuesto, con tres ajustes:
   `content/<lang>/ui.ts` (los valores creados con `pending()`).
 
 **Fase 5. Diseño** (en paralelo desde la fase 3: Impeccable produce `DESIGN.md`)
+- **Antes de cada prompt de Impeccable.** Impeccable solo carga `PRODUCT.md` y
+  `DESIGN.md` (`impeccable context`); no abre `docs/esencia-de-marca.md` por su cuenta.
+  Todo prompt que corra Impeccable para proponer direcciones, generar `DESIGN.md` o
+  revisar diseño le pide leer `docs/esencia-de-marca.md` completo antes de empezar, y
+  respetar que gana sobre `PRODUCT.md`, en especial "Lo que no es".
 - `feat: aplica tokens y tipografías de DESIGN.md`. `DESIGN.md` debe definir cada color
   como pareja claro/oscuro, porque cada token se escribe con `light-dark()` (sección 8).
   Al aplicar las tipografías, corregir `--font-sans` en el `@theme` de
