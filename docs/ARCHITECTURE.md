@@ -840,6 +840,9 @@ Ningún diccionario viaja al cliente.
 - `generateMetadata` en cada página: título con plantilla (`%s · Augusto Caraballo`),
   `alternates.canonical` y `alternates.languages` (es, en, `x-default` → es). Solo se
   listan los idiomas con contenido propio.
+- **El 404 no hereda esa plantilla:** `app/global-not-found.tsx` no pasa por el layout.
+  En la fase 6, su título tiene que armar la misma forma (`%s · Augusto Caraballo`) con
+  `site.name` de `content/site.ts`, sin escribir el nombre en el copy.
 - Open Graph con `locale` por idioma.
 - **La imagen Open Graph se adapta de la portada, nunca al revés.** La portada se diseña
   libre: su proporción y la de la tarjeta del índice las decide el diseño, sin ninguna
@@ -1135,6 +1138,8 @@ Coincido con el corte propuesto, con tres ajustes:
   es inválida y el navegador usa su fuente por defecto.
   `app/global-not-found.tsx` no pasa por el layout, así que también tiene que recibir
   las variables de las fuentes (las de `lib/platform/fonts.ts`) en su `<html>`.
+  La cara del 404 (`¯\_(ツ)_/¯`) tiene una ツ, que no está en el subconjunto latino de
+  las fuentes: decidir con `DESIGN.md` en qué fuente se muestra.
 - Diseño de los componentes MDX → aprobación de Augusto. Su conversión va después del
   lanzamiento; al lanzar, las tablas de Markdown se pintan con los estilos de
   `DESIGN.md`.
