@@ -481,6 +481,10 @@ export function getVisual(id: VisualId): VisualEntry | CoverEntry { return regis
   (`<Visual id="about-galeria-amigos" alts={{ "foto-1": "…" }}>`), porque el alt es copy y
   cambia por idioma. El registro solo sabe qué imágenes son. `remarkVisuals` exige un alt
   por cada `key` con imagen.
+  - **Es una galería básica:** las mismas fotos en todos los idiomas, sin pie por foto y
+    con un alt obligatorio por foto. Por eso, al implementarla (fase 9), el tipo de cada
+    imagen pasa de `Localized<ImageAsset>` a `ImageAsset`. Hoy el tipo no cambia. Ver
+    `DECISIONS.md`.
 
 ### Portadas
 
