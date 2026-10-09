@@ -17,6 +17,10 @@ export const ui: Dictionary = {
     "This page hasn't been translated into English yet, so the text below is in Spanish.",
   translationPendingLink: "Go to the Spanish version",
   notFoundTitle: pending("título de la pestaña en la página 404"),
+  notFoundFace: pending("cara de texto arriba del título de la página 404"),
+  notFoundFaceLabel: pending(
+    "lo que anuncia el lector de pantalla por la cara del 404",
+  ),
   notFoundMessage: pending("mensaje de la página 404"),
   notFoundAction: pending("botón de la página 404 que lleva al inicio"),
   videoPause: pending("etiqueta del control de pausa del video"),

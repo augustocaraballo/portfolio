@@ -17,6 +17,10 @@ export default function GlobalNotFound() {
     <html lang={entryLocale}>
       <body>
         <main>
+          {/* Read as one image with a name, not symbol by symbol. */}
+          <div role="img" aria-label={dict.notFoundFaceLabel}>
+            {dict.notFoundFace}
+          </div>
           <h1>{dict.notFoundMessage}</h1>
           <Link href="/">{dict.notFoundAction}</Link>
         </main>

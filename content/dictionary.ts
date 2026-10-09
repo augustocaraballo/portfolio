@@ -21,6 +21,10 @@ export type Dictionary = {
   /** Link in that notice to the page in the language of its body. */
   translationPendingLink: string;
   notFoundTitle: string;
+  /** A text face above the 404 heading, shown as an image. */
+  notFoundFace: string;
+  /** What a screen reader announces for that face. */
+  notFoundFaceLabel: string;
   notFoundMessage: string;
   notFoundAction: string;
   videoPause: string;
