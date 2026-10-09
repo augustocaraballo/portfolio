@@ -44,14 +44,21 @@ function textOf(node: Nodes): string {
 /**
  * Every problem with the <Visual> elements and images of one MDX file, as
  * "file:line: what is wrong and what to do", in Spanish like the other
- * content errors. Pure: content:check reuses it without compiling.
+ * content errors, plus the ids it saw. Pure: content:check reuses it
+ * without compiling.
  */
-export function checkVisuals(tree: Root, file: string): string[] {
+export function checkVisuals(
+  tree: Root,
+  file: string,
+): { problems: string[]; ids: string[] } {
   const problems: string[] = [];
+  const ids: string[] = [];
   const at = (node: Nodes) => `${file}:${node.position?.start.line ?? "?"}`;
 
   visit(tree, (node: Nodes) => {
     if (isJsx(node) && node.name === "Visual") {
+      const id = attribute(node, "id");
+      if (id.kind === "literal") ids.push(id.value);
       problems.push(...checkVisual(node, at));
       // Notes are not visited: images inside them are allowed.
       return SKIP;
@@ -70,7 +77,7 @@ export function checkVisuals(tree: Root, file: string): string[] {
     }
   });
 
-  return problems;
+  return { problems, ids };
 }
 
 function checkVisual(element: JsxElement, at: (node: Nodes) => string) {
@@ -125,7 +132,7 @@ function checkVisual(element: JsxElement, at: (node: Nodes) => string) {
  */
 export function remarkVisuals({ production }: { production: boolean }) {
   return (tree: Root, file: { path?: string }) => {
-    const problems = checkVisuals(tree, file.path ?? "MDX");
+    const { problems } = checkVisuals(tree, file.path ?? "MDX");
     if (problems.length > 0) {
       throw new Error(
         `Hay problemas con las piezas visuales:\n- ${problems.join("\n- ")}`,

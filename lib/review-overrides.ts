@@ -14,3 +14,17 @@ export function themeOverride(): "light" | "dark" | undefined {
 export function languageToggleOverride(): boolean {
   return development && site.showLanguageToggle;
 }
+
+/**
+ * The overrides set to something other than their normal value, whatever
+ * NODE_ENV is: content:check fails on them so none stays committed by
+ * mistake (the second lock of each one).
+ */
+export function committedOverrides(): string[] {
+  const set: string[] = [];
+  if (site.theme !== "system")
+    set.push(`theme es "${site.theme}": vuelve a "system".`);
+  if (site.showLanguageToggle)
+    set.push("showLanguageToggle es true: vuelve a false.");
+  return set;
+}

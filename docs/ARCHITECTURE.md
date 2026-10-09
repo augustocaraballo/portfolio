@@ -76,6 +76,7 @@ Ninguna se instala sin aprobación, fase por fase.
 | `unist-util-visit` | runtime (build) | Recorrer el árbol en los plugins propios. |
 | `@types/hast` | dev | Tipos del árbol HTML que recorren los plugins de rehype. |
 | `@types/mdast`, `mdast-util-mdx-jsx` | dev | Tipos del árbol Markdown y de los nodos JSX de MDX que recorre `remarkVisuals`. Solo tipos. |
+| `tsx` | dev | Ejecutar `scripts/content-check.ts` con los `paths` de `tsconfig.json` (`@/…`). Solo en `content:check`. |
 | `zod` | runtime (build) | Validar frontmatter y propiedades de componentes MDX. |
 | `prettier`, `prettier-plugin-tailwindcss` | dev | Formato uniforme y clases de Tailwind ordenadas. |
 | `@playwright/test`, `@axe-core/playwright` | dev | Prueba de humo y accesibilidad por página. |
@@ -572,6 +573,27 @@ definitivo y el punto de corte de `DESIGN.md`.
   CI: parsea cada MDX con `createProcessor` de `@mdx-js/mdx`, sin compilarlo, y llama a
   `checkVisuals`. Ese script también avisa, sin fallar, si hay entradas del registro
   que ningún MDX usa.
+
+### `content:check`
+
+`scripts/content-check.ts`, con `tsx`. Reúsa las reglas del build, sin copiarlas:
+
+| Revisa | Con | Si falla |
+| --- | --- | --- |
+| Rutas y contenido coinciden | `validateContent()` | Error |
+| `<Visual>` e imágenes de todos los MDX | `checkVisuals()` | Error |
+| Overrides de revisión en su valor normal (`theme: "system"`, `showLanguageToggle: false`) | `committedOverrides()` de `lib/review-overrides.ts` | Error |
+| Entradas del registro que ningún MDX usa | los ids que devuelve `checkVisuals()` | Aviso |
+| Casos sin `description` (no el About) | `readFrontmatter()` | Aviso |
+| Textos pendientes en `content/<lang>/ui.ts` y `home.ts` | `isPending()` | Aviso |
+
+- Imprime primero los errores, después los avisos y al final un resumen. Cada línea
+  dice archivo, línea si aplica, y qué hacer. Sale con código 1 solo si hay errores.
+- **Imágenes importadas en el registro.** Next sabe importar un `.png`; Node y `tsx`,
+  no. `scripts/asset-hooks.mjs` (con `module.registerHooks` de Node) hace que un
+  `.png`, `.jpg`, `.jpeg` o `.svg` importado devuelva `{ src, width: 0, height: 0 }`
+  solo dentro del script, que nunca lee las medidas. El build no lo usa.
+- Requiere `"type": "module"` en `package.json`: ver `DECISIONS.md`.
 
 ### Componentes
 
