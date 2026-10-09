@@ -75,6 +75,7 @@ Ninguna se instala sin aprobación, fase por fase.
 | `remark-gfm`, `remark-frontmatter`, `yaml` | runtime (build) | Tablas y frontmatter. |
 | `unist-util-visit` | runtime (build) | Recorrer el árbol en los plugins propios. |
 | `@types/hast` | dev | Tipos del árbol HTML que recorren los plugins de rehype. |
+| `@types/mdast`, `mdast-util-mdx-jsx` | dev | Tipos del árbol Markdown y de los nodos JSX de MDX que recorre `remarkVisuals`. Solo tipos. |
 | `zod` | runtime (build) | Validar frontmatter y propiedades de componentes MDX. |
 | `prettier`, `prettier-plugin-tailwindcss` | dev | Formato uniforme y clases de Tailwind ordenadas. |
 | `@playwright/test`, `@axe-core/playwright` | dev | Prueba de humo y accesibilidad por página. |
@@ -550,12 +551,27 @@ definitivo y el punto de corte de `DESIGN.md`.
   significa fallar el build. El plugin `remarkVisuals` recorre cada `<Visual>` al compilar
   el MDX y:
   1. exige que `id` sea un texto literal y exista en el registro;
-  2. exige `alt` si la entrada ya tiene `source`; sin `source` no lo exige;
-  3. nunca exige `caption`, porque algunas piezas no llevan pie por decisión editorial.
+  2. exige `alt` como texto literal si la entrada ya tiene `source` (salvo `decorative`,
+     y salvo `gallery`, cuyos alts van por `key` y se revisan al implementarla); sin
+     `source` no lo exige;
+  3. nunca exige `caption`, porque algunas piezas no llevan pie por decisión editorial;
+  4. falla si una imagen de Markdown (o un `<img>`) aparece fuera de las notas de un
+     `<Visual>`: toda imagen del sitio pasa por el registro;
+  5. falla si una nota tiene un encabezado: en desarrollo entraría al índice de
+     secciones y en producción no, porque ahí las notas se borran.
+
+  Cada error dice archivo, línea, id y qué hacer, y el build los lista todos juntos.
+  Vive en `lib/content/remark-visuals.ts`: `checkVisuals(tree, file)` es una función
+  pura que devuelve los problemas, y `remarkVisuals` es la capa delgada que la llama,
+  lanza el error y, en producción, vacía los hijos de cada `<Visual>`. Va última entre
+  los plugins de remark (después de `remark-frontmatter` y `remark-gfm`) y antes de
+  todo rehype, así que `rehypeSectionIndex` nunca ve las notas que borra. `<Visual>`
+  conserva sus propias comprobaciones de id y `alt` como respaldo para usos desde TSX.
 
   El mismo chequeo corre sin build completo con `npm run content:check`, en local y en
-  CI. Ese script también avisa, sin fallar, si hay entradas del registro que ningún MDX
-  usa.
+  CI: parsea cada MDX con `createProcessor` de `@mdx-js/mdx`, sin compilarlo, y llama a
+  `checkVisuals`. Ese script también avisa, sin fallar, si hay entradas del registro
+  que ningún MDX usa.
 
 ### Componentes
 
@@ -611,6 +627,8 @@ Los hijos de `<Visual>` son notas para producir la pieza, nunca copy.
   (`mdxComponents.img` → `NoteImage`). Toda imagen real pasa por `<Visual>`, así que una
   imagen de Markdown solo existe dentro de una nota; `remarkVisuals` hará fallar el build
   si aparece una fuera.
+- **Las notas no llevan encabezados** (`##`, `###`…): para destacar algo, negrita.
+  `remarkVisuals` hace fallar el build si aparece uno.
 - **En producción**, `remarkVisuals` las elimina del árbol al compilar. No es que se
   oculten: no llegan al HTML. *Por qué en compilación y no con CSS: una nota oculta sigue
   en el código fuente y la puede leer un buscador o un lector de pantalla.* Además, en

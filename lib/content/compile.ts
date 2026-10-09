@@ -4,6 +4,7 @@ import remarkFrontmatter from "remark-frontmatter";
 import remarkGfm from "remark-gfm";
 import { parse as parseYaml } from "yaml";
 import { rehypeSectionIndex, type Section } from "./rehype-section-index";
+import { remarkVisuals } from "./remark-visuals";
 
 /** The component an MDX file compiles to. */
 export type MDXContent = Awaited<ReturnType<typeof evaluate>>["default"];
@@ -36,7 +37,13 @@ export async function compileMdx(
     { value: source, path: file },
     {
       ...runtime,
-      remarkPlugins: [remarkFrontmatter, remarkGfm],
+      // remarkVisuals goes last, on the full tree; it runs before rehype, so
+      // the section index never sees the notes it removes in production.
+      remarkPlugins: [
+        remarkFrontmatter,
+        remarkGfm,
+        [remarkVisuals, { production: process.env.NODE_ENV === "production" }],
+      ],
       rehypePlugins: [[rehypeSectionIndex, { sections }]],
     },
   );
