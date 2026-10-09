@@ -14,6 +14,8 @@ export type Dictionary = {
   footerSource: string;
   /** Hidden from sight, read after links that open a new tab. */
   newTabNotice: string;
+  /** Heading of the case index on the home page. */
+  casesHeading: string;
   sectionIndexLabel: string;
   otherCases: string;
   /** Above a page whose body fell back to the other language. */

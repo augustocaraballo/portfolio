@@ -11,6 +11,7 @@ export const ui: Dictionary = {
   footerLinkedin: "LinkedIn",
   footerSource: "Site source",
   newTabNotice: "(opens in a new tab)",
+  casesHeading: pending("título del índice de casos en el inicio"),
   sectionIndexLabel: "On this page",
   otherCases: pending("título de los enlaces a los otros casos"),
   translationPending:
