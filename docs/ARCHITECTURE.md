@@ -420,35 +420,57 @@ archivo no toca el copy.
 ### Registro
 
 ```ts
-// visuals/types.ts — sin imports de Next
+// visuals/types.ts — sin imports de Next (solo ComponentType de React)
 type Ratio = `${number}/${number}`;
 type ImageAsset = { src: string; width: number; height: number; blurDataURL?: string };
 type VideoAsset = { mp4: string; webm?: string; poster: ImageAsset };
 type Localized<T> = T | { es: T; en?: T };
+type RecreationProps = Record<string, never>; // se decide con ScaledRecreation
+type Mobile<S> = { ratio: Ratio; source: Localized<S> }; // solo tipo, ver abajo
 
 type VisualEntry =
-  | { kind: "image"; ratio: Ratio; source?: Localized<ImageAsset> }
-  | { kind: "video"; ratio: Ratio; source?: Localized<VideoAsset> }
+  | { kind: "image"; ratio: Ratio; source?: Localized<ImageAsset>; mobile?: Mobile<ImageAsset> }
+  | { kind: "video"; ratio: Ratio; source?: Localized<VideoAsset>; mobile?: Mobile<VideoAsset> }
   | { kind: "component"; ratio: Ratio; designWidth: number;
-      source?: () => Promise<{ default: ComponentType<RecreationProps> }> }
+      source?: () => Promise<{ default: ComponentType<RecreationProps> }>;
+      mobile?: { ratio: Ratio; designWidth: number; source?: /* otra recreación */ } }
   | { kind: "gallery"; ratio: Ratio;                           // previsto, sin implementar
       source?: { key: string; image: Localized<ImageAsset> }[] }
   | { kind?: undefined; ratio?: Ratio; source?: undefined }; // pendiente, tipo por decidir
 
+// Una portada es pendiente, o una pieza con source obligatorio + CoverFields.
+type CoverEntry = Pendiente | (PiezaConSource & CoverFields);
+
 // visuals/registry.ts
-export const registry = {
+const covers = {
   "c1-portada": {},
-  "c1-instanciar-y-cambiar-banco": { kind: "video", ratio: "16/9" },
+  // …
+} as const satisfies Record<`${string}-portada`, CoverEntry>;
+
+const pieces = {
+  "c1-instanciar-y-cambiar-banco": {},
   // …
 } as const satisfies Record<string, VisualEntry>;
 
+export const registry = { ...covers, ...pieces };
 export type VisualId = keyof typeof registry;
-export function getVisual(id: VisualId): VisualEntry { return registry[id]; }
+export type CoverId = keyof typeof covers;
+export function getVisual(id: VisualId): VisualEntry | CoverEntry { return registry[id]; }
 ```
 
 - **Sin `source` = pendiente.** Mientras no hay archivo, una entrada puede no tener
-  tipo. Las proporciones de arriba son ejemplos de sintaxis, no decisiones: cada
-  proporción se fija al producir la pieza o la decide `DESIGN.md`.
+  tipo. Hoy las 30 entradas (una por cada `<Visual>` de los MDX) están pendientes, como
+  `{}`: cada tipo y cada proporción se fijan al producir la pieza o los decide
+  `DESIGN.md`.
+- **`satisfies` y no una anotación de tipo:** `satisfies` revisa cada entrada sin
+  convertir las claves en `string`, así que `VisualId` es la unión de los ids exactos y
+  `getVisual("c1-portda")` no compila.
+- **Portadas en un objeto aparte** (`covers`), tipado con `CoverEntry`: el día que una
+  portada tenga `source`, TypeScript exige `placeholder` y `still`. La clave tiene que
+  terminar en `-portada`.
+- **Los ids van en español**, con el prefijo de la página (`c1`, `c2`, `c3`, `about`) y
+  una descripción de lo que muestra, en minúsculas, con guiones y sin acentos. Ver
+  `DECISIONS.md`.
 - `ImageAsset` es un tipo propio. Una imagen importada con `import` en Next cumple ese
   tipo, pero el registro nunca importa tipos de Next.
 - `Localized` permite una versión por idioma para piezas que contienen texto. Si falta
@@ -512,7 +534,9 @@ usa la de escritorio, escalada.
   pieza. Por eso la versión para celular vive solo en el registro, nunca en el MDX.
 - **El punto de corte** entre celular y escritorio lo decide `DESIGN.md`.
 
-Solo está documentado: se implementa en la fase 4, con el registro.
+El campo `mobile` ya está en los tipos del registro. El render (`<picture>`,
+`<source media>`, la recreación para celular) se implementa con el `<Visual>`
+definitivo y el punto de corte de `DESIGN.md`.
 
 ### Ids tipados: cómo falla un id mal escrito
 

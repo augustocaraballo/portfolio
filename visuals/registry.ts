@@ -1,0 +1,57 @@
+import type { CoverEntry, VisualEntry } from "./types";
+
+// Every <Visual> in the MDX has one entry here, in the order the pages use
+// them. Ids stay in Spanish like the content they name (see DECISIONS.md).
+// No source yet means pending: each kind and ratio is set when the piece is
+// produced, or by DESIGN.md.
+
+/** The cover of each case. With a source, CoverFields become required. */
+const covers = {
+  "c1-portada": {},
+  "c2-portada": {},
+  "c3-portada": {},
+} as const satisfies Record<`${string}-portada`, CoverEntry>;
+
+const pieces = {
+  // Case 1
+  "c1-instanciar-y-cambiar-banco": {},
+  "c1-flujo-en-fleet-ui": {},
+  "c1-auditoria-de-layers": {},
+  "c1-arbol-espejo-de-layers": {},
+  "c1-estilos-vs-logica": {},
+  "c1-componentes-de-figma": {},
+  "c1-variables-de-javascript": {},
+  "c1-diagrama-de-la-reunion": {},
+  "c1-otp-como-nodo": {},
+  "c1-modal-instanciar": {},
+  "c1-espejo-de-variables": {},
+  "c1-plug-and-play": {},
+  "c1-dos-versiones-plantilla": {},
+  // Case 2
+  "c2-skill-a-modo-figma": {},
+  "c2-contexto-de-la-skill": {},
+  "c2-restricciones": {},
+  "c2-cadena-de-publicacion": {},
+  // Case 3
+  "c3-tres-paneles": {},
+  "c3-origen-de-los-datos": {},
+  "c3-backoffice-chile": {},
+  "c3-panel-de-columna": {},
+  "c3-pestanas-del-detalle": {},
+  "c3-estilos-de-etapa": {},
+  "c3-etapas-y-estados": {},
+  // About
+  "about-mapa-total-war": {},
+  "about-turin-dark-souls": {},
+  "about-galeria-amigos": {},
+} as const satisfies Record<string, VisualEntry>;
+
+export const registry = { ...covers, ...pieces };
+
+export type VisualId = keyof typeof registry;
+export type CoverId = keyof typeof covers;
+
+/** The registry entry for a piece. A misspelled id does not compile. */
+export function getVisual(id: VisualId): VisualEntry | CoverEntry {
+  return registry[id];
+}
