@@ -12,17 +12,16 @@ export const ui: Dictionary = {
   footerSource: "Código del sitio",
   newTabNotice: "(se abre en una pestaña nueva)",
   sectionIndexLabel: "En esta página",
-  otherCases: pending("título de los enlaces a los otros casos"),
+  otherCases: "Otros casos",
   // Never shown today: Spanish is the fallback, so it never falls back.
   translationPending: "Esta página todavía no está traducida al español.",
   translationPendingLink: "Ir a la versión en inglés",
-  notFoundTitle: pending("título de la pestaña en la página 404"),
-  notFoundFace: pending("cara de texto arriba del título de la página 404"),
-  notFoundFaceLabel: pending(
-    "lo que anuncia el lector de pantalla por la cara del 404",
-  ),
-  notFoundMessage: pending("mensaje de la página 404"),
-  notFoundAction: pending("botón de la página 404 que lleva al inicio"),
+  notFoundTitle: "Página no encontrada",
+  notFoundFace: "¯\\_(ツ)_/¯",
+  notFoundFaceLabel: "Encoge los hombros",
+  notFoundMessage:
+    "Esta página no existe. Si te envié este enlace, el error es mío.",
+  notFoundAction: "Ir al inicio",
   videoPause: pending("etiqueta del control de pausa del video"),
   consentNotice: pending("aviso de consentimiento de cookies"),
 };
