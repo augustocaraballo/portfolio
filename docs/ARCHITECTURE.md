@@ -651,6 +651,7 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
 | `lib/platform/image.tsx` | `<Image>` de `astro:assets` en páginas `.astro`; dentro de islas React, `<img>` con `srcset` generado en build | Medio: es el adaptador con más diferencias. |
 | `lib/platform/fonts.ts` | API de fuentes de Astro o `@fontsource` | Bajo. |
 | `lib/platform/locale.ts` | `Astro.params.lang` pasado como prop | Bajo. |
+| `lib/platform/hash-history.tsx` | Se borra: corrige el historial del router de Next, y en Astro las anclas son navegación normal del navegador | Ninguno. |
 | `redirects()` en `next.config.ts` | `redirects` en `astro.config.mjs` | Bajo. |
 | Metadata con `generateMetadata` | `<head>` en el layout de Astro | Bajo. |
 | Cargador MDX propio | Se queda igual, o se pasa a Content Collections reusando los esquemas `zod` (Astro también usa `zod`) | Bajo. |
@@ -780,6 +781,7 @@ Todo es componente de servidor salvo estas islas de cliente, cada una con su mot
 | --- | --- |
 | `LanguageToggle` | `usePathname()`, para enlazar a la misma página en el otro idioma. |
 | `NavLink` | `usePathname()`, para marcar `aria-current` en la navegación del header. |
+| `HashHistory` | Escucha `hashchange` y llama a `history.replaceState`, para que el back después de un salto a un ancla muestre la página correcta. Ver `DECISIONS.md`. |
 | `SectionIndex` (estado activo) | IntersectionObserver. |
 | `ScaledRecreation` | ResizeObserver. |
 | `VisualVideo` | Reproducir y pausar según visibilidad y `prefers-reduced-motion`. |
@@ -863,7 +865,10 @@ Ningún diccionario viaja al cliente.
   - no hay notas de producción en el HTML;
   - no hay errores de consola.
 
-  Comprueba también que `/` y `/[lang]/cv` redirigen.
+  Comprueba también que `/` y `/[lang]/cv` redirigen, y que en un caso, ancla del
+  índice → otra página → back, se vuelve a ver el caso (`lib/platform/hash-history.tsx`).
+  Mientras esa prueba no exista, este recorrido se repite a mano cada vez que se
+  actualice Next.
 - **axe por página**, con las etiquetas `wcag2a`, `wcag2aa`, `wcag21aa` y `wcag22aa`, en
   tema claro y oscuro (emulando `prefers-color-scheme`).
 - **Movimiento reducido:** una prueba emula `prefers-reduced-motion: reduce` y verifica

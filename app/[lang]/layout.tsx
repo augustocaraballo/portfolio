@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { mainId, SkipLink } from "@/components/layout/skip-link";
 import { locales } from "@/content/locales";
 import { getDictionaryFor } from "@/lib/i18n/get-dictionary";
+import { HashHistory } from "@/lib/platform/hash-history";
 import { getLocale } from "@/lib/platform/locale";
 import "../globals.css";
 
@@ -44,6 +45,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <SiteHeader lang={lang} dict={dict} />
         <main id={mainId}>{children}</main>
         <SiteFooter dict={dict} />
+        <HashHistory />
       </body>
     </html>
   );
