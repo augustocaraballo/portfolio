@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { entryLocale } from "@/content/locales";
 import { getDictionaryFor } from "@/lib/i18n/get-dictionary";
+import { themeOverride } from "@/lib/review-overrides";
 import "./globals.css";
 
 // Served for every unmatched URL, outside app/[lang], so it cannot know the
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang={entryLocale}>
+    // Outside the layout, so it applies the theme override on its own.
+    <html lang={entryLocale} data-theme={themeOverride()}>
       <body>
         <main>
           {/* Read as one image with a name, not symbol by symbol. */}

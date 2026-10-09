@@ -3,6 +3,7 @@ import { entryLocale, locales, type Locale } from "@/content/locales";
 import { casesAnchor } from "@/content/routes";
 import { site } from "@/content/site";
 import { equivalentPaths } from "@/lib/i18n/paths";
+import { languageToggleOverride } from "@/lib/review-overrides";
 import { Link } from "@/lib/platform/link";
 import { LanguageToggle } from "./language-toggle";
 import { NavLink } from "./nav-link";
@@ -11,9 +12,7 @@ type SiteHeaderProps = { lang: Locale; dict: Dictionary };
 
 // The selector appears when English is published. Until then, development can
 // force it to review it; any build ignores the override.
-const showLanguageToggle =
-  entryLocale === "en" ||
-  (process.env.NODE_ENV === "development" && site.showLanguageToggle);
+const showLanguageToggle = entryLocale === "en" || languageToggleOverride();
 
 export function SiteHeader({ lang, dict }: SiteHeaderProps) {
   const home = `/${lang}`;

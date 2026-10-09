@@ -766,7 +766,9 @@ librería ni botón.
 
 - **En producción siempre es `"system"`**, por dos candados:
   1. el layout solo aplica el override cuando `NODE_ENV === "development"`; cualquier
-     build lo ignora;
+     build lo ignora. La regla vive en `themeOverride()` de `lib/review-overrides.ts`,
+     junto con la de `showLanguageToggle`, y la usan el layout y `global-not-found.tsx`,
+     que no pasa por el layout;
   2. `content:check` falla en CI si `theme` no es `"system"`, para que no se quede
      commiteado por olvido.
 - `showLanguageToggle` (sección 3) tiene los mismos dos candados: solo cuenta en
@@ -1131,7 +1133,8 @@ Coincido con el corte propuesto, con tres ajustes:
   y `VisualId`.*
 - `feat: reemplaza el Visual provisional por Visual y VisualFrame`
 - `feat: agrega remarkVisuals (ids, alt y notas)`
-- `feat: agrega script content:check` (ids, rutas, alt, tema y avisos de `description`)
+- `feat: agrega script content:check` (ids, rutas, alt, tema, `showLanguageToggle` y avisos de
+  `description`)
   También avisa, sin fallar, si queda algún texto de interfaz pendiente en
   `content/<lang>/ui.ts` (los valores creados con `pending()`).
 

@@ -6,6 +6,7 @@ import { locales } from "@/content/locales";
 import { getDictionaryFor } from "@/lib/i18n/get-dictionary";
 import { HashHistory } from "@/lib/platform/hash-history";
 import { getLocale } from "@/lib/platform/locale";
+import { themeOverride } from "@/lib/review-overrides";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -32,6 +33,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html
       lang={lang}
+      data-theme={themeOverride()}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
