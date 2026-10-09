@@ -1139,7 +1139,11 @@ Coincido con el corte propuesto, con tres ajustes:
   `app/global-not-found.tsx` no pasa por el layout, así que también tiene que recibir
   las variables de las fuentes (las de `lib/platform/fonts.ts`) en su `<html>`.
   La cara del 404 (`¯\_(ツ)_/¯`) tiene una ツ, que no está en el subconjunto latino de
-  las fuentes: decidir con `DESIGN.md` en qué fuente se muestra.
+  las fuentes: decidir con `DESIGN.md` en qué fuente se muestra. Además, la cara tiene
+  que verse como parte del texto del mensaje, no como una pieza aparte: en la misma
+  línea o pegada al texto, con la misma familia, tamaño y color que el mensaje. Se
+  resuelve con CSS; el HTML no cambia: la cara sigue como elemento propio con
+  `role="img"`, fuera del `h1`.
 - Diseño de los componentes MDX → aprobación de Augusto. Su conversión va después del
   lanzamiento; al lanzar, las tablas de Markdown se pintan con los estilos de
   `DESIGN.md`.
