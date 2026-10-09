@@ -25,7 +25,11 @@ export async function CaseIndex({ lang, heading }: CaseIndexProps) {
 
   return (
     <section aria-labelledby={anchor}>
-      <h2 id={anchor}>{heading}</h2>
+      {/* tabIndex -1: focusable when the header link arrives here, but
+          never a Tab stop. */}
+      <h2 id={anchor} tabIndex={-1}>
+        {heading}
+      </h2>
       <ul>
         {cases.map(({ frontmatter, contentLang }) => {
           const { id, title, context, year, tags } = frontmatter;

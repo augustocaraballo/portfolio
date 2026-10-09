@@ -1,6 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
+import { cancelArrival, focusOnArrival } from "@/lib/platform/focus-on-arrival";
 import { Link } from "@/lib/platform/link";
 import { usePathname } from "@/lib/platform/navigation";
 
@@ -27,8 +28,22 @@ export function NavLink({ href, page, section, children }: NavLinkProps) {
         ? "true"
         : undefined;
 
+  // A plain click on a #anchor link moves focus there once it arrives (see
+  // focusOnArrival). Any other click cancels a pending move; modified clicks
+  // open elsewhere and leave this page alone.
+  const onClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    cancelArrival();
+    const plain =
+      event.button === 0 &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey &&
+      !event.altKey;
+    if (plain && href.includes("#")) focusOnArrival(href);
+  };
+
   return (
-    <Link href={href} aria-current={current}>
+    <Link href={href} aria-current={current} onClick={onClick}>
       {children}
     </Link>
   );
