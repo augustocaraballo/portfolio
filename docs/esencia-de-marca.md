@@ -77,6 +77,7 @@ Estas referencias son la atmósfera, no la estética a copiar. Sirven para enten
 - **El resto de su lista:** Sekiro, Skyrim, Mass Effect, Dragon Age: Origins, Disco Elysium, Pillars of Eternity 2, XCOM 2, Dragon's Dogma, Dragon Quest, Final Fantasy, Resident Evil, Castlevania, Half-Life. Predominan los mundos que funcionan solos, las decisiones con consecuencias y los juegos que castigan y te obligan a aprender.
 - **Tolkien**, a través de Túrin: lo literario, lo antiguo, lo épico sin brillo.
 - ***The Design of Everyday Things*, de Don Norman**, su libro favorito: los objetos cotidianos explican el diseño.
+- **Yoshitaka Amano**, su artista favorito. Lo que valora, en sus palabras: "Usa las líneas, las texturas y el color, las figuras y la soltura de cada trazo. Me da algo de forma figurativa: lo suficiente para entender qué es, pero no tanto como para no dejar a mi mente imaginar. Siento que detrás de lo que hace hay una gran historia, y él permite que la invente yo. Con el color y la forma me da los tonos de esa historia, el mood, y mi imaginación rellena los huecos." Es un gusto personal, no una dirección visual: si algo se toma de aquí, es sugerir en la atmósfera (color, línea, tono) y nunca en la información, y nunca su estética de fantasía ni la ilustración de personajes.
 
 **El denominador común:** sistemas con reglas propias, mundos que se exploran sin que nadie te lleve de la mano, y el placer de traducir un sistema a otro. Eso es lo que el diseño debe heredar. No las espadas, no las runas, no la fantasía.
 
