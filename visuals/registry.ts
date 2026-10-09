@@ -1,3 +1,4 @@
+import type { CaseId } from "@/content/routes";
 import type { CoverEntry, VisualEntry } from "./types";
 
 // Every <Visual> in the MDX has one entry here, in the order the pages use
@@ -54,4 +55,20 @@ export type CoverId = keyof typeof covers;
 /** The registry entry for a piece. A misspelled id does not compile. */
 export function getVisual(id: VisualId): VisualEntry | CoverEntry {
   return registry[id];
+}
+
+/** Each case's cover. A case without one does not compile. */
+export const caseCovers: Record<CaseId, CoverId> = {
+  "case-1": "c1-portada",
+  "case-2": "c2-portada",
+  "case-3": "c3-portada",
+};
+
+/** Narrows an id from an MDX file, which TypeScript cannot check. */
+export function isVisualId(id: string): id is VisualId {
+  return Object.hasOwn(registry, id);
+}
+
+export function isCoverId(id: VisualId): id is CoverId {
+  return Object.hasOwn(covers, id);
 }

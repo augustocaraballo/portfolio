@@ -559,21 +559,31 @@ definitivo y el punto de corte de `DESIGN.md`.
 
 ### Componentes
 
-**`<Visual id caption? alt?>notas</Visual>`.** Es el único que usa el MDX. Es un
-componente de servidor: busca la entrada y decide qué pintar.
+**`<Visual id caption? alt? decorative?>notas</Visual>`.** Es el único que usa el MDX
+(`components/visual/visual.tsx`). Es un componente de servidor: busca la entrada y
+decide qué pintar. Recibe el `id` como texto, porque el MDX no está tipado, y lanza un
+error si no está en el registro, o si una pieza con `source` no tiene `alt` y no es
+decorativa (respaldo de `remarkVisuals`).
 
 | Estado de la entrada | Qué pinta |
 | --- | --- |
-| Sin `source` | `<VisualFrame pending>`. En desarrollo muestra las notas. En producción, un bloque neutro con el caption. Sin caption (por ejemplo, las portadas), está por decidir con Impeccable: ver sección 11. |
+| Sin `source` | `<VisualFrame pending>`. En desarrollo muestra el rótulo ("Pieza pendiente", la proporción si ya la tiene, el id), las notas y el caption aparte. En producción, un bloque neutro (`aria-hidden`) con el caption. Sin caption (por ejemplo, las portadas), no se renderiza: lo decide el interruptor `pendingWithoutCaption` (`"hide"` hoy, `"block"` para el bloque neutro), en `components/visual/visual.tsx`. Ver sección 11. |
 | `gallery` | Se trata como pendiente hasta que se implemente. |
-| `image` | `<VisualFrame>` + imagen optimizada (adaptador `<Image>`) con `alt`. |
-| `video` | `<VisualFrame>` + `<VisualVideo>`. |
-| `component` | `<VisualFrame>` + `<ScaledRecreation>` con la recreación cargada bajo demanda. |
+| `image` | `<VisualFrame>` + imagen optimizada (adaptador `lib/platform/image.tsx`) con `alt`. La portada de un caso carga primero (`loading="eager"`, `fetchPriority="high"`; en Next 16, `priority` está deprecado). |
+| `video` | `<VisualFrame>` + `<VisualVideo>` (fase 9). Hasta entonces, una entrada `video` con `source` hace fallar el build con un mensaje claro. |
+| `component` | `<VisualFrame>` + `<ScaledRecreation>` con la recreación cargada bajo demanda (fase 9). Hasta entonces, igual que `video`: con `source`, el build falla. |
 
 **`<VisualFrame ratio caption? pending?>`.** Contenedor con proporción fija,
 `<figure>` + `<figcaption>`. La proporción reserva el espacio antes de que llegue el
 contenido, así nada salta al cargar (CLS 0). Un bloque pendiente es decorativo
-(`aria-hidden`); el caption sigue siendo legible.
+(`aria-hidden`); el caption sigue siendo legible. Una pieza pendiente sin proporción
+reserva 16:9 como mínimo.
+
+**`decorative`.** La portada dentro de una tarjeta del inicio va con
+`<Visual id={caseCovers[id]} decorative />`: el enlace ya se llama como el caso, así que
+la imagen lleva `alt=""`, el marco `aria-hidden` y no hay caption. En la página del caso,
+la misma portada lleva su `alt` del MDX. `caseCovers` (`Record<CaseId, CoverId>`, en el
+registro) une cada caso con su portada: un caso sin portada no compila.
 
 **`<ScaledRecreation designWidth label>`.** Renderiza un componente de React a un ancho
 de diseño fijo (por ejemplo, 1440 px) y lo escala al ancho del contenedor con
@@ -597,10 +607,15 @@ Los hijos de `<Visual>` son notas para producir la pieza, nunca copy.
 
 - **En desarrollo** se muestran dentro del marco pendiente, distinguibles del contenido.
   Las imágenes dentro de las notas (los storyboards SVG, que no están en el repo a
-  propósito) se pintan como su nombre de archivo, no como `<img>` rotas.
+  propósito) se pintan como su nombre de archivo, no como `<img>` rotas
+  (`mdxComponents.img` → `NoteImage`). Toda imagen real pasa por `<Visual>`, así que una
+  imagen de Markdown solo existe dentro de una nota; `remarkVisuals` hará fallar el build
+  si aparece una fuera.
 - **En producción**, `remarkVisuals` las elimina del árbol al compilar. No es que se
   oculten: no llegan al HTML. *Por qué en compilación y no con CSS: una nota oculta sigue
-  en el código fuente y la puede leer un buscador o un lector de pantalla.*
+  en el código fuente y la puede leer un buscador o un lector de pantalla.* Además, en
+  producción `<Visual>` nunca pinta sus hijos, así que las notas no llegan ni al HTML ni
+  al payload RSC aunque `remarkVisuals` fallara.
 - Los previews de Vercel son builds de producción, así que tampoco muestran notas.
 
 ### Dónde viven los archivos
@@ -1248,6 +1263,9 @@ Nada de esto se rellena sin Augusto.
      revisa sin el hueco y puede cambiar al llegar la pieza.
   2. **Se muestra como bloque neutro** sin texto. El diseño final se ve desde ya, pero
      hay un bloque vacío que no dice nada.
+
+  Hoy está en la opción 1. Se cambia con `pendingWithoutCaption` en
+  `components/visual/visual.tsx`.
 
 **Por decidir al diseñar las tarjetas del inicio**
 - **WCAG 2.2.2 en las portadas animadas:** o cada animación dura 5 s o menos y se queda en
