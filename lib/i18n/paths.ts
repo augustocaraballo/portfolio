@@ -7,6 +7,11 @@ function inEachLocale(path: (lang: Locale) => string): Record<Locale, string> {
   ) as Record<Locale, string>;
 }
 
+/** The path of the About in a language. */
+export function aboutPath(lang: Locale): string {
+  return `/${lang}/${routes.about[lang]}`;
+}
+
 /** The path of a case in a language. */
 export function casePath(lang: Locale, id: CaseId): string {
   return `/${lang}/work/${routes.cases[id][lang]}`;
@@ -15,7 +20,7 @@ export function casePath(lang: Locale, id: CaseId): string {
 /** Every page of the site, with its path in each language. */
 export const pagePaths: Record<Locale, string>[] = [
   inEachLocale((lang) => `/${lang}`),
-  inEachLocale((lang) => `/${lang}/${routes.about[lang]}`),
+  inEachLocale(aboutPath),
   ...caseIds.map((id) => inEachLocale((lang) => casePath(lang, id))),
 ];
 
