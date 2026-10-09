@@ -23,3 +23,5 @@ jobs:
         run: npm run format:check
       - name: Typecheck
         run: npm run typecheck
+      - name: Content
+        run: npm run content:check
