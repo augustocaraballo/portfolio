@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OtherCases } from "@/components/case/other-cases";
 import { SectionIndex } from "@/components/case/section-index";
 import { mdxComponents } from "@/components/mdx";
 import { hasLocale } from "@/content/locales";
@@ -73,6 +74,7 @@ export default async function CasePage({
         {/* Tells the section index the page has reached its end. */}
         <div data-section-end />
       </article>
+      <OtherCases lang={lang} currentId={id} label={dict.otherCases} />
     </>
   );
 }
