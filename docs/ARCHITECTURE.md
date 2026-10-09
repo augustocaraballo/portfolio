@@ -306,7 +306,8 @@ aviso no queda encendido para siempre.
 
 La `description` del inicio es copy, una por idioma, y vive en `content/<lang>/` como el
 resto del copy (no en `content/site.ts`, que guarda datos iguales en los dos idiomas). El
-archivo exacto se decide al final, junto con la bienvenida.
+archivo es `content/<lang>/home.ts`, que ya guarda el resumen de la bienvenida; su tipo
+(`Home`, en `content/home.ts`) hace fallar el typecheck si a un idioma le falta un campo.
 
 ### Datos del sitio
 
@@ -1002,18 +1003,21 @@ Hay dos tipos de regla:
 
 | Página | Contenido mínimo | Enlaces |
 | --- | --- | --- |
-| Inicio `/[lang]` | 1. **Espacio de la bienvenida.** Su contenido provisional es el nombre (`h1`), el rol (Product Designer) y los contactos (correo, LinkedIn y CV), desde `content/site.ts`. 2. **Índice de casos**, generado del frontmatter: portada (pendiente), título, contexto, año y etiquetas, en el orden de `order`. | Cada caso, correo, LinkedIn y CV. |
+| Inicio `/[lang]` | 1. **Espacio de la bienvenida.** El nombre (`h1`) y el rol, desde `content/site.ts`; un resumen corto de dos frases, desde `content/<lang>/home.ts`; y el correo y LinkedIn en texto pequeño, desde `content/site.ts`. El CV no va: ya está en el header. 2. **Índice de casos**, generado del frontmatter: portada (pendiente), título, contexto, año y etiquetas, en el orden de `order`. Su `h2` lleva el ancla de `casesAnchor`; cada tarjeta es un enlace de bloque completo con el título (`h3`) como nombre y el resto como descripción. | Cada caso, correo y LinkedIn. |
 | About `/[lang]/about` | `h1` desde `title` y el cuerpo MDX con sus piezas. | Header y footer. |
 | Caso `/[lang]/work/[slug]` | `h1`, contexto, año y etiquetas desde el frontmatter; cuerpo MDX (portada, ficha de rol, secciones); aviso de procedencia. | Índice de secciones, los otros dos casos, header y footer. |
 | CV `/[lang]/cv` | Sin página: redirige al PDF. | — |
 | 404 (cualquier URL desconocida) | Un mensaje y un botón, en el idioma de entrada (copy pendiente). Sin header ni footer: no pasa por el layout. | Botón a `/`. |
 
 Sobre el inicio: el espacio de la bienvenida es un componente propio
-(`<WelcomeSlot>`), no un `<Visual>`, porque su contenido provisional es texto real y
-enlaces, no un bloque neutro. Cuando se diseñe la bienvenida, se reemplaza lo que hay
-dentro del espacio sin mover el índice de casos. Los contactos del espacio y los del
-footer salen del mismo `content/site.ts`, así que nunca se desincronizan. La bienvenida y
-las portadas se diseñan al final.
+(`<WelcomeSlot>`), no un `<Visual>`, porque es texto real y enlaces, no un bloque
+neutro. Dice quién es Augusto y qué hace en una lectura rápida: nombre, rol y un resumen
+de dos frases, con el correo y LinkedIn en texto pequeño, para que el contacto quede en
+la primera pantalla sin competir con eso. El CV no va en la bienvenida porque ya está en
+el header. Los contactos de la bienvenida y los del footer salen del mismo
+`content/site.ts` y usan los mismos componentes (`components/layout/contact-links.tsx`),
+así que nunca se desincronizan. Cuando se diseñe la bienvenida, cambia su forma sin mover
+el índice de casos. La bienvenida y las portadas se diseñan al final.
 
 ### Analítica
 
@@ -1221,6 +1225,8 @@ Nada de esto se rellena sin Augusto.
 **Por decidir cuando exista el inicio** (con su bienvenida y su índice de casos)
 - **¿"Casos de estudio" / "Work" se queda en la navegación o se quita?** El nombre ya
   lleva al inicio, y el enlace solo agrega el ancla al índice de casos (sección 7).
+  Depende de la altura que tenga la bienvenida en el diseño: si el índice de casos queda
+  lejos del primer pantallazo, el enlace del menú sigue siendo útil.
 
 **Antes de hacer público el repo**
 - **El número de celular sigue en el historial de git.** Lo agregó `73de68d` con
