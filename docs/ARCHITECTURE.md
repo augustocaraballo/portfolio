@@ -683,6 +683,17 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
   `aria-label`, y cada entrada es un enlace a `#id`. El estado activo lo calcula un
   componente de cliente con IntersectionObserver y lo expresa con `aria-current="true"`.
   Sin JavaScript sigue funcionando como lista de enlaces.
+  - **Cuál está activa.** Hay una línea de lectura al 25 % de la altura de la pantalla,
+    desde arriba. La activa es la última sección cuyo `##` ya cruzó esa línea: con dos
+    en pantalla, la de arriba, hasta que el `##` de la segunda llegue a la línea.
+  - **Arriba del primer `##`** (título, ficha de rol), ninguna: esa parte no es de
+    ninguna sección.
+  - **Al final de la página**, la última, aunque su `##` no haya llegado a la línea. Lo
+    detecta un `<div data-section-end>` vacío al final del artículo.
+  - Al cargar con `#id` o recargar a mitad de página, se calcula según dónde quedó.
+  - No actualiza el `#` de la URL al hacer scroll (llenaría el historial) ni anuncia el
+    cambio con `aria-live` (sería ruido). Si `DESIGN.md` define un header pegajoso, la
+    línea tiene que quedar debajo: es una constante de `section-index.tsx`.
 - **Al final, los otros dos casos**, según `order`: título y contexto, enlazados.
 
 **Footer:** desde `content/site.ts`.
@@ -789,7 +800,10 @@ Ningún diccionario viaja al cliente.
   son `inert`, así que no roban tabulaciones.
 - **Objetivos de clic** de al menos 24 × 24 px (2.5.8).
 - **`prefers-reduced-motion`:** sin autoplay de video y transiciones reducidas a cambios
-  de opacidad o a ninguna.
+  de opacidad o a ninguna. Toda transición o scroll suave que agregue el diseño (por
+  ejemplo, en el estado activo del índice de secciones) va con la variante
+  `motion-safe:` de Tailwind, para que se apague con movimiento reducido. El índice no
+  llama a `scrollIntoView`.
 - **Contraste:** AA en tema claro y oscuro. Los valores salen de `DESIGN.md` y se
   verifican con axe en los dos temas.
 - **Idioma:** `<html lang>` según la ruta, más `lang="es"` en el bloque que cae al

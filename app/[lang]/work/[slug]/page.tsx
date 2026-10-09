@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SectionIndex } from "@/components/case/section-index";
 import { mdxComponents } from "@/components/mdx";
 import { hasLocale } from "@/content/locales";
 import { caseIds, routes } from "@/content/routes";
@@ -67,16 +68,10 @@ export default async function CasePage({
             ))}
           </ul>
         </header>
-        <nav aria-label={dict.sectionIndexLabel}>
-          <ol>
-            {sections.map(({ id, text }) => (
-              <li key={id}>
-                <a href={`#${id}`}>{text}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <SectionIndex sections={sections} label={dict.sectionIndexLabel} />
         <Content components={mdxComponents} />
+        {/* Tells the section index the page has reached its end. */}
+        <div data-section-end />
       </article>
     </>
   );
