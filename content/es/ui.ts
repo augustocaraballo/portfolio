@@ -11,7 +11,7 @@ export const ui: Dictionary = {
   footerLinkedin: "LinkedIn",
   footerSource: "Código del sitio",
   newTabNotice: "(se abre en una pestaña nueva)",
-  casesHeading: pending("título del índice de casos en el inicio"),
+  casesHeading: "Casos de estudio",
   sectionIndexLabel: "En esta página",
   otherCases: "Otros casos",
   // Never shown today: Spanish is the fallback, so it never falls back.
