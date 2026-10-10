@@ -4,8 +4,8 @@ import { EmailLink, ExternalLink } from "./contact-links";
 
 export function SiteFooter({ dict }: { dict: Dictionary }) {
   return (
-    <footer>
-      <ul>
+    <footer className="page-frame mt-auto pt-20 pb-10 text-sm">
+      <ul className="flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-6">
         <li>
           <EmailLink email={site.email} />
         </li>

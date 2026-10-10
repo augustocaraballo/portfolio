@@ -19,11 +19,14 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
   const cv = site.cv[lang] ?? site.cv.es;
 
   return (
-    <header>
+    // Not sticky (DECISIONS.md): anchors and focus never land under it.
+    <header className="page-frame flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 py-5 [&_a]:no-underline [&_a:hover]:underline [&_a[aria-current]]:underline [&_a[aria-current]]:decoration-mark [&_a[aria-current]]:decoration-2">
       {/* The name is the site's identity, never marked as current. */}
-      <Link href={home}>{site.name}</Link>
+      <Link href={home} className="font-semibold">
+        {site.name}
+      </Link>
       <nav aria-label={dict.navLabel}>
-        <ul>
+        <ul className="flex flex-wrap gap-x-6 gap-y-1">
           <li>
             <NavLink
               href={`${home}#${casesAnchor[lang]}`}

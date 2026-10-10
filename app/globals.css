@@ -104,6 +104,17 @@
   --radius: 0;
 }
 
+/* The page's frame: one max width and one side gutter for every page. */
+@utility page-frame {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
 /* Review override, applied by the layout only in development. */
 :root[data-theme="light"] {
   color-scheme: light;

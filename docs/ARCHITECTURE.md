@@ -1294,9 +1294,10 @@ Coincido con el corte propuesto, con tres ajustes:
 Nada de esto se rellena sin Augusto.
 
 **Por decidir con Impeccable**
-- **¿Header pegajoso?** Si `DESIGN.md` lo define, se agrega `scroll-padding-top` igual a
-  su altura, para que el foco y las anclas (por ejemplo, `#casos-de-estudio`) no queden
-  tapados (sección 9, accesibilidad).
+- ~~**¿Header pegajoso?**~~ Resuelto el 2026-10-10: el header no es pegajoso, así que
+  no hace falta `scroll-padding-top` (DECISIONS.md). Si algún día lo fuera, se agrega
+  `scroll-padding-top` igual a su altura, para que el foco y las anclas (por ejemplo,
+  `#casos-de-estudio`) no queden tapados (sección 9, accesibilidad).
 - **Pieza pendiente sin caption, en producción** (por ejemplo, las portadas). Dos
   opciones:
   1. **No se renderiza** hasta tener archivo. La página queda limpia, pero el diseño se
