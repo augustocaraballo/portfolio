@@ -19,10 +19,12 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
   const cv = site.cv[lang] ?? site.cv.es;
 
   return (
-    // Not sticky (DECISIONS.md): anchors and focus never land under it. The
-    // line under it runs edge to edge; every page's field starts below it.
-    <header className="rule-bleed">
-      <div className="page-frame flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 pt-4 pb-3 sm:py-5">
+    // Sticky from 1024 px only (DECISIONS.md), at a fixed height that the
+    // scroll padding and the section rail follow (--header-height). Paper
+    // underneath, so nothing shows through. The line under it runs edge to
+    // edge; every page's field starts below it.
+    <header className="rule-bleed bg-paper lg:sticky lg:top-0 lg:z-20">
+      <div className="page-frame flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 pt-4 pb-3 sm:py-5 lg:h-(--header-height) lg:content-center lg:py-0">
         {/* The name is the site's identity, never marked as current. */}
         <Link
           href={home}

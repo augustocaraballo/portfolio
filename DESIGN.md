@@ -284,7 +284,7 @@ Los títulos, los rótulos y las piezas empiezan en la misma línea que el texto
 
 **Orden en celular:** en la página de caso el cuerpo usa `display: contents` y `order` para poner primero la ficha, después la portada y después el índice plegado, sin reordenar el MDX; ninguno de esos tres tiene nada enfocable, así que el orden del teclado sigue siendo el del código.
 
-**Header no fijo.** Las anclas y el foco nunca caen debajo de él, y no hace falta `scroll-padding-top`.
+**Header pegajoso desde 1024 px.** Alto fijo `--header-height` (4,5 rem); `html` lleva `scroll-padding-top` igual a ese alto, así que las anclas, el skip link y el foco nunca caen debajo de él. En celular y tablet sigue en el flujo.
 
 `main` lleva `overflow-x: clip` (no `hidden`) para que las marcas de esquina y los campos corridos no generen scroll horizontal sin romper el `position: sticky` del riel.
 
@@ -322,7 +322,7 @@ Esquinas rectas en todo: `--radius-none: 0`, y todos los radios de shadcn apunta
 ## Components
 
 ### Header
-Sobre papel, cerrado por un filete a sangre en `--color-line` (`rule-bleed`). Nombre a la izquierda (semibold, nunca marcado como actual); a la derecha Casos de estudio, Sobre mí y CV (el CV es un enlace de descarga, no una página). Enlaces sin subrayado en reposo; con puntero, subrayado en `currentColor`; el actual, subrayado ocre de 3 px a 0,45 em. Relleno 16/12 px en celular y 20 px desde 640. Separación entre enlaces 20 px, 28 px desde 640. El selector de idioma aparece solo cuando el inglés esté publicado.
+Sobre papel, cerrado por un filete a sangre en `--color-line` (`rule-bleed`). Nombre a la izquierda (semibold, nunca marcado como actual); a la derecha Casos de estudio, Sobre mí y CV (el CV es un enlace de descarga, no una página). Enlaces sin subrayado en reposo; con puntero, subrayado en `currentColor`; el actual, subrayado ocre de 3 px a 0,45 em. Relleno 16/12 px en celular y 20 px desde 640. Separación entre enlaces 20 px, 28 px desde 640. Desde 1024 px es pegajoso (`position: sticky`, por encima del campo): fondo de papel para que nada se vea debajo, el mismo filete, alto fijo `--header-height` (4,5 rem) con el contenido centrado. El selector de idioma aparece solo cuando el inglés esté publicado.
 
 ### Skip link
 Primer elemento enfocable. Invisible hasta recibir foco; entonces aparece fijo a 12 px de la esquina superior izquierda: tinta de fondo, papel de texto, peso 500, relleno 10/16 px, sin subrayado.
@@ -342,7 +342,7 @@ Una pieza que todavía no existe se muestra como la estructura esperando su colo
 ### Índice de secciones
 Los h2 del caso como lista de enlaces a `--text-small` (1,4), sin subrayado en reposo. La sección actual (la última cuyo h2 cruzó el 25 % superior del viewport) lleva peso 600 y una barra ocre de 3 px a su izquierda: una marca, no solo un color, y cambia sin animación.
 - **Debajo de 1024 px:** un `<details>` nativo plegado en una línea antes del Overview: `summary` de 44 px de alto mínimo, semibold, entre dos filetes `--color-line`, con un más que pasa a menos (dos trazos de 1,5 px, dibujados). La lista abierta cierra con un filete `--color-rule`.
-- **Desde 1024 px:** un riel fijo (`position: sticky`, a 2 rem del borde superior, alto máximo `100dvh − 4rem` con scroll propio) en la columna `rail`, con el rótulo "En esta página" sobre un filete `--color-line`.
+- **Desde 1024 px:** un riel fijo (`position: sticky`, 2 rem debajo del header, alto máximo `100dvh − --header-height − 4rem` con scroll propio) en la columna `rail`, con el rótulo "En esta página" sobre un filete `--color-line`.
 - Se pintan los dos y CSS muestra uno; `display: none` saca al otro del árbol de accesibilidad.
 
 ### Tablas
@@ -421,4 +421,4 @@ Lo que Figma no expresa directamente:
 - **Don't** dibujar iconos con glifos; se dibujan con líneas.
 - **Don't** usar la mono para frases: es la voz de los datos.
 - **Don't** usar motivos japoneses decorativos (olas, sellos, kanji); el japonismo entra por el oficio (las marcas de esquina, la familia M+).
-- **Don't** hacer pegajoso el header.
+- **Don't** hacer pegajoso el header por debajo de 1024 px: en celular y tablet el alto de la pantalla es para leer.

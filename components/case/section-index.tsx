@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import type { Section } from "@/lib/content/rehype-section-index";
 
 /**
- * The reading line, as a fraction of the viewport height from the top. If
- * DESIGN.md adds a sticky header, it has to sit below it.
+ * The reading line, as a fraction of the viewport height from the top. It
+ * has to sit below the sticky header (--header-height, from 1024 px): a
+ * quarter of any desktop viewport is well past its 4.5 rem.
  */
 const readingLine = 0.25;
 

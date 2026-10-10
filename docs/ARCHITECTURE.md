@@ -778,8 +778,8 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
     detecta un `<div data-section-end>` vacío al final del artículo.
   - Al cargar con `#id` o recargar a mitad de página, se calcula según dónde quedó.
   - No actualiza el `#` de la URL al hacer scroll (llenaría el historial) ni anuncia el
-    cambio con `aria-live` (sería ruido). Si `DESIGN.md` define un header pegajoso, la
-    línea tiene que quedar debajo: es una constante de `section-index.tsx`.
+    cambio con `aria-live` (sería ruido). La línea queda debajo del header, que es
+    pegajoso desde 1024 px: es una constante de `section-index.tsx`.
 - **Al final, los otros dos casos**, según `order`: título y contexto, enlazados.
   - Van fuera del `<article>`, después de él (y del aviso de procedencia): no son parte
     del caso, son navegación del sitio.
@@ -894,9 +894,9 @@ Ningún diccionario viaja al cliente.
 - **Semántica:** `header`, `nav`, `main`, `footer`, `article` y un solo `h1` por página.
   Los niveles de encabezado siguen la jerarquía del MDX, sin saltos.
 - **Skip link** al `<main>`: es lo primero enfocable de cada página.
-- **Foco visible** en todo lo interactivo. Si `DESIGN.md` define un header pegajoso, el
-  foco no puede quedar tapado por él (2.4.11): `scroll-padding-top` igual a la altura
-  del header. Ver sección 11.
+- **Foco visible** en todo lo interactivo. El header es pegajoso desde 1024 px, así que
+  el foco no puede quedar tapado por él (2.4.11): `html` lleva `scroll-padding-top`
+  igual a su alto (`--header-height`). Ver sección 11.
 - **Teclado:** orden de tabulación igual al visual. Sin trampas de foco. Las recreaciones
   son `inert`, así que no roban tabulaciones.
 - **Objetivos de clic** de al menos 24 × 24 px (2.5.8).
@@ -1296,10 +1296,11 @@ Coincido con el corte propuesto, con tres ajustes:
 Nada de esto se rellena sin Augusto.
 
 **Por decidir con Impeccable**
-- ~~**¿Header pegajoso?**~~ Resuelto el 2026-10-10: el header no es pegajoso, así que
-  no hace falta `scroll-padding-top` (DECISIONS.md). Si algún día lo fuera, se agrega
-  `scroll-padding-top` igual a su altura, para que el foco y las anclas (por ejemplo,
-  `#casos-de-estudio`) no queden tapados (sección 9, accesibilidad).
+- ~~**¿Header pegajoso?**~~ Resuelto el 2026-10-10: es pegajoso desde 1024 px, con
+  fondo de papel y alto fijo (`--header-height`); en celular y tablet sigue en el flujo
+  (DECISIONS.md). Desde 1024 px, `html` lleva `scroll-padding-top` igual a ese alto,
+  para que las anclas, el skip link y el foco no queden tapados (sección 9,
+  accesibilidad), y el riel del índice de secciones se pega debajo del header.
 - ~~**Pieza pendiente sin caption, en producción**~~ (por ejemplo, las portadas).
   Resuelto el 2026-10-10: se muestra su marco vacío (`pendingWithoutCaption = "block"`
   en `components/visual/visual.tsx`; DECISIONS.md). La otra opción era no renderizarla
