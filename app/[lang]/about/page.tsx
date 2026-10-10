@@ -31,8 +31,16 @@ export default async function AboutPage() {
       {/* Not an <article>: the About is the page itself, not one piece among
           others. The wrapper carries the body's language when it fell back. */}
       <div lang={fellBack ? contentLang : undefined}>
-        <h1>{frontmatter.title}</h1>
-        <Content components={mdxComponents} />
+        <div className="rule-bleed field field-bleed">
+          <div className="opener page-frame page-grid">
+            <h1 className="opener-title">{frontmatter.title}</h1>
+          </div>
+        </div>
+        <div className="page-frame">
+          <div className="about-body">
+            <Content components={mdxComponents} />
+          </div>
+        </div>
       </div>
     </>
   );

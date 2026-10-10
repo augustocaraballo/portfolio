@@ -998,6 +998,74 @@
   }
 
   /* --------------------------------------------------------------------
+   * The About: one reading column on the page grid's lines, without the
+   * rail. Professional first, then the personal part with its pieces.
+   * ------------------------------------------------------------------ */
+  .about-body {
+    display: flow-root;
+  }
+  .about-body > * {
+    margin-top: var(--spacing-stack);
+  }
+  .about-body > :is(p, h2) {
+    max-width: var(--container-measure);
+  }
+  .about-body > p {
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  .about-body > p:first-child {
+    margin-top: var(--spacing-block);
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+  }
+  .about-body > h2 {
+    clear: both;
+    margin-top: var(--spacing-section);
+    padding-top: var(--spacing-stack);
+    border-top: var(--border-hairline) solid var(--color-line);
+    font-size: var(--text-heading);
+    line-height: var(--text-heading--line-height);
+    letter-spacing: var(--tracking-heading);
+    font-weight: var(--font-weight-semibold);
+  }
+  .about-body > h2 + * {
+    margin-top: var(--spacing-group);
+  }
+  .about-body > figure {
+    margin-top: var(--spacing-block);
+  }
+  .about-body > figure + :not(figure) {
+    clear: both;
+    padding-top: var(--spacing-block);
+  }
+  /* Two pieces in a row sit side by side from 640 px. */
+  @media (width >= 40rem) {
+    .about-body > figure:has(+ figure) {
+      float: left;
+      width: calc(50% - var(--spacing-column) / 2);
+    }
+    .about-body > figure:has(+ figure) + figure {
+      float: right;
+      width: calc(50% - var(--spacing-column) / 2);
+    }
+  }
+  /* From 1024 px: text on the reading column, headings' lines from the
+     margin column, pieces as wide as the case's. */
+  @media (width >= 64rem) {
+    .about-body {
+      padding-left: calc(var(--container-margin) + var(--spacing-column));
+      padding-right: calc(var(--container-rail) + var(--spacing-column));
+    }
+    .about-body > h2 {
+      max-width: none;
+      margin-left: calc(-1 * (var(--container-margin) + var(--spacing-column)));
+      padding-left: calc(var(--container-margin) + var(--spacing-column));
+    }
+  }
+
+  /* --------------------------------------------------------------------
    * The section index. Folded on narrow screens, a rail from 1024 px.
    * The current section carries a mark, not only a colour.
    * ------------------------------------------------------------------ */

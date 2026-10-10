@@ -44,9 +44,10 @@ const pieces = {
   "c3-estilos-de-etapa": {},
   "c3-etapas-y-estados": {},
   // About
-  "about-mapa-total-war": {},
-  "about-turin-dark-souls": {},
-  "about-galeria-amigos": {},
+  // About: the two screenshots side by side, the gallery as one wide block.
+  "about-mapa-total-war": { ratio: "16/9" },
+  "about-turin-dark-souls": { ratio: "16/9" },
+  "about-galeria-amigos": { ratio: "2/1" },
 } as const satisfies Record<string, VisualEntry>;
 
 export const registry = { ...covers, ...pieces };
