@@ -2,51 +2,61 @@
 version: 1
 slug: "app-lang-work-slug-page-tsx"
 primary_target: "app/[lang]/work/[slug]/page.tsx"
-related_targets: []
+related_targets: ["app/[lang]/page.tsx","app/[lang]/about/page.tsx","app/global-not-found.tsx","app/[lang]/layout.tsx"]
 ---
 
-# Página de caso · `/[lang]/work/[slug]`
+# Todo el sitio · dirección "Matriz y planchas", versión comprometida
 
-Primera superficie de la fase 5. Modo **Read**. Camino: código (no hay generación de imágenes). Las tres páginas de caso comparten esta superficie; el caso 1 es el de referencia.
+Empezó como la superficie de la página de caso (`/[lang]/work/[slug]`). Desde el 2026-10-10 Augusto fija esta dirección para todas las superficies: inicio, los tres casos, About, 404, header y footer, en claro y oscuro, de 390 a 1440. Modo **Read** en casos y About; el inicio es Read con la bienvenida como primera respuesta. Camino: código (no hay generación de imágenes en esta máquina). Sin rondas de concept-seed ni páginas de decisión: la dirección la fija el usuario.
 
 ## Lectores y trabajo
 
-- Los dos lectores, en capas. Arriba, el reclutador resuelve en 15 s qué caso es, qué rol tuvo Augusto, qué hizo él y qué no. Debajo, el Product Lead lee la historia completa con calma.
-- Éxito: el lector entiende el sistema antes que las pantallas y llega sin buscar al CV (header) o al correo y LinkedIn (footer).
-- Se sentiría equivocado como artículo de blog, como documentación técnica o como informe de consultora.
+- Los dos lectores, en capas. Arriba, el reclutador resuelve en 15 s quién es Augusto, qué hizo y qué no es suyo. Debajo, el Product Lead lee con calma.
+- Éxito: correo, LinkedIn o CV sin buscar. Se sentiría equivocado como artículo de blog, documentación técnica, informe de consultora o plantilla de portafolio.
 
 ## Contenido y restricciones
 
-- El copy es el de `content/<lang>/cases/*.mdx` y del diccionario de UI; no se toca, y no se agrega texto de interfaz. La estructura del MDX expresa jerarquía, no forma, y el MDX no se reordena.
-- Las piezas visuales se diseñan para las reales: varias explican el sistema (diagramas, flujos) y la estructura les reserva su lugar. Mientras falten, la pieza pendiente es un marco vacío con su leyenda (el caption que ya existe) y la proporción mínima actual. No se dibuja nada que no exista; cómo entra la pieza real se decide al producir las piezas.
-- Se conservan el contenido, la estructura semántica, la navegación y todas las decisiones de DECISIONS.md.
-- **El vocabulario del grabado es interno.** Nunca aparece en el sitio: ni "matriz", ni "plancha", ni "prueba", ni equivalentes, en pies, etiquetas, `aria-*`, metadatos ni textos de interfaz. El visitante siente el efecto; no lee la metáfora.
-- El japonismo no es una penalidad. Lo que queda fuera son los motivos: olas, sellos, kanji decorativo y texturas.
+- El copy es el de `content/`; no se toca y no se agrega texto de interfaz. Si falta un texto, hueco marcado y anotado. El MDX no se reordena: el orden visual se resuelve con composición (grid y `order` solo sobre piezas sin nada enfocable).
+- Pieza pendiente = estructura esperando su color: el marco de línea con sus marcas de esquina y su leyenda, sin color ni dibujo. Nunca se dibuja lo que no existe.
+- **El vocabulario del grabado es interno.** Ni "matriz", ni "plancha", ni "prueba", ni "registro" ni equivalentes en el sitio: pies, etiquetas, `aria-*`, metadatos, textos de interfaz ni nombres de clases. El visitante siente el efecto.
+- Japonismo permitido sin motivos (olas, sellos, kanji decorativo). Entra por el oficio: las marcas de esquina de la estampa (kentō) como marcas de alineación con función, y la tercera voz tipográfica de la familia M+.
+- Header fijo en contenido: nombre, Casos de estudio, Sobre mí, CV. Correo y LinkedIn en el footer y en la bienvenida. Sin teléfono en ningún lado.
+- Primera pantalla de cada página: quién es y qué hizo. En los casos, "Qué hice yo" entra completo en 1440×900 y en 390×844.
 
 ## Direction contract
 
-THESIS: La estructura es una matriz de línea que no cambia y el color es una plancha que se cambia encima, la misma lógica de la plantilla del caso 1 (una aplicación, la tinta de cada banco). Rechaza el caso de estudio por defecto: portada a todo el ancho, ficha en rejilla y una columna gris que podría ser de cualquiera.
+THESIS: La estructura es una línea que no cambia y el color se imprime encima, en campos planos que no coinciden exactamente con ella: la misma lógica de la plantilla del caso 1 (una aplicación, la tinta de cada banco), extendida a todo el sitio. Rechaza el portafolio por defecto: hero centrado, grilla de tarjetas iguales con sombra y una columna gris que podría ser de cualquiera.
 
-OWN-WORLD: Dos capas separadas, como en Amano: la línea da la estructura (filetes finos de tinta casi negra `#1F1D1B` sobre papel neutro `#EDEDEA`) y el color da el tono en campos planos sin bordes ni sombras: un azul desplazado hacia el verde `#2A5263` en el campo de apertura y un solo punto cálido, un ocre desplazado hacia el rojizo, `#B0642C` (enlace actual y sección actual). En oscuro es la misma matriz impresa con otra tinta: fondo `#121C20`, texto `#E4E4DF`, el mismo campo `#2A5263` y ocre `#D6844A`. En claro el ocre es una marca y nunca color de texto (3,8:1); en oscuro puede ser texto (6:1). Hanken Grotesk en títulos, ficha y leyendas; Source Serif 4 para leer. Esquinas rectas. Sin texturas de papel, grano, semitonos, desregistro simulado, imitación de tinta ni motivos japoneses. Nunca "teal y naranja" de cine.
+OWN-WORLD: Papel cálido y claro `#F4F2ED` (oscuro `#1A1816`, cálido), tinta `#1F1D1B` (oscuro `#EAE4DA`), filetes finos `#C8C3BA` / `#4A453F`. Un campo azul verdoso `#2A5263`, el mismo en los dos temas, impreso a sangre con un desplazamiento fijo respecto de la línea (6 px, 5 px), con grano fino solo en el campo y sobreimpresión (multiply en claro) donde la línea lo cruza. Un solo punto cálido, ocre `#B0642C` / `#D6844A`: dónde estás (enlace actual, sección actual, foco). Marcas de esquina en tinta que muestran a qué borde se alinean texto y piezas. Tres voces: Hanken Grotesk (títulos, interfaz), Source Serif 4 (lectura), M PLUS 1 Code (año, etiquetas, rótulos, metadatos). Esquinas rectas, sin sombras, sin cajas: jerarquía con peso, espacio y campos.
 
-STORY: El lector entiende en 15 s qué caso es, qué hizo Augusto y qué no es suyo. Luego cree que diseña la máquina que produce el producto, porque la página misma se construye así, y descarga el CV, escribe o se queda leyendo.
+STORY: En 15 s el lector sabe quién es Augusto, qué caso mira, qué hizo él y qué no es suyo. Al recorrer nota que la página está construida como su trabajo (una estructura fija, color encima) y escribe, abre LinkedIn o descarga el CV.
 
-FIRST VIEWPORT: El header no cambia: nombre, "Casos de estudio", "Sobre mí" y "CV"; el correo y LinkedIn viven en el footer y en la bienvenida del inicio. Debajo, un campo de color plano a todo el ancho con el título, el contexto, el año y las etiquetas, en papel sobre el campo. Después, sobre papel, la portada y la ficha de rol (Rol, Cuándo, Equipo, Qué hice yo), y el índice de secciones. Principio fijo: en celular, "Qué hice yo" tiene que verse rápido. La relación entre portada y ficha se resuelve en el QA de diseño, en celular y escritorio.
+FIRST VIEWPORT: Header sobre papel (nombre a la izquierda; Casos de estudio, Sobre mí, CV a la derecha; el actual con barra ocre) cerrado por un filete a sangre. Debajo, el campo de color a sangre con el h1 de la página en papel: en el inicio el nombre a escala grande, el rol, el resumen y el correo y LinkedIn; en un caso, año y etiquetas en mono, el título y el contexto. En el caso, bajo el campo, la ficha (Rol, Cuándo, Equipo y "Qué hice yo" a lo ancho) junto a la portada en escritorio y antes de ella en celular, y el índice plegado en celular (`<details>`), fijo en un riel a la derecha en escritorio. En el inicio, bajo el campo, el índice de casos como un registro: año en mono, título, contexto, etiquetas y la portada pendiente.
 
-FORM: Producción de estampas por planchas: una matriz de línea registrada y una plancha por color. Posición 1 de la lista ordenada de la mano 2 (elegida como la primera opción de Impeccable, no la del sorteo). Clave de semilla `5610f89d` (re-roll 1).
+FORM: Producción de estampas por planchas: una línea registrada y una capa por color. Posición 1 de la lista ordenada de la mano 2 (la primera opción de Impeccable). Clave de semilla `5610f89d` (re-roll 1). Variante de paleta B, con el papel calentado en esta fase.
 
-Signature interaction: el tema sigue al sistema y cambia la tinta, nunca la estructura: claro y oscuro son la misma página con otra plancha. Lenguaje de movimiento: el color nunca se anima; ninguna entrada animada por sección; los cambios de estado son instantáneos o, como mucho, un fundido corto que explica qué cambió, y con `prefers-reduced-motion` no hay ninguno.
+Signature interaction: al pasar el puntero o el foco por un caso (índice del inicio y "otros casos"), su campo de color se imprime debajo: aparece corrido y encaja con la línea en 180 ms (ease-out), el texto pasa a papel. Es la misma capa que abre la página del caso. Con `prefers-reduced-motion`, aparece ya en su sitio, sin movimiento. El tema sigue al sistema y cambia el papel y la tinta, nunca la estructura ni el campo. Ninguna entrada animada por sección; el color nunca se anima en bucle.
 
-Disciplinas que se conservan de la mano 1: lo suyo acotado y un resumen arriba para los 15 s. Ninguna caja: la jerarquía se hace con peso, espacio y campos de color, no con bordes. El índice marca la sección actual con una marca, no solo con color. Una sola medida de lectura para la prosa (unos 66 caracteres). Antes y Después en el mismo encuadre, alineados.
-
-Sin detalle de segunda mirada por ahora. Las marcas de registro se reconsideran solo si el critique les encuentra una función.
+Disciplinas que se conservan: lo suyo acotado y un resumen arriba para los 15 s; ninguna caja; el índice marca la sección actual con una marca, no solo con color; una sola medida de lectura (unos 66 caracteres); Antes y Después en el mismo encuadre, alineados en el margen.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
-## Pendientes del QA de diseño
+## Plan de la fase 5 (rediseño completo)
 
-No se resuelven ahora.
+Un commit por etapa, cada uno con su verificación (lint, typecheck, formato, content:check, build; build de producción en el 3123 a 390, 768, 1024, 1280 y 1440, claro y oscuro):
 
-1. **Portada y ficha en la primera pantalla.** Su relación se decide en celular y escritorio, con "Qué hice yo" visible rápido en celular.
-2. **"Qué hice yo" en la ficha de rol.** En la muestra de paleta quedó en una columna demasiado angosta (una o dos palabras por línea), y es el texto que más tiene que leerse.
-3. **Calidez del papel.** `#EDEDEA` puede sentirse frío; se revisa en pantalla al construir, sin llegar a crema.
+1. **Tokens y tipografías.** `app/globals.css` por grupos (color en parejas `light-dark()`, tipografía, espacio, radios, bordes, retícula, efectos) con nombres 1:1 para variables de Figma; M PLUS 1 Code como tercera voz y la ツ de M PLUS 1 autoalojada.
+2. **Header y footer.** El mismo mundo; skip link visible al foco; enlace actual con barra ocre; footer como cierre en el campo con el correo como acción principal.
+3. **Página de caso.** Campo de apertura, ficha y portada (pendientes del QA), índice `<details>` en celular y riel fijo en escritorio, tablas apiladas con sus rótulos, Impacto con rótulos en el margen, cita, lección, divisor, aviso de procedencia y otros casos.
+4. **Inicio.** Bienvenida en el campo; índice de casos como registro con la interacción insignia. Decide si "Casos de estudio" sigue en el menú.
+5. **About.** Lo profesional primero; capturas y galería pendientes como bloques intencionales.
+6. **404.** La cara en la línea del mensaje, con CSS; fuentes en `global-not-found.tsx`.
+7. **Documentación.** Revisión final (impeccable-finish-reviewer), DESIGN.md y `.impeccable/design.json`, capturas de referencia en `.impeccable/review/`.
+
+/en: interfaz en inglés, cuerpo en español con aviso. El aviso tiene su lugar fijo: una franja en papel con filete, entre el header y el campo, con el enlace a la versión en español.
+
+## Pendientes del QA de diseño (resueltos en esta fase)
+
+1. Portada y ficha en la primera pantalla: ficha primero; en escritorio, portada al lado.
+2. "Qué hice yo" a todo el ancho de la ficha, en la letra de lectura.
+3. Calidez del papel: `#EDEDEA` pasa a `#F4F2ED` (y el oscuro a `#1A1816`).

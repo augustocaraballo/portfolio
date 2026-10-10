@@ -18,101 +18,163 @@
   }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-field: var(--field);
-  --color-field-foreground: var(--field-foreground);
-  --color-field-muted: var(--field-muted);
-  --color-mark: var(--mark);
-  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+/* ==========================================================================
+ * Design tokens
+ *
+ * One group per Figma collection, and one name per variable: what is written
+ * here is what DESIGN.md documents and what Figma imports. Tailwind's
+ * namespaces (--color-*, --font-*, --text-*, --container-*…) make each token
+ * a utility too: --color-paper is bg-paper, --container-measure is
+ * max-w-measure. `static` emits every token, used or not, so the whole system
+ * is always in the CSS.
+ * ======================================================================== */
+
+@theme static {
+  /* Color · every token is a light/dark pair (Figma: two modes) --------- */
+
+  /* Ground and text. */
+  --color-paper: light-dark(#f4f2ed, #1a1816);
+  /* A step into the paper: hover and quiet fills. */
+  --color-paper-sunk: light-dark(#eae7e0, #24211e);
+  /* 15:1 on paper (light), 14:1 (dark). */
+  --color-ink: light-dark(#1f1d1b, #eae4da);
+  /* Secondary text: 5.8:1 on paper (light), 6.6:1 (dark). */
+  --color-ink-muted: light-dark(#615d57, #a39d93);
+  /* Hairlines between rows and around tables. Decorative. */
+  --color-rule: light-dark(#c8c3ba, #4a453f);
+  /* Structure lines: the full-bleed rules and the corner marks. */
+  --color-line: light-dark(#1f1d1b, #8a847a);
+
+  /* The colour field: the same blue-green in both themes. */
+  --color-field: light-dark(#2a5263, #2a5263);
+  /* Text on the field: 7.6:1 (light), 6.7:1 (dark). */
+  --color-on-field: light-dark(#f4f2ed, #eae4da);
+  /* Secondary text on the field: 5.3:1 (light), 5.0:1 (dark). */
+  --color-on-field-muted: light-dark(#c3d0cf, #bccbcb);
+
+  /*
+   * The one warm point: where you are (current link, current section) and
+   * keyboard focus. On light paper 4.0:1, a mark and never text colour; on
+   * dark 6.1:1.
+   */
+  --color-mark: light-dark(#b0642c, #d6844a);
+
+  --color-danger: light-dark(#9e2a1f, #e07a6a);
+
+  /* Typography · families ---------------------------------------------- */
+
+  /* Hanken Grotesk; the kana face only ever draws the 404's ツ. */
+  --font-sans:
+    var(--font-hanken), var(--font-kana), ui-sans-serif, system-ui, sans-serif;
+  /* Source Serif 4. */
   --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
+  /* M PLUS 1 Code. */
   --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  --font-heading: var(--font-sans);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: var(--radius);
-  --radius-md: var(--radius);
-  --radius-lg: var(--radius);
-  --radius-xl: var(--radius);
-  --radius-2xl: var(--radius);
-  --radius-3xl: var(--radius);
-  --radius-4xl: var(--radius);
+    var(--font-m-plus-code), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Typography · sizes, each with its line height ------------------------ */
+
+  /* Metadata in the technical voice: year, tags, labels. */
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.45;
+  /* Captions, interface, notes. */
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  /* Navigation and interface at reading size. */
+  --text-ui: 1rem;
+  --text-ui--line-height: 1.4;
+  /* Reading text. */
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  /* Opening paragraphs, quotes, "what I did". */
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.5;
+  /* Third-level heading. */
+  --text-heading-sm: 1.1875rem;
+  --text-heading-sm--line-height: 1.3;
+  /* Section heading. */
+  --text-heading: 1.625rem;
+  --text-heading--line-height: 1.2;
+  /* A case title in a list. */
+  --text-title: clamp(1.375rem, 1.1rem + 1.1vw, 2rem);
+  --text-title--line-height: 1.15;
+  /* The h1 of a case or the About: 2rem at 390 px, 4.25rem from 1440 px. */
+  --text-display: clamp(2rem, 1.15rem + 3.5vw, 4.25rem);
+  --text-display--line-height: 1.04;
+  /* The name on the home page: 3rem at 390 px, 6rem from 1440 px. */
+  --text-hero: clamp(3rem, 1.85rem + 4.75vw, 6rem);
+  --text-hero--line-height: 0.95;
+
+  /* Typography · weights and tracking ----------------------------------- */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --tracking-display: -0.025em;
+  --tracking-heading: -0.01em;
+
+  /* Space · a 4 px unit; the steps the layout uses -------------------- */
+  --spacing: 0.25rem;
+  /* Between inline items: tags, links in a row. */
+  --spacing-inline: 0.75rem;
+  /* Between paragraphs. */
+  --spacing-stack: 1rem;
+  /* Inside a group: a label and its content. */
+  --spacing-group: 1.5rem;
+  /* Between blocks: pieces, tables, the facts. */
+  --spacing-block: 2.5rem;
+  /* Above a section heading. */
+  --spacing-section: 5rem;
+  /* Inside a colour field, above and below its content. */
+  --spacing-field: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  /* The page's side gutter: 16 px on a phone, 40 px from 1024 px. */
+  --spacing-gutter: clamp(1rem, 0.1rem + 3.75vw, 2.5rem);
+  /* Between grid columns. */
+  --spacing-column: clamp(1.5rem, 0.5rem + 2vw, 2.5rem);
+
+  /* Grid · widths -------------------------------------------------------- */
+  /* The page's content box, gutters excluded. */
+  --container-frame: 75rem;
+  /* The reading measure: about 66 characters of the reading face. */
+  --container-measure: 35rem;
+  /* The margin column, left of the reading column (from 1024 px). */
+  --container-margin: 8rem;
+  /* The right rail with the section index (from 1024 px). */
+  --container-rail: 12.5rem;
+
+  /* Breakpoints: 640, 768, 1024, 1280 px (Tailwind's defaults). */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+
+  /* Radius · square corners everywhere ---------------------------------- */
+  --radius-none: 0;
+
+  /* Motion ----------------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-shift: 180ms;
 }
 
 /*
- * The direction (.impeccable/surfaces/app-lang-work-slug-page-tsx.md): line
- * gives the structure and colour gives the tone, as two separate layers. Dark
- * is the same page printed with another ink, so every colour is one pair.
- * Shadcn's names carry the roles it already knows; field and mark are ours.
+ * Tokens that are not Tailwind utilities but still variables in Figma:
+ * border widths and the field's offset from the line.
  */
 :root {
-  /* light-dark() picks a value from color-scheme; data-theme overrides it below. */
+  /* light-dark() picks a value from color-scheme; data-theme overrides it. */
   color-scheme: light dark;
 
-  /* Paper and ink. */
-  --background: light-dark(#ededea, #121c20);
-  --foreground: light-dark(#1f1d1b, #e4e4df);
-  /* Secondary text: 5.0:1 on light paper, 6.6:1 on dark. */
-  --muted-foreground: light-dark(#656461, #9da09e);
-  /* Hairlines. Decorative, never the only carrier of meaning. */
-  --border: light-dark(#b3b3b0, #4d5455);
-  --input: var(--border);
-  /* A whisper of ink on paper: hover and quiet fills. */
-  --muted: light-dark(#e1e1de, #1f282b);
-  --secondary: var(--muted);
-  --secondary-foreground: var(--foreground);
-  --accent: var(--muted);
-  --accent-foreground: var(--foreground);
-  --card: var(--background);
-  --card-foreground: var(--foreground);
-  --popover: var(--background);
-  --popover-foreground: var(--foreground);
+  --border-hairline: 1px;
+  /* The bar under the current link and beside the current section. */
+  --border-mark: 3px;
+  /* Corner marks: their length and their distance from the box. */
+  --corner-mark-length: 0.625rem;
+  --corner-mark-gap: 0.25rem;
 
-  /* The colour field: the same in both themes, 7.2:1 with paper on it. */
-  --field: #2a5263;
-  --field-foreground: #ededea;
-  /* Year and tags on the field: 5.1:1. */
-  --field-muted: #c2cbcc;
-  --primary: var(--field);
-  --primary-foreground: var(--field-foreground);
-
-  /*
-   * The one warm point. On light paper it is 3.8:1: a mark (current link,
-   * current section, focus), never text colour. On dark it is 6.0:1.
-   */
-  --mark: light-dark(#b0642c, #d6844a);
-  --ring: var(--mark);
-
-  --destructive: light-dark(#9e2a1f, #e07a6a);
-
-  --radius: 0;
-}
-
-/* The page's frame: one max width and one side gutter for every page. */
-@utility page-frame {
-  margin-inline: auto;
-  width: 100%;
-  max-width: 72rem;
-  padding-inline: 1rem;
-  @media (width >= 40rem) {
-    padding-inline: 2rem;
-  }
+  /* The colour field never sits exactly on the line: it is shifted by this. */
+  --field-shift-x: 6px;
+  --field-shift-y: 5px;
+  /* A fine grain in the field only; the paper stays clean for reading. */
+  --field-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -0.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 /* Review override, applied by the layout only in development. */
@@ -124,37 +186,204 @@
   color-scheme: dark;
 }
 
+/*
+ * Aliases for shadcn/ui primitives. Not separate values: each one points at
+ * a token above, so a component copied from shadcn takes the site's colours.
+ */
+@theme inline {
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+  --color-muted: var(--color-paper-sunk);
+  --color-muted-foreground: var(--color-ink-muted);
+  --color-border: var(--color-rule);
+  --color-input: var(--color-rule);
+  --color-ring: var(--color-mark);
+  --color-primary: var(--color-field);
+  --color-primary-foreground: var(--color-on-field);
+  --color-secondary: var(--color-paper-sunk);
+  --color-secondary-foreground: var(--color-ink);
+  --color-accent: var(--color-paper-sunk);
+  --color-accent-foreground: var(--color-ink);
+  --color-card: var(--color-paper);
+  --color-card-foreground: var(--color-ink);
+  --color-popover: var(--color-paper);
+  --color-popover-foreground: var(--color-ink);
+  --color-destructive: var(--color-danger);
+  --font-heading: var(--font-sans);
+  --radius-sm: var(--radius-none);
+  --radius-md: var(--radius-none);
+  --radius-lg: var(--radius-none);
+  --radius-xl: var(--radius-none);
+  --radius-2xl: var(--radius-none);
+  --radius-3xl: var(--radius-none);
+  --radius-4xl: var(--radius-none);
+}
+
+/* ==========================================================================
+ * Base: what the browser would otherwise draw on its own.
+ * ======================================================================== */
+
 @layer base {
   * {
-    @apply border-border;
+    @apply border-rule;
   }
   html {
-    @apply font-sans;
-    caret-color: var(--mark);
+    @apply bg-paper font-sans text-ink;
+    caret-color: var(--color-mark);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    font-kerning: normal;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-paper;
+    /* Corner marks and shifted fields may reach past the gutter: clip, not
+       scroll (clip keeps sticky positioning working). */
+    overflow-x: clip;
   }
   ::selection {
-    background-color: var(--field);
-    color: var(--field-foreground);
+    background-color: var(--color-field);
+    color: var(--color-on-field);
   }
   :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-mark);
+    outline-offset: 3px;
   }
   a {
     text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-decoration-color: var(--border);
-    text-underline-offset: 0.22em;
+    text-decoration-thickness: var(--border-hairline);
+    text-decoration-color: var(--color-rule);
+    text-underline-offset: 0.24em;
   }
-  a:hover {
-    text-decoration-color: var(--mark);
+  @media (hover: hover) {
+    a:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+  :is(h1, h2, h3) {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
   }
   table {
     font-variant-numeric: tabular-nums;
   }
+  hr {
+    border: 0;
+    border-top: var(--border-hairline) solid var(--color-rule);
+  }
+  /* Scrollbars carry the palette too. */
+  html {
+    scrollbar-color: var(--color-rule) var(--color-paper);
+  }
+}
+
+/* ==========================================================================
+ * Shared pieces of the visual language.
+ * ======================================================================== */
+
+/* The page's frame: one content width and one side gutter for every page. */
+@utility page-frame {
+  margin-inline: auto;
+  width: 100%;
+  max-width: calc(var(--container-frame) + 2 * var(--spacing-gutter));
+  padding-inline: var(--spacing-gutter);
+}
+
+/*
+ * The colour field. The element is the box the line draws; the colour sits
+ * on a layer of its own, shifted by --field-shift, with its grain. Full-bleed
+ * fields only shift vertically, so they never cause a horizontal scroll.
+ */
+@utility field {
+  position: relative;
+  isolation: isolate;
+  color: var(--color-on-field);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    translate: var(--field-shift-x) var(--field-shift-y);
+    background-color: var(--color-field);
+    background-image: var(--field-grain);
+    background-size: 180px;
+    background-blend-mode: soft-light;
+  }
+  /* Focus inside the field: the warm mark does not reach 3:1 on it. */
+  & :focus-visible {
+    outline-color: var(--color-on-field);
+  }
+}
+@utility field-bleed {
+  &::before {
+    translate: 0 var(--field-shift-y);
+  }
+}
+
+/*
+ * A full-bleed hairline in ink. Where it crosses the field it is printed on
+ * top of it: multiplied in light, so it darkens the colour like ink would.
+ */
+@utility rule-bleed {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: var(--border-hairline);
+    background-color: var(--color-line);
+    mix-blend-mode: multiply;
+    z-index: 1;
+    pointer-events: none;
+  }
+  @variant dark {
+    &::after {
+      mix-blend-mode: normal;
+    }
+  }
+}
+
+/*
+ * Corner marks: four short ink lines outside each corner of a box. They show
+ * the exact edges a piece occupies, and that its left edge is the same line
+ * the text starts on. Drawn on ::after, so the box keeps its own content.
+ */
+@utility corner-marks {
+  position: relative;
+  --l: var(--corner-mark-length);
+  --g: var(--corner-mark-gap);
+  --o: calc(var(--l) + var(--g));
+  --c: var(--color-line);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--o));
+    pointer-events: none;
+    background:
+      linear-gradient(var(--c), var(--c)) left 0 top var(--o) / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) left var(--o) top 0 / 1px var(--l),
+      linear-gradient(var(--c), var(--c)) right 0 top var(--o) / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) right var(--o) top 0 / 1px var(--l),
+      linear-gradient(var(--c), var(--c)) left 0 bottom var(--o) / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) left var(--o) bottom 0 / 1px var(--l),
+      linear-gradient(var(--c), var(--c)) right 0 bottom var(--o) / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) right var(--o) bottom 0 / 1px var(--l);
+    background-repeat: no-repeat;
+  }
+}
+
+/* The technical voice: year, tags, labels. */
+@utility meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+  font-weight: var(--font-weight-regular);
 }
 
 /*
@@ -269,14 +498,14 @@
   }
   .case-body > hr {
     margin-top: 4rem;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--color-rule);
   }
   /* The provenance note that closes every case. */
   .case-body > hr + p {
     font-family: var(--font-sans);
     font-size: 0.875rem;
     line-height: 1.55;
-    color: var(--muted-foreground);
+    color: var(--color-ink-muted);
   }
 
   /*
@@ -320,7 +549,7 @@
     padding: 0.75rem 1.5rem 0.75rem 0;
     text-align: left;
     vertical-align: top;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--color-rule);
   }
   .case-body :is(th, td):last-child {
     padding-right: 0;
@@ -329,7 +558,7 @@
     font-family: var(--font-sans);
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--muted-foreground);
+    color: var(--color-ink-muted);
   }
   .case-body thead th {
     padding-top: 0;
@@ -366,7 +595,7 @@
     }
     .case-body tr {
       padding: 0.75rem 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--color-rule);
     }
     .case-body :is(th, td) {
       padding: 0.25rem 0;
@@ -382,7 +611,7 @@
       font-family: var(--font-sans);
       font-size: 0.8125rem;
       font-weight: 600;
-      color: var(--muted-foreground);
+      color: var(--color-ink-muted);
     }
     /* In a wide table the first two short values share a line. */
     .case-body table[data-labels="columns"] tr:has(> :nth-child(3)) {
