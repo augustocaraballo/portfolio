@@ -60,7 +60,7 @@ export default async function CasePage({
       <article lang={fellBack ? contentLang : undefined}>
         {/* The colour field, edge to edge, with the case's h1 on it. Year and
             tags hang in the margin column from 1024 px. */}
-        <header className="rule-bleed field field-bleed">
+        <header className="rule-bleed field-bleed field">
           <div className="opener page-frame page-grid">
             <h1 className="opener-title">{frontmatter.title}</h1>
             <p className="opener-context">{frontmatter.context}</p>
