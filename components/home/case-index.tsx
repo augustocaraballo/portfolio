@@ -78,7 +78,7 @@ export async function CaseIndex({ lang, heading }: CaseIndexProps) {
                 </p>
                 <ul
                   id={cardId(id, "tags")}
-                  className="case-row-muted order-4 mt-3 flex flex-wrap gap-x-(--spacing-inline) meta lg:order-none lg:col-[read] lg:row-[3] lg:mb-0"
+                  className="case-row-muted tag-list order-4 mt-3 flex flex-wrap gap-x-(--spacing-group) gap-y-0.5 meta lg:order-none lg:col-[read] lg:row-[3] lg:mb-0"
                 >
                   {tags.map((tag) => (
                     <li key={tag}>{tag}</li>

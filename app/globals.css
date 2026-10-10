@@ -496,12 +496,17 @@
     margin-top: var(--spacing-group);
     display: flex;
     flex-wrap: wrap;
-    column-gap: var(--spacing-inline);
+    column-gap: var(--spacing-group);
     row-gap: 0.125rem;
     color: var(--color-on-field-muted);
   }
   .opener-meta ul {
     display: contents;
+  }
+  /* A tag never breaks inside itself, so tags never read as one run. */
+  .opener-meta li,
+  .tag-list li {
+    white-space: nowrap;
   }
   @media (width >= 64rem) {
     .opener-title,
@@ -650,8 +655,10 @@
       grid-column: read-start / space-end;
     }
   }
+  /* The frame is the same line as the section rules: the structure that
+     does not change, waiting for its colour. */
   .piece-pending {
-    border: var(--border-hairline) solid var(--color-rule);
+    border: var(--border-hairline) solid var(--color-line);
   }
   figcaption {
     margin-top: 0.75rem;

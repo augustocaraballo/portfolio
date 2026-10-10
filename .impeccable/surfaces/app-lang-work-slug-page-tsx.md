@@ -31,7 +31,7 @@ OWN-WORLD: Papel cálido y claro `#F4F2ED` (oscuro `#1A1816`, cálido), tinta `#
 
 STORY: En 15 s el lector sabe quién es Augusto, qué caso mira, qué hizo él y qué no es suyo. Al recorrer nota que la página está construida como su trabajo (una estructura fija, color encima) y escribe, abre LinkedIn o descarga el CV.
 
-FIRST VIEWPORT: Header sobre papel (nombre a la izquierda; Casos de estudio, Sobre mí, CV a la derecha; el actual con barra ocre) cerrado por un filete a sangre. Debajo, el campo de color a sangre con el h1 de la página en papel: en el inicio el nombre a escala grande, el rol, el resumen y el correo y LinkedIn; en un caso, año y etiquetas en mono, el título y el contexto. En el caso, bajo el campo, la ficha (Rol, Cuándo, Equipo y "Qué hice yo" a lo ancho) junto a la portada en escritorio y antes de ella en celular, y el índice plegado en celular (`<details>`), fijo en un riel a la derecha en escritorio. En el inicio, bajo el campo, el índice de casos como un registro: año en mono, título, contexto, etiquetas y la portada pendiente.
+FIRST VIEWPORT: Header sobre papel (nombre a la izquierda; Casos de estudio, Sobre mí, CV a la derecha; el actual con barra ocre) cerrado por un filete a sangre. Debajo, el campo de color a sangre con el h1 de la página en papel: en el inicio el nombre a escala grande, el rol, el resumen y el correo y LinkedIn; en un caso, año y etiquetas en mono, el título y el contexto. En el caso, bajo el campo, la ficha (Rol, Cuándo, Equipo y "Qué hice yo" a la medida de lectura; los rótulos en la columna de margen desde 1024 px) y después la portada 3:2, en todos los anchos, y el índice plegado en celular (`<details>`), fijo en un riel a la derecha en escritorio. En el inicio, bajo el campo, el índice de casos como un registro: año en mono, título, contexto, etiquetas y la portada pendiente.
 
 FORM: Producción de estampas por planchas: una línea registrada y una capa por color. Posición 1 de la lista ordenada de la mano 2 (la primera opción de Impeccable). Clave de semilla `5610f89d` (re-roll 1). Variante de paleta B, con el papel calentado en esta fase.
 
@@ -57,6 +57,6 @@ Un commit por etapa, cada uno con su verificación (lint, typecheck, formato, co
 
 ## Pendientes del QA de diseño (resueltos en esta fase)
 
-1. Portada y ficha en la primera pantalla: ficha primero; en escritorio, portada al lado.
+1. Portada y ficha en la primera pantalla: ficha primero y portada debajo, en todos los anchos.
 2. "Qué hice yo" a todo el ancho de la ficha, en la letra de lectura.
 3. Calidez del papel: `#EDEDEA` pasa a `#F4F2ED` (y el oscuro a `#1A1816`).
