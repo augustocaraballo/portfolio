@@ -8,8 +8,8 @@ import { EmailLink, ExternalLink } from "./contact-links";
  */
 export function SiteFooter({ dict }: { dict: Dictionary }) {
   return (
-    <footer className="on-field-links rule-bleed field field-bleed rule-bleed-top field-end mt-auto">
-      <div className="page-frame pt-[calc(var(--spacing-field)+var(--field-shift-y))] pb-10 sm:pb-12">
+    <footer className="on-field-links rule-bleed field rule-bleed-top mt-auto">
+      <div className="page-frame pt-(--spacing-field) pb-10 sm:pb-12">
         <ul className="flex flex-col gap-y-5 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-10">
           <li className="text-lead font-medium sm:text-heading">
             <EmailLink email={site.email} />

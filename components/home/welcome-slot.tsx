@@ -12,7 +12,7 @@ type WelcomeSlotProps = { home: Home; dict: Dictionary };
  */
 export function WelcomeSlot({ home, dict }: WelcomeSlotProps) {
   return (
-    <div className="on-field-links rule-bleed field field-bleed">
+    <div className="on-field-links rule-bleed field-bleed field">
       <div className="opener page-frame page-grid">
         <h1 className="text-hero font-semibold tracking-(--tracking-display) lg:col-[margin-start/rail-end]">
           {site.name}
