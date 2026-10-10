@@ -29,7 +29,9 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       <body className="flex min-h-full flex-col">
         <SkipLink label={dict.skipLink} />
         <SiteHeader lang={lang} dict={dict} />
-        <main id={mainId}>{children}</main>
+        <main id={mainId} className="pb-24 sm:pb-32">
+          {children}
+        </main>
         <SiteFooter dict={dict} />
         <HashHistory />
       </body>

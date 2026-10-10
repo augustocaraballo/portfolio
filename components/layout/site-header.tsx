@@ -19,52 +19,58 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
   const cv = site.cv[lang] ?? site.cv.es;
 
   return (
-    // Not sticky (DECISIONS.md): anchors and focus never land under it.
-    <header className="page-frame flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 py-5 [&_a]:no-underline [&_a:hover]:underline [&_a[aria-current]]:underline [&_a[aria-current]]:decoration-mark [&_a[aria-current]]:decoration-2">
-      {/* The name is the site's identity, never marked as current. */}
-      <Link href={home} className="font-semibold">
-        {site.name}
-      </Link>
-      <nav aria-label={dict.navLabel}>
-        <ul className="flex flex-wrap gap-x-6 gap-y-1">
-          <li>
-            <NavLink
-              href={`${home}#${casesAnchor[lang]}`}
-              page={home}
-              section={`${home}/work/`}
-            >
-              {dict.navWork}
-            </NavLink>
-          </li>
-          <li>
-            <NavLink href={`${home}/about`} page={`${home}/about`}>
-              {dict.navAbout}
-            </NavLink>
-          </li>
-          <li>
-            {/* A file, not a page: a plain link. Falls back to the Spanish PDF,
+    // Not sticky (DECISIONS.md): anchors and focus never land under it. The
+    // line under it runs edge to edge; every page's field starts below it.
+    <header className="rule-bleed">
+      <div className="page-frame flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 pt-4 pb-3 sm:py-5">
+        {/* The name is the site's identity, never marked as current. */}
+        <Link
+          href={home}
+          className="py-1 font-semibold no-underline hover:underline"
+        >
+          {site.name}
+        </Link>
+        <nav aria-label={dict.navLabel}>
+          <ul className="site-nav flex flex-wrap gap-x-5 gap-y-1 sm:gap-x-7">
+            <li>
+              <NavLink
+                href={`${home}#${casesAnchor[lang]}`}
+                page={home}
+                section={`${home}/work/`}
+              >
+                {dict.navWork}
+              </NavLink>
+            </li>
+            <li>
+              <NavLink href={`${home}/about`} page={`${home}/about`}>
+                {dict.navAbout}
+              </NavLink>
+            </li>
+            <li>
+              {/* A file, not a page: a plain link. Falls back to the Spanish PDF,
                 and hrefLang tells the visitor the file is in Spanish. */}
-            <a
-              href={cv}
-              hrefLang={cv === site.cv[lang] ? undefined : "es"}
-              download
-            >
-              {dict.navCv}
-            </a>
-          </li>
-        </ul>
-      </nav>
-      {showLanguageToggle && (
-        <LanguageToggle
-          current={lang}
-          equivalents={
-            Object.fromEntries(
-              locales.map((to) => [to, equivalentPaths(lang, to)]),
-            ) as Record<Locale, Record<string, string>>
-          }
-          label={dict.languageLabel}
-        />
-      )}
+              <a
+                href={cv}
+                hrefLang={cv === site.cv[lang] ? undefined : "es"}
+                download
+              >
+                {dict.navCv}
+              </a>
+            </li>
+          </ul>
+        </nav>
+        {showLanguageToggle && (
+          <LanguageToggle
+            current={lang}
+            equivalents={
+              Object.fromEntries(
+                locales.map((to) => [to, equivalentPaths(lang, to)]),
+              ) as Record<Locale, Record<string, string>>
+            }
+            label={dict.languageLabel}
+          />
+        )}
+      </div>
     </header>
   );
 }
