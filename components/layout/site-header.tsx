@@ -1,6 +1,5 @@
 import type { Dictionary } from "@/content/dictionary";
 import { entryLocale, locales, type Locale } from "@/content/locales";
-import { casesAnchor } from "@/content/routes";
 import { site } from "@/content/site";
 import { equivalentPaths } from "@/lib/i18n/paths";
 import { languageToggleOverride } from "@/lib/review-overrides";
@@ -35,11 +34,7 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
         <nav aria-label={dict.navLabel}>
           <ul className="site-nav flex flex-wrap gap-x-5 gap-y-1 sm:gap-x-7">
             <li>
-              <NavLink
-                href={`${home}#${casesAnchor[lang]}`}
-                page={home}
-                section={`${home}/work/`}
-              >
+              <NavLink href={home} page={home} section={`${home}/work/`}>
                 {dict.navWork}
               </NavLink>
             </li>

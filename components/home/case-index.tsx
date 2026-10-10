@@ -13,8 +13,7 @@ const cardId = (id: CaseId, part: string) => `case-card-${id}-${part}`;
 
 /**
  * Every case, in `order`, generated from the frontmatter on the server. The
- * heading carries the anchor the header's "Work" links to, and names the
- * section. Each case is a row on the page's grid, not a card: year in the
+ * heading carries the section's anchor (casesAnchor) and names it. Each case is a row on the page's grid, not a card: year in the
  * margin, title and context on the reading column, cover on the right. On
  * hover or focus its colour field prints under it (case-row, globals.css).
  */

@@ -18,8 +18,8 @@ export type CaseId = keyof typeof routes.cases;
 export const caseIds = Object.keys(routes.cases) as [CaseId, ...CaseId[]];
 
 /**
- * Anchor of the case index on the home page. "Work" in the header links to it,
- * so it does not lead to the same place as the name.
+ * Anchor of the case index on the home page, for links from outside. "Work"
+ * in the header leads to the home page itself, not to this anchor.
  */
 export const casesAnchor: Record<Locale, string> = {
   es: "casos-de-estudio",

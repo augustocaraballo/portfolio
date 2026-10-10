@@ -751,9 +751,9 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
 **Header persistente** (en todas las páginas):
 - Nombre, que enlaza al inicio del idioma activo.
 - Una `<nav>` con `aria-label` ("Principal" / "Main") y tres enlaces:
-  - **Casos de estudio / Work** lleva al índice de casos del inicio con un ancla
-    (`/es#casos-de-estudio`, `/en#work`), para que no haga lo mismo que el nombre. Las
-    anclas viven en `content/routes.ts`, junto a los slugs.
+  - **Casos de estudio / Work** lleva al inicio (`/es`, `/en`), donde está el índice de
+    casos. El índice conserva su ancla (`#casos-de-estudio`, `#work`, en
+    `content/routes.ts`) para enlazarlo desde fuera.
   - **Sobre mí / About** lleva al About.
   - **CV / Resume** enlaza directo al PDF del idioma activo (o al español, si no existe)
     con el atributo `download`, y `hreflang="es"` cuando cae al español; `/[lang]/cv`
@@ -879,7 +879,7 @@ Todo es componente de servidor salvo estas islas de cliente, cada una con su mot
 | Componente | Por qué necesita cliente |
 | --- | --- |
 | `LanguageToggle` | `usePathname()`, para enlazar a la misma página en el otro idioma. |
-| `NavLink` | `usePathname()`, para marcar `aria-current` en la navegación del header. Además, al hacer clic en un enlace con `#` ("Casos de estudio"), llama a `focusOnArrival` para mover el foco al destino cuando llega: el `h2` del índice de casos, con `tabIndex={-1}`. Una sola espera a la vez; otro clic o cualquier navegación la cancela. |
+| `NavLink` | `usePathname()`, para marcar `aria-current` en la navegación del header. Además, al hacer clic en un enlace con `#`, llama a `focusOnArrival` para mover el foco al destino cuando llega. Desde que "Casos de estudio" lleva al inicio, ningún enlace del header tiene `#`, así que hoy no se usa. |
 | `HashHistory` | Escucha `hashchange` y llama a `history.replaceState`, para que el back después de un salto a un ancla muestre la página correcta. Ver `DECISIONS.md`. |
 | `SectionIndex` (estado activo) | IntersectionObserver. |
 | `ScaledRecreation` | ResizeObserver. |
