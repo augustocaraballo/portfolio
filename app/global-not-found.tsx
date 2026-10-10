@@ -22,16 +22,27 @@ export default function GlobalNotFound() {
       data-theme={themeOverride()}
       className={`${fontVariables} antialiased`}
     >
-      <body>
-        {/* The face reads as part of the message: same line, family, size
-            and colour. Its ツ comes from the system's Japanese font. */}
-        <main className="flex flex-wrap items-baseline gap-x-[0.5ch]">
+      <body className="flex min-h-dvh items-center py-(--spacing-block)">
+        {/* The site's opener alone: the field with the message on it. The
+            face and the h1 are set inline, so the face reads as the first
+            words of the message: same line, family, size and colour. Its ツ
+            comes from the kana face (lib/platform/fonts.ts). */}
+        <main className="line-frame field mx-(--spacing-gutter) w-full max-w-frame px-(--spacing-group) py-(--spacing-field) sm:px-(--spacing-block) lg:mx-auto">
           {/* Read as one image with a name, not symbol by symbol. */}
-          <div role="img" aria-label={dict.notFoundFaceLabel}>
+          <div
+            role="img"
+            aria-label={dict.notFoundFaceLabel}
+            className="mr-[0.3em] inline text-display font-semibold tracking-(--tracking-display) whitespace-nowrap"
+          >
             {dict.notFoundFace}
           </div>
-          <h1>{dict.notFoundMessage}</h1>
-          <Link href="/" className="basis-full">
+          <h1 className="inline text-display font-semibold tracking-(--tracking-display)">
+            {dict.notFoundMessage}
+          </h1>
+          <Link
+            href="/"
+            className="mt-(--spacing-block) block w-fit bg-on-field px-5 py-3 text-ui font-semibold text-field no-underline hover:underline"
+          >
             {dict.notFoundAction}
           </Link>
         </main>

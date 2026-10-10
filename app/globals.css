@@ -370,6 +370,26 @@
 }
 
 /*
+ * The line box drawn over a field that does not bleed: the field sits off
+ * it by --field-shift, which is what makes the offset visible.
+ */
+@utility line-frame {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: var(--border-hairline) solid var(--color-line);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  @variant dark {
+    &::after {
+      mix-blend-mode: normal;
+    }
+  }
+}
+
+/*
  * Corner marks: four short ink lines outside each corner of a box. They show
  * the exact edges a piece occupies, and that its left edge is the same line
  * the text starts on. Drawn on ::after, so the box keeps its own content.
