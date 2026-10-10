@@ -7,10 +7,12 @@ import type { CoverEntry, VisualEntry } from "./types";
 // produced, or by DESIGN.md.
 
 /** The cover of each case. With a source, CoverFields become required. */
+// Covers are 3:2 (DESIGN.md): wide enough to lead a case, short enough to sit
+// beside a title in the home index.
 const covers = {
-  "c1-portada": {},
-  "c2-portada": {},
-  "c3-portada": {},
+  "c1-portada": { ratio: "3/2" },
+  "c2-portada": { ratio: "3/2" },
+  "c3-portada": { ratio: "3/2" },
 } as const satisfies Record<`${string}-portada`, CoverEntry>;
 
 const pieces = {

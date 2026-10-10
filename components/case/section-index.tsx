@@ -9,7 +9,10 @@ import type { Section } from "@/lib/content/rehype-section-index";
  */
 const readingLine = 0.25;
 
-const labelId = "section-index-label";
+// Two renderings of the same index, one per layout; CSS shows one at a time
+// (display: none also hides the other from screen readers).
+const compactLabelId = "section-index-label-compact";
+const railLabelId = "section-index-label";
 
 type SectionIndexProps = { sections: Section[]; label: string };
 
@@ -58,27 +61,37 @@ export function SectionIndex({ sections, label }: SectionIndexProps) {
     };
   }, [sections]);
 
+  const list = (
+    <ol className="section-list">
+      {sections.map(({ id, text }) => (
+        <li key={id}>
+          {/* The current section carries a mark, not only a colour: a bar
+              in the warm ink beside it, and weight. It switches instantly. */}
+          <a href={`#${id}`} aria-current={id === active ? "true" : undefined}>
+            {text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+
   return (
-    <nav aria-labelledby={labelId} className="case-index text-sm">
-      <p id={labelId} className="mb-3 font-semibold text-muted-foreground">
-        {label}
-      </p>
-      <ol className="grid gap-2">
-        {sections.map(({ id, text }) => (
-          <li key={id}>
-            {/* The current section carries a mark, not only a colour: a
-                square in the warm ink, and weight. It hangs left of the text, so the
-                list aligns with the page. It switches instantly. */}
-            <a
-              href={`#${id}`}
-              aria-current={id === active ? "true" : undefined}
-              className="-ml-3.5 flex items-baseline gap-2 no-underline before:size-1.5 before:shrink-0 before:-translate-y-[0.1em] before:content-[''] hover:underline aria-[current]:font-semibold aria-[current]:before:bg-mark"
-            >
-              {text}
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <>
+      {/* Narrow screens: folded under one line, so it never pushes the
+          Overview down. A native <details>: keyboard and screen readers
+          already know it. */}
+      <nav aria-labelledby={compactLabelId} className="case-index-compact">
+        <details>
+          <summary id={compactLabelId}>{label}</summary>
+          {list}
+        </details>
+      </nav>
+      <nav aria-labelledby={railLabelId} className="case-index-rail">
+        <p id={railLabelId} className="text-small font-semibold">
+          {label}
+        </p>
+        {list}
+      </nav>
+    </>
   );
 }

@@ -58,17 +58,15 @@ export default async function CasePage({
       )}
       {/* A body that fell back keeps its own language, for screen readers. */}
       <article lang={fellBack ? contentLang : undefined}>
-        {/* The colour field: flat, edge to edge, the only colour that owns a
-            region. Everything below is line on paper. */}
-        <header className="bg-field text-on-field">
-          <div className="page-frame py-12 sm:py-16">
-            <h1 className="max-w-[22ch] text-[clamp(2rem,1.35rem+2.6vw,3.5rem)] leading-[1.06] font-semibold tracking-[-0.015em] text-balance">
-              {frontmatter.title}
-            </h1>
-            <p className="mt-5 max-w-[60ch] text-lg">{frontmatter.context}</p>
-            <div className="mt-2 flex flex-wrap items-baseline gap-x-6 gap-y-1 text-sm text-on-field-muted">
+        {/* The colour field, edge to edge, with the case's h1 on it. Year and
+            tags hang in the margin column from 1024 px. */}
+        <header className="rule-bleed field field-bleed">
+          <div className="opener page-frame page-grid">
+            <h1 className="opener-title">{frontmatter.title}</h1>
+            <p className="opener-context">{frontmatter.context}</p>
+            <div className="opener-meta meta">
               <p>{frontmatter.year}</p>
-              <ul className="flex flex-wrap gap-x-4 gap-y-1">
+              <ul>
                 {frontmatter.tags.map((tag) => (
                   <li key={tag}>{tag}</li>
                 ))}
@@ -76,7 +74,7 @@ export default async function CasePage({
             </div>
           </div>
         </header>
-        <div className="case-layout page-frame">
+        <div className="case-layout page-frame page-grid">
           <SectionIndex sections={sections} label={dict.sectionIndexLabel} />
           <div className="case-body">
             <Content components={mdxComponents} />

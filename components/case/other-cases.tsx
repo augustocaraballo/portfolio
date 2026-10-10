@@ -16,7 +16,7 @@ const contextId = (id: CaseId) => `other-case-${id}-context`;
 /**
  * The other cases, in `order`, at the end of a case. Rendered on the server
  * at build time: the frontmatter is read from content/ and the browser only
- * gets the finished links.
+ * gets the finished links. Each is a case row (globals.css), like the home's.
  */
 export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
   const others = (await getCases(lang)).filter(
@@ -24,20 +24,23 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
   );
 
   return (
-    <nav aria-labelledby={headingId} className="page-frame mt-24">
+    <nav
+      aria-labelledby={headingId}
+      className="page-frame mt-(--spacing-section) page-grid"
+    >
       <h2
         id={headingId}
-        className="border-t border-border pt-6 text-sm font-semibold text-muted-foreground"
+        className="border-t border-line pt-4 text-heading font-semibold tracking-(--tracking-heading) lg:col-[margin-start/space-end] lg:pl-[calc(var(--container-margin)+var(--spacing-column))]"
       >
         {label}
       </h2>
-      <ul className="mt-2 max-w-[45.5rem]">
+      <ul className="mt-6 border-t border-rule lg:col-[margin-start/space-end]">
         {others.map(({ frontmatter: { id, title, context }, contentLang }) => (
-          <li key={id}>
+          <li key={id} className="border-b border-rule">
             {/* The whole block is the link, so all of it can be tapped. Its
                 name is just the title; the context is its description. */}
             <Link
-              className="group block border-b border-border py-4 no-underline"
+              className="case-row py-6 lg:pl-[calc(var(--container-margin)+var(--spacing-column))]"
               href={casePath(lang, id)}
               aria-labelledby={titleId(id)}
               aria-describedby={contextId(id)}
@@ -45,16 +48,16 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
             >
               <span
                 id={titleId(id)}
-                className="block text-lg font-semibold underline-offset-[0.22em] group-hover:underline group-hover:decoration-mark"
+                className="block max-w-[28ch] text-title font-semibold tracking-(--tracking-heading)"
               >
                 {title}
               </span>
-              <p
+              <span
                 id={contextId(id)}
-                className="mt-1 text-sm text-muted-foreground"
+                className="case-row-muted mt-2 block text-small"
               >
                 {context}
-              </p>
+              </span>
             </Link>
           </li>
         ))}

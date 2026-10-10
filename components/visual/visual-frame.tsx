@@ -31,15 +31,13 @@ export function VisualFrame({
       <div
         aria-hidden={pending || undefined}
         style={{ aspectRatio: ratio.replace("/", " / ") }}
-        className={pending ? "border border-border" : undefined}
+        // Pending: the line without its colour, a hairline box with its
+        // corner marks (globals.css).
+        className={pending ? "piece-pending corner-marks" : undefined}
       >
         {children}
       </div>
-      {caption && (
-        <figcaption className="mt-3 max-w-[37.5rem] text-sm text-muted-foreground">
-          {caption}
-        </figcaption>
-      )}
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }

@@ -174,7 +174,7 @@
   --field-shift-x: 6px;
   --field-shift-y: 5px;
   /* A fine grain in the field only; the paper stays clean for reading. */
-  --field-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 -0.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --field-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 /* Review override, applied by the layout only in development. */
@@ -236,8 +236,11 @@
   }
   body {
     @apply bg-paper;
-    /* Corner marks and shifted fields may reach past the gutter: clip, not
-       scroll (clip keeps sticky positioning working). */
+  }
+  /* Corner marks and shifted fields may reach past the gutter: clip, not
+     scroll. On <main>, not <body>, whose overflow would pass to the
+     viewport; clip keeps sticky positioning working. */
+  main {
     overflow-x: clip;
   }
   ::selection {
@@ -434,142 +437,458 @@
   }
 }
 
+/* ==========================================================================
+ * Pages
+ * ======================================================================== */
+
 /*
- * The case page. The reading column is calm: a reading face at a real measure.
- * Line does the structure (hairlines, a margin column); there are no boxes.
- * Only margin-top is used for rhythm, because below lg the body's children
- * become items of a flex column, where margins do not collapse.
+ * The grid every page shares from 1024 px: a margin column for labels, the
+ * reading column, open space, and the rail. Openers and bodies use the same
+ * lines, so a title, a label and a piece start where the text does.
  */
+@utility page-grid {
+  @media (width >= 64rem) {
+    display: grid;
+    grid-template-columns:
+      [margin-start] var(--container-margin)
+      [margin-end read-start] minmax(0, var(--container-measure))
+      [read-end space-start] minmax(0, 1fr)
+      [space-end rail-start] var(--container-rail)
+      [rail-end];
+    column-gap: var(--spacing-column);
+    align-items: start;
+  }
+}
+
 @layer components {
+  /* --------------------------------------------------------------------
+   * Openers: the field below the header, with the page's h1 on it.
+   * ------------------------------------------------------------------ */
+  .opener {
+    padding-top: calc(var(--spacing-field) + var(--field-shift-y));
+    padding-bottom: var(--spacing-field);
+  }
+  .opener-title {
+    font-size: var(--text-display);
+    line-height: var(--text-display--line-height);
+    letter-spacing: var(--tracking-display);
+    font-weight: var(--font-weight-semibold);
+    max-width: 20ch;
+  }
+  .opener-context {
+    margin-top: var(--spacing-group);
+    max-width: var(--container-measure);
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+  }
+  /* Year and tags: the technical voice, quieter on the field. */
+  .opener-meta {
+    margin-top: var(--spacing-group);
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--spacing-inline);
+    row-gap: 0.125rem;
+    color: var(--color-on-field-muted);
+  }
+  .opener-meta ul {
+    display: contents;
+  }
+  @media (width >= 64rem) {
+    .opener-title,
+    .opener-context {
+      grid-column: read-start / rail-end;
+    }
+    /* In the margin column, level with the title's first line. */
+    .opener-meta {
+      grid-column: margin;
+      grid-row: 1 / span 2;
+      margin-top: 0.85em;
+      flex-direction: column;
+      font-size: var(--text-meta);
+    }
+  }
+
+  /* --------------------------------------------------------------------
+   * The case: facts, cover, index and the reading column.
+   * Below 1024 px the body dissolves into one column (display: contents),
+   * so the facts, the cover and the folded index come first without
+   * reordering the MDX. None of them holds anything focusable, so the
+   * keyboard order stays the source order.
+   * ------------------------------------------------------------------ */
   .case-layout {
     display: flex;
     flex-direction: column;
   }
-
-  /* Below lg the body dissolves into the column so that the index can sit
-     right after the cover and the role table, the first two pieces of every
-     case, without reordering the MDX. Neither has anything focusable, so the
-     keyboard order is unchanged. */
   .case-body {
     display: contents;
   }
   .case-body > * {
     order: 3;
-    margin-top: 1.25rem;
-    max-width: 37.5rem;
-  }
-  .case-body > :nth-child(-n + 2) {
-    order: 1;
+    margin-top: var(--spacing-stack);
   }
   .case-body > :first-child {
-    margin-top: 2.5rem;
+    order: 1;
+    margin-top: var(--spacing-block);
   }
-  .case-index {
+  .case-body > table:first-of-type {
+    order: 0;
+    margin-top: var(--spacing-block);
+  }
+  .case-index-compact {
     order: 2;
-    margin-top: 2.5rem;
+    margin-top: var(--spacing-block);
+  }
+  .case-index-rail {
+    display: none;
+  }
+  .case-body > :is(p, blockquote, h2, h3) {
+    max-width: var(--container-measure);
   }
 
   @media (width >= 64rem) {
     .case-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 12rem;
-      column-gap: 2.5rem;
-      align-items: start;
     }
-    .case-index {
-      grid-column: 2;
-      grid-row: 1;
+    .case-body > * {
+      order: 2;
+      grid-column: read;
+    }
+    .case-body > table:first-of-type {
+      order: 0;
+      grid-column: margin-start / read-end;
+    }
+    .case-body > :first-child {
+      order: 1;
+      grid-column: read-start / space-end;
+    }
+    .case-index-compact {
+      display: none;
+    }
+    /* The rail spans every row, so the index stays in view while reading. */
+    .case-index-rail {
+      display: block;
+      grid-column: rail;
+      grid-row: 1 / span 400;
       position: sticky;
       top: 2rem;
+      margin-top: var(--spacing-block);
       max-height: calc(100dvh - 4rem);
       overflow-y: auto;
     }
-    /* A margin column for labels, then the reading column. */
-    .case-body {
-      display: grid;
-      grid-template-columns: 6rem minmax(0, 37.5rem);
-      column-gap: 2rem;
-      grid-column: 1;
-      grid-row: 1;
-    }
-    .case-body > * {
-      grid-column: 2;
-    }
   }
 
-  /* Pieces and tables are the only things that leave the measure. */
-  .case-body > :is(figure, table, [data-visual-id]) {
-    max-width: none;
-    margin-top: 2.5rem;
-  }
-  @media (width >= 64rem) {
-    .case-body > :is(figure, table, [data-visual-id]) {
-      grid-column: 1 / -1;
-    }
-  }
-  .case-body > :is(figure, table, [data-visual-id]) + * {
-    margin-top: 2.5rem;
-  }
-
-  /* Prose. */
-  .case-body > :is(p, ul, ol, blockquote) {
+  /* Prose: the reading face at the reading measure. */
+  .case-body > :is(p, blockquote) {
     font-family: var(--font-serif);
-    font-size: 1.0625rem;
-    line-height: 1.65;
-  }
-  .case-body > p + p {
-    margin-top: 1rem;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
   }
   .case-body strong {
-    font-weight: 600;
-  }
-  .case-body > h2 {
-    margin-top: 4rem;
-    font-size: 1.5rem;
-    line-height: 1.2;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-  }
-  .case-body > h3 {
-    margin-top: 2.75rem;
-    font-size: 1.1875rem;
-    line-height: 1.3;
-    font-weight: 600;
-  }
-  .case-body > :is(h2, h3) + * {
-    margin-top: 0.875rem;
-  }
-  .case-body > blockquote {
-    padding-left: 2rem;
-    font-size: 1.125rem;
-  }
-  .case-body > hr {
-    margin-top: 4rem;
-    border-top: 1px solid var(--color-rule);
-  }
-  /* The provenance note that closes every case. */
-  .case-body > hr + p {
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    line-height: 1.55;
-    color: var(--color-ink-muted);
+    font-weight: var(--font-weight-semibold);
   }
 
   /*
-   * Impacto: its before/after and numbered facts hang their label in the
-   * margin, so Antes and Después align on one column. Scoped by the section's
-   * meaning, not by the Markdown's shape; temporary until the Impacto
-   * component (phase 8). The English slug joins this rule with the
-   * translation.
+   * Section headings: the line above runs from the margin column, the text
+   * starts on the reading column's edge.
    */
+  .case-body > h2 {
+    margin-top: var(--spacing-section);
+    padding-top: var(--spacing-stack);
+    border-top: var(--border-hairline) solid var(--color-line);
+    font-size: var(--text-heading);
+    line-height: var(--text-heading--line-height);
+    letter-spacing: var(--tracking-heading);
+    font-weight: var(--font-weight-semibold);
+    scroll-margin-top: var(--spacing-stack);
+  }
+  @media (width >= 64rem) {
+    .case-body > h2 {
+      grid-column: margin-start / space-end;
+      max-width: none;
+      padding-left: calc(var(--container-margin) + var(--spacing-column));
+    }
+  }
+  .case-body > h3 {
+    margin-top: var(--spacing-block);
+    font-size: var(--text-heading-sm);
+    line-height: var(--text-heading-sm--line-height);
+    font-weight: var(--font-weight-semibold);
+  }
+  .case-body > :is(h2, h3) + * {
+    margin-top: var(--spacing-group);
+  }
+  /* A paragraph that is only a bold line titles the piece that follows it. */
+  .case-body > p:has(> strong:only-child) {
+    margin-top: var(--spacing-block);
+    font-family: var(--font-sans);
+    font-size: var(--text-ui);
+  }
+
+  /* --------------------------------------------------------------------
+   * Pieces. A pending one is the line without its colour: a hairline box
+   * with its corner marks, and its caption. Its left edge is the reading
+   * column's.
+   * ------------------------------------------------------------------ */
+  .case-body > :is(figure, [data-visual-id]) {
+    margin-top: var(--spacing-block);
+  }
+  .case-body > :is(figure, [data-visual-id], table) + * {
+    margin-top: var(--spacing-block);
+  }
+  @media (width >= 64rem) {
+    .case-body > :is(figure, [data-visual-id]) {
+      grid-column: read-start / space-end;
+    }
+  }
+  .piece-pending {
+    border: var(--border-hairline) solid var(--color-rule);
+  }
+  figcaption {
+    margin-top: 0.75rem;
+    max-width: var(--container-measure);
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    color: var(--color-ink-muted);
+  }
+
+  /* --------------------------------------------------------------------
+   * Tables: labels in the technical voice, values in the reading face,
+   * hairlines only.
+   * ------------------------------------------------------------------ */
+  .case-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-body);
+    line-height: 1.55;
+  }
+  .case-body :is(th, td) {
+    padding: 0.875rem 1.5rem 0.875rem 0;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: var(--border-hairline) solid var(--color-rule);
+  }
+  .case-body :is(th, td):last-child {
+    padding-right: 0;
+  }
+  .case-body th {
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    line-height: var(--text-meta--line-height);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-ink-muted);
+  }
+  .case-body thead th {
+    padding-top: 0;
+    padding-bottom: 0.5rem;
+    border-bottom-color: var(--color-line);
+  }
+  .case-body td {
+    font-family: var(--font-serif);
+  }
+  .case-body td strong {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: var(--text-ui);
+    line-height: 1.35;
+    margin-bottom: 0.375rem;
+  }
+  .case-body td br {
+    display: none;
+  }
+  /* A table that follows a table's last row closes with the line. */
+  .case-body table + blockquote {
+    margin-top: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    color: var(--color-ink-muted);
+  }
+
+  /* Labels down the first column ("El reto"): they sit in the margin
+     column, so every value starts on the reading column's edge. */
+  @media (width >= 64rem) {
+    .case-body > table[data-labels="rows"] {
+      grid-column: margin-start / read-end;
+    }
+    .case-body table[data-labels="rows"] th {
+      width: calc(var(--container-margin) + var(--spacing-column));
+      padding-top: 1.125rem;
+    }
+    .case-body table[data-labels="rows"] td {
+      padding-block: 1rem;
+    }
+  }
+
+  /* --------------------------------------------------------------------
+   * The facts (Rol, Cuándo, Equipo, Qué hice yo): the first table of a
+   * case, laid out as label/value pairs. "Qué hice yo" gets the whole
+   * reading width and the lead size: it is what the reader came for.
+   * Explicit ARIA roles keep it a table while the grid places its cells.
+   * ------------------------------------------------------------------ */
+  .case-body > table:first-of-type {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--spacing-group);
+    border-top: var(--border-hairline) solid var(--color-line);
+  }
+  .case-body > table:first-of-type :is(thead, tbody, tr) {
+    display: contents;
+  }
+  .case-body > table:first-of-type :is(th, td) {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .case-body > table:first-of-type th {
+    padding-top: 0.875rem;
+    padding-bottom: 0.25rem;
+  }
+  .case-body > table:first-of-type td {
+    font-family: var(--font-sans);
+    font-size: var(--text-ui);
+    line-height: 1.45;
+  }
+  .case-body > table:first-of-type :is(th, td):nth-child(1) {
+    grid-column: 1;
+  }
+  .case-body > table:first-of-type :is(th, td):nth-child(2) {
+    grid-column: 2;
+  }
+  .case-body > table:first-of-type th:nth-child(1),
+  .case-body > table:first-of-type th:nth-child(2) {
+    grid-row: 1;
+  }
+  .case-body > table:first-of-type td:nth-child(1),
+  .case-body > table:first-of-type td:nth-child(2) {
+    grid-row: 2;
+  }
+  .case-body > table:first-of-type :is(th, td):nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+  .case-body > table:first-of-type th:nth-child(3) {
+    grid-row: 3;
+  }
+  .case-body > table:first-of-type td:nth-child(3) {
+    grid-row: 4;
+  }
+  .case-body > table:first-of-type th:nth-child(4) {
+    grid-row: 5;
+  }
+  .case-body > table:first-of-type td:nth-child(4) {
+    grid-row: 6;
+    padding-bottom: 1rem;
+    border-bottom: var(--border-hairline) solid var(--color-line);
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  @media (width >= 40rem) {
+    .case-body > table:first-of-type td:nth-child(4) {
+      font-size: var(--text-lead);
+      line-height: var(--text-lead--line-height);
+    }
+  }
+  /* From 1024 px every label sits in the margin column, beside its value. */
+  @media (width >= 64rem) {
+    .case-body > table:first-of-type {
+      grid-template-columns:
+        var(--container-margin)
+        minmax(0, var(--container-measure));
+      column-gap: var(--spacing-column);
+    }
+    .case-body > table:first-of-type :is(th, td) {
+      padding-block: 0.75rem;
+      border-top: var(--border-hairline) solid var(--color-rule);
+    }
+    .case-body > table:first-of-type :is(th, td):first-child {
+      border-top: 0;
+    }
+    .case-body > table:first-of-type th:nth-child(n) {
+      grid-column: 1;
+      padding-top: 0.95rem;
+    }
+    .case-body > table:first-of-type td:nth-child(n) {
+      grid-column: 2;
+    }
+    .case-body > table:first-of-type :is(th, td):nth-child(1) {
+      grid-row: 1;
+    }
+    .case-body > table:first-of-type :is(th, td):nth-child(2) {
+      grid-row: 2;
+    }
+    .case-body > table:first-of-type :is(th, td):nth-child(3) {
+      grid-row: 3;
+    }
+    .case-body > table:first-of-type :is(th, td):nth-child(4) {
+      grid-row: 4;
+    }
+    .case-body > table:first-of-type th:nth-child(4) {
+      padding-top: 1.1rem;
+    }
+  }
+
+  /* Narrow screens: every other table stacks into label/value pairs. */
+  @media (width < 40rem) {
+    .case-body > table:not(:first-of-type),
+    .case-body > table:not(:first-of-type) :is(thead, tbody, tr, th, td) {
+      display: block;
+    }
+    .case-body table[data-labels="columns"]:not(:first-of-type) thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .case-body > table:not(:first-of-type) tr {
+      padding: 0.875rem 0;
+      border-bottom: var(--border-hairline) solid var(--color-rule);
+    }
+    .case-body > table:not(:first-of-type) :is(th, td) {
+      padding: 0.125rem 0;
+      border: 0;
+    }
+    .case-body > table:not(:first-of-type) th {
+      padding-bottom: 0.375rem;
+    }
+    .case-body > table:not(:first-of-type) td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      margin-top: 0.375rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-meta);
+      line-height: var(--text-meta--line-height);
+      color: var(--color-ink-muted);
+    }
+    .case-body > table:not(:first-of-type) td:first-child[data-label]::before {
+      margin-top: 0;
+    }
+  }
+
+  /* --------------------------------------------------------------------
+   * Impacto. Before/after and the numbered facts hang their label in the
+   * margin, so Antes and Después align on one line with the 01 and 02.
+   * Scoped by the section's meaning, not by the Markdown's shape; temporary
+   * until the Impact component (phase 8). The English slug joins this rule
+   * with the translation.
+   * ------------------------------------------------------------------ */
   .case-body
     > #impacto
     ~ p:not(#impacto ~ :is(h2, hr) ~ p)
     > strong:first-child {
     display: block;
+    margin-bottom: 0.125rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    line-height: 1.9;
+    font-weight: var(--font-weight-regular);
+    color: var(--color-ink-muted);
+  }
+  .case-body > #impacto ~ p:not(#impacto ~ :is(h2, hr) ~ p) {
     font-family: var(--font-sans);
-    font-size: 0.875rem;
+    font-size: var(--text-lead);
+    line-height: 1.4;
   }
   @media (width >= 64rem) {
     .case-body > #impacto ~ p:not(#impacto ~ :is(h2, hr) ~ p) {
@@ -580,98 +899,227 @@
       ~ p:not(#impacto ~ :is(h2, hr) ~ p)
       > strong:first-child {
       position: absolute;
-      top: 0.15em;
-      right: calc(100% + 2rem);
-      width: 6rem;
+      top: 0.05em;
+      right: calc(100% + var(--spacing-column));
+      width: var(--container-margin);
     }
   }
-
-  /* Tables: labels in the sans, values in the reading face, hairlines only. */
-  .case-body table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 1rem;
-    line-height: 1.55;
+  /* The comparison (case 2): each value is a short heading, set large. */
+  .case-body > #impacto ~ h3:not(#impacto ~ :is(h2, hr) ~ h3) {
+    margin-top: var(--spacing-group);
+    padding-top: var(--spacing-stack);
+    border-top: var(--border-hairline) solid var(--color-rule);
+    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: var(--tracking-display);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
   }
-  .case-body :is(th, td) {
-    padding: 0.75rem 1.5rem 0.75rem 0;
-    text-align: left;
-    vertical-align: top;
-    border-bottom: 1px solid var(--color-rule);
+  .case-body > #impacto + h3 {
+    border-top: 0;
+    padding-top: 0;
   }
-  .case-body :is(th, td):last-child {
-    padding-right: 0;
-  }
-  .case-body th {
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    font-weight: 600;
+  .case-body > #impacto ~ h3:not(#impacto ~ :is(h2, hr) ~ h3) + p {
+    margin-top: 0.5rem;
     color: var(--color-ink-muted);
   }
-  .case-body thead th {
-    padding-top: 0;
-    padding-bottom: 0.5rem;
+
+  /* --------------------------------------------------------------------
+   * Voices: a recollection is a quote; the lesson is printed on the field.
+   * ------------------------------------------------------------------ */
+  .case-body > blockquote {
+    margin-top: var(--spacing-block);
+    padding-left: var(--spacing-group);
+    border-left: var(--border-hairline) solid var(--color-line);
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
   }
-  .case-body td {
-    font-family: var(--font-serif);
+  .case-body > blockquote + * {
+    margin-top: var(--spacing-block);
   }
-  /* The label column is the margin column plus its gap, so the values start
-     exactly where the reading column does. */
-  .case-body table[data-labels="rows"] th {
-    width: 8rem;
-    padding-right: 2rem;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+  .case-body > blockquote:has(> p > strong:only-child) {
+    position: relative;
+    isolation: isolate;
+    max-width: calc(var(--container-measure) + 2 * var(--spacing-group));
+    padding: var(--spacing-group);
+    border: 0;
+    color: var(--color-on-field);
+    font-family: var(--font-sans);
+    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+    line-height: 1.3;
+    letter-spacing: var(--tracking-heading);
   }
-  .case-body table[data-labels="rows"] td {
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+  .case-body > blockquote:has(> p > strong:only-child)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    translate: var(--field-shift-x) var(--field-shift-y);
+    background-color: var(--color-field);
+    background-image: var(--field-grain);
+    background-size: 180px;
+    background-blend-mode: soft-light;
+  }
+  .case-body > blockquote:has(> p > strong:only-child)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: var(--border-hairline) solid var(--color-line);
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    @variant dark {
+      mix-blend-mode: normal;
+    }
+  }
+  @media (width >= 64rem) {
+    .case-body > blockquote:has(> p > strong:only-child) {
+      grid-column: read-start / space-end;
+    }
   }
 
-  /* Narrow screens: every row stacks into label/value pairs. */
-  @media (width < 40rem) {
-    .case-body :is(table, thead, tbody, tr, th, td) {
-      display: block;
+  /* --------------------------------------------------------------------
+   * The close: the divider and the provenance note under it.
+   * ------------------------------------------------------------------ */
+  .case-body > hr {
+    margin-top: var(--spacing-section);
+    border-top-color: var(--color-line);
+  }
+  @media (width >= 64rem) {
+    .case-body > hr {
+      grid-column: margin-start / space-end;
     }
-    .case-body table[data-labels="columns"] thead {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
+  }
+  .case-body > hr + p {
+    margin-top: var(--spacing-group);
+    font-family: var(--font-sans);
+    font-size: var(--text-small);
+    line-height: var(--text-small--line-height);
+    color: var(--color-ink-muted);
+  }
+
+  /* --------------------------------------------------------------------
+   * The section index. Folded on narrow screens, a rail from 1024 px.
+   * The current section carries a mark, not only a colour.
+   * ------------------------------------------------------------------ */
+  .section-list {
+    display: grid;
+    gap: 0.125rem;
+    font-size: var(--text-small);
+    line-height: 1.4;
+  }
+  .section-list a {
+    position: relative;
+    display: block;
+    padding-block: 0.3rem;
+    text-decoration-line: none;
+  }
+  @media (hover: hover) {
+    .section-list a:hover {
+      text-decoration-line: underline;
     }
-    .case-body tr {
-      padding: 0.75rem 0;
-      border-bottom: 1px solid var(--color-rule);
+  }
+  .section-list a[aria-current] {
+    font-weight: var(--font-weight-semibold);
+  }
+  .section-list a[aria-current]::before {
+    content: "";
+    position: absolute;
+    left: calc(-1 * (var(--spacing-inline) + var(--border-mark)));
+    top: 0.45rem;
+    bottom: 0.45rem;
+    width: var(--border-mark);
+    background-color: var(--color-mark);
+  }
+  .case-index-compact summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-inline);
+    min-height: 2.75rem;
+    border-block: var(--border-hairline) solid var(--color-line);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    list-style: none;
+  }
+  .case-index-compact summary::-webkit-details-marker {
+    display: none;
+  }
+  /* A plus that becomes a minus: two lines, drawn, not a glyph. */
+  .case-index-compact summary::after {
+    content: "";
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+  }
+  .case-index-compact details[open] summary::after {
+    background: linear-gradient(currentColor, currentColor) center / 100% 1.5px
+      no-repeat;
+  }
+  .case-index-compact .section-list {
+    padding: 0.75rem 0 1rem calc(var(--spacing-inline) + var(--border-mark));
+    border-bottom: var(--border-hairline) solid var(--color-rule);
+  }
+  .case-index-rail .section-list {
+    padding-left: calc(var(--spacing-inline) + var(--border-mark));
+  }
+  .case-index-rail > p {
+    padding-bottom: 0.625rem;
+    margin-bottom: 0.625rem;
+    border-bottom: var(--border-hairline) solid var(--color-line);
+  }
+
+  /* --------------------------------------------------------------------
+   * Case rows: a case in a list (the home index and "other cases"). On
+   * hover or focus its colour field prints under it: it arrives off the
+   * line and settles at the usual offset. Without motion, it just appears.
+   * ------------------------------------------------------------------ */
+  .case-row {
+    position: relative;
+    isolation: isolate;
+    display: block;
+    text-decoration-line: none;
+  }
+  .case-row::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(-1 * var(--spacing-inline));
+    z-index: -1;
+    background-color: var(--color-field);
+    background-image: var(--field-grain);
+    background-size: 180px;
+    background-blend-mode: soft-light;
+    opacity: 0;
+    translate: calc(2.5 * var(--field-shift-x)) calc(2.5 * var(--field-shift-y));
+  }
+  .case-row:is(:hover, :focus-visible) {
+    color: var(--color-on-field);
+    outline-color: var(--color-on-field);
+    outline-offset: -0.375rem;
+  }
+  .case-row:is(:hover, :focus-visible)::before {
+    opacity: 1;
+    translate: var(--field-shift-x) var(--field-shift-y);
+  }
+  .case-row:is(:hover, :focus-visible) :is(.case-row-muted, .meta) {
+    color: var(--color-on-field-muted);
+  }
+  .case-row:is(:hover, :focus-visible) .piece-pending {
+    border-color: var(--color-on-field-muted);
+  }
+  .case-row:is(:hover, :focus-visible) .corner-marks {
+    --c: var(--color-on-field);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .case-row::before {
+      transition:
+        opacity var(--duration-shift) linear,
+        translate var(--duration-shift) var(--ease-out);
     }
-    .case-body :is(th, td) {
-      padding: 0.25rem 0;
-      border: 0;
-    }
-    .case-body table[data-labels="rows"] :is(th, td) {
-      width: auto;
-      padding: 0.25rem 0;
-    }
-    .case-body td[data-label]::before {
-      content: attr(data-label);
-      display: block;
-      font-family: var(--font-sans);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--color-ink-muted);
-    }
-    /* In a wide table the first two short values share a line. */
-    .case-body table[data-labels="columns"] tr:has(> :nth-child(3)) {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      column-gap: 1rem;
-    }
-    .case-body
-      table[data-labels="columns"]
-      tr:has(> :nth-child(3))
-      > :nth-child(n + 3) {
-      grid-column: 1 / -1;
-    }
+  }
+  .case-row-muted {
+    color: var(--color-ink-muted);
   }
 }

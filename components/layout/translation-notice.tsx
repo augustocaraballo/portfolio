@@ -20,12 +20,20 @@ export function TranslationNotice({
   hrefLang,
   dict,
 }: TranslationNoticeProps) {
+  // Its own strip between the header and the page's field: read before the
+  // body, never mistaken for part of it.
   return (
-    <p>
-      {dict.translationPending}{" "}
-      <Link href={href} hrefLang={hrefLang}>
-        {dict.translationPendingLink}
-      </Link>
-    </p>
+    <div className="rule-bleed">
+      <p className="page-frame py-3 text-small text-ink-muted">
+        {dict.translationPending}{" "}
+        <Link
+          href={href}
+          hrefLang={hrefLang}
+          className="font-medium whitespace-nowrap text-ink"
+        >
+          {dict.translationPendingLink}
+        </Link>
+      </p>
+    </div>
   );
 }
