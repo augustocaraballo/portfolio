@@ -48,3 +48,4 @@ next-env.d.ts
 .impeccable/review/
 .impeccable/build/
 .impeccable/live/
+.impeccable/questions/
