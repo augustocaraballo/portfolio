@@ -712,7 +712,7 @@ app/            rutas, metadata, layouts          → Next, delgado: carga datos
 | --- | --- | --- |
 | `image.tsx` | `next/image` | `<Image>` con la firma mínima que usamos (`asset`, `alt`, `sizes`, `priority`). |
 | `link.tsx` | `next/link` | `<Link>`. |
-| `fonts.ts` | `next/font` | Las variables CSS de las fuentes que defina `DESIGN.md`. |
+| `fonts.ts` | `next/font` | Las variables CSS de las fuentes que defina `DESIGN.md`: Hanken Grotesk, Source Serif 4, M PLUS 1 Code y el recorte de M PLUS 1 para la ツ. |
 | `locale.ts` | `next/root-params` | `getLocale()` para servidor. |
 | `navigation.ts` | `next/navigation` | `usePathname()` y `notFound()`. |
 | `analytics.tsx` | `next/script` | `<Analytics>` (carga el script de Umami), `track()` y `trackAttrs()`. |
@@ -1235,7 +1235,9 @@ Coincido con el corte propuesto, con tres ajustes:
   `app/global-not-found.tsx` no pasa por el layout, así que también tiene que recibir
   las variables de las fuentes (las de `lib/platform/fonts.ts`) en su `<html>`.
   La cara del 404 (`¯\_(ツ)_/¯`) tiene una ツ, que no está en el subconjunto latino de
-  las fuentes: decidir con `DESIGN.md` en qué fuente se muestra. Además, la cara tiene
+  las fuentes. Resuelto el 2026-10-10: la dibuja un recorte de M PLUS 1 autoalojado
+  (`lib/platform/fonts.ts`, solo U+30C4), encadenado en `--font-sans` después de Hanken
+  Grotesk (DECISIONS.md, DESIGN.md). Además, la cara tiene
   que verse como parte del texto del mensaje, no como una pieza aparte: en la misma
   línea o pegada al texto, con la misma familia, tamaño y color que el mensaje. Se
   resuelve con CSS; el HTML no cambia: la cara sigue como elemento propio con

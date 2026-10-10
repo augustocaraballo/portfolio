@@ -1,0 +1,424 @@
+---
+name: Portafolio de Augusto Caraballo
+description: La estructura es una línea que no cambia y el color se imprime encima, corrido respecto de ella.
+colors:
+  paper: "light-dark(#f4f2ed, #1a1816)"
+  paper-sunk: "light-dark(#eae7e0, #24211e)"
+  ink: "light-dark(#1f1d1b, #eae4da)"
+  ink-muted: "light-dark(#615d57, #a39d93)"
+  rule: "light-dark(#c8c3ba, #4a453f)"
+  line: "light-dark(#1f1d1b, #8a847a)"
+  field: "light-dark(#2a5263, #2a5263)"
+  on-field: "light-dark(#f4f2ed, #eae4da)"
+  on-field-muted: "light-dark(#c3d0cf, #bccbcb)"
+  mark: "light-dark(#b0642c, #d6844a)"
+  danger: "light-dark(#9e2a1f, #e07a6a)"
+typography:
+  hero:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(3rem, 1.85rem + 4.75vw, 6rem)"
+    fontWeight: 600
+    lineHeight: 0.95
+    letterSpacing: "-0.025em"
+  display:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 1.15rem + 3.5vw, 4.25rem)"
+    fontWeight: 600
+    lineHeight: 1.04
+    letterSpacing: "-0.025em"
+  title:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.375rem, 1.1rem + 1.1vw, 2rem)"
+    fontWeight: 600
+    lineHeight: 1.15
+    letterSpacing: "-0.01em"
+  heading:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.625rem"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+  heading-sm:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.1875rem"
+    fontWeight: 600
+    lineHeight: 1.3
+  lead:
+    fontFamily: "Source Serif 4, ui-serif, Georgia, serif"
+    fontSize: "1.25rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  body:
+    fontFamily: "Source Serif 4, ui-serif, Georgia, serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.65
+  ui:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.4
+  small:
+    fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  meta:
+    fontFamily: "M PLUS 1 Code, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.45
+rounded:
+  none: "0"
+spacing:
+  unit: "0.25rem"
+  inline: "0.75rem"
+  stack: "1rem"
+  group: "1.5rem"
+  block: "2.5rem"
+  section: "5rem"
+  field: "clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)"
+  gutter: "clamp(1rem, 0.1rem + 3.75vw, 2.5rem)"
+  column: "clamp(1.5rem, 0.5rem + 2vw, 2.5rem)"
+components:
+  opener:
+    backgroundColor: "{colors.field}"
+    textColor: "{colors.on-field}"
+    typography: "{typography.display}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.field} {spacing.gutter}"
+  site-footer:
+    backgroundColor: "{colors.field}"
+    textColor: "{colors.on-field}"
+    typography: "{typography.heading}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.field} {spacing.gutter} 3rem"
+  site-header:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    typography: "{typography.ui}"
+    padding: "1.25rem {spacing.gutter}"
+  case-row:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    typography: "{typography.title}"
+    padding: "2rem 0"
+  case-row-hover:
+    backgroundColor: "{colors.field}"
+    textColor: "{colors.on-field}"
+  piece-pending:
+    backgroundColor: "{colors.paper}"
+    rounded: "{rounded.none}"
+  lesson:
+    backgroundColor: "{colors.field}"
+    textColor: "{colors.on-field}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.group}"
+  skip-link:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
+    typography: "{typography.ui}"
+    rounded: "{rounded.none}"
+    padding: "0.625rem 1rem"
+  not-found-action:
+    backgroundColor: "{colors.on-field}"
+    textColor: "{colors.field}"
+    typography: "{typography.ui}"
+    rounded: "{rounded.none}"
+    padding: "0.75rem 1.25rem"
+  translation-notice:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink-muted}"
+    typography: "{typography.small}"
+    padding: "0.75rem {spacing.gutter}"
+---
+
+# Design System: Portafolio de Augusto Caraballo
+
+Documentado desde el build terminado (fase 5, veredicto de la revisión final: ship). La fuente de verdad es `app/globals.css`: si este archivo y el CSS no coinciden, manda el CSS y este archivo se actualiza. Las razones de cada decisión viven en `DECISIONS.md` (entradas del 2026-10-10); el contrato de dirección, en `.impeccable/surfaces/app-lang-work-slug-page-tsx.md`.
+
+## Overview
+
+**Creative North Star: "La línea fija y el color encima"**
+
+Cada página está construida como el trabajo de Augusto: una estructura que no cambia y una capa de color que se pone encima. La estructura es la línea: filetes a sangre, la retícula de cuatro columnas, las marcas de esquina que muestran dónde empieza cada pieza. El color es un solo campo azul verdoso, plano, con un grano fino, que nunca coincide exacto con la línea: siempre queda corrido 6 px a la derecha y 5 px hacia abajo. Ese desajuste mínimo es lo que hace que el sitio se sienta impreso sin decirlo.
+
+Todo lo demás es papel cálido y tinta. No hay sombras, ni cajas, ni tarjetas: la jerarquía sale del peso, del espacio y de dónde cae el campo. El campo abre cada página (el h1 va impreso en él) y la cierra (el footer). Un único punto cálido, el ocre, dice "aquí estás": el enlace actual, la sección que se lee y el foco del teclado. Tres voces tipográficas reparten el trabajo: Hanken Grotesk para títulos e interfaz, Source Serif 4 para leer, M PLUS 1 Code para los datos.
+
+Es un café de buena marca: legible y sobrio al primer segundo, y la calidad se nota con la segunda mirada (el corrimiento, las marcas, la alineación de cada rótulo en el margen). Rechaza el portafolio por defecto: hero centrado, grilla de tarjetas iguales con sombra y una columna gris que podría ser de cualquiera. Y todo lo que dice "Lo que no es" en `docs/esencia-de-marca.md`.
+
+**Key Characteristics:**
+- Una línea estructural fija y un solo campo de color corrido (6 px, 5 px) respecto de ella.
+- El campo abre y cierra cada página; entre medio, papel limpio para leer.
+- Un único acento cálido (ocre) para "dónde estás" y el foco, nunca como color de texto en claro.
+- Tres voces: grotesca (estructura e interfaz), serif (lectura), mono (datos).
+- Esquinas rectas en todo, sin sombras, sin tarjetas.
+- Una sola interacción con movimiento: el campo que se imprime bajo una fila de caso.
+- Claro y oscuro de primera clase; el tema cambia el papel y la tinta, nunca la estructura ni el campo.
+
+**The Internal Vocabulary Rule.** El vocabulario del grabado (matriz, plancha, prueba, registro y sus equivalentes en cualquier idioma) es interno. Nunca aparece en el sitio: ni en pies, etiquetas, `aria-*`, metadatos, textos de interfaz ni nombres de clases. Los nombres públicos del sistema son los de este archivo: papel, tinta, filete, línea, campo, marca. El visitante siente el efecto; nadie se lo explica.
+
+## Colors
+
+Neutros cálidos de papel y tinta, un solo campo azul verdoso y un solo punto ocre. Cada color es una pareja claro/oscuro escrita con `light-dark()`; `color-scheme: light dark` en `:root` elige el valor según el sistema, y `data-theme` en `<html>` lo fuerza (solo en desarrollo, para revisión).
+
+| Token | Claro | Oscuro | Rol | Contraste medido |
+|---|---|---|---|---|
+| `--color-paper` | `#f4f2ed` | `#1a1816` | Fondo de toda página. | (base) |
+| `--color-paper-sunk` | `#eae7e0` | `#24211e` | Un paso hacia adentro del papel: hover y rellenos quietos. | tinta sobre él 13,6:1 / 12,7:1 |
+| `--color-ink` | `#1f1d1b` | `#eae4da` | Texto principal. | 15:1 / 14:1 sobre papel |
+| `--color-ink-muted` | `#615d57` | `#a39d93` | Texto secundario: contexto, pies, rótulos, aviso de procedencia. | 5,8:1 / 6,6:1 sobre papel |
+| `--color-rule` | `#c8c3ba` | `#4a453f` | Filete suave: entre filas, dentro de tablas, subrayado de enlaces en reposo, scrollbar. Decorativo. | 1,6:1 / 1,9:1 (no lleva información) |
+| `--color-line` | `#1f1d1b` | `#8a847a` | Línea estructural: filetes a sangre, filete sobre cada h2, bordes de la ficha, marco de pieza pendiente, marcas de esquina, marco corrido del campo. | 15:1 / 4,8:1 sobre papel |
+| `--color-field` | `#2a5263` | `#2a5263` | El campo de color. El mismo en los dos temas: es la misma capa sobre otro papel. También es el fondo de la selección de texto. | 7,6:1 contra papel claro; 2,1:1 contra papel oscuro (borde, no texto) |
+| `--color-on-field` | `#f4f2ed` | `#eae4da` | Texto sobre el campo; foco dentro del campo. | 7,6:1 / 6,7:1 |
+| `--color-on-field-muted` | `#c3d0cf` | `#bccbcb` | Texto secundario sobre el campo: año, etiquetas, rol; subrayados sobre el campo. | 5,3:1 / 5,0:1 |
+| `--color-mark` | `#b0642c` | `#d6844a` | El único punto cálido: enlace actual, sección actual, foco, cursor de texto. | 4,0:1 / 6,1:1 sobre papel |
+| `--color-danger` | `#9e2a1f` | `#e07a6a` | Reservado para errores. Ninguna superficie del sitio lo usa hoy. | 6,7:1 / 6,0:1 sobre papel |
+
+Los contrastes de tinta, texto secundario, texto sobre el campo y ocre son los de `DECISIONS.md` y los comentarios de `app/globals.css`; los de `paper-sunk`, `rule`, `line`, `field` contra papel y `danger` están calculados con la fórmula WCAG 2 a partir de los mismos hex.
+
+### Primary
+- **Campo azul verdoso** (`--color-field`): la capa de color. Abre cada página (el opener con el h1), la cierra (footer), aparece bajo una fila de caso al pasar el puntero o el foco, y lleva la lección del caso 2. Siempre con grano y siempre corrido respecto de su línea.
+
+### Tertiary
+- **Ocre** (`--color-mark`): "aquí estás". La barra de 3 px bajo el enlace actual del header, la barra de 3 px junto a la sección actual del índice, el contorno de foco de 2 px y el cursor de texto.
+
+### Neutral
+- **Papel cálido** (`--color-paper`) y **papel hundido** (`--color-paper-sunk`): fondos.
+- **Tinta** (`--color-ink`) y **tinta suave** (`--color-ink-muted`): texto.
+- **Filete** (`--color-rule`): divisores que no estructuran, solo separan.
+- **Línea** (`--color-line`): la estructura que no cambia. En claro es la misma tinta; en oscuro baja a `#8a847a` para no competir con el texto.
+- **Texto sobre el campo** (`--color-on-field`, `--color-on-field-muted`).
+
+### Alias de shadcn/ui
+`@theme inline` define los nombres de shadcn como **alias, no valores**: cada uno apunta a un token de arriba, para que un primitivo copiado de shadcn tome los colores del sitio. `background → paper`, `foreground → ink`, `muted → paper-sunk`, `muted-foreground → ink-muted`, `border → rule`, `input → rule`, `ring → mark`, `primary → field`, `primary-foreground → on-field`, `secondary`/`accent → paper-sunk` (con `ink` encima), `card`/`popover → paper` (con `ink`), `destructive → danger`, `--font-heading → --font-sans`, y todos los `--radius-*` de shadcn (`sm` a `4xl`) → `--radius-none`. Nunca se les asigna un valor propio.
+
+### Named Rules
+**The One Warm Point Rule.** El ocre solo marca dónde estás y el foco. Nunca decora, nunca es un botón, nunca es texto: en papel claro mide 4,0:1, suficiente para una marca y no para leer.
+
+**The Same Field Rule.** El campo es `#2a5263` en los dos temas. El tema cambia el papel y la tinta; la capa de color no cambia.
+
+**The Mark-Off-The-Field Rule.** Dentro del campo el ocre no llega a 3:1 (1,9:1 / 2,9:1), así que ahí el foco y los contornos pasan a `--color-on-field`.
+
+## Typography
+
+**Display Font:** Hanken Grotesk (con `ui-sans-serif, system-ui, sans-serif`)
+**Body Font:** Source Serif 4 (con `ui-serif, Georgia, serif`)
+**Label/Mono Font:** M PLUS 1 Code (con `ui-monospace, SFMono-Regular, Menlo, monospace`)
+
+**Character:** Una grotesca firme para la estructura, una serif de lectura cómoda para el texto largo y una mono japonesa para los datos: la firma de quien vive entre diseño y código, con función (año, etiquetas, rótulos), no como disfraz.
+
+Las tres se autoalojan en build con `next/font` (`lib/platform/fonts.ts`), subconjunto latino, sin pedir nada a Google en tiempo de ejecución. Sus variables (`--font-hanken`, `--font-source-serif`, `--font-m-plus-code`, `--font-kana`) se ponen en `<html>` y alimentan `--font-sans`, `--font-serif` y `--font-mono`.
+
+### Roles
+- **`--font-sans` (Hanken Grotesk):** títulos (h1, h2, h3), header, footer, navegación, índice de secciones, la ficha (Rol, Cuándo, Equipo), Impacto, la lección, pies de figura, aviso de procedencia.
+- **`--font-serif` (Source Serif 4):** párrafos y citas del cuerpo, el resumen de la bienvenida, los valores de las tablas y "Qué hice yo".
+- **`--font-mono` (M PLUS 1 Code):** año y etiquetas, rótulos de tablas y de la ficha, rótulos de Impacto, rótulos apilados en celular, código en línea (a 0,875 em).
+
+### Hierarchy
+
+Valores a 390 px y a 1440 px para los tokens con `clamp()` (1 rem = 16 px; 1 vw = 3,9 px a 390 y 14,4 px a 1440).
+
+| Token | Tamaño | A 390 px | A 1440 px | Interlineado | Peso | Tracking | Uso |
+|---|---|---|---|---|---|---|---|
+| `--text-hero` | `clamp(3rem, 1.85rem + 4.75vw, 6rem)` | 48 px | 96 px | 0.95 | 600 | `--tracking-display` | El nombre en el inicio. Solo ahí. |
+| `--text-display` | `clamp(2rem, 1.15rem + 3.5vw, 4.25rem)` | 32 px | 68 px | 1.04 | 600 | `--tracking-display` | El h1 de un caso, del About y del 404 (máx. 20 ch en openers). |
+| `--text-title` | `clamp(1.375rem, 1.1rem + 1.1vw, 2rem)` | 22 px | 32 px | 1.15 | 600 | `--tracking-heading` | El título de un caso en una lista. |
+| `--text-heading` | 1.625rem | 26 px | 26 px | 1.2 | 600 | `--tracking-heading` | h2 de sección; correo del footer desde 640 px. |
+| `--text-heading-sm` | 1.1875rem | 19 px | 19 px | 1.3 | 600 | normal | h3. |
+| `--text-lead` | 1.25rem | 20 px | 20 px | 1.5 | 400 | normal | Contexto del opener, primer párrafo del About, citas, "Qué hice yo" desde 640 px, Impacto. |
+| `--text-body` | 1.0625rem | 17 px | 17 px | 1.65 | 400 | normal | Texto de lectura, a la medida de 35 rem (unos 66 caracteres). |
+| `--text-ui` | 1rem | 16 px | 16 px | 1.4 | 400 | normal | Navegación e interfaz a tamaño de lectura; valores de la ficha. |
+| `--text-small` | 0.875rem | 14 px | 14 px | 1.5 | 400 | normal | Pies de figura, contexto de una fila, índice de secciones, aviso de traducción y de procedencia. |
+| `--text-meta` | 0.8125rem | 13 px | 13 px | 1.45 | 400 | normal | La voz técnica: año, etiquetas, rótulos. Siempre en mono. |
+
+**Pesos:** `--font-weight-regular` 400 (texto, mono), `--font-weight-medium` 500 (correo del footer, rol, cifras de Impacto), `--font-weight-semibold` 600 (todos los títulos, nombre del header, sección actual, `<strong>`).
+
+**Tracking:** `--tracking-display` −0,025 em (hero, display, cifras de Impacto); `--tracking-heading` −0,01 em (h2, títulos de fila, la lección). El resto, sin tracking.
+
+**Detalles de composición:** `text-wrap: balance` en h1–h3, `text-wrap: pretty` en párrafos, cifras tabulares en tablas, kerning activado.
+
+### La ツ del 404
+
+La cara del 404 en español (`¯\_(ツ)_/¯`) lleva el único carácter japonés del sitio. Lo dibuja **M PLUS 1**, la hermana proporcional de M PLUS 1 Code (SIL OFL 1.1), en un recorte de un solo glifo hecho por Google Fonts con `text=ツ`: `lib/platform/fonts/m-plus-1-tsu.woff2`, **1,4 KB**. Se carga con `next/font/local` como `--font-kana`, **autoalojado**, **sin precarga** (`preload: false`), con `unicode-range: U+30C4` y peso variable 100–900, y va **encadenado en `--font-sans` justo después de Hanken**: `var(--font-hanken), var(--font-kana), ui-sans-serif, …`.
+
+Por qué: sin él, la ツ salía de la fuente japonesa que tuviera el sistema del visitante y se veía distinta en cada equipo. Con el `unicode-range` el navegador solo pide el archivo si la página contiene ese carácter, así que nunca pesa en otra página, y no puede dibujar nada más. La familia M+ es la de la voz técnica: el japonismo entra por el oficio, no por un motivo.
+
+### Named Rules
+**The Three Voices Rule.** Grotesca para estructura e interfaz, serif para leer, mono para datos. Un dato (año, etiqueta, rótulo) va en mono; una frase nunca.
+
+**The Heading Is Hierarchy Rule.** El nivel de encabezado del MDX indica jerarquía, no tamaño; el tamaño lo decide el token del rol.
+
+## Layout
+
+**Unidad de espacio:** 4 px (`--spacing: 0.25rem`), con pasos con nombre que usa la composición:
+
+| Token | Valor | A 390 px | A 1440 px | Uso |
+|---|---|---|---|---|
+| `--spacing-inline` | 0.75rem | 12 px | 12 px | Entre elementos en línea; lo que la capa de una fila sobresale a cada lado; la sangría de la barra de sección actual. |
+| `--spacing-stack` | 1rem | 16 px | 16 px | Entre párrafos; aire sobre el texto de un h2 bajo su línea. |
+| `--spacing-group` | 1.5rem | 24 px | 24 px | Dentro de un grupo: un rótulo y su contenido, un h2 y lo que sigue, entre etiquetas. |
+| `--spacing-block` | 2.5rem | 40 px | 40 px | Entre bloques: piezas, tablas, la ficha, citas. |
+| `--spacing-section` | 5rem | 80 px | 80 px | Sobre cada h2 de sección y sobre el divisor final. |
+| `--spacing-field` | `clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)` | 40 px | 72 px | Arriba y abajo del contenido de un campo. |
+| `--spacing-gutter` | `clamp(1rem, 0.1rem + 3.75vw, 2.5rem)` | 16 px | 40 px (desde 1024 px) | Margen lateral de la página. |
+| `--spacing-column` | `clamp(1.5rem, 0.5rem + 2vw, 2.5rem)` | 24 px | 36,8 px (40 px desde 1600 px) | Entre columnas de la retícula. |
+
+**Marco de página** (`page-frame`): contenido de `--container-frame` 75 rem (1200 px), centrado, con `--spacing-gutter` a cada lado; ancho máximo total 1280 px. Todas las páginas usan el mismo marco.
+
+**Retícula** (`page-grid`, desde 1024 px): cuatro columnas con líneas con nombre, separadas por `--spacing-column`:
+
+```
+[margin-start] 8rem [margin-end read-start] minmax(0, 35rem) [read-end space-start] minmax(0, 1fr) [space-end rail-start] 12.5rem [rail-end]
+```
+
+- **margin** (`--container-margin`, 128 px): rótulos, año, etiquetas, rol, Antes/Después.
+- **read** (`--container-measure`, 560 px, unos 66 caracteres de la serif): la columna de lectura.
+- **space** (flexible, unos 200 px a 1440): aire; las piezas y la lección se extienden hasta aquí (`read-start / space-end`).
+- **rail** (`--container-rail`, 200 px): el índice de secciones fijo.
+
+Los títulos, los rótulos y las piezas empiezan en la misma línea que el texto (`read-start`). La línea sobre cada h2 empieza en `margin-start` y el texto del h2 se sangra `margin + column` para caer en `read-start`. Por debajo de 1024 px todo es una columna a la medida de lectura.
+
+**Breakpoints** (los de Tailwind): `sm` 640 px (`40rem`), `md` 768 px (`48rem`), `lg` 1024 px (`64rem`), `xl` 1280 px (`80rem`). Los que cambian la composición son 640 (tablas apiladas debajo; dos piezas lado a lado en el About; "Qué hice yo" a tamaño de entrada) y 1024 (aparecen la retícula, la columna de margen y el riel).
+
+**Orden en celular:** en la página de caso el cuerpo usa `display: contents` y `order` para poner primero la ficha, después la portada y después el índice plegado, sin reordenar el MDX; ninguno de esos tres tiene nada enfocable, así que el orden del teclado sigue siendo el del código.
+
+**Header no fijo.** Las anclas y el foco nunca caen debajo de él, y no hace falta `scroll-padding-top`.
+
+`main` lleva `overflow-x: clip` (no `hidden`) para que las marcas de esquina y los campos corridos no generen scroll horizontal sin romper el `position: sticky` del riel.
+
+### Named Rules
+**The One Measure Rule.** Todo texto de lectura vive a 35 rem. Nada se lee más ancho.
+
+**The Shared Lines Rule.** Openers, cuerpo, listas de casos y About usan las mismas líneas de la retícula: un título, un rótulo y una pieza empiezan donde empieza el texto.
+
+## Elevation & Depth
+
+Plano. No hay una sola sombra en el sistema. La profundidad sale de dos capas que se superponen: el papel con su línea, y el campo de color encima, corrido. Donde la línea cruza el campo se imprime encima con `mix-blend-mode: multiply` en claro (oscurece el color como lo haría la tinta) y `normal` en oscuro.
+
+### El corrimiento
+- **`--field-shift-x`: 6 px, `--field-shift-y`: 5 px.** El campo nunca cae exacto sobre su línea. En un campo a sangre (`field-bleed`) el color empieza 5 px por debajo del filete que lo abre y se pasa 5 px del que lo cierra. En un campo que no va a sangre (404, la lección) se corre la línea: un marco de 1 px desplazado −6 px, −5 px respecto del color (`line-frame`).
+- El color es el fondo del propio elemento (no un pseudo-elemento), para que el texto sobre el campo se mida contra su fondo real. Lo que se corre es la línea.
+
+### El grano
+- **`--field-grain`:** un SVG en línea con `feTurbulence` (`fractalNoise`, `baseFrequency .85`, 2 octavas) y una matriz que deja solo un alfa suave; mosaico de 180 px, mezclado con `background-blend-mode: soft-light`. Solo en el campo; el papel queda limpio para leer.
+
+### Named Rules
+**The No Shadow Rule.** Ninguna superficie lleva sombra. Si algo necesita destacar, va sobre el campo o lleva peso.
+
+**The Offset Rule.** El campo y su línea siempre están corridos 6 px y 5 px. Nunca exactos, nunca otra distancia.
+
+## Shapes
+
+Esquinas rectas en todo: `--radius-none: 0`, y todos los radios de shadcn apuntan a él.
+
+- **Filete** (`--border-hairline`, 1 px): todas las líneas, en `--color-line` (estructura) o `--color-rule` (separación). Enlaces subrayados con 1 px a 0,24 em.
+- **Marca** (`--border-mark`, 3 px): la barra ocre bajo el enlace actual del header (subrayado de 3 px a 0,45 em) y junto a la sección actual del índice.
+- **Marcas de esquina** (`corner-marks`): cuatro pares de trazos de 1 px fuera de cada esquina de una caja, de `--corner-mark-length` 0,625 rem (10 px) de largo, separados `--corner-mark-gap` 0,25 rem (4 px) del borde. Su color es `--color-line` (o `--corner-mark-color` si un estado lo cambia). Tienen función: muestran el borde exacto que ocupa una pieza y que su borde izquierdo es la misma línea donde empieza el texto.
+- **Proporciones de pieza:** portadas 3:2; capturas del About 16:9; galería del About 2:1; una pieza pendiente sin proporción decidida reserva 16:9. La proporción se reserva antes de que llegue el contenido.
+- **Iconos dibujados, no glifos:** el más/menos del índice plegado son dos líneas de 1,5 px hechas con gradientes.
+
+## Components
+
+### Header
+Sobre papel, cerrado por un filete a sangre en `--color-line` (`rule-bleed`). Nombre a la izquierda (semibold, nunca marcado como actual); a la derecha Casos de estudio, Sobre mí y CV (el CV es un enlace de descarga, no una página). Enlaces sin subrayado en reposo; con puntero, subrayado en `currentColor`; el actual, subrayado ocre de 3 px a 0,45 em. Relleno 16/12 px en celular y 20 px desde 640. Separación entre enlaces 20 px, 28 px desde 640. El selector de idioma aparece solo cuando el inglés esté publicado.
+
+### Skip link
+Primer elemento enfocable. Invisible hasta recibir foco; entonces aparece fijo a 12 px de la esquina superior izquierda: tinta de fondo, papel de texto, peso 500, relleno 10/16 px, sin subrayado.
+
+### Footer
+El último campo de cada página, a sangre, con el filete corrido encima (`rule-bleed-top`). El correo es la acción principal, a `--text-lead` en celular y `--text-heading` desde 640 px, peso 500; LinkedIn y el código del sitio al lado. Subrayados en `--color-on-field-muted` y `currentColor` con puntero. Relleno superior `--spacing-field`; inferior 40 px, 48 px desde 640.
+
+### Opener (campo de apertura)
+El campo a sangre bajo el header (`field field-bleed rule-bleed`), con `--spacing-field` arriba y abajo y el h1 en papel. En un caso: título a `--text-display` (máx. 20 ch), contexto a `--text-lead` a la medida de lectura, y año y etiquetas en mono `--color-on-field-muted` (cada etiqueta en una sola línea, 24 px entre ellas). Desde 1024 px el título y el contexto van de `read-start` a `rail-end`, y año y etiquetas cuelgan en la columna de margen, en columna, a la altura de la primera línea del título. En el About, solo el título. En el inicio (la bienvenida): el nombre a `--text-hero` de `margin-start` a `rail-end`; el rol en `--color-on-field-muted`, peso 500, que desde 1024 px cuelga en la columna de margen a `--text-ui`; el resumen en la serif a 20 px (24 px desde 640) a la medida; correo y LinkedIn a `--text-small`.
+
+### Ficha (Rol, Cuándo, Equipo, Qué hice yo)
+La primera tabla de un caso, compuesta como pares rótulo/valor (con roles ARIA explícitos para que siga siendo tabla). Filete `--color-line` arriba. Rótulos en mono `--text-meta` `--color-ink-muted`; valores en Hanken `--text-ui` a 1,45. En celular, Rol y Cuándo comparten fila (dos columnas, 24 px entre ellas); Equipo y "Qué hice yo" ocupan el ancho. "Qué hice yo" va en la serif a `--text-body`, a `--text-lead` desde 640 px, y cierra con un filete `--color-line`. Desde 1024 px cada rótulo va en la columna de margen junto a su valor, con filetes `--color-rule` entre filas. Va antes de la portada en todos los anchos.
+
+### Pieza pendiente
+Una pieza que todavía no existe se muestra como la estructura esperando su color: un marco de 1 px en `--color-line` con sus cuatro marcas de esquina, sin relleno, sin dibujo, oculto a lectores de pantalla, con su pie si lo tiene. Nunca se dibuja lo que no existe. Las piezas del caso van de `read-start` a `space-end`. Pie de figura: 12 px por debajo, `--text-small`, `--color-ink-muted`, a la medida.
+
+### Índice de secciones
+Los h2 del caso como lista de enlaces a `--text-small` (1,4), sin subrayado en reposo. La sección actual (la última cuyo h2 cruzó el 25 % superior del viewport) lleva peso 600 y una barra ocre de 3 px a su izquierda: una marca, no solo un color, y cambia sin animación.
+- **Debajo de 1024 px:** un `<details>` nativo plegado en una línea antes del Overview: `summary` de 44 px de alto mínimo, semibold, entre dos filetes `--color-line`, con un más que pasa a menos (dos trazos de 1,5 px, dibujados). La lista abierta cierra con un filete `--color-rule`.
+- **Desde 1024 px:** un riel fijo (`position: sticky`, a 2 rem del borde superior, alto máximo `100dvh − 4rem` con scroll propio) en la columna `rail`, con el rótulo "En esta página" sobre un filete `--color-line`.
+- Se pintan los dos y CSS muestra uno; `display: none` saca al otro del árbol de accesibilidad.
+
+### Tablas
+Rótulos en mono `--text-meta` `--color-ink-muted`; valores en la serif a `--text-body` (1,55); solo filetes `--color-rule` bajo cada fila y un filete `--color-line` bajo la cabecera. Celdas con 14 px arriba y abajo y 24 px a la derecha. Un `<strong>` dentro de una celda se vuelve el título de la celda (Hanken `--text-ui`, en bloque). La nota que sigue a una tabla va en Hanken `--text-small` `--color-ink-muted`. Las tablas con rótulos en filas (`data-labels="rows"`) ponen esos rótulos en la columna de margen desde 1024 px.
+- **Debajo de 640 px:** cada tabla (salvo la ficha) se apila en pares rótulo/valor: cada fila es un bloque con su filete, y cada celda muestra encima su rótulo en mono desde `data-label`. Con rótulos en columnas, la cabecera se oculta visualmente pero sigue para lectores de pantalla.
+
+### Impacto
+Los párrafos de la sección Impacto van en Hanken a `--text-lead` (1,4). Su primer `<strong>` (Antes, Después, 01, 02) se vuelve un rótulo en mono `--text-meta` `--color-ink-muted`; desde 1024 px cuelga en la columna de margen, alineado con la primera línea del valor, así que Antes y Después quedan en la misma línea que el 01 y el 02. La comparación del caso 2: cada valor es un h3 grande, de 28 px a 390 a 44 px a 1440 (`clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem)`), peso 500, interlineado 1,05, `--tracking-display`, cifras tabulares, separados por filetes `--color-rule`; la explicación que sigue va en `--color-ink-muted`.
+
+### Recuerdo y lección
+- **Recuerdo (cita):** un filete `--color-line` a la izquierda, 24 px de sangría, `--text-lead`. Nada más.
+- **Lección:** el único párrafo impreso sobre el campo. Campo con grano y su marco de línea corrido (−6 px, −5 px), relleno 24 px, ancho máximo la medida más 48 px, de `read-start` a `space-end`. Hanken, de 20 px a 390 a 26 px a 1440 (`clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem)`), interlineado 1,3, `--tracking-heading`. Un solo gesto fuerte por caso.
+
+### Divisor y procedencia
+El divisor (`---`) cierra el caso: un filete `--color-line` a `--spacing-section` de lo anterior, de `margin-start` a `space-end` desde 1024 px. Debajo, a 24 px, el aviso de procedencia en Hanken `--text-small` `--color-ink-muted`.
+
+### Filas de caso (interacción insignia)
+Un caso en una lista (el índice del inicio y "otros casos") es una fila sobre la retícula, no una tarjeta: toda la fila es el enlace (nombre = el título; descripción = contexto, año y etiquetas). Filetes `--color-rule` entre filas, relleno vertical 24 px (32 px desde 640 en el inicio). En el inicio: año en mono en la columna de margen, título a `--text-title` (máx. 24 ch), contexto `--text-small` en `--color-ink-muted`, etiquetas en mono; portada 3:2 pendiente de `space-start` a `rail-end` desde 1024 px, debajo del texto en celular (máx. 28 rem entre 640 y 1024). En "otros casos": título (máx. 28 ch) y contexto, sangrados a `read-start`.
+
+Al pasar el puntero o el foco, el campo se imprime debajo de la fila: una capa de campo con grano que sobresale 12 px a cada lado llega desde 2,5 veces el corrimiento (15 px, 12,5 px) con opacidad 0 y se asienta en el corrimiento de siempre (6 px, 5 px). El texto pasa a `--color-on-field`, lo secundario a `--color-on-field-muted`, el marco de la portada pendiente a `--color-on-field-muted` y sus marcas de esquina a `--color-on-field`. El foco es un contorno `--color-on-field` hacia adentro (−6 px).
+
+**Movimiento, la única transición del sistema:** `--duration-shift` 180 ms; el desplazamiento con `--ease-out` (`cubic-bezier(0.16, 1, 0.3, 1)`) y la opacidad lineal. Solo con `prefers-reduced-motion: no-preference`; con movimiento reducido el campo aparece ya en su sitio, sin moverse.
+
+### About
+El título en el campo, como cada página. El cuerpo en una columna sobre las líneas de la retícula, sin riel ni índice: desde 1024 px el texto empieza en `read-start` y deja libre el ancho del riel a la derecha; la línea de cada h2 empieza en `margin-start`. El primer párrafo a `--text-lead`; el resto en la serif a `--text-body`. Las piezas personales van pendientes con su marco y sus marcas: dos capturas 16:9 lado a lado desde 640 px (cada una al 50 % menos media columna) y la galería como un bloque ancho 2:1.
+
+### 404
+Fuera del layout: sin header ni footer. La página es el campo solo, centrado en el viewport, con su marco de línea corrido para que se vea el desplazamiento; relleno `--spacing-field` vertical y 24 px (40 px desde 640) lateral, ancho máximo el del marco. La cara y el h1 van en línea, misma familia, tamaño (`--text-display`), peso y color, así que la cara se lee como las primeras palabras del mensaje; la cara es una imagen con nombre (`role="img"`). "Ir al inicio" es el único botón relleno del sitio: un bloque en `--color-on-field` con texto `--color-field`, `--text-ui` semibold, relleno 12/20 px, esquinas rectas, subrayado al pasar el puntero.
+
+### Aviso de traducción (/en)
+Cuando el cuerpo de una página en inglés cae al español, una franja en papel entre el header y el campo, cerrada por su propio filete a sangre: `--text-small` en `--color-ink-muted`, con el enlace a la otra versión en `--color-ink`, peso 500, sin cortar. Se lee antes del cuerpo y nunca se confunde con él. También aparece en el inicio en /en cuando algún caso del índice cae al español.
+
+### Enlaces, foco y selección
+Enlaces subrayados con 1 px en `--color-rule` a 0,24 em; con puntero, en `currentColor`. Sobre el campo, subrayado en `--color-on-field-muted`. Foco: contorno de 2 px en `--color-mark` a 3 px (en el campo, `--color-on-field`). Selección de texto: `--color-field` con `--color-on-field`. Cursor de texto en `--color-mark`. La scrollbar usa `--color-rule` sobre `--color-paper`.
+
+## Lista para Figma
+
+Cada token de `app/globals.css` es una variable de Figma con el mismo nombre (sin el `--`). Colecciones:
+
+| Colección | Variables | Modos |
+|---|---|---|
+| **Color** | `color/paper`, `color/paper-sunk`, `color/ink`, `color/ink-muted`, `color/rule`, `color/line`, `color/field`, `color/on-field`, `color/on-field-muted`, `color/mark`, `color/danger` | **Light** y **Dark**: el primer valor de cada `light-dark()` va en Light y el segundo en Dark. Los alias de shadcn, si hacen falta, son variables que apuntan (alias) a estas, nunca valores. |
+| **Typography** | Familias (`font/sans`, `font/serif`, `font/mono`), tamaños e interlineados (`text/meta` … `text/hero` y su `line-height`), pesos (`font-weight/regular`, `/medium`, `/semibold`), tracking (`tracking/display`, `/heading`) | **Mobile (390)** y **Desktop (1440)** para `text/title`, `text/display` y `text/hero`; el resto, igual en los dos modos. |
+| **Spacing** | `spacing` (4), `spacing/inline`, `/stack`, `/group`, `/block`, `/section`, `/field`, `/gutter`, `/column` | **Mobile (390)** y **Desktop (1440)** para `field`, `gutter` y `column`. |
+| **Grid** | `container/frame` (1200), `container/measure` (560), `container/margin` (128), `container/rail` (200), `breakpoint/sm` … `/xl` | Un modo. La retícula de 1024 px en adelante es un layout grid de Figma con columnas de 128, 560, flexible y 200, separadas por `spacing/column`. |
+| **Radius/Border** | `radius/none` (0), `border/hairline` (1), `border/mark` (3), `corner-mark/length` (10), `corner-mark/gap` (4) | Un modo. |
+| **Effects** | `field-shift/x` (6), `field-shift/y` (5), `duration/shift` (180 ms), `ease/out` | Un modo. |
+
+Lo que Figma no expresa directamente:
+- **Tamaños con `clamp()`:** Figma no interpola. Se guardan como dos modos (Mobile 390 / Desktop 1440, con los valores de las tablas de arriba) o como dos variables (`text/display-mobile`, `text/display-desktop`). En el código siguen siendo un solo token fluido.
+- **`light-dark()`:** se traduce a los modos Light/Dark de la colección Color.
+- **El grano:** no es una variable; es un relleno de imagen (un PNG de 180 × 180 px exportado del SVG de `--field-grain`, en mosaico, en modo de mezcla Soft light) sobre el relleno `color/field`.
+- **Multiply de la línea sobre el campo:** modo de mezcla Multiply en la capa de línea, solo en el modo Light.
+- **Marcas de esquina y corrimiento:** se construyen como componentes (cuatro pares de trazos; el marco desplazado 6/5 px), no como variables.
+- **Easing y duración:** Figma Smart Animate acepta curvas personalizadas; `cubic-bezier(0.16, 1, 0.3, 1)` a 180 ms.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** usar solo los tokens de `app/globals.css`; un valor nuevo se agrega primero como token, con su pareja claro/oscuro si es color.
+- **Do** correr siempre el campo 6 px y 5 px respecto de su línea (`--field-shift-x`, `--field-shift-y`), con grano solo en el campo.
+- **Do** abrir cada página con el campo y el h1 encima, y cerrarla con el footer en el campo.
+- **Do** marcar "aquí estás" con el ocre y con algo más que el color (la barra de 3 px, el peso).
+- **Do** pasar el foco a `--color-on-field` dentro del campo.
+- **Do** mostrar una pieza pendiente como su marco de línea con marcas de esquina, sin dibujar lo que no existe.
+- **Do** alinear rótulos en la columna de margen y títulos, texto y piezas en `read-start` desde 1024 px.
+- **Do** mantener el texto de lectura a 35 rem y en la serif.
+- **Do** respetar `prefers-reduced-motion`: la impresión de la fila aparece sin moverse.
+
+### Don't:
+- **Don't** usar en el sitio el vocabulario del grabado (matriz, plancha, prueba, registro ni equivalentes): ni en copy, etiquetas, `aria-*`, metadatos, interfaz ni nombres de clases.
+- **Don't** poner sombras, esquinas redondeadas ni tarjetas.
+- **Don't** usar el ocre como color de texto sobre papel claro (4,0:1) ni como decoración o botón.
+- **Don't** cambiar el campo entre temas ni animarlo en bucle; no hay entradas animadas por sección.
+- **Don't** agregar una segunda transición: la única es la de la fila de caso.
+- **Don't** dibujar iconos con glifos; se dibujan con líneas.
+- **Don't** usar la mono para frases: es la voz de los datos.
+- **Don't** usar motivos japoneses decorativos (olas, sellos, kanji); el japonismo entra por el oficio (las marcas de esquina, la familia M+).
+- **Don't** hacer pegajoso el header.
