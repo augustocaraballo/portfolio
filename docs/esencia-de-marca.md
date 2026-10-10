@@ -9,7 +9,7 @@ Este texto es el alma del sistema de diseño, no su especificación. Describe qu
 Instrucciones para el modelo que lo recibe:
 
 1. Trata cada rasgo como una restricción de diseño, no como un adjetivo decorativo. Si una decisión visual no se puede rastrear hasta algo de este documento, sobra.
-2. Las secciones de color y tipografía dan direcciones, no valores cerrados. Propón valores concretos que respeten la dirección y justifícalos con un rasgo.
+2. La sección "Traducción a decisiones de diseño" y los ejemplos concretos de la columna "Lo que pide al diseño" (monoespaciado, diagramas de nodos y similares) son una lectura posible de los rasgos, no una restricción. Se pueden seguir, mezclar o descartar. Lo que obliga son los rasgos, "Lo que no es" y las restricciones duras: toda decisión visual se justifica con un rasgo.
 3. La sección "Lo que no es" tiene prioridad sobre todo lo demás. Si dudas entre algo llamativo y algo sobrio, gana lo sobrio.
 4. Todo lo que aparece aquí es real y lo dijo él. No inventes rasgos, anécdotas ni gustos que no estén escritos.
 5. El sitio es un portafolio de Product Designer híbrido (diseño y front-end) para reclutadores y Product Leads. Su personalidad sirve a esa lectura, nunca compite con ella.
@@ -81,7 +81,9 @@ Estas referencias son la atmósfera, no la estética a copiar. Sirven para enten
 
 **El denominador común:** sistemas con reglas propias, mundos que se exploran sin que nadie te lleve de la mano, y el placer de traducir un sistema a otro. Eso es lo que el diseño debe heredar. No las espadas, no las runas, no la fantasía.
 
-## Traducción a decisiones de diseño
+## Traducción a decisiones de diseño (un ejemplo)
+
+Una lectura posible de los rasgos, escrita al inicio del proyecto. Es un punto de partida, no una especificación: cualquier otra traducción vale si se justifica con un rasgo y no cae en "Lo que no es".
 
 La imagen que une todo es **una hoguera en la oscuridad**, o una taza de café negro: base oscura y sobria, un solo punto cálido. Es el "grim dark con bondad" hecho color. Se interpreta con sobriedad editorial, nunca como ilustración de fantasía.
 
@@ -157,9 +159,9 @@ Antes de dar por bueno el sistema, cada respuesta debe ser sí:
 
 - [ ] Si quito el nombre, ¿alguien que conoce a Augusto diría que este sitio es suyo?
 - [ ] ¿La primera pantalla es tranquila y legible, y aun así se nota la calidad al segundo vistazo? (el café de buena marca)
-- [ ] ¿Hay una base sobria y un solo punto cálido? (el grim dark con bondad)
+- [ ] ¿Se siente sobrio por fuera y cálido por dentro? (el grim dark con bondad)
 - [ ] ¿Se ve la estructura, y no solo las pantallas?
-- [ ] ¿La monoespaciada aparece solo donde hay rastro de código?
+- [ ] ¿Se nota que vive entre el diseño y el código, sin disfrazarse de terminal?
 - [ ] ¿Cada decisión visual se puede justificar con un rasgo de este documento?
 - [ ] ¿Podría ser el portafolio de cualquier otro diseñador? Si la respuesta es sí, falta alma.
 - [ ] ¿Algo de la lista "Lo que no es" se coló? Si sí, fuera.
