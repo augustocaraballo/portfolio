@@ -736,7 +736,6 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
 | `lib/platform/fonts.ts` | API de fuentes de Astro o `@fontsource` | Bajo. |
 | `lib/platform/locale.ts` | `Astro.params.lang` pasado como prop | Bajo. |
 | `lib/platform/hash-history.tsx` | Se borra: corrige el historial del router de Next, y en Astro las anclas son navegación normal del navegador | Ninguno. |
-| `lib/platform/focus-on-arrival.ts` | Se borra: mueve el foco que el router de Next deja quieto al saltar a un ancla; la navegación nativa ya lo hace | Ninguno. |
 | `redirects()` en `next.config.ts` | `redirects` en `astro.config.mjs` | Bajo. |
 | Metadata con `generateMetadata` | `<head>` en el layout de Astro | Bajo. |
 | Cargador MDX propio | Se queda igual, o se pasa a Content Collections reusando los esquemas `zod` (Astro también usa `zod`) | Bajo. |
@@ -879,7 +878,7 @@ Todo es componente de servidor salvo estas islas de cliente, cada una con su mot
 | Componente | Por qué necesita cliente |
 | --- | --- |
 | `LanguageToggle` | `usePathname()`, para enlazar a la misma página en el otro idioma. |
-| `NavLink` | `usePathname()`, para marcar `aria-current` en la navegación del header. Además, al hacer clic en un enlace con `#`, llama a `focusOnArrival` para mover el foco al destino cuando llega. Desde que "Casos de estudio" lleva al inicio, ningún enlace del header tiene `#`, así que hoy no se usa. |
+| `NavLink` | `usePathname()`, para marcar `aria-current` en la navegación del header. |
 | `HashHistory` | Escucha `hashchange` y llama a `history.replaceState`, para que el back después de un salto a un ancla muestre la página correcta. Ver `DECISIONS.md`. |
 | `SectionIndex` (estado activo) | IntersectionObserver. |
 | `ScaledRecreation` | ResizeObserver. |

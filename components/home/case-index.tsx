@@ -26,11 +26,8 @@ export async function CaseIndex({ lang, heading }: CaseIndexProps) {
       aria-labelledby={anchor}
       className="page-frame mt-(--spacing-block) page-grid sm:mt-(--spacing-section)"
     >
-      {/* tabIndex -1: focusable when the header link arrives here, but
-          never a Tab stop. */}
       <h2
         id={anchor}
-        tabIndex={-1}
         className="border-t border-line pt-4 text-heading font-semibold tracking-(--tracking-heading) lg:col-[margin-start/rail-end] lg:pl-[calc(var(--container-margin)+var(--spacing-column))]"
       >
         {heading}
