@@ -379,7 +379,7 @@
   --l: var(--corner-mark-length);
   --g: var(--corner-mark-gap);
   --o: calc(var(--l) + var(--g));
-  --c: var(--color-line);
+  --c: var(--corner-mark-color, var(--color-line));
   &::after {
     content: "";
     position: absolute;
@@ -1109,8 +1109,8 @@
   .case-row:is(:hover, :focus-visible) .piece-pending {
     border-color: var(--color-on-field-muted);
   }
-  .case-row:is(:hover, :focus-visible) .corner-marks {
-    --c: var(--color-on-field);
+  .case-row:is(:hover, :focus-visible) {
+    --corner-mark-color: var(--color-on-field);
   }
   @media (prefers-reduced-motion: no-preference) {
     .case-row::before {
@@ -1121,5 +1121,22 @@
   }
   .case-row-muted {
     color: var(--color-ink-muted);
+  }
+  /* A row's cover: under the text on a phone, at the right from 1024 px. */
+  .case-row > figure {
+    order: 5;
+    margin-top: var(--spacing-group);
+  }
+  @media (width >= 40rem) and (width < 64rem) {
+    .case-row > figure {
+      max-width: 28rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .case-row > figure {
+      grid-column: space-start / rail-end;
+      grid-row: 1 / span 3;
+      margin-top: 0;
+    }
   }
 }

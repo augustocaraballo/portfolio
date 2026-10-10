@@ -1309,10 +1309,10 @@ Nada de esto se rellena sin Augusto.
   portadas del inicio.
 
 **Por decidir cuando exista el inicio** (con su bienvenida y su índice de casos)
-- **¿"Casos de estudio" / "Work" se queda en la navegación o se quita?** El nombre ya
-  lleva al inicio, y el enlace solo agrega el ancla al índice de casos (sección 7).
-  Depende de la altura que tenga la bienvenida en el diseño: si el índice de casos queda
-  lejos del primer pantallazo, el enlace del menú sigue siendo útil.
+- ~~**¿"Casos de estudio" / "Work" se queda en la navegación o se quita?**~~ Resuelto el
+  2026-10-10: se queda (DECISIONS.md). La bienvenida mide unos 410 px en escritorio y el
+  índice de casos entra en la primera pantalla, pero desde un caso o el About el enlace
+  es el camino directo a la lista y marca la sección actual dentro de un caso.
 
 **Antes de hacer público el repo**
 - **El número de celular sigue en el historial de git.** Lo agregó `73de68d` con
