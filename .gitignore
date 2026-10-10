@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# impeccable: working files (surface briefs in .impeccable/surfaces/ and design.json are versioned)
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/hook.pending.json
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/build/
+.impeccable/live/
