@@ -5,7 +5,7 @@ type VisualFrameProps = {
   /** Without one (an undecided pending piece), 16:9 is reserved. */
   ratio?: Ratio;
   caption?: string;
-  /** A pending block is decorative: hidden from screen readers. */
+  /** A pending block is an empty frame, decorative: hidden from screen readers. */
   pending?: boolean;
   /** The whole frame is hidden from screen readers (a card's cover). */
   decorative?: boolean;
@@ -31,11 +31,15 @@ export function VisualFrame({
       <div
         aria-hidden={pending || undefined}
         style={{ aspectRatio: ratio.replace("/", " / ") }}
-        className={pending ? "bg-muted" : undefined}
+        className={pending ? "border border-border" : undefined}
       >
         {children}
       </div>
-      {caption && <figcaption>{caption}</figcaption>}
+      {caption && (
+        <figcaption className="mt-3 max-w-[37.5rem] text-sm text-muted-foreground">
+          {caption}
+        </figcaption>
+      )}
     </figure>
   );
 }

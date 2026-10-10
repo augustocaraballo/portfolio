@@ -605,7 +605,7 @@ decorativa (respaldo de `remarkVisuals`).
 
 | Estado de la entrada | Qué pinta |
 | --- | --- |
-| Sin `source` | `<VisualFrame pending>`. En desarrollo muestra el rótulo ("Pieza pendiente", la proporción si ya la tiene, el id), las notas y el caption aparte. En producción, un bloque neutro (`aria-hidden`) con el caption. Sin caption (por ejemplo, las portadas), no se renderiza: lo decide el interruptor `pendingWithoutCaption` (`"hide"` hoy, `"block"` para el bloque neutro), en `components/visual/visual.tsx`. Ver sección 11. |
+| Sin `source` | `<VisualFrame pending>`. En desarrollo muestra el rótulo ("Pieza pendiente", la proporción si ya la tiene, el id), las notas y el caption aparte. En producción, un bloque neutro (`aria-hidden`) con el caption. Sin caption (por ejemplo, las portadas), muestra el marco vacío: lo decide el interruptor `pendingWithoutCaption` (`"block"` desde la fase 5; `"hide"` no lo renderiza), en `components/visual/visual.tsx`. Ver sección 11. |
 | `gallery` | Se trata como pendiente hasta que se implemente. |
 | `image` | `<VisualFrame>` + imagen optimizada (adaptador `lib/platform/image.tsx`) con `alt`. La portada de un caso carga primero (`loading="eager"`, `fetchPriority="high"`; en Next 16, `priority` está deprecado). |
 | `video` | `<VisualFrame>` + `<VisualVideo>` (fase 9). Hasta entonces, una entrada `video` con `source` hace fallar el build con un mensaje claro. |
@@ -1298,15 +1298,10 @@ Nada de esto se rellena sin Augusto.
   no hace falta `scroll-padding-top` (DECISIONS.md). Si algún día lo fuera, se agrega
   `scroll-padding-top` igual a su altura, para que el foco y las anclas (por ejemplo,
   `#casos-de-estudio`) no queden tapados (sección 9, accesibilidad).
-- **Pieza pendiente sin caption, en producción** (por ejemplo, las portadas). Dos
-  opciones:
-  1. **No se renderiza** hasta tener archivo. La página queda limpia, pero el diseño se
-     revisa sin el hueco y puede cambiar al llegar la pieza.
-  2. **Se muestra como bloque neutro** sin texto. El diseño final se ve desde ya, pero
-     hay un bloque vacío que no dice nada.
-
-  Hoy está en la opción 1. Se cambia con `pendingWithoutCaption` en
-  `components/visual/visual.tsx`.
+- ~~**Pieza pendiente sin caption, en producción**~~ (por ejemplo, las portadas).
+  Resuelto el 2026-10-10: se muestra su marco vacío (`pendingWithoutCaption = "block"`
+  en `components/visual/visual.tsx`; DECISIONS.md). La otra opción era no renderizarla
+  hasta tener archivo, con la página más limpia pero revisada sin el lugar de la pieza.
 
 **Por decidir al diseñar las tarjetas del inicio**
 - **WCAG 2.2.2 en las portadas animadas:** o cada animación dura 5 s o menos y se queda en

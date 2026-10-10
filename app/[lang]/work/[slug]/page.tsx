@@ -58,20 +58,32 @@ export default async function CasePage({
       )}
       {/* A body that fell back keeps its own language, for screen readers. */}
       <article lang={fellBack ? contentLang : undefined}>
-        <header>
-          <h1>{frontmatter.title}</h1>
-          <p>{frontmatter.context}</p>
-          <p>{frontmatter.year}</p>
-          <ul>
-            {frontmatter.tags.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
+        {/* The colour field: flat, edge to edge, the only colour that owns a
+            region. Everything below is line on paper. */}
+        <header className="bg-field text-field-foreground">
+          <div className="page-frame py-12 sm:py-16">
+            <h1 className="max-w-[22ch] text-[clamp(2rem,1.35rem+2.6vw,3.5rem)] leading-[1.06] font-semibold tracking-[-0.015em] text-balance">
+              {frontmatter.title}
+            </h1>
+            <p className="mt-5 max-w-[60ch] text-lg">{frontmatter.context}</p>
+            <div className="mt-2 flex flex-wrap items-baseline gap-x-6 gap-y-1 text-sm text-field-muted">
+              <p>{frontmatter.year}</p>
+              <ul className="flex flex-wrap gap-x-4 gap-y-1">
+                {frontmatter.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </header>
-        <SectionIndex sections={sections} label={dict.sectionIndexLabel} />
-        <Content components={mdxComponents} />
-        {/* Tells the section index the page has reached its end. */}
-        <div data-section-end />
+        <div className="case-layout page-frame">
+          <SectionIndex sections={sections} label={dict.sectionIndexLabel} />
+          <div className="case-body">
+            <Content components={mdxComponents} />
+            {/* Tells the section index the page has reached its end. */}
+            <div data-section-end />
+          </div>
+        </div>
       </article>
       <OtherCases lang={lang} currentId={id} label={dict.otherCases} />
     </>

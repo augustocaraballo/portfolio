@@ -7,11 +7,11 @@ import type { VisualEntry } from "@/visuals/types";
 import { VisualFrame } from "./visual-frame";
 
 /**
- * A pending piece without caption in production (docs/ARCHITECTURE.md,
- * section 11, to decide with Impeccable): "hide" renders nothing, "block"
- * renders the neutral block. Change it here when DESIGN.md decides.
+ * A pending piece without caption in production: "hide" renders nothing,
+ * "block" renders its empty frame. "block" since phase 5 (DECISIONS.md), so
+ * the design is reviewed with every piece's place already reserved.
  */
-export const pendingWithoutCaption: "hide" | "block" = "hide";
+export const pendingWithoutCaption: "hide" | "block" = "block";
 
 const development = process.env.NODE_ENV === "development";
 
