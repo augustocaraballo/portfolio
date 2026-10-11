@@ -89,7 +89,7 @@
         "canonical": "light-dark(#2a5263, #2a5263)",
         "light": "#2a5263",
         "dark": "#2a5263",
-        "purpose": "La capa de color: el opener del inicio y del About, footer, hover de filas de caso, la lección. Igual en los dos temas. La página de caso abre sin ella.",
+        "purpose": "La capa de color: footer, hover de filas de caso, la lección. Igual en los dos temas. Ninguna página abre con ella.",
         "contrast": {
           "againstPaper": {
             "light": "7.6:1",
@@ -481,9 +481,9 @@
       "name": "Opener",
       "kind": "custom",
       "refersTo": "opener",
-      "description": "El campo a sangre bajo el header con el h1 de la página, en el inicio y el About. La página de caso ya no lo usa: abre en papel (Case opening).",
+      "description": "La apertura del inicio y del About: el h1 en tinta sobre el papel, sin campo, a --spacing-module del header. En el inicio, el nombre y el resumen en tinta y los contactos en tinta tenue.",
       "html": "<div class=\"ds-opener\"><h1 class=\"ds-opener-title\">[Título del About: copy del MDX]</h1></div>",
-      "css": ".ds-opener { position: relative; isolation: isolate; margin-top: var(--field-shift-y, 5px); padding: var(--spacing-field-inset, 72px) var(--spacing-gutter, 40px); color: var(--color-on-field); background-color: var(--color-field); background-image: var(--field-grain); background-size: 180px; background-blend-mode: soft-light; font-family: var(--font-sans); } .ds-opener::after { content: \"\"; position: absolute; inset-inline: 0; top: calc(-1 * (var(--field-shift-y, 5px) + 1px)); height: 1px; background: var(--color-line); mix-blend-mode: multiply; } .ds-opener-title { margin: 0; max-width: 20ch; font-size: var(--text-display, 4.25rem); line-height: 1.04; letter-spacing: -0.025em; font-weight: 600; } .ds-opener-context { margin: 1.5rem 0 0; max-width: 35rem; font-size: 1.25rem; line-height: 1.5; } .ds-opener-year { color: var(--color-on-field-muted); }"
+      "css": ".ds-opener { padding: var(--spacing-module, 2.5rem) var(--spacing-gutter, 40px) 0; background: var(--color-paper); color: var(--color-ink); } .ds-opener-title { margin: 0; max-width: 20ch; font-family: var(--font-sans); font-size: var(--text-display, 4.25rem); line-height: 1.04; letter-spacing: -0.025em; font-weight: 600; }"
     },
     {
       "name": "Case opening",

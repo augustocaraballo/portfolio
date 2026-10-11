@@ -569,12 +569,13 @@
 
 @layer components {
   /* --------------------------------------------------------------------
-   * Openers: the field below the header, with the page's h1 on it (the
-   * home and the About). A case opens on the paper instead
-   * (.case-opening), with the same title and context type.
+   * Openers: the page's h1 in ink on the paper, below the header (the home
+   * and the About), a module below it like the case's cover. What follows
+   * brings its own margin. A case opens with its own block (.case-opening),
+   * with the same title and context type.
    * ------------------------------------------------------------------ */
   .opener {
-    padding-block: var(--spacing-field-inset);
+    padding-top: var(--spacing-module);
   }
   .opener-title {
     font-size: var(--text-display);

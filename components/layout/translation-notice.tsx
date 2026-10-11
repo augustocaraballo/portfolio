@@ -20,8 +20,8 @@ export function TranslationNotice({
   hrefLang,
   dict,
 }: TranslationNoticeProps) {
-  // Its own strip between the header and the page's field: read before the
-  // body, never mistaken for part of it.
+  // Its own strip between the header and the page, closed by its line: read
+  // before the body, never mistaken for part of it.
   return (
     <div className="rule-bleed">
       <p className="page-frame py-3 text-small text-ink-muted">
