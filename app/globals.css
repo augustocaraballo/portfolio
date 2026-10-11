@@ -525,6 +525,15 @@
     z-index: 2;
     pointer-events: none;
     white-space: nowrap;
+    /* Never closer than this to the screen's edge: CopyEmail reads it and,
+       if the box would come closer, moves it to the button's edge. */
+    scroll-margin-inline: var(--spacing-inline);
+  }
+  /* From the button's end, when centred it would come too close to the
+     screen's right edge. */
+  .action-confirmation[data-placement="above-end"] {
+    left: auto;
+    right: 0;
   }
   /* Centred over the control, where its neighbours sit on both sides. */
   .action-confirmation[data-placement="above-center"] {

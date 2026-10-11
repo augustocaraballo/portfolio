@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 
 type CopyEmailProps = {
   email: string;
@@ -13,6 +19,19 @@ type CopyEmailProps = {
   /** Where the confirmation appears: above the button, from its start or centred. */
   placement?: "above" | "above-center";
 };
+
+/**
+ * Where the confirmation goes when its placement would bring it closer to
+ * the screen's edge than it may be: from the button's start, or its end.
+ */
+function placementThatFits(box: HTMLElement): string | undefined {
+  // The distance it keeps from the edge is a token (--spacing-inline), read
+  // through scroll-margin-inline (globals.css), which resolves it to px.
+  const edge = parseFloat(getComputedStyle(box).scrollMarginInlineStart);
+  const { left, right } = box.getBoundingClientRect();
+  if (left < edge) return "above";
+  if (right > document.documentElement.clientWidth - edge) return "above-end";
+}
 
 /** How long the confirmation stays on screen. */
 const visibleMs = 2000;
@@ -44,7 +63,19 @@ export function CopyEmail({
   // timer starts over.
   const [copies, setCopies] = useState(0);
   const [open, setOpen] = useState(false);
+  const confirmation = useRef<HTMLSpanElement>(null);
   const mailto = `mailto:${email}`;
+
+  // Before it is painted, each shown confirmation starts from its placement
+  // and moves to the button's edge if it would come too close to the
+  // screen's. Set on the element, not in state: it only moves the box.
+  useLayoutEffect(() => {
+    const box = confirmation.current;
+    if (!open || !box) return;
+    box.dataset.placement = placement;
+    const fit = placementThatFits(box);
+    if (fit) box.dataset.placement = fit;
+  }, [open, copies, placement]);
 
   useEffect(() => {
     if (!open) return;
@@ -87,6 +118,7 @@ export function CopyEmail({
       )}
       {/* In the page from the start, so the message is announced. */}
       <span
+        ref={confirmation}
         aria-live="polite"
         className="action-confirmation"
         data-placement={placement}
