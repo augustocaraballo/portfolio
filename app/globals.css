@@ -963,16 +963,14 @@
   }
 
   /* --------------------------------------------------------------------
-   * Impacto. Before/after and the numbered facts hang their label in the
+   * Results. Before/after and the numbered facts hang their label in the
    * margin, so Antes and Después align on one line with the 01 and 02.
-   * Scoped by the section's meaning, not by the Markdown's shape; temporary
-   * until the Impact component (phase 8). The English slug joins this rule
-   * with the translation.
+   * Scoped by the section's meaning, not by its heading or the Markdown's
+   * shape: every block inside <Results> carries data-section="results"
+   * (remarkResults), in any language. Temporary until the Results
+   * component (phase 8).
    * ------------------------------------------------------------------ */
-  .case-body
-    > #impacto
-    ~ p:not(#impacto ~ :is(h2, hr) ~ p)
-    > strong:first-child {
+  .case-body > p[data-section="results"] > strong:first-child {
     display: block;
     margin-bottom: 0.125rem;
     font-family: var(--font-mono);
@@ -981,19 +979,16 @@
     font-weight: var(--font-weight-regular);
     color: var(--color-ink-muted);
   }
-  .case-body > #impacto ~ p:not(#impacto ~ :is(h2, hr) ~ p) {
+  .case-body > p[data-section="results"] {
     font-family: var(--font-sans);
     font-size: var(--text-lead);
     line-height: 1.4;
   }
   @media (width >= 64rem) {
-    .case-body > #impacto ~ p:not(#impacto ~ :is(h2, hr) ~ p) {
+    .case-body > p[data-section="results"] {
       position: relative;
     }
-    .case-body
-      > #impacto
-      ~ p:not(#impacto ~ :is(h2, hr) ~ p)
-      > strong:first-child {
+    .case-body > p[data-section="results"] > strong:first-child {
       position: absolute;
       top: 0.05em;
       right: calc(100% + var(--spacing-column));
@@ -1001,7 +996,7 @@
     }
   }
   /* The comparison (case 2): each value is a short heading, set large. */
-  .case-body > #impacto ~ h3:not(#impacto ~ :is(h2, hr) ~ h3) {
+  .case-body > h3[data-section="results"] {
     margin-top: var(--spacing-group);
     padding-top: var(--spacing-stack);
     border-top: var(--border-hairline) solid var(--color-rule);
@@ -1011,11 +1006,11 @@
     font-weight: var(--font-weight-medium);
     font-variant-numeric: tabular-nums;
   }
-  .case-body > #impacto + h3 {
+  .case-body > h2[data-section="results"] + h3 {
     border-top: 0;
     padding-top: 0;
   }
-  .case-body > #impacto ~ h3:not(#impacto ~ :is(h2, hr) ~ h3) + p {
+  .case-body > h3[data-section="results"] + p {
     margin-top: 0.5rem;
     color: var(--color-ink-muted);
   }

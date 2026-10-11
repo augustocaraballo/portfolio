@@ -212,9 +212,9 @@ Los contrastes de tinta, texto secundario, texto sobre el campo y ocre son los d
 Las tres se autoalojan en build con `next/font` (`lib/platform/fonts.ts`), subconjunto latino, sin pedir nada a Google en tiempo de ejecución. Sus variables (`--font-hanken`, `--font-source-serif`, `--font-m-plus-code`, `--font-kana`) se ponen en `<html>` y alimentan `--font-sans`, `--font-serif` y `--font-mono`.
 
 ### Roles
-- **`--font-sans` (Hanken Grotesk):** títulos (h1, h2, h3), header, footer, navegación, índice de secciones, la ficha (Rol, Cuándo, Equipo), Impacto, la lección, pies de figura, aviso de procedencia.
+- **`--font-sans` (Hanken Grotesk):** títulos (h1, h2, h3), header, footer, navegación, índice de secciones, la ficha (Rol, Cuándo, Equipo), Resultados, la lección, pies de figura, aviso de procedencia.
 - **`--font-serif` (Source Serif 4):** párrafos y citas del cuerpo, el resumen de la bienvenida, los valores de las tablas y "Qué hice yo".
-- **`--font-mono` (M PLUS 1 Code):** etiquetas, rótulos de tablas y de la ficha, rótulos de Impacto, rótulos apilados en celular, código en línea (a 0,875 em).
+- **`--font-mono` (M PLUS 1 Code):** etiquetas, rótulos de tablas y de la ficha, rótulos de Resultados, rótulos apilados en celular, código en línea (a 0,875 em).
 
 ### Hierarchy
 
@@ -227,15 +227,15 @@ Valores a 390 px y a 1440 px para los tokens con `clamp()` (1 rem = 16 px; 1 vw 
 | `--text-title` | `clamp(1.375rem, 1.1rem + 1.1vw, 2rem)` | 22 px | 32 px | 1.15 | 600 | `--tracking-heading` | El título de un caso en una lista. |
 | `--text-heading` | 1.625rem | 26 px | 26 px | 1.2 | 600 | `--tracking-heading` | h2 de sección. |
 | `--text-heading-sm` | 1.1875rem | 19 px | 19 px | 1.3 | 600 | normal | h3. |
-| `--text-lead` | 1.25rem | 20 px | 20 px | 1.5 | 400 | normal | Contexto del opener, primer párrafo del About, citas, "Qué hice yo" desde 640 px, Impacto. |
+| `--text-lead` | 1.25rem | 20 px | 20 px | 1.5 | 400 | normal | Contexto del opener, primer párrafo del About, citas, "Qué hice yo" desde 640 px, Resultados. |
 | `--text-body` | 1.0625rem | 17 px | 17 px | 1.65 | 400 | normal | Texto de lectura, a la medida de 35 rem (unos 66 caracteres). |
 | `--text-ui` | 1rem | 16 px | 16 px | 1.4 | 400 | normal | Navegación e interfaz a tamaño de lectura; valores de la ficha. |
 | `--text-small` | 0.875rem | 14 px | 14 px | 1.5 | 400 | normal | Pies de figura, contexto de una fila, índice de secciones, aviso de traducción y de procedencia. |
 | `--text-meta` | 0.8125rem | 13 px | 13 px | 1.45 | 400 | normal | La voz técnica: etiquetas, rótulos. Siempre en mono. |
 
-**Pesos:** `--font-weight-regular` 400 (texto, mono), `--font-weight-medium` 500 (cifras de Impacto), `--font-weight-semibold` 600 (todos los títulos, nombre del header, sección actual, `<strong>`).
+**Pesos:** `--font-weight-regular` 400 (texto, mono), `--font-weight-medium` 500 (cifras de Resultados), `--font-weight-semibold` 600 (todos los títulos, nombre del header, sección actual, `<strong>`).
 
-**Tracking:** `--tracking-display` −0,025 em (hero, display, cifras de Impacto); `--tracking-heading` −0,01 em (h2, títulos de fila, la lección). El resto, sin tracking.
+**Tracking:** `--tracking-display` −0,025 em (hero, display, cifras de Resultados); `--tracking-heading` −0,01 em (h2, títulos de fila, la lección). El resto, sin tracking.
 
 **Detalles de composición:** `text-wrap: balance` en h1–h3, `text-wrap: pretty` en párrafos, cifras tabulares en tablas, kerning activado.
 
@@ -351,8 +351,8 @@ Los h2 del caso como lista de enlaces a `--text-small` (1,4), sin subrayado en r
 Rótulos en mono `--text-meta` `--color-ink-muted`; valores en la serif a `--text-body` (1,55); solo filetes `--color-rule` bajo cada fila y un filete `--color-line` bajo la cabecera. Celdas con 14 px arriba y abajo y 24 px a la derecha. Un `<strong>` dentro de una celda se vuelve el título de la celda (Hanken `--text-ui`, en bloque). La nota que sigue a una tabla va en Hanken `--text-small` `--color-ink-muted`. Las tablas con rótulos en filas (`data-labels="rows"`) ponen esos rótulos en la columna de margen desde 1024 px.
 - **Debajo de 640 px:** cada tabla (salvo la ficha) se apila en pares rótulo/valor: cada fila es un bloque con su filete, y cada celda muestra encima su rótulo en mono desde `data-label`. Con rótulos en columnas, la cabecera se oculta visualmente pero sigue para lectores de pantalla.
 
-### Impacto
-Los párrafos de la sección Impacto van en Hanken a `--text-lead` (1,4). Su primer `<strong>` (Antes, Después, 01, 02) se vuelve un rótulo en mono `--text-meta` `--color-ink-muted`; desde 1024 px cuelga en la columna de margen, alineado con la primera línea del valor, así que Antes y Después quedan en la misma línea que el 01 y el 02. La comparación del caso 2: cada valor es un h3 grande, de 28 px a 390 a 44 px a 1440 (`clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem)`), peso 500, interlineado 1,05, `--tracking-display`, cifras tabulares, separados por filetes `--color-rule`; la explicación que sigue va en `--color-ink-muted`.
+### Resultados
+Los párrafos de la sección Resultados (cada bloque dentro de `<Results>` en el MDX lleva `data-section="results"`; el estilo no depende del título ni del idioma) van en Hanken a `--text-lead` (1,4). Su primer `<strong>` (Antes, Después, Resultado, 01, 02) se vuelve un rótulo en mono `--text-meta` `--color-ink-muted`; desde 1024 px cuelga en la columna de margen, alineado con la primera línea del valor, así que Antes y Después quedan en la misma línea que el 01 y el 02. La comparación del caso 2: cada valor es un h3 grande, de 28 px a 390 a 44 px a 1440 (`clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem)`), peso 500, interlineado 1,05, `--tracking-display`, cifras tabulares, separados por filetes `--color-rule`; la explicación que sigue va en `--color-ink-muted`.
 
 ### Recuerdo y lección
 - **Recuerdo (cita):** un filete `--color-line` a la izquierda, 24 px de sangría, `--text-lead`. Nada más.

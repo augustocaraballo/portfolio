@@ -988,30 +988,30 @@ Sale de lo que se repite en los tres casos y en About. Nada fuera de esto.
 | `<Visual>` | Los tres casos y About | `id: VisualId`, `caption?: string`, `alt?: string`, hijos = notas | Ver sección 5. `alt` es obligatorio cuando la pieza tiene fuente. |
 | `<CaseFacts>` | Los tres casos, tras la portada | `role`, `period`, `team`, `ownership` (todos `string`) | Una vez por caso. Copy literal. |
 | `<CaseSummary>` + `<SummaryItem>` | Casos 1 y 3 | `kind`, `headline: string`, hijos = cuerpo | Las cinco claves, en orden, sin repetir. Opcional por caso. |
-| `<Impact variant>` + `<ImpactItem>` | Los tres, bajo `## Impacto` | `variant: "facts" \| "comparison" \| "before-after"`; en `comparison`, cada ítem lleva `value: string`; en `before-after`, `phase: "before" \| "after"` | Ver abajo. |
+| `<Results variant>` + `<ResultItem>` | Los tres, bajo `## Resultados` | `variant: "facts" \| "comparison" \| "before-after"`; en `comparison`, cada ítem lleva `value: string`; en `before-after`, `phase: "before" \| "after"` | Ver abajo. |
 | `<Provenance>` | Los tres, al final (hoy `---` + párrafo) | hijos = el aviso | Una vez, al final. Reemplaza el `---`: la separación la expresa el componente. |
 | `<Recollection>` | Caso 1 ("Había leído en algún sitio…", hoy `>` con cursiva) | hijos = el recuerdo | Lo que Augusto pensó en ese momento. Se pinta como `<blockquote>`. Ver abajo. |
 | `<Lesson>` | Caso 2 ("No la diseñé para que acertara siempre…", hoy `>` con negrita) | hijos = la conclusión | Lo que Augusto concluye hoy. Se pinta como un párrafo destacado, no como `<blockquote>`. Como máximo una por caso. |
 | Tabla de datos con pie | Caso 1 (reacciones de la reunión) | `<TableFigure caption>` envolviendo la tabla Markdown | El `>` que hoy sigue a la tabla es su pie: pasa a `caption`. Se pinta como `<table>` con `<caption>`. |
 
-**`<Impact>`: un concepto, tres variantes.**
+**`<Results>`: un concepto, tres variantes.**
 
 ```mdx
-<Impact variant="facts">
-  <ImpactItem>Dos equipos construían el mismo producto en paralelo. …</ImpactItem>
-  <ImpactItem>…</ImpactItem>
-</Impact>
+<Results variant="facts">
+  <ResultItem>Dos equipos construían el mismo producto en paralelo. …</ResultItem>
+  <ResultItem>…</ResultItem>
+</Results>
 
-<Impact variant="comparison">
-  <ImpactItem value="1 semana">Rediseñando el flujo entero en Figma, pantalla por pantalla</ImpactItem>
-  <ImpactItem value="2 días">…</ImpactItem>
-  <ImpactItem value="2-3 horas">…</ImpactItem>
-</Impact>
+<Results variant="comparison">
+  <ResultItem value="1 semana">Rediseñando el flujo entero en Figma, pantalla por pantalla</ResultItem>
+  <ResultItem value="2 días">…</ResultItem>
+  <ResultItem value="2-3 horas">…</ResultItem>
+</Results>
 
-<Impact variant="before-after">
-  <ImpactItem phase="before">Dos equipos construían el mismo producto en paralelo.</ImpactItem>
-  <ImpactItem phase="after">Las dos aplicaciones salieron como instancias de una misma plantilla.</ImpactItem>
-</Impact>
+<Results variant="before-after">
+  <ResultItem phase="before">Dos equipos construían el mismo producto en paralelo.</ResultItem>
+  <ResultItem phase="after">Las dos aplicaciones salieron como instancias de una misma plantilla.</ResultItem>
+</Results>
 ```
 
 - `facts` (casos 1 y 3) es una lista ordenada. Los números 01, 02 y 03 los genera el
@@ -1031,10 +1031,10 @@ Sale de lo que se repite en los tres casos y en About. Nada fuera de esto.
 
 **Recuerdo y lección: dos componentes, no uno con variantes.**
 
-La regla es la misma que separa `<Impact>`. **Si cambia solo la forma del dato pero la
+La regla es la misma que separa `<Results>`. **Si cambia solo la forma del dato pero la
 función es la misma, es una variante. Si cambia la función, es otro componente.**
 
-- `<Impact>` cumple siempre la misma función, mostrar lo que salió, con datos de forma
+- `<Results>` cumple siempre la misma función, mostrar lo que salió, con datos de forma
   distinta. Por eso es un componente con variantes.
 - El recuerdo y la lección tienen la misma forma (una frase en su voz) pero hacen cosas
   distintas, y eso se nota en el HTML:
@@ -1056,9 +1056,17 @@ rastro de código y va en monoespaciada) y los dos subtítulos en negrita numera
 caso 1 (`**1 · …**`, `**2 · …**`). Esos dos acompañan cada uno a una pieza visual; ver
 preguntas abiertas.
 
-Igual que las tablas, `<Provenance>`, `<Recollection>`, `<Lesson>`, `<TableFigure>` e
-`<Impact>` se
-aplican a los MDX solo después de aprobar su diseño, sin cambiar el copy.
+Igual que las tablas, `<Provenance>`, `<Recollection>`, `<Lesson>`, `<TableFigure>` y
+`<Results>` se aplican a los MDX solo después de aprobar su diseño, sin cambiar el copy.
+
+**Hoy `<Results>` es solo una marca, sin variantes.** Envuelve la sección desde su
+`## Resultados` hasta antes de la tabla "El reto" (o hasta el siguiente `##`).
+`remarkResults` (`lib/content/remark-results.ts`) quita el envoltorio al compilar y le pone
+`data-section="results"` a cada bloque de adentro, y `globals.css` le da estilo por ese
+atributo. *Por qué: el estilo depende de qué es la sección, no del texto de su título ni
+del idioma; el título se puede cambiar o traducir sin romperlo.* El h2 sigue siendo hijo
+directo del cuerpo, así que la retícula y el índice de secciones no cambian. Cuando se
+construya el componente con sus variantes, reemplaza a esta marca.
 
 ### Presupuesto de video
 
@@ -1276,7 +1284,7 @@ Coincido con el corte propuesto, con tres ajustes:
 
 **Fase 8. Componentes MDX** (solo después de aprobar el diseño)
 - `feat: agrega CaseFacts y CaseSummary`
-- `feat: agrega Impact con variantes facts, comparison y before-after`
+- `feat: agrega Results con variantes facts, comparison y before-after`
 - `feat: agrega Provenance, Recollection, Lesson y TableFigure`
 - `refactor: convierte las tablas del caso 1 a componentes`
 - `refactor: convierte las tablas del caso 3` ✍️ *repetir lo del caso 1 sin cambiar una

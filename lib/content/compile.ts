@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import { parse as parseYaml } from "yaml";
 import { rehypeSectionIndex, type Section } from "./rehype-section-index";
 import { rehypeTableLabels } from "./rehype-table-labels";
+import { remarkResults } from "./remark-results";
 import { remarkVisuals } from "./remark-visuals";
 
 /** The component an MDX file compiles to. */
@@ -43,6 +44,7 @@ export async function compileMdx(
       remarkPlugins: [
         remarkFrontmatter,
         remarkGfm,
+        remarkResults,
         [remarkVisuals, { production: process.env.NODE_ENV === "production" }],
       ],
       rehypePlugins: [[rehypeSectionIndex, { sections }], rehypeTableLabels],
