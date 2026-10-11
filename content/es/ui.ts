@@ -10,7 +10,7 @@ export const ui: Dictionary = {
   languageLabel: "Idioma",
   emailLabel: "Email",
   emailCopyLabel: "Copiar email",
-  emailCopied: "Email copiado",
+  emailCopied: "¡Email copiado!",
   footerLinkedin: "LinkedIn",
   footerSource: "Código del sitio",
   newTabNotice: "(se abre en una pestaña nueva)",

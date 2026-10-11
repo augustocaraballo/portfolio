@@ -241,7 +241,7 @@
       },
       "heading": {
         "displayName": "Encabezado",
-        "purpose": "h2 de sección; correo del footer desde 640 px.",
+        "purpose": "h2 de sección.",
         "at390": "26px",
         "at1440": "26px"
       },
@@ -553,8 +553,8 @@
       "name": "Copy email",
       "kind": "custom",
       "refersTo": "copy-email",
-      "description": "El correo como acción: un botón \"Email\" con aspecto de enlace de contacto que copia la dirección y confirma en una burbuja ocre fuera del flujo (encima del botón, o a su derecha en el footer). Estado en aria-live polite, no tooltip; sin transición; se va a los 2 s o con Escape; mailto: de respaldo.",
-      "html": "<div class=\"ds-copy\"><span class=\"ds-copy-anchor\"><button type=\"button\" class=\"ds-copy-button\" aria-label=\"Copiar email\">Email</button><span class=\"ds-copy-confirmation\" aria-live=\"polite\"><span>Email copiado</span></span></span></div>",
+      "description": "El correo como acción: un botón \"Email\" con aspecto de enlace de contacto que copia la dirección y confirma en una burbuja ocre fuera del flujo (encima del botón; centrada sobre él en el footer). Estado en aria-live polite, no tooltip; sin transición; se va a los 2 s o con Escape; mailto: de respaldo.",
+      "html": "<div class=\"ds-copy\"><span class=\"ds-copy-anchor\"><button type=\"button\" class=\"ds-copy-button\" aria-label=\"Copiar email\">Email</button><span class=\"ds-copy-confirmation\" aria-live=\"polite\"><span>¡Email copiado!</span></span></span></div>",
       "css": ".ds-copy { padding: 4rem 2.5rem 2rem; color: var(--color-on-field); background-color: var(--color-field); font-family: var(--font-sans); font-size: 0.875rem; } .ds-copy-anchor { position: relative; display: inline-block; } .ds-copy-button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--color-on-field-muted); text-underline-offset: 0.24em; } .ds-copy-button:hover { text-decoration-color: currentColor; } .ds-copy-confirmation { position: absolute; bottom: calc(100% + 0.5rem); left: 0; white-space: nowrap; pointer-events: none; } .ds-copy-confirmation > span { display: block; padding: 0.375rem 0.75rem; background-color: var(--color-mark); color: var(--color-paper); font-size: 1.25rem; line-height: 1.5; font-weight: 600; }"
     }
   ],

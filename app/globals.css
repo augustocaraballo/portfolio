@@ -464,7 +464,7 @@
 
   /*
    * The confirmation of an action (CopyEmail): a box in the warm mark above
-   * or beside the control, off the flow so nothing moves. Large semibold text, so the
+   * the control, off the flow so nothing moves. Large semibold text, so the
    * paper on the mark counts as large text: 4.0:1 light, 6.1:1 dark. It
    * appears and goes without a transition (the case row keeps the only one).
    */
@@ -476,12 +476,10 @@
     pointer-events: none;
     white-space: nowrap;
   }
-  /* Beside the control instead, where the space above holds a line. */
-  .action-confirmation[data-placement="end"] {
-    bottom: auto;
-    top: 50%;
-    left: calc(100% + var(--spacing) * 4);
-    translate: 0 -50%;
+  /* Centred over the control, where its neighbours sit on both sides. */
+  .action-confirmation[data-placement="above-center"] {
+    left: 50%;
+    translate: -50% 0;
   }
   .action-confirmation > * {
     display: block;

@@ -10,8 +10,8 @@ type CopyEmailProps = {
   actionLabel: string;
   /** Announced once the address is in the clipboard. */
   copiedLabel: string;
-  /** Where the confirmation appears: above the button, or at its end. */
-  placement?: "above" | "end";
+  /** Where the confirmation appears: above the button, from its start or centred. */
+  placement?: "above" | "above-center";
 };
 
 /** How long the confirmation stays on screen. */
