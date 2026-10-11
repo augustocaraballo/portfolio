@@ -11,7 +11,7 @@ type OtherCasesProps = { lang: Locale; currentId: CaseId; label: string };
 // collide with a heading of the case unless one were literally titled that way.
 const headingId = "other-cases-heading";
 const titleId = (id: CaseId) => `other-case-${id}-title`;
-const contextId = (id: CaseId) => `other-case-${id}-context`;
+const yearId = (id: CaseId) => `other-case-${id}-year`;
 
 /**
  * The other cases, in `order`, at the end of a case. Rendered on the server
@@ -35,15 +35,16 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
         {label}
       </h2>
       <ul className="mt-6 border-t border-rule lg:col-[margin-start/space-end]">
-        {others.map(({ frontmatter: { id, title, context }, contentLang }) => (
+        {others.map(({ frontmatter: { id, title, year }, contentLang }) => (
           <li key={id} className="border-b border-rule">
             {/* The whole block is the link, so all of it can be tapped. Its
-                name is just the title; the context is its description. */}
+                name is just the title; the year is its description; the context
+                stays in the case's opener. */}
             <Link
               className="case-row py-6 lg:pl-[calc(var(--container-margin)+var(--spacing-column))]"
               href={casePath(lang, id)}
               aria-labelledby={titleId(id)}
-              aria-describedby={contextId(id)}
+              aria-describedby={yearId(id)}
               lang={contentLang !== lang ? contentLang : undefined}
             >
               <span
@@ -52,11 +53,8 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
               >
                 {title}
               </span>
-              <span
-                id={contextId(id)}
-                className="case-row-muted mt-2 block text-small"
-              >
-                {context}
+              <span id={yearId(id)} className="case-row-muted mt-2 block meta">
+                {year}
               </span>
             </Link>
           </li>
