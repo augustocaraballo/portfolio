@@ -25,7 +25,7 @@ export default async function Home() {
     <>
       {fellBack && <TranslationNotice href="/es" hrefLang="es" dict={dict} />}
       <WelcomeSlot home={getHomeFor(lang)} dict={dict} />
-      <CaseIndex lang={lang} heading={dict.casesHeading} />
+      <CaseIndex lang={lang} label={dict.casesHeading} />
     </>
   );
 }

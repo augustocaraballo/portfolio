@@ -751,8 +751,8 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
 - Nombre, que enlaza al inicio del idioma activo.
 - Una `<nav>` con `aria-label` ("Principal" / "Main") y tres enlaces:
   - **Casos de estudio / Work** lleva al inicio (`/es`, `/en`), donde está el índice de
-    casos. El índice conserva su ancla (`#casos-de-estudio`, `#work`, en
-    `content/routes.ts`) para enlazarlo desde fuera.
+    casos. La `<section>` del índice conserva el ancla (`#casos-de-estudio`,
+    `#work`, en `content/routes.ts`) para enlazarlo desde fuera.
   - **Sobre mí / About** lleva al About.
   - **CV / Resume** enlaza directo al PDF del idioma activo (o al español, si no existe)
     con el atributo `download`, y `hreflang="es"` cuando cae al español; `/[lang]/cv`
@@ -1089,7 +1089,7 @@ Hay dos tipos de regla:
 
 | Página | Contenido mínimo | Enlaces |
 | --- | --- | --- |
-| Inicio `/[lang]` | 1. **Espacio de la bienvenida.** El nombre (`h1`), desde `content/site.ts`; un resumen en un solo texto, desde `content/<lang>/home.ts`; y el correo y LinkedIn en texto pequeño, desde `content/site.ts`. El CV no va: ya está en el header. 2. **Índice de casos**, generado del frontmatter: portada (pendiente), título, contexto, año y etiquetas, en el orden de `order`. Su `h2` lleva el ancla de `casesAnchor`; cada tarjeta es un enlace de bloque completo con el título (`h3`) como nombre y el resto como descripción. | Cada caso, correo y LinkedIn. |
+| Inicio `/[lang]` | 1. **Espacio de la bienvenida.** El nombre (`h1`), desde `content/site.ts`; un resumen en un solo texto, desde `content/<lang>/home.ts`; y el correo y LinkedIn en texto pequeño, desde `content/site.ts`. El CV no va: ya está en el header. 2. **Índice de casos**, generado del frontmatter: portada (pendiente), título, contexto, año y etiquetas, en el orden de `order`. Sin título visible: la `<section>` lleva el ancla de `casesAnchor` y se nombra con `aria-label` (`casesHeading`); cada tarjeta es un enlace de bloque completo con el título (`h2`) como nombre y el resto como descripción. | Cada caso, correo y LinkedIn. |
 | About `/[lang]/about` | `h1` desde `title` y el cuerpo MDX con sus piezas. | Header y footer. |
 | Caso `/[lang]/work/[slug]` | `h1`, contexto, año y etiquetas desde el frontmatter; cuerpo MDX (portada, ficha de rol, secciones); aviso de procedencia. | Índice de secciones, los otros dos casos, header y footer. |
 | CV `/[lang]/cv` | Sin página: redirige al PDF. | — |
