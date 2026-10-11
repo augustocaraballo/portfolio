@@ -11,15 +11,12 @@ import type { Section } from "@/lib/content/rehype-section-index";
  */
 const readingLine = 0.25;
 
-// Two renderings of the same index, one per layout; CSS shows one at a time
-// (display: none also hides the other from screen readers).
-const compactLabelId = "section-index-label-compact";
-const railLabelId = "section-index-label";
-
 type SectionIndexProps = { sections: Section[]; label: string };
 
 /**
- * The case's ## as a list of links. Without JavaScript it is just that list;
+ * The case's ## as a list of links, shown as a rail from 1024 px only (below,
+ * the case is read by scrolling). Its name is an aria-label: no visible
+ * label. Without JavaScript it is just that list;
  * with it, the section being read gets aria-current="true": the last one whose
  * heading has crossed the reading line, or the last one at the end of the
  * page. Above the first heading, none.
@@ -63,37 +60,22 @@ export function SectionIndex({ sections, label }: SectionIndexProps) {
     };
   }, [sections]);
 
-  const list = (
-    <ol className="section-list">
-      {sections.map(({ id, text }) => (
-        <li key={id}>
-          {/* The current section carries a mark, not only a colour: a bar
-              in the warm ink beside it, and weight. It switches instantly. */}
-          <a href={`#${id}`} aria-current={id === active ? "true" : undefined}>
-            {text}
-          </a>
-        </li>
-      ))}
-    </ol>
-  );
-
   return (
-    <>
-      {/* Narrow screens: folded under one line, so it never pushes the
-          Overview down. A native <details>: keyboard and screen readers
-          already know it. */}
-      <nav aria-labelledby={compactLabelId} className="case-index-compact">
-        <details>
-          <summary id={compactLabelId}>{label}</summary>
-          {list}
-        </details>
-      </nav>
-      <nav aria-labelledby={railLabelId} className="case-index-rail">
-        <p id={railLabelId} className="text-small font-semibold">
-          {label}
-        </p>
-        {list}
-      </nav>
-    </>
+    <nav aria-label={label} className="case-index-rail">
+      <ol className="section-list">
+        {sections.map(({ id, text }) => (
+          <li key={id}>
+            {/* The current section carries a mark, not only a colour: a bar
+                in the warm ink beside it, and weight. It switches instantly. */}
+            <a
+              href={`#${id}`}
+              aria-current={id === active ? "true" : undefined}
+            >
+              {text}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }

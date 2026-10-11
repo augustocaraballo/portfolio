@@ -765,7 +765,8 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
 
 **En cada caso:**
 - **Índice de secciones**, generado de los `##` del MDX. Es un `<nav>` con su propio
-  `aria-label`, y cada entrada es un enlace a `#id`. El estado activo lo calcula un
+  `aria-label` y sin rótulo visible, y cada entrada es un enlace a `#id`. Solo se
+  muestra desde 1024 px, como riel fijo a la derecha; por debajo no hay índice. El estado activo lo calcula un
   componente de cliente con IntersectionObserver y lo expresa con `aria-current="true"`.
   Sin JavaScript sigue funcionando como lista de enlaces.
   - **Cuál está activa.** Hay una línea de lectura al 25 % de la altura de la pantalla,

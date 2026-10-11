@@ -284,7 +284,7 @@ Los títulos, los rótulos y las piezas empiezan en la misma línea que el texto
 
 **Breakpoints** (los de Tailwind): `sm` 640 px (`40rem`), `md` 768 px (`48rem`), `lg` 1024 px (`64rem`), `xl` 1280 px (`80rem`). Los que cambian la composición son 640 (tablas apiladas debajo; dos piezas lado a lado en el About; "Qué hice yo" a tamaño de entrada) y 1024 (aparecen la retícula, la columna de margen y el riel).
 
-**Orden en celular:** en la página de caso el cuerpo usa `display: contents` y `order` para poner primero la ficha, después la portada y después el índice plegado, sin reordenar el MDX; ninguno de esos tres tiene nada enfocable, así que el orden del teclado sigue siendo el del código.
+**Orden en celular:** en la página de caso el cuerpo usa `display: contents` y `order` para poner primero la ficha y después la portada, sin reordenar el MDX (el índice de secciones no existe por debajo de 1024 px); ninguno de los dos tiene nada enfocable, así que el orden del teclado sigue siendo el del código.
 
 **Header pegajoso desde 1024 px.** Alto fijo `--header-height` (4,5 rem, 72 px); pegado y con la página desplazada, baja a `--header-height-compact` (48 px: el área de los enlaces, `--header-link-height`, 32 px, más 8 px arriba y abajo) sin moverse del flujo. `html` lleva `scroll-padding-top` igual al alto con que llega el contenido (compacto donde el navegador lo compacta, completo donde no), así que las anclas, el skip link y el foco nunca caen debajo de él. En celular y tablet sigue en el flujo.
 
@@ -319,7 +319,7 @@ Esquinas rectas en todo: `--radius-none: 0`, y todos los radios de shadcn apunta
 - **Marca** (`--border-mark-width`, 3 px): la barra ocre bajo el enlace actual del header (subrayado de 3 px a 0,45 em) y junto a la sección actual del índice.
 - **Marcas de esquina** (`corner-marks`): cuatro pares de trazos de 1 px fuera de cada esquina de una caja, de `--corner-mark-length` 0,625 rem (10 px) de largo, separados `--corner-mark-gap` 0,25 rem (4 px) del borde. Su color es `--color-line` (o `--corner-mark-color` si un estado lo cambia). Tienen función: muestran el borde exacto que ocupa una pieza y que su borde izquierdo es la misma línea donde empieza el texto.
 - **Proporciones de pieza:** portadas 3:2; capturas del About 16:9; galería del About 2:1; una pieza pendiente sin proporción decidida reserva 16:9. La proporción se reserva antes de que llegue el contenido.
-- **Iconos dibujados, no glifos:** el más/menos del índice plegado son dos líneas de 1,5 px hechas con gradientes.
+- **Iconos dibujados, no glifos:** si hace falta un icono, se dibuja con líneas (trazos, gradientes o SVG), nunca con un carácter.
 
 ## Components
 
@@ -343,9 +343,9 @@ Una pieza que todavía no existe se muestra como la estructura esperando su colo
 
 ### Índice de secciones
 Los h2 del caso como lista de enlaces a `--text-small` (1,4), sin subrayado en reposo. La sección actual (la última cuyo h2 cruzó el 25 % superior del viewport) lleva peso 600 y una barra ocre de 3 px a su izquierda: una marca, no solo un color, y cambia sin animación.
-- **Debajo de 1024 px:** un `<details>` nativo plegado en una línea antes del Overview: `summary` de 44 px de alto mínimo, semibold, entre dos filetes `--color-line`, con un más que pasa a menos (dos trazos de 1,5 px, dibujados). La lista abierta cierra con un filete `--color-rule`.
-- **Desde 1024 px:** un riel fijo (`position: sticky`, `--rail-offset` (2 rem) debajo del header, alto máximo `100dvh − alto del header − 2 × --rail-offset` con scroll propio; el alto del header es el compacto donde el navegador lo compacta) en la columna `rail`, con el rótulo "En esta página" sobre un filete `--color-line`.
-- Se pintan los dos y CSS muestra uno; `display: none` saca al otro del árbol de accesibilidad.
+- **Debajo de 1024 px:** no hay índice; el caso se lee bajando.
+- **Desde 1024 px:** un riel fijo (`position: sticky`, `--rail-offset` (2 rem) debajo del header, alto máximo `100dvh − alto del header − 2 × --rail-offset` con scroll propio; el alto del header es el compacto donde el navegador lo compacta) en la columna `rail`, sin rótulo visible: la `<nav>` se nombra con `aria-label` ("En esta página" / "On this page"), y el riel empieza directamente en su primer enlace, a la altura de la línea superior de la ficha.
+- Un solo índice en el HTML; por debajo de 1024 px, `display: none` lo saca también del árbol de accesibilidad. Sin JavaScript es una lista de enlaces; con él, la sección actual lleva `aria-current`.
 
 ### Tablas
 Rótulos en mono `--text-meta` `--color-ink-muted`; valores en la serif a `--text-body` (1,55); solo filetes `--color-rule` bajo cada fila y un filete `--color-line` bajo la cabecera. Celdas con 14 px arriba y abajo y 24 px a la derecha. Un `<strong>` dentro de una celda se vuelve el título de la celda (Hanken `--text-ui`, en bloque). La nota que sigue a una tabla va en Hanken `--text-small` `--color-ink-muted`. Las tablas con rótulos en filas (`data-labels="rows"`) ponen esos rótulos en la columna de margen desde 1024 px.

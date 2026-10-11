@@ -622,8 +622,8 @@
   /* --------------------------------------------------------------------
    * The case: facts, cover, index and the reading column.
    * Below 1024 px the body dissolves into one column (display: contents),
-   * so the facts, the cover and the folded index come first without
-   * reordering the MDX. None of them holds anything focusable, so the
+   * so the facts and the cover come first without reordering the MDX; the
+   * section index only exists from 1024 px. None of them holds anything focusable, so the
    * keyboard order stays the source order.
    * ------------------------------------------------------------------ */
   .case-layout {
@@ -643,10 +643,6 @@
   }
   .case-body > table:first-of-type {
     order: 0;
-    margin-top: var(--spacing-module);
-  }
-  .case-index-compact {
-    order: 2;
     margin-top: var(--spacing-module);
   }
   .case-index-rail {
@@ -671,9 +667,6 @@
     .case-body > :first-child {
       order: 1;
       grid-column: read-start / space-end;
-    }
-    .case-index-compact {
-      display: none;
     }
     /* The rail spans every row, so the index stays in view while reading.
        It sticks --rail-offset below the header, which sticks too: while
@@ -1185,7 +1178,7 @@
   }
 
   /* --------------------------------------------------------------------
-   * The section index. Folded on narrow screens, a rail from 1024 px.
+   * The section index: a rail from 1024 px, without a visible label.
    * The current section carries a mark, not only a colour.
    * ------------------------------------------------------------------ */
   .section-list {
@@ -1217,46 +1210,8 @@
     width: var(--border-mark-width);
     background-color: var(--color-mark);
   }
-  .case-index-compact summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--spacing-inline);
-    min-height: 2.75rem;
-    border-block: var(--border-hairline) solid var(--color-line);
-    font-weight: var(--font-weight-semibold);
-    cursor: pointer;
-    list-style: none;
-  }
-  .case-index-compact summary::-webkit-details-marker {
-    display: none;
-  }
-  /* A plus that becomes a minus: two lines, drawn, not a glyph. */
-  .case-index-compact summary::after {
-    content: "";
-    flex: none;
-    width: 0.75rem;
-    height: 0.75rem;
-    background:
-      linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
-      linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
-  }
-  .case-index-compact details[open] summary::after {
-    background: linear-gradient(currentColor, currentColor) center / 100% 1.5px
-      no-repeat;
-  }
-  .case-index-compact .section-list {
-    padding: 0.75rem 0 1rem
-      calc(var(--spacing-inline) + var(--border-mark-width));
-    border-bottom: var(--border-hairline) solid var(--color-rule);
-  }
   .case-index-rail .section-list {
     padding-left: calc(var(--spacing-inline) + var(--border-mark-width));
-  }
-  .case-index-rail > p {
-    padding-bottom: 0.625rem;
-    margin-bottom: 0.625rem;
-    border-bottom: var(--border-hairline) solid var(--color-line);
   }
 
   /* --------------------------------------------------------------------
