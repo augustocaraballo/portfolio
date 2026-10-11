@@ -650,7 +650,7 @@
       "Don't dibujar iconos con glifos; se dibujan con líneas.",
       "Don't usar la mono para frases: es la voz de los datos.",
       "Don't usar motivos japoneses decorativos (olas, sellos, kanji); el japonismo entra por el oficio (las marcas de esquina, la familia M+).",
-      "Don't hacer pegajoso el header."
+      "Don't hacer pegajoso el header por debajo de 1024 px: en celular y tablet el alto de la pantalla es para leer."
     ]
   }
 }
