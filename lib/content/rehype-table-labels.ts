@@ -19,13 +19,19 @@ const cellsOf = (row: Element) =>
       isElement(child, "th") || isElement(child, "td"),
   );
 
+/** A column label is a word or a few ("Qué hice yo"), never a sentence. */
+const maxLabelWords = 4;
+
 /**
- * A column label is a short plain word or two. A header cell with emphasis or
- * a line break is content, so that "header" row is really the first row of a
- * table whose labels run down its first column (the "El reto" table).
+ * A column label is a short plain word or two. A header cell with emphasis, a
+ * line break or a sentence is content, so that "header" row is really the
+ * first row of a table whose labels run down its first column (the "El reto"
+ * table).
  */
 function headerIsContent(head: Element): boolean {
-  let content = false;
+  let content = rowsOf(head)
+    .flatMap(cellsOf)
+    .some((cell) => textOf(cell).trim().split(/\s+/).length > maxLabelWords);
   visit(head, (node) => {
     if (isElement(node as Nodes, "strong")) content = true;
     // <br /> written in the MDX arrives as JSX, not as an element.
