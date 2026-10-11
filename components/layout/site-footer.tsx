@@ -4,15 +4,16 @@ import { ExternalLink } from "./contact-links";
 import { CopyEmail } from "./copy-email";
 
 /**
- * The page's close: the last field, with the email (copied, not opened),
- * LinkedIn and the site's source as three equal links, centred in one row.
- * The top padding is never under 3.5rem: room for the email's confirmation
- * above it (42px box + 8px gap) without crossing the line over the field.
+ * The page's close: ink on the paper under a full-bleed line, like the
+ * header's, with the email (copied, not opened), LinkedIn and the site's
+ * source as three equal links, centred in one row. A section's space above
+ * them leaves room for the email's confirmation (42px box + 8px gap)
+ * without crossing the line.
  */
 export function SiteFooter({ dict }: { dict: Dictionary }) {
   return (
-    <footer className="on-field-links rule-bleed field rule-bleed-top mt-auto">
-      <div className="page-frame pt-[max(var(--spacing-field-inset),3.5rem)] pb-10 sm:pb-12">
+    <footer className="rule-bleed rule-bleed-top mt-auto">
+      <div className="page-frame pt-(--spacing-section) pb-(--spacing-module)">
         <ul className="flex flex-wrap justify-center gap-x-7 gap-y-2">
           <li>
             <CopyEmail

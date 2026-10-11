@@ -384,10 +384,10 @@
     }
   }
 }
-/* Over the element, one offset above it: the field below starts off it. */
+/* Over the element instead, on its top edge (the footer's line). */
 @utility rule-bleed-top {
   &::after {
-    top: calc(-1 * (var(--field-shift-y) + var(--border-hairline)));
+    top: 0;
     bottom: auto;
   }
 }

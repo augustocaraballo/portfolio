@@ -545,15 +545,15 @@
       "name": "Not found action",
       "kind": "button",
       "refersTo": "not-found-action",
-      "description": "El único botón relleno del sitio: papel sobre el campo, en el 404.",
-      "html": "<div class=\"ds-field-demo\"><a class=\"ds-btn-onfield\" href=\"#\">Ir al inicio</a></div>",
-      "css": ".ds-field-demo { padding: 2.5rem; background-color: var(--color-field); background-image: var(--field-grain); background-size: 180px; background-blend-mode: soft-light; } .ds-btn-onfield { display: block; width: fit-content; padding: 0.75rem 1.25rem; border-radius: 0; background: var(--color-on-field); color: var(--color-field); font-family: var(--font-sans); font-size: 1rem; line-height: 1.4; font-weight: 600; text-decoration: none; } .ds-btn-onfield:hover { text-decoration: underline; } .ds-btn-onfield:focus-visible { outline: 2px solid var(--color-on-field); outline-offset: 3px; }"
+      "description": "El único botón relleno del sitio, en el 404: un bloque de tinta con texto de papel (el par del skip link), la única salida.",
+      "html": "<div class=\"ds-paper-demo\"><a class=\"ds-btn-ink\" href=\"#\">Ir al inicio</a></div>",
+      "css": ".ds-paper-demo { padding: 2.5rem; background-color: var(--color-paper); } .ds-btn-ink { display: block; width: fit-content; padding: 0.75rem 1.25rem; border-radius: 0; background: var(--color-ink); color: var(--color-paper); font-family: var(--font-sans); font-size: 1rem; line-height: 1.4; font-weight: 600; text-decoration: none; } .ds-btn-ink:hover { text-decoration: underline; } .ds-btn-ink:focus-visible { outline: 2px solid var(--color-mark); outline-offset: 3px; }"
     },
     {
       "name": "Translation notice",
       "kind": "custom",
       "refersTo": "translation-notice",
-      "description": "Franja en papel entre el header y el campo cuando el cuerpo cae a otro idioma.",
+      "description": "Franja en papel entre el header y la apertura de la página cuando el cuerpo cae a otro idioma, cerrada por su línea.",
       "html": "<div class=\"ds-notice\"><p>This page hasn't been translated into English yet, so the text below is in Spanish. <a href=\"#\">Go to the Spanish version</a></p></div>",
       "css": ".ds-notice { border-bottom: 1px solid var(--color-line); background: var(--color-paper); } .ds-notice p { margin: 0; padding: 0.75rem var(--spacing-gutter, 40px); font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.5; color: var(--color-ink-muted); } .ds-notice a { color: var(--color-ink); font-weight: 500; white-space: nowrap; text-decoration-thickness: 1px; text-decoration-color: var(--color-rule); text-underline-offset: 0.24em; } .ds-notice a:hover { text-decoration-color: currentColor; } .ds-notice a:focus-visible { outline: 2px solid var(--color-mark); outline-offset: 3px; }"
     },
@@ -576,10 +576,10 @@
   ],
   "narrative": {
     "northStar": "La línea fija y el color encima",
-    "overview": "Cada página está construida como el trabajo de Augusto: una estructura que no cambia y una capa de color que se pone encima. La estructura es la línea: filetes a sangre, la retícula de cuatro columnas, las marcas de esquina que muestran dónde empieza cada pieza. El color es un solo campo azul verdoso, plano, con un grano fino, que nunca coincide exacto con la línea: siempre queda corrido 6 px a la derecha y 5 px hacia abajo. Ese desajuste mínimo es lo que hace que el sitio se sienta impreso sin decirlo.\n\nTodo lo demás es papel cálido y tinta. No hay sombras, ni cajas, ni tarjetas: la jerarquía sale del peso, del espacio y de dónde cae el campo. El campo abre cada página (el h1 va impreso en él) y la cierra (el footer). Un único punto cálido, el ocre, dice \"aquí estás\": el enlace actual, la sección que se lee y el foco del teclado. Tres voces tipográficas reparten el trabajo: Hanken Grotesk para títulos e interfaz, Source Serif 4 para leer, M PLUS 1 Code para los datos.\n\nEs un café de buena marca: legible y sobrio al primer segundo, y la calidad se nota con la segunda mirada (el corrimiento, las marcas, la alineación de cada rótulo en el margen). Rechaza el portafolio por defecto: hero centrado, grilla de tarjetas iguales con sombra y una columna gris que podría ser de cualquiera. Y todo lo que dice \"Lo que no es\" en docs/esencia-de-marca.md.",
+    "overview": "Cada página está construida como el trabajo de Augusto: una estructura que no cambia y una capa de color que se pone encima. La estructura es la línea: filetes a sangre, la retícula de cuatro columnas, las marcas de esquina que muestran dónde empieza cada pieza. El color es un solo campo azul verdoso, plano, con un grano fino, que nunca coincide exacto con la línea: siempre queda corrido 6 px a la derecha y 5 px hacia abajo. Ese desajuste mínimo es lo que hace que el sitio se sienta impreso sin decirlo.\n\nTodo lo demás es papel cálido y tinta. No hay sombras, ni cajas, ni tarjetas: la jerarquía sale del peso, del espacio y de dónde cae el campo. Las páginas abren y cierran en papel: el h1 en tinta, sin campo, y el footer bajo una línea a sangre, como el header. El campo queda como un gesto dentro de la página: la lección del caso 2 y la fila de caso al pasar; el azul se reserva para las piezas visuales. Un único punto cálido, el ocre, dice \"aquí estás\": el enlace actual, la sección que se lee y el foco del teclado. Tres voces tipográficas reparten el trabajo: Hanken Grotesk para títulos e interfaz, Source Serif 4 para leer, M PLUS 1 Code para los datos.\n\nEs un café de buena marca: legible y sobrio al primer segundo, y la calidad se nota con la segunda mirada (el corrimiento, las marcas, la alineación de cada rótulo en el margen). Rechaza el portafolio por defecto: hero centrado, grilla de tarjetas iguales con sombra y una columna gris que podría ser de cualquiera. Y todo lo que dice \"Lo que no es\" en docs/esencia-de-marca.md.",
     "keyCharacteristics": [
       "Una línea estructural fija y un solo campo de color corrido (6 px, 5 px) respecto de ella.",
-      "El campo abre y cierra cada página; entre medio, papel limpio para leer.",
+      "Cada página abre y cierra en papel, entre la línea del header y la del footer; el campo es un gesto dentro de ella, no un banner.",
       "Un único acento cálido (ocre) para \"dónde estás\", el foco, la selección y la confirmación de una acción, nunca como color de texto en claro.",
       "Tres voces: grotesca (estructura e interfaz), serif (lectura), mono (datos).",
       "Esquinas rectas en todo, sin sombras, sin tarjetas.",
@@ -641,7 +641,7 @@
     "dos": [
       "Do usar solo los tokens de app/globals.css; un valor nuevo se agrega primero como token, con su pareja claro/oscuro si es color.",
       "Do correr siempre el campo 6 px y 5 px respecto de su línea (--field-shift-x, --field-shift-y), con grano solo en el campo.",
-      "Do abrir cada página con el campo y el h1 encima, y cerrarla con el footer en el campo.",
+      "Do abrir cada página en papel, con el h1 en tinta (en el caso, su bloque de portada, título y ficha), y cerrarla con el footer en papel, bajo su línea a sangre.",
       "Do marcar \"aquí estás\" con el ocre y con algo más que el color (la barra de 3 px, el peso).",
       "Do pasar el foco a --color-on-field dentro del campo.",
       "Do mostrar una pieza pendiente como su marco de línea con marcas de esquina, sin dibujar lo que no existe.",
