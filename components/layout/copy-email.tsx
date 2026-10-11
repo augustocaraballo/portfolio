@@ -72,7 +72,7 @@ export function CopyEmail({
   };
 
   return (
-    <span className="action-anchor">
+    <span className="relative inline-block">
       {hydrated ? (
         <button
           type="button"

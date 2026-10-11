@@ -314,7 +314,7 @@
         "at390": "24px",
         "at1440": "24px"
       },
-      "block": {
+      "module": {
         "value": "2.5rem",
         "at390": "40px",
         "at1440": "40px"
@@ -324,7 +324,7 @@
         "at390": "80px",
         "at1440": "80px"
       },
-      "field": {
+      "field-inset": {
         "value": "clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)",
         "at390": "40px",
         "at1440": "72px"
@@ -360,7 +360,7 @@
     },
     "borders": {
       "hairline": "1px",
-      "mark": "3px",
+      "markWidth": "3px",
       "cornerMarkLength": "0.625rem (10px)",
       "cornerMarkGap": "0.25rem (4px)"
     },
@@ -386,14 +386,14 @@
     "shadows": [],
     "motion": [
       {
-        "name": "ease-out",
+        "name": "ease-shift",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
         "purpose": "Desplazamiento de la capa de campo de una fila de caso."
       },
       {
         "name": "duration-shift",
         "value": "180ms",
-        "purpose": "La única transición: la fila de caso (opacidad lineal + desplazamiento ease-out). Ninguna con prefers-reduced-motion: reduce."
+        "purpose": "La única transición: la fila de caso (opacidad lineal + desplazamiento ease-shift). Ninguna con prefers-reduced-motion: reduce."
       }
     ],
     "breakpoints": [
@@ -439,7 +439,7 @@
             "Desktop 1440"
           ],
           "fluid": [
-            "spacing/field",
+            "spacing/field-inset",
             "spacing/gutter",
             "spacing/column"
           ]
@@ -475,7 +475,7 @@
       "refersTo": "opener",
       "description": "El campo a sangre bajo el header con el h1 de la página; año y etiquetas en mono.",
       "html": "<div class=\"ds-opener\"><div class=\"ds-opener-meta\"><span>2025</span><span>Design systems</span></div><h1 class=\"ds-opener-title\">La misma aplicación para dos bancos, construida una vez</h1><p class=\"ds-opener-context\">Fleet UI · Datamart, originación digital para bancos</p></div>",
-      "css": ".ds-opener { position: relative; isolation: isolate; margin-top: var(--field-shift-y, 5px); padding: var(--spacing-field, 72px) var(--spacing-gutter, 40px); color: var(--color-on-field); background-color: var(--color-field); background-image: var(--field-grain); background-size: 180px; background-blend-mode: soft-light; font-family: var(--font-sans); } .ds-opener::after { content: \"\"; position: absolute; inset-inline: 0; top: calc(-1 * (var(--field-shift-y, 5px) + 1px)); height: 1px; background: var(--color-line); mix-blend-mode: multiply; } .ds-opener-meta { display: flex; flex-wrap: wrap; column-gap: 1.5rem; font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.45; color: var(--color-on-field-muted); } .ds-opener-meta span { white-space: nowrap; } .ds-opener-title { margin: 1.5rem 0 0; max-width: 20ch; font-size: var(--text-display, 4.25rem); line-height: 1.04; letter-spacing: -0.025em; font-weight: 600; } .ds-opener-context { margin: 1.5rem 0 0; max-width: 35rem; font-size: 1.25rem; line-height: 1.5; }"
+      "css": ".ds-opener { position: relative; isolation: isolate; margin-top: var(--field-shift-y, 5px); padding: var(--spacing-field-inset, 72px) var(--spacing-gutter, 40px); color: var(--color-on-field); background-color: var(--color-field); background-image: var(--field-grain); background-size: 180px; background-blend-mode: soft-light; font-family: var(--font-sans); } .ds-opener::after { content: \"\"; position: absolute; inset-inline: 0; top: calc(-1 * (var(--field-shift-y, 5px) + 1px)); height: 1px; background: var(--color-line); mix-blend-mode: multiply; } .ds-opener-meta { display: flex; flex-wrap: wrap; column-gap: 1.5rem; font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.45; color: var(--color-on-field-muted); } .ds-opener-meta span { white-space: nowrap; } .ds-opener-title { margin: 1.5rem 0 0; max-width: 20ch; font-size: var(--text-display, 4.25rem); line-height: 1.04; letter-spacing: -0.025em; font-weight: 600; } .ds-opener-context { margin: 1.5rem 0 0; max-width: 35rem; font-size: 1.25rem; line-height: 1.5; }"
     },
     {
       "name": "Header navigation",

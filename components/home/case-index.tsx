@@ -24,7 +24,7 @@ export async function CaseIndex({ lang, heading }: CaseIndexProps) {
   return (
     <section
       aria-labelledby={anchor}
-      className="page-frame mt-(--spacing-block) page-grid sm:mt-(--spacing-section)"
+      className="page-frame mt-(--spacing-module) page-grid sm:mt-(--spacing-section)"
     >
       <h2
         id={anchor}

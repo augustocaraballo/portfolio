@@ -10,7 +10,7 @@ import { CopyEmail } from "./copy-email";
 export function SiteFooter({ dict }: { dict: Dictionary }) {
   return (
     <footer className="on-field-links rule-bleed field rule-bleed-top mt-auto">
-      <div className="page-frame pt-(--spacing-field) pb-10 sm:pb-12">
+      <div className="page-frame pt-(--spacing-field-inset) pb-10 sm:pb-12">
         <ul className="flex flex-col gap-y-5 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-10">
           <li className="text-lead font-medium sm:text-heading">
             <CopyEmail

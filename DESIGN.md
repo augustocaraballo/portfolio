@@ -75,9 +75,9 @@ spacing:
   inline: "0.75rem"
   stack: "1rem"
   group: "1.5rem"
-  block: "2.5rem"
+  module: "2.5rem"
   section: "5rem"
-  field: "clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)"
+  field-inset: "clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)"
   gutter: "clamp(1rem, 0.1rem + 3.75vw, 2.5rem)"
   column: "clamp(1.5rem, 0.5rem + 2vw, 2.5rem)"
 components:
@@ -86,13 +86,13 @@ components:
     textColor: "{colors.on-field}"
     typography: "{typography.display}"
     rounded: "{rounded.none}"
-    padding: "{spacing.field} {spacing.gutter}"
+    padding: "{spacing.field-inset} {spacing.gutter}"
   site-footer:
     backgroundColor: "{colors.field}"
     textColor: "{colors.on-field}"
     typography: "{typography.heading}"
     rounded: "{rounded.none}"
-    padding: "{spacing.field} {spacing.gutter} 3rem"
+    padding: "{spacing.field-inset} {spacing.gutter} 3rem"
   site-header:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
@@ -259,11 +259,13 @@ Por qué: sin él, la ツ salía de la fuente japonesa que tuviera el sistema de
 | `--spacing-inline` | 0.75rem | 12 px | 12 px | Entre elementos en línea; lo que la capa de una fila sobresale a cada lado; la sangría de la barra de sección actual. |
 | `--spacing-stack` | 1rem | 16 px | 16 px | Entre párrafos; aire sobre el texto de un h2 bajo su línea. |
 | `--spacing-group` | 1.5rem | 24 px | 24 px | Dentro de un grupo: un rótulo y su contenido, un h2 y lo que sigue, entre etiquetas. |
-| `--spacing-block` | 2.5rem | 40 px | 40 px | Entre bloques: piezas, tablas, la ficha, citas. |
+| `--spacing-module` | 2.5rem | 40 px | 40 px | Entre bloques: piezas, tablas, la ficha, citas. |
 | `--spacing-section` | 5rem | 80 px | 80 px | Sobre cada h2 de sección y sobre el divisor final. |
-| `--spacing-field` | `clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)` | 40 px | 72 px | Arriba y abajo del contenido de un campo. |
+| `--spacing-field-inset` | `clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)` | 40 px | 72 px | Arriba y abajo del contenido de un campo. |
 | `--spacing-gutter` | `clamp(1rem, 0.1rem + 3.75vw, 2.5rem)` | 16 px | 40 px (desde 1024 px) | Margen lateral de la página. |
 | `--spacing-column` | `clamp(1.5rem, 0.5rem + 2vw, 2.5rem)` | 24 px | 36,8 px (40 px desde 1600 px) | Entre columnas de la retícula. |
+
+**Nombres que no lleva un `--spacing-*`:** `block`, `flex`, `grid`, `table`, `auto`, `full`, `screen`, `fit`, `min`, `max`, `px`, `none`, `reverse`. Tailwind v4 convierte cada `--spacing-<nombre>` en un valor de sus utilidades de espacio (`p-`, `w-`, `inline-`, `space-x-`…), y con esas palabras forma clases que ya existen con otro sentido: `--spacing-block` hacía que `inline-block` también fijara `inline-size: 2.5rem`; `flex`, `grid` y `table` harían lo mismo con `inline-flex`, `inline-grid` e `inline-table`; los demás chocan con `w-auto`, `w-full`, `w-screen`, `w-fit`, `w-min`, `w-max`, `w-px`, `translate-none` o `space-x-reverse`. Los pasos se nombran por lo que separan, con palabras que no son CSS.
 
 **Marco de página** (`page-frame`): contenido de `--container-frame` 75 rem (1200 px), centrado, con `--spacing-gutter` a cada lado; ancho máximo total 1280 px. Todas las páginas usan el mismo marco.
 
@@ -314,7 +316,7 @@ Plano. No hay una sola sombra en el sistema. La profundidad sale de dos capas qu
 Esquinas rectas en todo: `--radius-none: 0`, y todos los radios de shadcn apuntan a él.
 
 - **Filete** (`--border-hairline`, 1 px): todas las líneas, en `--color-line` (estructura) o `--color-rule` (separación). Enlaces subrayados con 1 px a 0,24 em.
-- **Marca** (`--border-mark`, 3 px): la barra ocre bajo el enlace actual del header (subrayado de 3 px a 0,45 em) y junto a la sección actual del índice.
+- **Marca** (`--border-mark-width`, 3 px): la barra ocre bajo el enlace actual del header (subrayado de 3 px a 0,45 em) y junto a la sección actual del índice.
 - **Marcas de esquina** (`corner-marks`): cuatro pares de trazos de 1 px fuera de cada esquina de una caja, de `--corner-mark-length` 0,625 rem (10 px) de largo, separados `--corner-mark-gap` 0,25 rem (4 px) del borde. Su color es `--color-line` (o `--corner-mark-color` si un estado lo cambia). Tienen función: muestran el borde exacto que ocupa una pieza y que su borde izquierdo es la misma línea donde empieza el texto.
 - **Proporciones de pieza:** portadas 3:2; capturas del About 16:9; galería del About 2:1; una pieza pendiente sin proporción decidida reserva 16:9. La proporción se reserva antes de que llegue el contenido.
 - **Iconos dibujados, no glifos:** el más/menos del índice plegado son dos líneas de 1,5 px hechas con gradientes.
@@ -328,10 +330,10 @@ Sobre papel, cerrado por un filete a sangre en `--color-line` (`rule-bleed`). No
 Primer elemento enfocable. Invisible hasta recibir foco; entonces aparece fijo a 12 px de la esquina superior izquierda: tinta de fondo, papel de texto, peso 500, relleno 10/16 px, sin subrayado.
 
 ### Footer
-El último campo de cada página, a sangre, con el filete corrido encima (`rule-bleed-top`). El correo es la acción principal: el botón de copiar "Email", a `--text-lead` en celular y `--text-heading` desde 640 px, peso 500, con su confirmación a la derecha; LinkedIn y el código del sitio al lado. Subrayados en `--color-on-field-muted` y `currentColor` con puntero. Relleno superior `--spacing-field`; inferior 40 px, 48 px desde 640.
+El último campo de cada página, a sangre, con el filete corrido encima (`rule-bleed-top`). El correo es la acción principal: el botón de copiar "Email", a `--text-lead` en celular y `--text-heading` desde 640 px, peso 500, con su confirmación a la derecha; LinkedIn y el código del sitio al lado. Subrayados en `--color-on-field-muted` y `currentColor` con puntero. Relleno superior `--spacing-field-inset`; inferior 40 px, 48 px desde 640.
 
 ### Opener (campo de apertura)
-El campo a sangre bajo el header (`field field-bleed rule-bleed`), con `--spacing-field` arriba y abajo y el h1 en papel. En un caso: título a `--text-display` (máx. 20 ch), contexto a `--text-lead` a la medida de lectura, y año y etiquetas en mono `--color-on-field-muted` (cada etiqueta en una sola línea, 24 px entre ellas). Desde 1024 px el título y el contexto van de `read-start` a `rail-end`, y año y etiquetas cuelgan en la columna de margen, en columna, a la altura de la primera línea del título. En el About, solo el título. En el inicio (la bienvenida): el nombre a `--text-hero` de `margin-start` a `rail-end`; el rol en `--color-on-field-muted`, peso 500, que desde 1024 px cuelga en la columna de margen a `--text-ui`; el resumen en la serif a 20 px (24 px desde 640) a la medida; correo y LinkedIn a `--text-small`.
+El campo a sangre bajo el header (`field field-bleed rule-bleed`), con `--spacing-field-inset` arriba y abajo y el h1 en papel. En un caso: título a `--text-display` (máx. 20 ch), contexto a `--text-lead` a la medida de lectura, y año y etiquetas en mono `--color-on-field-muted` (cada etiqueta en una sola línea, 24 px entre ellas). Desde 1024 px el título y el contexto van de `read-start` a `rail-end`, y año y etiquetas cuelgan en la columna de margen, en columna, a la altura de la primera línea del título. En el About, solo el título. En el inicio (la bienvenida): el nombre a `--text-hero` de `margin-start` a `rail-end`; el rol en `--color-on-field-muted`, peso 500, que desde 1024 px cuelga en la columna de margen a `--text-ui`; el resumen en la serif a 20 px (24 px desde 640) a la medida; correo y LinkedIn a `--text-small`.
 
 ### Ficha (Rol, Cuándo, Equipo, Qué hice yo)
 La primera tabla de un caso, compuesta como pares rótulo/valor (con roles ARIA explícitos para que siga siendo tabla). Filete `--color-line` arriba. Rótulos en mono `--text-meta` `--color-ink-muted`; valores en Hanken `--text-ui` a 1,45. En celular, Rol y Cuándo comparten fila (dos columnas, 24 px entre ellas); Equipo y "Qué hice yo" ocupan el ancho. "Qué hice yo" va en la serif a `--text-body`, a `--text-lead` desde 640 px, y cierra con un filete `--color-line`. Desde 1024 px cada rótulo va en la columna de margen junto a su valor, con filetes `--color-rule` entre filas. Va antes de la portada en todos los anchos.
@@ -364,13 +366,13 @@ Un caso en una lista (el índice del inicio y "otros casos") es una fila sobre l
 
 Al pasar el puntero o el foco, el campo se imprime debajo de la fila: una capa de campo con grano que sobresale 12 px a cada lado llega desde 2,5 veces el corrimiento (15 px, 12,5 px) con opacidad 0 y se asienta en el corrimiento de siempre (6 px, 5 px). El texto pasa a `--color-on-field`, lo secundario a `--color-on-field-muted`, el marco de la portada pendiente a `--color-on-field-muted` y sus marcas de esquina a `--color-on-field`. El foco es un contorno `--color-on-field` hacia adentro (−6 px).
 
-**Movimiento, la única transición del sistema:** `--duration-shift` 180 ms; el desplazamiento con `--ease-out` (`cubic-bezier(0.16, 1, 0.3, 1)`) y la opacidad lineal. Solo con `prefers-reduced-motion: no-preference`; con movimiento reducido el campo aparece ya en su sitio, sin moverse.
+**Movimiento, la única transición del sistema:** `--duration-shift` 180 ms; el desplazamiento con `--ease-shift` (`cubic-bezier(0.16, 1, 0.3, 1)`) y la opacidad lineal. Solo con `prefers-reduced-motion: no-preference`; con movimiento reducido el campo aparece ya en su sitio, sin moverse.
 
 ### About
 El título en el campo, como cada página. El cuerpo en una columna sobre las líneas de la retícula, sin riel ni índice: desde 1024 px el texto empieza en `read-start` y deja libre el ancho del riel a la derecha; la línea de cada h2 empieza en `margin-start`. El primer párrafo a `--text-lead`; el resto en la serif a `--text-body`. Las piezas personales van pendientes con su marco y sus marcas: dos capturas 16:9 lado a lado desde 640 px (cada una al 50 % menos media columna) y la galería como un bloque ancho 2:1.
 
 ### 404
-Fuera del layout: sin header ni footer. La página es el campo solo, centrado en el viewport, con su marco de línea corrido para que se vea el desplazamiento; relleno `--spacing-field` vertical y 24 px (40 px desde 640) lateral, ancho máximo el del marco. La cara y el h1 van en línea, misma familia, tamaño (`--text-display`), peso y color, así que la cara se lee como las primeras palabras del mensaje; la cara es una imagen con nombre (`role="img"`). "Ir al inicio" es el único botón relleno del sitio: un bloque en `--color-on-field` con texto `--color-field`, `--text-ui` semibold, relleno 12/20 px, esquinas rectas, subrayado al pasar el puntero.
+Fuera del layout: sin header ni footer. La página es el campo solo, centrado en el viewport, con su marco de línea corrido para que se vea el desplazamiento; relleno `--spacing-field-inset` vertical y 24 px (40 px desde 640) lateral, ancho máximo el del marco. La cara y el h1 van en línea, misma familia, tamaño (`--text-display`), peso y color, así que la cara se lee como las primeras palabras del mensaje; la cara es una imagen con nombre (`role="img"`). "Ir al inicio" es el único botón relleno del sitio: un bloque en `--color-on-field` con texto `--color-field`, `--text-ui` semibold, relleno 12/20 px, esquinas rectas, subrayado al pasar el puntero.
 
 ### Aviso de traducción (/en)
 Cuando el cuerpo de una página en inglés cae al español, una franja en papel entre el header y el campo, cerrada por su propio filete a sangre: `--text-small` en `--color-ink-muted`, con el enlace a la otra versión en `--color-ink`, peso 500, sin cortar. Se lee antes del cuerpo y nunca se confunde con él. También aparece en el inicio en /en cuando algún caso del índice cae al español.
@@ -391,8 +393,8 @@ Cada token de `app/globals.css` es una variable de Figma con el mismo nombre (si
 | **Typography** | Familias (`font/sans`, `font/serif`, `font/mono`), tamaños e interlineados (`text/meta` … `text/hero` y su `line-height`), pesos (`font-weight/regular`, `/medium`, `/semibold`), tracking (`tracking/display`, `/heading`) | **Mobile (390)** y **Desktop (1440)** para `text/title`, `text/display` y `text/hero`; el resto, igual en los dos modos. |
 | **Spacing** | `spacing` (4), `spacing/inline`, `/stack`, `/group`, `/block`, `/section`, `/field`, `/gutter`, `/column` | **Mobile (390)** y **Desktop (1440)** para `field`, `gutter` y `column`. |
 | **Grid** | `container/frame` (1200), `container/measure` (560), `container/margin` (128), `container/rail` (200), `breakpoint/sm` … `/xl` | Un modo. La retícula de 1024 px en adelante es un layout grid de Figma con columnas de 128, 560, flexible y 200, separadas por `spacing/column`. |
-| **Radius/Border** | `radius/none` (0), `border/hairline` (1), `border/mark` (3), `corner-mark/length` (10), `corner-mark/gap` (4) | Un modo. |
-| **Effects** | `field-shift/x` (6), `field-shift/y` (5), `duration/shift` (180 ms), `ease/out` | Un modo. |
+| **Radius/Border** | `radius/none` (0), `border/hairline` (1), `border/mark-width` (3), `corner-mark/length` (10), `corner-mark/gap` (4) | Un modo. |
+| **Effects** | `field-shift/x` (6), `field-shift/y` (5), `duration/shift` (180 ms), `ease/shift` | Un modo. |
 
 Lo que Figma no expresa directamente:
 - **Tamaños con `clamp()`:** Figma no interpola. Se guardan como dos modos (Mobile 390 / Desktop 1440, con los valores de las tablas de arriba) o como dos variables (`text/display-mobile`, `text/display-desktop`). En el código siguen siendo un solo token fluido.

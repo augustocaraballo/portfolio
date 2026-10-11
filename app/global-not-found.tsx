@@ -22,12 +22,12 @@ export default function GlobalNotFound() {
       data-theme={themeOverride()}
       className={`${fontVariables} antialiased`}
     >
-      <body className="flex min-h-dvh items-center py-(--spacing-block)">
+      <body className="flex min-h-dvh items-center py-(--spacing-module)">
         {/* The site's opener alone: the field with the message on it. The
             face and the h1 are set inline, so the face reads as the first
             words of the message: same line, family, size and colour. Its ツ
             comes from the kana face (lib/platform/fonts.ts). */}
-        <main className="line-frame field mx-(--spacing-gutter) w-full max-w-frame px-(--spacing-group) py-(--spacing-field) sm:px-(--spacing-block) lg:mx-auto">
+        <main className="line-frame field mx-(--spacing-gutter) w-full max-w-frame px-(--spacing-group) py-(--spacing-field-inset) sm:px-(--spacing-module) lg:mx-auto">
           {/* Read as one image with a name, not symbol by symbol. */}
           <div
             role="img"
@@ -41,7 +41,7 @@ export default function GlobalNotFound() {
           </h1>
           <Link
             href="/"
-            className="mt-(--spacing-block) block w-fit bg-on-field px-5 py-3 text-ui font-semibold text-field no-underline hover:underline"
+            className="mt-(--spacing-module) block w-fit bg-on-field px-5 py-3 text-ui font-semibold text-field no-underline hover:underline"
           >
             {dict.notFoundAction}
           </Link>
