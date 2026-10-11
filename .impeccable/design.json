@@ -518,6 +518,14 @@
       "css": ".ds-figure { margin: 1rem; } .ds-piece-pending { position: relative; aspect-ratio: 3 / 2; border: 1px solid var(--color-line); --l: 0.625rem; --o: 0.875rem; --c: var(--color-line); } .ds-piece-pending::after { content: \"\"; position: absolute; inset: calc(-1 * var(--o) - 1px); pointer-events: none; background: linear-gradient(var(--c), var(--c)) left 0 top var(--o) / var(--l) 1px, linear-gradient(var(--c), var(--c)) left var(--o) top 0 / 1px var(--l), linear-gradient(var(--c), var(--c)) right 0 top var(--o) / var(--l) 1px, linear-gradient(var(--c), var(--c)) right var(--o) top 0 / 1px var(--l), linear-gradient(var(--c), var(--c)) left 0 bottom var(--o) / var(--l) 1px, linear-gradient(var(--c), var(--c)) left var(--o) bottom 0 / 1px var(--l), linear-gradient(var(--c), var(--c)) right 0 bottom var(--o) / var(--l) 1px, linear-gradient(var(--c), var(--c)) right var(--o) bottom 0 / 1px var(--l); background-repeat: no-repeat; } .ds-figcaption { margin-top: 0.75rem; max-width: 35rem; font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.5; color: var(--color-ink-muted); }"
     },
     {
+      "name": "Image piece",
+      "kind": "card",
+      "refersTo": "visual-image",
+      "description": "Una pieza con su archivo: la imagen completa, con la proporción de su archivo (sin recortes ni zoom), el espacio reservado antes de que cargue y un blur mientras llega. Sin enlace ni hover. En el About, las dos capturas de juegos, apiladas en celular y lado a lado desde 640 px, sin pie.",
+      "html": "<figure class=\"ds-figure\"><div class=\"ds-piece-image\"><img alt=\"[alt: copy del MDX]\" src=\"\" width=\"1920\" height=\"1080\"></div></figure>",
+      "css": ".ds-figure { margin: 1rem; } .ds-piece-image { aspect-ratio: 1920 / 1080; } .ds-piece-image img { display: block; width: 100%; height: 100%; object-fit: cover; }"
+    },
+    {
       "name": "Section index",
       "kind": "nav",
       "refersTo": "section-index",

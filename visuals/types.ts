@@ -36,7 +36,8 @@ type Mobile<Source> = { ratio: Ratio; source: Localized<Source> };
 
 type ImageEntry = {
   kind: "image";
-  ratio: Ratio;
+  /** Without one, the file's own ratio: the image is never cropped. */
+  ratio?: Ratio;
   source?: Localized<ImageAsset>;
   mobile?: Mobile<ImageAsset>;
 };
@@ -98,10 +99,11 @@ type WithSource<Entry> = Entry extends { source?: infer Source }
 
 /**
  * A cover is pending, or a piece with its file plus CoverFields: once it
- * has a source, placeholder and still are required. Either way it declares
- * its band.
+ * has a source, placeholder and still are required, and so is its ratio
+ * (the home's index crops it on purpose). Either way it declares its band.
  */
 export type CoverEntry = (
   | PendingEntry
-  | (WithSource<ImageEntry | VideoEntry | ComponentEntry> & CoverFields)
+  | (WithSource<ImageEntry | VideoEntry | ComponentEntry> &
+      CoverFields & { ratio: Ratio })
 ) & { band: CoverBand };

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Image } from "@/lib/platform/image";
 import { getLocale } from "@/lib/platform/locale";
 import { resolveLocalized } from "@/visuals/localized";
+import { ratioOf } from "@/visuals/ratio";
 import { getVisual, isCoverId, isVisualId, registry } from "@/visuals/registry";
 import type { VisualEntry } from "@/visuals/types";
 import { VisualFrame } from "./visual-frame";
@@ -27,7 +28,7 @@ for (const [id, entry] of Object.entries(registry) as [string, VisualEntry][]) {
   }
 }
 
-type VisualProps = {
+export type VisualProps = {
   /** A string: the MDX is not type-checked, so the id is checked here. */
   id: string;
   /** Site copy, shown under the piece. */
@@ -39,6 +40,11 @@ type VisualProps = {
    * whose link already names the case.
    */
   decorative?: boolean;
+  /**
+   * How wide the piece is drawn (components/visual/sizes.ts). The page sets
+   * it, never the MDX: it knows where the piece sits.
+   */
+  sizes?: string;
   /** Production notes: never copy, never rendered in production. */
   children?: ReactNode;
 };
@@ -53,6 +59,7 @@ export async function Visual({
   caption,
   alt,
   decorative = false,
+  sizes,
   children,
 }: VisualProps) {
   if (!isVisualId(id)) {
@@ -73,13 +80,14 @@ export async function Visual({
     const image = resolveLocalized(entry.source, await getLocale());
     return (
       <VisualFrame
-        ratio={entry.ratio}
+        ratio={entry.ratio ?? ratioOf(image)}
         caption={shownCaption}
         decorative={decorative}
       >
         <Image
           asset={image}
           alt={decorative ? "" : (alt ?? "")}
+          sizes={sizes}
           priority={isCoverId(id) && !decorative}
         />
       </VisualFrame>

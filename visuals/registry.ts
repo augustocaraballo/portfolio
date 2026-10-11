@@ -1,4 +1,6 @@
 import type { CaseId } from "@/content/routes";
+import aboutMapaTotalWar from "./assets/about/about-mapa-total-war.jpg";
+import aboutTurinDarkSouls from "./assets/about/about-turin-dark-souls.jpg";
 import type { CoverEntry, VisualEntry } from "./types";
 
 // Every <Visual> in the MDX has one entry here, in the order the pages use
@@ -47,10 +49,10 @@ const pieces = {
   "c3-pestanas-del-detalle": {},
   "c3-estilos-de-etapa": {},
   "c3-etapas-y-estados": {},
-  // About
-  // About: the two screenshots side by side, the gallery as one wide block.
-  "about-mapa-total-war": { ratio: "16/9" },
-  "about-turin-dark-souls": { ratio: "16/9" },
+  // About: the two screenshots side by side, with their own ratio (no
+  // ratio here: it comes from the file); the gallery as one wide block.
+  "about-mapa-total-war": { kind: "image", source: aboutMapaTotalWar },
+  "about-turin-dark-souls": { kind: "image", source: aboutTurinDarkSouls },
   "about-galeria-amigos": { ratio: "2/1" },
 } as const satisfies Record<string, VisualEntry>;
 

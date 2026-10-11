@@ -433,7 +433,7 @@ type RecreationProps = Record<string, never>; // se decide con ScaledRecreation
 type Mobile<S> = { ratio: Ratio; source: Localized<S> }; // solo tipo, ver abajo
 
 type VisualEntry =
-  | { kind: "image"; ratio: Ratio; source?: Localized<ImageAsset>; mobile?: Mobile<ImageAsset> }
+  | { kind: "image"; ratio?: Ratio; source?: Localized<ImageAsset>; mobile?: Mobile<ImageAsset> }
   | { kind: "video"; ratio: Ratio; source?: Localized<VideoAsset>; mobile?: Mobile<VideoAsset> }
   | { kind: "component"; ratio: Ratio; designWidth: number;
       source?: () => Promise<{ default: ComponentType<RecreationProps> }>;
@@ -445,7 +445,7 @@ type VisualEntry =
 // Una portada es pendiente, o una pieza con source obligatorio + CoverFields; las dos
 // declaran su banda (la proporción en la página del caso).
 type CoverBand = { ratio: Ratio; mobile: { ratio: Ratio } };
-type CoverEntry = (Pendiente | (PiezaConSource & CoverFields)) & { band: CoverBand };
+type CoverEntry = (Pendiente | (PiezaConSource & CoverFields & { ratio: Ratio })) & { band: CoverBand };
 
 // visuals/registry.ts
 const band = { ratio: "3/1", mobile: { ratio: "2/1" } } as const;
@@ -466,9 +466,14 @@ export function getVisual(id: VisualId): VisualEntry | CoverEntry { return regis
 ```
 
 - **Sin `source` = pendiente.** Mientras no hay archivo, una entrada puede no tener
-  tipo. Hoy las 30 entradas (una por cada `<Visual>` de los MDX) están pendientes, como
-  `{}`: cada tipo y cada proporción se fijan al producir la pieza o los decide
-  `DESIGN.md`.
+  tipo. Hoy casi todas las entradas están pendientes, como `{}`: cada tipo y cada
+  proporción se fijan al producir la pieza o los decide `DESIGN.md`. Las dos capturas del
+  About ya tienen archivo.
+- **Una imagen con archivo toma la proporción del archivo.** En una entrada `image`,
+  `ratio` es opcional: sin él, `<Visual>` reserva el ancho y el alto reales de la imagen
+  (`ratioOf()`, en `visuals/ratio.ts`), así que nunca se recorta ni puede quedar con
+  otra proporción. Las portadas con archivo sí declaran `ratio` (`CoverEntry` lo exige),
+  porque el índice del inicio las recorta a 3:2 a propósito.
 - **`satisfies` y no una anotación de tipo:** `satisfies` revisa cada entrada sin
   convertir las claves en `string`, así que `VisualId` es la unión de los ids exactos y
   `getVisual("c1-portda")` no compila.
@@ -613,6 +618,7 @@ definitivo y el punto de corte de `DESIGN.md`.
 | Entradas del registro que ningún MDX usa (salvo las portadas) | los ids que devuelve `checkVisuals()` | Aviso |
 | Casos sin `description` (no el About) | `readFrontmatter()` | Aviso |
 | Textos pendientes en `content/<lang>/ui.ts` y `home.ts` | `isPending()` | Aviso |
+| Los tokens que copia `components/visual/sizes.ts` coinciden con `app/globals.css` | `layoutTokens` | Error |
 
 - Imprime primero los errores, después los avisos y al final un resumen. Cada línea
   dice archivo, línea si aplica, y qué hacer. Sale con código 1 solo si hay errores.
@@ -634,7 +640,7 @@ decorativa (respaldo de `remarkVisuals`).
 | --- | --- |
 | Sin `source` | `<VisualFrame pending>`. En desarrollo muestra el rótulo ("Pieza pendiente", la proporción si ya la tiene, el id), las notas y el caption aparte. En producción, un bloque neutro (`aria-hidden`) con el caption. Sin caption (por ejemplo, las portadas), muestra el marco vacío: lo decide el interruptor `pendingWithoutCaption` (`"block"` desde la fase 5; `"hide"` no lo renderiza), en `components/visual/visual.tsx`. Ver sección 11. |
 | `gallery` | Se trata como pendiente hasta que se implemente. |
-| `image` | `<VisualFrame>` + imagen optimizada (adaptador `lib/platform/image.tsx`) con `alt`. La portada de un caso carga primero (`loading="eager"`, `fetchPriority="high"`; en Next 16, `priority` está deprecado). |
+| `image` | `<VisualFrame>` + imagen optimizada (adaptador `lib/platform/image.tsx`) con `alt`, en la proporción del registro o, sin ella, la del archivo. La portada de un caso carga primero (`loading="eager"`, `fetchPriority="high"`; en Next 16, `priority` está deprecado). |
 | `video` | `<VisualFrame>` + `<VisualVideo>` (fase 9). Hasta entonces, una entrada `video` con `source` hace fallar el build con un mensaje claro. |
 | `component` | `<VisualFrame>` + `<ScaledRecreation>` con la recreación cargada bajo demanda (fase 9). Hasta entonces, igual que `video`: con `source`, el build falla. |
 
@@ -698,6 +704,21 @@ public/
   media/<case-id>/           videos (no se pueden importar; se sirven por URL)
   cv/                        PDF del CV, uno por idioma, sin teléfono
 ```
+
+### `sizes`: cuánto ocupa cada pieza
+
+`sizes` le dice al navegador qué ancho va a tener la imagen en cada punto de corte, para
+que descargue un archivo de ese tamaño y no uno tan ancho como la pantalla. Es un
+atributo de HTML y se lee antes que el CSS, así que no puede usar `var(--…)`.
+
+- `components/visual/sizes.ts` copia los tokens de los que depende el ancho
+  (`layoutTokens`: puntos de corte, marco, columna de margen, riel, gutter y columna)
+  tal como los escribe `app/globals.css`, calcula con ellos el ancho de la pieza en cada
+  tramo y lo escribe como `calc(…vw + …rem)`.
+- `content:check` compara cada token con `globals.css` y falla si alguno no coincide:
+  copia el valor nuevo en `layoutTokens` y listo.
+- La página decide el `sizes` de sus piezas, no el MDX: el About le pasa a `<Visual>`
+  `sizes.aboutPair` (ancho completo en celular, la mitad desde 640 px).
 
 ### Carga diferida
 

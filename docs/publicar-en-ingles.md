@@ -26,3 +26,13 @@ Punto de partida, no versión final: se revisan junto con las de español.
   It went from two days of work in Figma to two or three hours.
 - **case-3:** I designed a configurator so a PM could set up each client's back office
   without code. Since then, none has been built from scratch.
+
+## Alts del About en inglés
+
+Textos finales, para usar tal cual en `content/en/about.mdx` cuando se traduzca. Hasta
+entonces `/en/about` muestra el About en español, con sus alts en español.
+
+- **about-mapa-total-war:** Campaign map in Total War: Warhammer III, with High Elf
+  armies and settlements in Ulthuan.
+- **about-turin-dark-souls:** Turin in Dark Souls III: full armor and a greatsword on
+  his shoulder, among ruins under the Darksign.

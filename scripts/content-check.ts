@@ -14,6 +14,7 @@ import { ui as esUi } from "@/content/es/ui";
 import { locales } from "@/content/locales";
 import { isPending, PENDING_PREFIX } from "@/content/pending";
 import { readFrontmatter } from "@/lib/content/compile";
+import { layoutTokens } from "@/components/visual/sizes";
 import { checkVisuals } from "@/lib/content/remark-visuals";
 import { validateContent } from "@/lib/content/validate";
 import { committedOverrides } from "@/lib/review-overrides";
@@ -128,6 +129,22 @@ for (const { file, values } of texts) {
     const line = lines.findIndex((l) => l.includes(note)) + 1;
     warnings.push(
       `${file}${line > 0 ? `:${line}` : ""}: texto pendiente ("${note}"). Escríbelo en un commit content:.`,
+    );
+  }
+}
+
+// 7. The layout tokens components/visual/sizes.ts copies for `sizes` still
+// match app/globals.css, so the images never get out of step with the layout.
+const css = await readFile("app/globals.css", "utf8");
+for (const [token, value] of Object.entries(layoutTokens)) {
+  const declared = new RegExp(`^\\s*${token}:\\s*([^;]+);`, "m").exec(css)?.[1];
+  if (declared === undefined) {
+    errors.push(
+      `components/visual/sizes.ts: ${token} ya no está en app/globals.css. Quítalo de layoutTokens o corrige el nombre.`,
+    );
+  } else if (declared.replace(/\s+/g, " ").trim() !== value) {
+    errors.push(
+      `components/visual/sizes.ts: ${token} vale "${value}", pero en app/globals.css vale "${declared.trim()}". Copia el valor de globals.css en layoutTokens.`,
     );
   }
 }

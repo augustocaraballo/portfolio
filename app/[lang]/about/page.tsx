@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { TranslationNotice } from "@/components/layout/translation-notice";
 import { mdxComponents } from "@/components/mdx";
+import { sizes } from "@/components/visual/sizes";
+import { Visual, type VisualProps } from "@/components/visual/visual";
 import { getAbout } from "@/lib/content/load";
 import { getDictionaryFor } from "@/lib/i18n/get-dictionary";
 import { aboutPath } from "@/lib/i18n/paths";
@@ -12,6 +14,13 @@ export async function generateMetadata(): Promise<Metadata> {
   const { frontmatter } = await getAbout(await getLocale());
   return { title: frontmatter.title };
 }
+
+// The About's pieces sit in pairs (DESIGN.md): each one is drawn at most
+// half the body wide from 640 px, and the image it loads is sized to that.
+const aboutComponents = {
+  ...mdxComponents,
+  Visual: (props: VisualProps) => <Visual {...props} sizes={sizes.aboutPair} />,
+};
 
 export default async function AboutPage() {
   const lang = await getLocale();
@@ -36,7 +45,7 @@ export default async function AboutPage() {
         </div>
         <div className="page-frame">
           <div className="about-body">
-            <Content components={mdxComponents} />
+            <Content components={aboutComponents} />
           </div>
         </div>
       </div>
