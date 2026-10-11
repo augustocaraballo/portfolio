@@ -32,13 +32,13 @@
 @theme static {
   /* Color · every token is a light/dark pair (Figma: two modes) --------- */
 
-  /* Ground and text. */
-  --color-paper: light-dark(#f4f2ed, #1a1816);
-  /* A step into the paper: hover and quiet fills. */
-  --color-paper-sunk: light-dark(#eae7e0, #24211e);
-  /* 15:1 on paper (light), 14:1 (dark). */
+  /* Ground and text. The light paper is neutral; the dark one, warm. */
+  --color-paper: light-dark(#f4f4f1, #1a1816);
+  /* A step into the paper: hover and quiet fills. Ink on it: 13.9:1 (light). */
+  --color-paper-sunk: light-dark(#eaeae7, #24211e);
+  /* 15.2:1 on paper (light), 14:1 (dark). */
   --color-ink: light-dark(#1f1d1b, #eae4da);
-  /* Secondary text: 5.8:1 on paper (light), 6.6:1 (dark). */
+  /* Secondary text: 5.9:1 on paper (light), 6.6:1 (dark). */
   --color-ink-muted: light-dark(#615d57, #a39d93);
   /* Hairlines between rows and around tables. Decorative. */
   --color-rule: light-dark(#c8c3ba, #4a453f);
@@ -48,7 +48,7 @@
   /* The colour field: the same blue-green in both themes. */
   --color-field: light-dark(#2a5263, #2a5263);
   /* Text on the field: 7.6:1 (light), 6.7:1 (dark). */
-  --color-on-field: light-dark(#f4f2ed, #eae4da);
+  --color-on-field: light-dark(#f4f4f1, #eae4da);
   /* Secondary text on the field: 5.3:1 (light), 5.0:1 (dark). */
   --color-on-field-muted: light-dark(#c3d0cf, #bccbcb);
 

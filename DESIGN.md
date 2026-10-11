@@ -2,14 +2,14 @@
 name: Portafolio de Augusto Caraballo
 description: La estructura es una línea que no cambia y el color se imprime encima, corrido respecto de ella.
 colors:
-  paper: "light-dark(#f4f2ed, #1a1816)"
-  paper-sunk: "light-dark(#eae7e0, #24211e)"
+  paper: "light-dark(#f4f4f1, #1a1816)"
+  paper-sunk: "light-dark(#eaeae7, #24211e)"
   ink: "light-dark(#1f1d1b, #eae4da)"
   ink-muted: "light-dark(#615d57, #a39d93)"
   rule: "light-dark(#c8c3ba, #4a453f)"
   line: "light-dark(#1f1d1b, #8a847a)"
   field: "light-dark(#2a5263, #2a5263)"
-  on-field: "light-dark(#f4f2ed, #eae4da)"
+  on-field: "light-dark(#f4f4f1, #eae4da)"
   on-field-muted: "light-dark(#c3d0cf, #bccbcb)"
   mark: "light-dark(#b0642c, #d6844a)"
   danger: "light-dark(#9e2a1f, #e07a6a)"
@@ -143,7 +143,7 @@ Documentado desde el build terminado (fase 5, veredicto de la revisión final: s
 
 Cada página está construida como el trabajo de Augusto: una estructura que no cambia y una capa de color que se pone encima. La estructura es la línea: filetes a sangre, la retícula de cuatro columnas, las marcas de esquina que muestran dónde empieza cada pieza. El color es un solo campo azul verdoso, plano, con un grano fino, que nunca coincide exacto con la línea: siempre queda corrido 6 px a la derecha y 5 px hacia abajo. Ese desajuste mínimo es lo que hace que el sitio se sienta impreso sin decirlo.
 
-Todo lo demás es papel cálido y tinta. No hay sombras, ni cajas, ni tarjetas: la jerarquía sale del peso, del espacio y de dónde cae el campo. El campo abre cada página (el h1 va impreso en él) y la cierra (el footer). Un único punto cálido, el ocre, dice "aquí estás": el enlace actual, la sección que se lee y el foco del teclado. Tres voces tipográficas reparten el trabajo: Hanken Grotesk para títulos e interfaz, Source Serif 4 para leer, M PLUS 1 Code para los datos.
+Todo lo demás es papel y tinta: neutros en claro, cálidos en oscuro. No hay sombras, ni cajas, ni tarjetas: la jerarquía sale del peso, del espacio y de dónde cae el campo. El campo abre cada página (el h1 va impreso en él) y la cierra (el footer). Un único punto cálido, el ocre, dice "aquí estás": el enlace actual, la sección que se lee y el foco del teclado. Tres voces tipográficas reparten el trabajo: Hanken Grotesk para títulos e interfaz, Source Serif 4 para leer, M PLUS 1 Code para los datos.
 
 Es un café de buena marca: legible y sobrio al primer segundo, y la calidad se nota con la segunda mirada (el corrimiento, las marcas, la alineación de cada rótulo en el margen). Rechaza el portafolio por defecto: hero centrado, grilla de tarjetas iguales con sombra y una columna gris que podría ser de cualquiera. Y todo lo que dice "Lo que no es" en `docs/esencia-de-marca.md`.
 
@@ -160,18 +160,18 @@ Es un café de buena marca: legible y sobrio al primer segundo, y la calidad se 
 
 ## Colors
 
-Neutros cálidos de papel y tinta, un solo campo azul verdoso y un solo punto ocre. Cada color es una pareja claro/oscuro escrita con `light-dark()`; `color-scheme: light dark` en `:root` elige el valor según el sistema, y `data-theme` en `<html>` lo fuerza (solo en desarrollo, para revisión).
+Papel y tinta neutros en claro y cálidos en oscuro, un solo campo azul verdoso y un solo punto ocre. Cada color es una pareja claro/oscuro escrita con `light-dark()`; `color-scheme: light dark` en `:root` elige el valor según el sistema, y `data-theme` en `<html>` lo fuerza (solo en desarrollo, para revisión).
 
 | Token | Claro | Oscuro | Rol | Contraste medido |
 |---|---|---|---|---|
-| `--color-paper` | `#f4f2ed` | `#1a1816` | Fondo de toda página. | (base) |
-| `--color-paper-sunk` | `#eae7e0` | `#24211e` | Un paso hacia adentro del papel: hover y rellenos quietos. | tinta sobre él 13,6:1 / 12,7:1 |
-| `--color-ink` | `#1f1d1b` | `#eae4da` | Texto principal. | 15:1 / 14:1 sobre papel |
-| `--color-ink-muted` | `#615d57` | `#a39d93` | Texto secundario: contexto, pies, rótulos, aviso de procedencia. | 5,8:1 / 6,6:1 sobre papel |
+| `--color-paper` | `#f4f4f1` | `#1a1816` | Fondo de toda página. | (base) |
+| `--color-paper-sunk` | `#eaeae7` | `#24211e` | Un paso hacia adentro del papel: hover y rellenos quietos. | tinta sobre él 13,9:1 / 12,7:1 |
+| `--color-ink` | `#1f1d1b` | `#eae4da` | Texto principal. | 15,2:1 / 14:1 sobre papel |
+| `--color-ink-muted` | `#615d57` | `#a39d93` | Texto secundario: contexto, pies, rótulos, aviso de procedencia. | 5,9:1 / 6,6:1 sobre papel |
 | `--color-rule` | `#c8c3ba` | `#4a453f` | Filete suave: entre filas, dentro de tablas, subrayado de enlaces en reposo, scrollbar. Decorativo. | 1,6:1 / 1,9:1 (no lleva información) |
-| `--color-line` | `#1f1d1b` | `#8a847a` | Línea estructural: filetes a sangre, filete sobre cada h2, bordes de la ficha, marco de pieza pendiente, marcas de esquina, marco corrido del campo. | 15:1 / 4,8:1 sobre papel |
+| `--color-line` | `#1f1d1b` | `#8a847a` | Línea estructural: filetes a sangre, filete sobre cada h2, bordes de la ficha, marco de pieza pendiente, marcas de esquina, marco corrido del campo. | 15,2:1 / 4,8:1 sobre papel |
 | `--color-field` | `#2a5263` | `#2a5263` | El campo de color. El mismo en los dos temas: es la misma capa sobre otro papel. | 7,6:1 contra papel claro; 2,1:1 contra papel oscuro (borde, no texto) |
-| `--color-on-field` | `#f4f2ed` | `#eae4da` | Texto sobre el campo; foco dentro del campo. | 7,6:1 / 6,7:1 |
+| `--color-on-field` | `#f4f4f1` | `#eae4da` | Texto sobre el campo; foco dentro del campo. | 7,6:1 / 6,7:1 |
 | `--color-on-field-muted` | `#c3d0cf` | `#bccbcb` | Texto secundario sobre el campo: año, etiquetas; subrayados sobre el campo. | 5,3:1 / 5,0:1 |
 | `--color-mark` | `#b0642c` | `#d6844a` | El único punto cálido: enlace actual, sección actual, foco, cursor de texto, fondo de la selección y confirmación de una acción. | 4,0:1 / 6,1:1 sobre papel |
 | `--color-danger` | `#9e2a1f` | `#e07a6a` | Reservado para errores. Ninguna superficie del sitio lo usa hoy. | 6,7:1 / 6,0:1 sobre papel |
@@ -185,7 +185,7 @@ Los contrastes de tinta, texto secundario, texto sobre el campo y ocre son los d
 - **Ocre** (`--color-mark`): "aquí estás". La barra de 3 px bajo el enlace actual del header, la barra de 3 px junto a la sección actual del índice, el contorno de foco de 2 px, el cursor de texto, el fondo de la selección de texto, con `--color-paper` encima, y la confirmación de una acción (la burbuja de "¡Email copiado!").
 
 ### Neutral
-- **Papel cálido** (`--color-paper`) y **papel hundido** (`--color-paper-sunk`): fondos.
+- **Papel** (`--color-paper`, neutro en claro y cálido en oscuro) y **papel hundido** (`--color-paper-sunk`): fondos.
 - **Tinta** (`--color-ink`) y **tinta suave** (`--color-ink-muted`): texto.
 - **Filete** (`--color-rule`): divisores que no estructuran, solo separan.
 - **Línea** (`--color-line`): la estructura que no cambia. En claro es la misma tinta; en oscuro baja a `#8a847a` para no competir con el texto.

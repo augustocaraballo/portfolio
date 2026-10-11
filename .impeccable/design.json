@@ -7,22 +7,22 @@
     "colorMeta": {
       "paper": {
         "role": "neutral",
-        "displayName": "Papel cálido",
-        "canonical": "light-dark(#f4f2ed, #1a1816)",
-        "light": "#f4f2ed",
+        "displayName": "Papel",
+        "canonical": "light-dark(#f4f4f1, #1a1816)",
+        "light": "#f4f4f1",
         "dark": "#1a1816",
         "purpose": "Fondo de toda página."
       },
       "paper-sunk": {
         "role": "neutral",
         "displayName": "Papel hundido",
-        "canonical": "light-dark(#eae7e0, #24211e)",
-        "light": "#eae7e0",
+        "canonical": "light-dark(#eaeae7, #24211e)",
+        "light": "#eaeae7",
         "dark": "#24211e",
         "purpose": "Hover y rellenos quietos.",
         "contrast": {
           "inkOn": {
-            "light": "13.6:1",
+            "light": "13.9:1",
             "dark": "12.7:1"
           }
         }
@@ -36,7 +36,7 @@
         "purpose": "Texto principal.",
         "contrast": {
           "onPaper": {
-            "light": "15:1",
+            "light": "15.2:1",
             "dark": "14:1"
           }
         }
@@ -50,7 +50,7 @@
         "purpose": "Texto secundario, rótulos, pies.",
         "contrast": {
           "onPaper": {
-            "light": "5.8:1",
+            "light": "5.9:1",
             "dark": "6.6:1"
           }
         }
@@ -78,7 +78,7 @@
         "purpose": "Filetes a sangre, filete sobre cada h2, bordes de la ficha, marco de pieza pendiente, marcas de esquina, marco corrido del campo.",
         "contrast": {
           "onPaper": {
-            "light": "15:1",
+            "light": "15.2:1",
             "dark": "4.8:1"
           }
         }
@@ -100,8 +100,8 @@
       "on-field": {
         "role": "neutral",
         "displayName": "Papel sobre el campo",
-        "canonical": "light-dark(#f4f2ed, #eae4da)",
-        "light": "#f4f2ed",
+        "canonical": "light-dark(#f4f4f1, #eae4da)",
+        "light": "#f4f4f1",
         "dark": "#eae4da",
         "purpose": "Texto y foco sobre el campo.",
         "contrast": {
