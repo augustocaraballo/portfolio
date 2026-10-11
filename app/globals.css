@@ -587,20 +587,7 @@
     font-size: var(--text-lead);
     line-height: var(--text-lead--line-height);
   }
-  /* Year and tags: the technical voice, quieter on the field. */
-  .opener-meta {
-    margin-top: var(--spacing-group);
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: var(--spacing-group);
-    row-gap: 0.125rem;
-    color: var(--color-on-field-muted);
-  }
-  .opener-meta ul {
-    display: contents;
-  }
   /* A tag never breaks inside itself, so tags never read as one run. */
-  .opener-meta li,
   .tag-list li {
     white-space: nowrap;
   }
@@ -608,14 +595,6 @@
     .opener-title,
     .opener-context {
       grid-column: read-start / rail-end;
-    }
-    /* In the margin column, level with the title's first line. */
-    .opener-meta {
-      grid-column: margin;
-      grid-row: 1 / span 2;
-      margin-top: 0.85em;
-      flex-direction: column;
-      font-size: var(--text-meta);
     }
   }
 

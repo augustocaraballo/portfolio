@@ -11,7 +11,7 @@ type OtherCasesProps = { lang: Locale; currentId: CaseId; label: string };
 // collide with a heading of the case unless one were literally titled that way.
 const headingId = "other-cases-heading";
 const titleId = (id: CaseId) => `other-case-${id}-title`;
-const yearId = (id: CaseId) => `other-case-${id}-year`;
+const descriptionId = (id: CaseId) => `other-case-${id}-description`;
 
 /**
  * The other cases, in `order`, at the end of a case. Rendered on the server
@@ -35,30 +35,35 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
         {label}
       </h2>
       <ul className="mt-6 border-t border-rule lg:col-[margin-start/space-end]">
-        {others.map(({ frontmatter: { id, title, year }, contentLang }) => (
-          <li key={id} className="border-b border-rule">
-            {/* The whole block is the link, so all of it can be tapped. Its
-                name is just the title; the year is its description; the context
-                stays in the case's opener. */}
-            <Link
-              className="case-row py-6 lg:pl-[calc(var(--container-margin)+var(--spacing-column))]"
-              href={casePath(lang, id)}
-              aria-labelledby={titleId(id)}
-              aria-describedby={yearId(id)}
-              lang={contentLang !== lang ? contentLang : undefined}
-            >
-              <span
-                id={titleId(id)}
-                className="block max-w-[28ch] text-title font-semibold tracking-(--tracking-heading)"
+        {others.map(
+          ({ frontmatter: { id, title, context, year }, contentLang }) => (
+            <li key={id} className="border-b border-rule">
+              {/* The whole block is the link, so all of it can be tapped. Its
+                name is just the title; context and year are its description,
+                apart only by colour. */}
+              <Link
+                className="case-row py-6 lg:pl-[calc(var(--container-margin)+var(--spacing-column))]"
+                href={casePath(lang, id)}
+                aria-labelledby={titleId(id)}
+                aria-describedby={descriptionId(id)}
+                lang={contentLang !== lang ? contentLang : undefined}
               >
-                {title}
-              </span>
-              <span id={yearId(id)} className="case-row-muted mt-2 block meta">
-                {year}
-              </span>
-            </Link>
-          </li>
-        ))}
+                <span
+                  id={titleId(id)}
+                  className="block max-w-[28ch] text-title font-semibold tracking-(--tracking-heading)"
+                >
+                  {title}
+                </span>
+                <span id={descriptionId(id)} className="mt-2 block text-small">
+                  {/* One text node with its space, so the description keeps it
+                    (see the case page's opener). */}
+                  {`${context} `}
+                  <span className="case-row-muted">{year}</span>
+                </span>
+              </Link>
+            </li>
+          ),
+        )}
       </ul>
     </nav>
   );

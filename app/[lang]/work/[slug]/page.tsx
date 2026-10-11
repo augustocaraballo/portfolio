@@ -58,20 +58,23 @@ export default async function CasePage({
       )}
       {/* A body that fell back keeps its own language, for screen readers. */}
       <article lang={fellBack ? contentLang : undefined}>
-        {/* The colour field, edge to edge, with the case's h1 on it. Year and
-            tags hang in the margin column from 1024 px. */}
+        {/* The colour field, edge to edge, with the case's h1 on it. The year
+            follows the context, quieter only by colour; the tags stay on the
+            home's index. */}
         <header className="rule-bleed field-bleed field">
           <div className="opener page-frame page-grid">
             <h1 className="opener-title">{frontmatter.title}</h1>
-            <p className="opener-context">{frontmatter.context}</p>
-            <div className="opener-meta meta">
-              <p>{frontmatter.year}</p>
-              <ul>
-                {frontmatter.tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
-              </ul>
-            </div>
+            <p className="opener-context">
+              {/* One text node with its space: React would separate two with a
+                  comment, and Chrome then drops the space when it reads it. */}
+              {`${frontmatter.context} `}
+              <time
+                dateTime={String(frontmatter.year)}
+                className="text-on-field-muted"
+              >
+                {frontmatter.year}
+              </time>
+            </p>
           </div>
         </header>
         <div className="case-layout page-frame page-grid">

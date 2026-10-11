@@ -172,7 +172,7 @@ Papel y tinta neutros en claro y cálidos en oscuro, un solo campo azul verdoso 
 | `--color-line` | `#1f1d1b` | `#8a847a` | Línea estructural: filetes a sangre, filete sobre cada h2, bordes de la ficha, marco de pieza pendiente, marcas de esquina, marco corrido del campo. | 15,2:1 / 4,8:1 sobre papel |
 | `--color-field` | `#2a5263` | `#2a5263` | El campo de color. El mismo en los dos temas: es la misma capa sobre otro papel. | 7,6:1 contra papel claro; 2,1:1 contra papel oscuro (borde, no texto) |
 | `--color-on-field` | `#f4f4f1` | `#eae4da` | Texto sobre el campo; foco dentro del campo. | 7,6:1 / 6,7:1 |
-| `--color-on-field-muted` | `#c3d0cf` | `#bccbcb` | Texto secundario sobre el campo: año, etiquetas; subrayados sobre el campo. | 5,3:1 / 5,0:1 |
+| `--color-on-field-muted` | `#c3d0cf` | `#bccbcb` | Texto secundario sobre el campo: el año junto al contexto, etiquetas; subrayados sobre el campo. | 5,3:1 / 5,0:1 |
 | `--color-mark` | `#b0642c` | `#d6844a` | El único punto cálido: enlace actual, sección actual, foco, cursor de texto, fondo de la selección y confirmación de una acción. | 4,0:1 / 6,1:1 sobre papel |
 | `--color-danger` | `#9e2a1f` | `#e07a6a` | Reservado para errores. Ninguna superficie del sitio lo usa hoy. | 6,7:1 / 6,0:1 sobre papel |
 
@@ -207,14 +207,14 @@ Los contrastes de tinta, texto secundario, texto sobre el campo y ocre son los d
 **Body Font:** Source Serif 4 (con `ui-serif, Georgia, serif`)
 **Label/Mono Font:** M PLUS 1 Code (con `ui-monospace, SFMono-Regular, Menlo, monospace`)
 
-**Character:** Una grotesca firme para la estructura, una serif de lectura cómoda para el texto largo y una mono japonesa para los datos: la firma de quien vive entre diseño y código, con función (año, etiquetas, rótulos), no como disfraz.
+**Character:** Una grotesca firme para la estructura, una serif de lectura cómoda para el texto largo y una mono japonesa para los datos: la firma de quien vive entre diseño y código, con función (etiquetas, rótulos), no como disfraz.
 
 Las tres se autoalojan en build con `next/font` (`lib/platform/fonts.ts`), subconjunto latino, sin pedir nada a Google en tiempo de ejecución. Sus variables (`--font-hanken`, `--font-source-serif`, `--font-m-plus-code`, `--font-kana`) se ponen en `<html>` y alimentan `--font-sans`, `--font-serif` y `--font-mono`.
 
 ### Roles
 - **`--font-sans` (Hanken Grotesk):** títulos (h1, h2, h3), header, footer, navegación, índice de secciones, la ficha (Rol, Cuándo, Equipo), Impacto, la lección, pies de figura, aviso de procedencia.
 - **`--font-serif` (Source Serif 4):** párrafos y citas del cuerpo, el resumen de la bienvenida, los valores de las tablas y "Qué hice yo".
-- **`--font-mono` (M PLUS 1 Code):** año y etiquetas, rótulos de tablas y de la ficha, rótulos de Impacto, rótulos apilados en celular, código en línea (a 0,875 em).
+- **`--font-mono` (M PLUS 1 Code):** etiquetas, rótulos de tablas y de la ficha, rótulos de Impacto, rótulos apilados en celular, código en línea (a 0,875 em).
 
 ### Hierarchy
 
@@ -231,7 +231,7 @@ Valores a 390 px y a 1440 px para los tokens con `clamp()` (1 rem = 16 px; 1 vw 
 | `--text-body` | 1.0625rem | 17 px | 17 px | 1.65 | 400 | normal | Texto de lectura, a la medida de 35 rem (unos 66 caracteres). |
 | `--text-ui` | 1rem | 16 px | 16 px | 1.4 | 400 | normal | Navegación e interfaz a tamaño de lectura; valores de la ficha. |
 | `--text-small` | 0.875rem | 14 px | 14 px | 1.5 | 400 | normal | Pies de figura, contexto de una fila, índice de secciones, aviso de traducción y de procedencia. |
-| `--text-meta` | 0.8125rem | 13 px | 13 px | 1.45 | 400 | normal | La voz técnica: año, etiquetas, rótulos. Siempre en mono. |
+| `--text-meta` | 0.8125rem | 13 px | 13 px | 1.45 | 400 | normal | La voz técnica: etiquetas, rótulos. Siempre en mono. |
 
 **Pesos:** `--font-weight-regular` 400 (texto, mono), `--font-weight-medium` 500 (cifras de Impacto), `--font-weight-semibold` 600 (todos los títulos, nombre del header, sección actual, `<strong>`).
 
@@ -246,7 +246,7 @@ La cara del 404 en español (`¯\_(ツ)_/¯`) lleva el único carácter japonés
 Por qué: sin él, la ツ salía de la fuente japonesa que tuviera el sistema del visitante y se veía distinta en cada equipo. Con el `unicode-range` el navegador solo pide el archivo si la página contiene ese carácter, así que nunca pesa en otra página, y no puede dibujar nada más. La familia M+ es la de la voz técnica: el japonismo entra por el oficio, no por un motivo.
 
 ### Named Rules
-**The Three Voices Rule.** Grotesca para estructura e interfaz, serif para leer, mono para datos. Un dato (año, etiqueta, rótulo) va en mono; una frase nunca.
+**The Three Voices Rule.** Grotesca para estructura e interfaz, serif para leer, mono para datos. Un dato (etiqueta, rótulo) va en mono; una frase nunca. El año no: va junto al contexto, en su misma letra, y se distingue solo por el color.
 
 **The Heading Is Hierarchy Rule.** El nivel de encabezado del MDX indica jerarquía, no tamaño; el tamaño lo decide el token del rol.
 
@@ -275,7 +275,7 @@ Por qué: sin él, la ツ salía de la fuente japonesa que tuviera el sistema de
 [margin-start] 8rem [margin-end read-start] minmax(0, 35rem) [read-end space-start] minmax(0, 1fr) [space-end rail-start] 12.5rem [rail-end]
 ```
 
-- **margin** (`--container-margin`, 128 px): rótulos, año, etiquetas, Antes/Después.
+- **margin** (`--container-margin`, 128 px): rótulos, Antes/Después. En el campo del caso y en las filas del inicio queda libre.
 - **read** (`--container-measure`, 560 px, unos 66 caracteres de la serif): la columna de lectura.
 - **space** (flexible, unos 200 px a 1440): aire; las piezas y la lección se extienden hasta aquí (`read-start / space-end`).
 - **rail** (`--container-rail`, 200 px): el índice de secciones fijo.
@@ -333,7 +333,7 @@ Primer elemento enfocable. Invisible hasta recibir foco; entonces aparece fijo a
 El último campo de cada página, a sangre, con el filete corrido encima (`rule-bleed-top`). Tres enlaces que pesan igual, en una fila centrada (`justify-content: center`), a `--text-ui` y peso 400, con 28 px entre ellos: el botón de copiar "Email", LinkedIn y el código del sitio. Si no caben en una fila, se parten centrados igual. Subrayados en `--color-on-field-muted` y `currentColor` con puntero. Relleno superior `--spacing-field-inset`, nunca menos de 3,5 rem (56 px): el espacio de la confirmación del correo encima del botón (42 px de caja + 8 px) sin cruzar la línea de arriba; solo cambia por debajo de unos 800 px. Inferior 40 px, 48 px desde 640.
 
 ### Opener (campo de apertura)
-El campo a sangre bajo el header (`field field-bleed rule-bleed`), con `--spacing-field-inset` arriba y abajo y el h1 en papel. En un caso: título a `--text-display` (máx. 20 ch), contexto a `--text-lead` a la medida de lectura, y año y etiquetas en mono `--color-on-field-muted` (cada etiqueta en una sola línea, 24 px entre ellas). Desde 1024 px el título y el contexto van de `read-start` a `rail-end`, y año y etiquetas cuelgan en la columna de margen, en columna, a la altura de la primera línea del título. En el About, solo el título. En el inicio (la bienvenida): el nombre a `--text-hero` de `margin-start` a `rail-end`; el resumen, un solo párrafo en la serif a 20 px (24 px desde 640) a la medida; correo y LinkedIn a `--text-small`. Resumen y contactos empiezan en el mismo borde que el nombre (`margin-start`), así que no queda ninguna columna vacía bajo él; 24 px entre nombre, resumen y contactos. El rol no se muestra aparte: lo dice el resumen.
+El campo a sangre bajo el header (`field field-bleed rule-bleed`), con `--spacing-field-inset` arriba y abajo y el h1 en papel. En un caso: título a `--text-display` (máx. 20 ch), contexto a `--text-lead` a la medida de lectura, con el año detrás, separado por un espacio ("Datamart 2025"): misma familia, tamaño, peso e interlineado; el contexto en `--color-on-field` y el año en `--color-on-field-muted`, en un `<time>`. Sin etiquetas. Desde 1024 px el título y el contexto van de `read-start` a `rail-end`, y la columna de margen queda libre. En el About, solo el título. En el inicio (la bienvenida): el nombre a `--text-hero` de `margin-start` a `rail-end`; el resumen, un solo párrafo en la serif a 20 px (24 px desde 640) a la medida; correo y LinkedIn a `--text-small`. Resumen y contactos empiezan en el mismo borde que el nombre (`margin-start`), así que no queda ninguna columna vacía bajo él; 24 px entre nombre, resumen y contactos. El rol no se muestra aparte: lo dice el resumen.
 
 ### Ficha (Rol, Cuándo, Equipo, Qué hice yo)
 La primera tabla de un caso, compuesta como pares rótulo/valor (con roles ARIA explícitos para que siga siendo tabla). Filete `--color-line` arriba. Rótulos en mono `--text-meta` `--color-ink-muted`; valores en Hanken `--text-ui` a 1,45. En celular, Rol y Cuándo comparten fila (dos columnas, 24 px entre ellas); Equipo y "Qué hice yo" ocupan el ancho. "Qué hice yo" va en la serif a `--text-body`, a `--text-lead` desde 640 px, y cierra con un filete `--color-line`. Desde 1024 px cada rótulo va en la columna de margen junto a su valor, con filetes `--color-rule` entre filas. Va antes de la portada en todos los anchos.
@@ -362,7 +362,7 @@ Los párrafos de la sección Impacto van en Hanken a `--text-lead` (1,4). Su pri
 El divisor (`---`) cierra el caso: un filete `--color-line` a `--spacing-section` de lo anterior, de `margin-start` a `space-end` desde 1024 px. Debajo, a 24 px, el aviso de procedencia en Hanken `--text-small` `--color-ink-muted`.
 
 ### Filas de caso (interacción insignia)
-Un caso en una lista (el índice del inicio y "otros casos") es una fila sobre la retícula, no una tarjeta: toda la fila es el enlace (nombre = el título; descripción = lo demás que se ve: en el inicio, contexto, año y etiquetas; en "otros casos", el año). Filetes `--color-rule` entre filas, relleno vertical 24 px (32 px desde 640 en el inicio). El índice del inicio no lleva título visible: la `<section>` lleva el ancla (`#casos-de-estudio` / `#work`) y se nombra con `aria-label` ("Casos de estudio" / "Work"), y el título de cada caso es un `h2`, justo debajo del `h1` de la página. La lista empieza con su propio filete `--color-rule`, sin línea `--color-line` encima, a `--spacing-module` del campo de la bienvenida en celular y a `--spacing-section` desde 640 px. En el inicio: año en mono en la columna de margen, título a `--text-title` (máx. 24 ch), contexto `--text-small` en `--color-ink-muted`, etiquetas en mono; portada 3:2 pendiente de `space-start` a `rail-end` desde 1024 px, debajo del texto en celular (máx. 28 rem entre 640 y 1024). En "otros casos": título (máx. 28 ch) y, debajo, el año en mono `--text-meta` `--color-ink-muted`, sangrados a `read-start`; sin contexto, que queda en el opener del caso.
+Un caso en una lista (el índice del inicio y "otros casos") es una fila sobre la retícula, no una tarjeta: toda la fila es el enlace (nombre = el título; descripción = lo demás que se ve: en el inicio, "Datamart 2025" y las etiquetas; en "otros casos", "Datamart 2025"). Filetes `--color-rule` entre filas, relleno vertical 24 px (32 px desde 640 en el inicio). El índice del inicio no lleva título visible: la `<section>` lleva el ancla (`#casos-de-estudio` / `#work`) y se nombra con `aria-label` ("Casos de estudio" / "Work"), y el título de cada caso es un `h2`, justo debajo del `h1` de la página. La lista empieza con su propio filete `--color-rule`, sin línea `--color-line` encima, a `--spacing-module` del campo de la bienvenida en celular y a `--spacing-section` desde 640 px. En el inicio: título a `--text-title` (máx. 24 ch); debajo, contexto y año en una línea a `--text-small` ("Datamart 2025"), el contexto en `--color-ink` y el año en `--color-ink-muted`, que con hover o foco pasan a `--color-on-field` y `--color-on-field-muted`; etiquetas en mono; la columna de margen queda libre; portada 3:2 pendiente de `space-start` a `rail-end` desde 1024 px, debajo del texto en celular (máx. 28 rem entre 640 y 1024). En "otros casos": título (máx. 28 ch) y, debajo, "Datamart 2025" a `--text-small` con los mismos colores que en el inicio, sangrados a `read-start`.
 
 Al pasar el puntero o el foco, el campo se imprime debajo de la fila: una capa de campo con grano que sobresale 12 px a cada lado llega desde 2,5 veces el corrimiento (15 px, 12,5 px) con opacidad 0 y se asienta en el corrimiento de siempre (6 px, 5 px). El texto pasa a `--color-on-field`, lo secundario a `--color-on-field-muted`, el marco de la portada pendiente a `--color-on-field-muted` y sus marcas de esquina a `--color-on-field`. El foco es un contorno `--color-on-field` hacia adentro (−6 px).
 

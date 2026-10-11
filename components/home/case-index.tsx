@@ -38,11 +38,11 @@ export async function CaseIndex({ lang, label }: CaseIndexProps) {
               className="border-b border-rule lg:col-span-full lg:grid lg:grid-cols-subgrid"
             >
               {/* The whole row is the link. Its name is just the title;
-                  context, year and tags are its description. */}
+                  context with its year, and the tags, are its description. */}
               <Link
                 href={casePath(lang, id)}
                 aria-labelledby={cardId(id, "title")}
-                aria-describedby={["context", "year", "tags"]
+                aria-describedby={["context", "tags"]
                   .map((part) => cardId(id, part))
                   .join(" ")}
                 lang={contentLang !== lang ? contentLang : undefined}
@@ -57,17 +57,15 @@ export async function CaseIndex({ lang, label }: CaseIndexProps) {
                 >
                   {title}
                 </h2>
+                {/* Context and year in one line; only colour sets them apart. */}
                 <p
                   id={cardId(id, "context")}
-                  className="case-row-muted order-3 mt-2 text-small lg:order-none lg:col-[read] lg:row-[2]"
+                  className="order-3 mt-2 text-small lg:order-none lg:col-[read] lg:row-[2]"
                 >
-                  {context}
-                </p>
-                <p
-                  id={cardId(id, "year")}
-                  className="case-row-muted order-1 mb-2 meta lg:order-none lg:col-[margin] lg:row-[1] lg:mb-0 lg:pt-[0.45em]"
-                >
-                  {year}
+                  {/* One text node with its space, so the description keeps it
+                      (see the case page's opener). */}
+                  {`${context} `}
+                  <span className="case-row-muted">{year}</span>
                 </p>
                 <ul
                   id={cardId(id, "tags")}
