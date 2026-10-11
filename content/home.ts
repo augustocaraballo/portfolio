@@ -3,6 +3,6 @@
  * a missing one in content/<lang>/home.ts fails the typecheck.
  */
 export type Home = {
-  /** The welcome's short summary: two lines, one sentence each. */
-  summary: [string, string];
+  /** The welcome's summary: one paragraph. */
+  summary: string;
 };

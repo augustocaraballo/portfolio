@@ -1089,7 +1089,7 @@ Hay dos tipos de regla:
 
 | Página | Contenido mínimo | Enlaces |
 | --- | --- | --- |
-| Inicio `/[lang]` | 1. **Espacio de la bienvenida.** El nombre (`h1`) y el rol, desde `content/site.ts`; un resumen corto de dos frases, desde `content/<lang>/home.ts`; y el correo y LinkedIn en texto pequeño, desde `content/site.ts`. El CV no va: ya está en el header. 2. **Índice de casos**, generado del frontmatter: portada (pendiente), título, contexto, año y etiquetas, en el orden de `order`. Su `h2` lleva el ancla de `casesAnchor`; cada tarjeta es un enlace de bloque completo con el título (`h3`) como nombre y el resto como descripción. | Cada caso, correo y LinkedIn. |
+| Inicio `/[lang]` | 1. **Espacio de la bienvenida.** El nombre (`h1`), desde `content/site.ts`; un resumen en un solo texto, desde `content/<lang>/home.ts`; y el correo y LinkedIn en texto pequeño, desde `content/site.ts`. El CV no va: ya está en el header. 2. **Índice de casos**, generado del frontmatter: portada (pendiente), título, contexto, año y etiquetas, en el orden de `order`. Su `h2` lleva el ancla de `casesAnchor`; cada tarjeta es un enlace de bloque completo con el título (`h3`) como nombre y el resto como descripción. | Cada caso, correo y LinkedIn. |
 | About `/[lang]/about` | `h1` desde `title` y el cuerpo MDX con sus piezas. | Header y footer. |
 | Caso `/[lang]/work/[slug]` | `h1`, contexto, año y etiquetas desde el frontmatter; cuerpo MDX (portada, ficha de rol, secciones); aviso de procedencia. | Índice de secciones, los otros dos casos, header y footer. |
 | CV `/[lang]/cv` | Sin página: redirige al PDF. | — |
@@ -1097,8 +1097,8 @@ Hay dos tipos de regla:
 
 Sobre el inicio: el espacio de la bienvenida es un componente propio
 (`<WelcomeSlot>`), no un `<Visual>`, porque es texto real y enlaces, no un bloque
-neutro. Dice quién es Augusto y qué hace en una lectura rápida: nombre, rol y un resumen
-de dos frases, con el correo y LinkedIn en texto pequeño, para que el contacto quede en
+neutro. Dice quién es Augusto y qué hace en una lectura rápida: nombre y un resumen
+en un solo texto, con el correo y LinkedIn en texto pequeño, para que el contacto quede en
 la primera pantalla sin competir con eso. El CV no va en la bienvenida porque ya está en
 el header. Los contactos de la bienvenida y los del footer salen del mismo
 `content/site.ts` y usan los mismos componentes (`components/layout/contact-links.tsx`),

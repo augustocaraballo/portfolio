@@ -172,7 +172,7 @@ Neutros cálidos de papel y tinta, un solo campo azul verdoso y un solo punto oc
 | `--color-line` | `#1f1d1b` | `#8a847a` | Línea estructural: filetes a sangre, filete sobre cada h2, bordes de la ficha, marco de pieza pendiente, marcas de esquina, marco corrido del campo. | 15:1 / 4,8:1 sobre papel |
 | `--color-field` | `#2a5263` | `#2a5263` | El campo de color. El mismo en los dos temas: es la misma capa sobre otro papel. | 7,6:1 contra papel claro; 2,1:1 contra papel oscuro (borde, no texto) |
 | `--color-on-field` | `#f4f2ed` | `#eae4da` | Texto sobre el campo; foco dentro del campo. | 7,6:1 / 6,7:1 |
-| `--color-on-field-muted` | `#c3d0cf` | `#bccbcb` | Texto secundario sobre el campo: año, etiquetas, rol; subrayados sobre el campo. | 5,3:1 / 5,0:1 |
+| `--color-on-field-muted` | `#c3d0cf` | `#bccbcb` | Texto secundario sobre el campo: año, etiquetas; subrayados sobre el campo. | 5,3:1 / 5,0:1 |
 | `--color-mark` | `#b0642c` | `#d6844a` | El único punto cálido: enlace actual, sección actual, foco, cursor de texto, fondo de la selección y confirmación de una acción. | 4,0:1 / 6,1:1 sobre papel |
 | `--color-danger` | `#9e2a1f` | `#e07a6a` | Reservado para errores. Ninguna superficie del sitio lo usa hoy. | 6,7:1 / 6,0:1 sobre papel |
 
@@ -233,7 +233,7 @@ Valores a 390 px y a 1440 px para los tokens con `clamp()` (1 rem = 16 px; 1 vw 
 | `--text-small` | 0.875rem | 14 px | 14 px | 1.5 | 400 | normal | Pies de figura, contexto de una fila, índice de secciones, aviso de traducción y de procedencia. |
 | `--text-meta` | 0.8125rem | 13 px | 13 px | 1.45 | 400 | normal | La voz técnica: año, etiquetas, rótulos. Siempre en mono. |
 
-**Pesos:** `--font-weight-regular` 400 (texto, mono), `--font-weight-medium` 500 (correo del footer, rol, cifras de Impacto), `--font-weight-semibold` 600 (todos los títulos, nombre del header, sección actual, `<strong>`).
+**Pesos:** `--font-weight-regular` 400 (texto, mono), `--font-weight-medium` 500 (correo del footer, cifras de Impacto), `--font-weight-semibold` 600 (todos los títulos, nombre del header, sección actual, `<strong>`).
 
 **Tracking:** `--tracking-display` −0,025 em (hero, display, cifras de Impacto); `--tracking-heading` −0,01 em (h2, títulos de fila, la lección). El resto, sin tracking.
 
@@ -275,7 +275,7 @@ Por qué: sin él, la ツ salía de la fuente japonesa que tuviera el sistema de
 [margin-start] 8rem [margin-end read-start] minmax(0, 35rem) [read-end space-start] minmax(0, 1fr) [space-end rail-start] 12.5rem [rail-end]
 ```
 
-- **margin** (`--container-margin`, 128 px): rótulos, año, etiquetas, rol, Antes/Después.
+- **margin** (`--container-margin`, 128 px): rótulos, año, etiquetas, Antes/Después.
 - **read** (`--container-measure`, 560 px, unos 66 caracteres de la serif): la columna de lectura.
 - **space** (flexible, unos 200 px a 1440): aire; las piezas y la lección se extienden hasta aquí (`read-start / space-end`).
 - **rail** (`--container-rail`, 200 px): el índice de secciones fijo.
@@ -333,7 +333,7 @@ Primer elemento enfocable. Invisible hasta recibir foco; entonces aparece fijo a
 El último campo de cada página, a sangre, con el filete corrido encima (`rule-bleed-top`). El correo es la acción principal: el botón de copiar "Email", a `--text-lead` en celular y `--text-heading` desde 640 px, peso 500, con su confirmación a la derecha; LinkedIn y el código del sitio al lado. Subrayados en `--color-on-field-muted` y `currentColor` con puntero. Relleno superior `--spacing-field-inset`; inferior 40 px, 48 px desde 640.
 
 ### Opener (campo de apertura)
-El campo a sangre bajo el header (`field field-bleed rule-bleed`), con `--spacing-field-inset` arriba y abajo y el h1 en papel. En un caso: título a `--text-display` (máx. 20 ch), contexto a `--text-lead` a la medida de lectura, y año y etiquetas en mono `--color-on-field-muted` (cada etiqueta en una sola línea, 24 px entre ellas). Desde 1024 px el título y el contexto van de `read-start` a `rail-end`, y año y etiquetas cuelgan en la columna de margen, en columna, a la altura de la primera línea del título. En el About, solo el título. En el inicio (la bienvenida): el nombre a `--text-hero` de `margin-start` a `rail-end`; el rol en `--color-on-field-muted`, peso 500, que desde 1024 px cuelga en la columna de margen a `--text-ui`; el resumen en la serif a 20 px (24 px desde 640) a la medida; correo y LinkedIn a `--text-small`.
+El campo a sangre bajo el header (`field field-bleed rule-bleed`), con `--spacing-field-inset` arriba y abajo y el h1 en papel. En un caso: título a `--text-display` (máx. 20 ch), contexto a `--text-lead` a la medida de lectura, y año y etiquetas en mono `--color-on-field-muted` (cada etiqueta en una sola línea, 24 px entre ellas). Desde 1024 px el título y el contexto van de `read-start` a `rail-end`, y año y etiquetas cuelgan en la columna de margen, en columna, a la altura de la primera línea del título. En el About, solo el título. En el inicio (la bienvenida): el nombre a `--text-hero` de `margin-start` a `rail-end`; el resumen, un solo párrafo en la serif a 20 px (24 px desde 640) a la medida; correo y LinkedIn a `--text-small`. Resumen y contactos empiezan en el mismo borde que el nombre (`margin-start`), así que no queda ninguna columna vacía bajo él; 24 px entre nombre, resumen y contactos. El rol no se muestra aparte: lo dice el resumen.
 
 ### Ficha (Rol, Cuándo, Equipo, Qué hice yo)
 La primera tabla de un caso, compuesta como pares rótulo/valor (con roles ARIA explícitos para que siga siendo tabla). Filete `--color-line` arriba. Rótulos en mono `--text-meta` `--color-ink-muted`; valores en Hanken `--text-ui` a 1,45. En celular, Rol y Cuándo comparten fila (dos columnas, 24 px entre ellas); Equipo y "Qué hice yo" ocupan el ancho. "Qué hice yo" va en la serif a `--text-body`, a `--text-lead` desde 640 px, y cierra con un filete `--color-line`. Desde 1024 px cada rótulo va en la columna de margen junto a su valor, con filetes `--color-rule` entre filas. Va antes de la portada en todos los anchos.

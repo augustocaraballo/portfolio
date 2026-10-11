@@ -1,9 +1,6 @@
 import type { Home } from "../home";
-import { pending } from "../pending";
 
 export const home: Home = {
-  summary: [
-    pending("primera frase del resumen de la bienvenida"),
-    pending("segunda frase del resumen de la bienvenida"),
-  ],
+  summary:
+    "I'm a Product Designer with five years in B2B fintech. I design the tools others build with.",
 };

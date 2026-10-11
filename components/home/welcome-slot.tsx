@@ -18,17 +18,12 @@ export function WelcomeSlot({ home, dict }: WelcomeSlotProps) {
         <h1 className="text-hero font-semibold tracking-(--tracking-display) lg:col-[margin-start/rail-end]">
           {site.name}
         </h1>
-        {/* From 1024 px the role hangs in the margin column, level with the
-            summary, like the year beside a case's title. */}
-        <p className="mt-4 text-lead font-medium text-on-field-muted lg:col-[margin] lg:row-[2] lg:mt-(--spacing-group) lg:text-ui lg:leading-(--text-lead--line-height)">
-          {site.role}
+        {/* The summary and the contacts start on the name's edge, at the
+            reading measure: no column is left empty under it. */}
+        <p className="mt-(--spacing-group) max-w-measure font-serif text-lead sm:text-[1.5rem] sm:leading-[1.4] lg:col-[margin-start/space-end]">
+          {home.summary}
         </p>
-        <div className="mt-(--spacing-group) max-w-measure font-serif text-lead sm:text-[1.5rem] sm:leading-[1.4] lg:col-[read] lg:row-[2]">
-          {home.summary.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-        </div>
-        <ul className="mt-(--spacing-group) flex flex-wrap gap-x-6 gap-y-2 text-small lg:col-[read] lg:row-[3]">
+        <ul className="mt-(--spacing-group) flex flex-wrap gap-x-6 gap-y-2 text-small lg:col-[margin-start/space-end]">
           <li>
             <CopyEmail
               email={site.email}
