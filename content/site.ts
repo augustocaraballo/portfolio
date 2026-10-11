@@ -1,7 +1,7 @@
 type Site = {
   name: string;
   role: string;
-  /** Linked as mailto:. */
+  /** Copied by the Email button; mailto: as the fallback. */
   email: string;
   linkedin: string;
   /** This site's repository, linked from the footer. */
