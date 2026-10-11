@@ -28,7 +28,7 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
     // while the header keeps its place in the flow (.site-header,
     // globals.css); the scroll padding and the section rail follow it. The
     // bar carries the paper, so nothing shows through, and the line under
-    // it, edge to edge; every page's field starts below it. Under 640 px the name is its
+    // it, edge to edge; the page starts below it. Under 640 px the name is its
     // monogram, set apart from the links by a wider gap than theirs: both
     // lead home, so the mark and the navigation read as two groups. The
     // language selector, when shown, takes its own line there.

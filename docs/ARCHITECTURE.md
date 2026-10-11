@@ -263,7 +263,8 @@ const caseFrontmatter = z.strictObject({
   year: z.number().int(),
   tags: z.array(z.string().min(1)).min(1),
   description,
-});
+  coverAlt: z.string().trim().min(1).optional(), // ver Portadas, sección 5
+}).superRefine(/* coverAlt obligatorio si la portada del caso tiene source */);
 
 const aboutFrontmatter = z.strictObject({
   id: z.literal("about"),
@@ -353,7 +354,9 @@ getAbout(lang)         → { frontmatter, Content, contentLang }
 - `sections` es la lista de `##` del caso (texto e id) que arma `rehypeSectionIndex`. Es
   la fuente del índice de secciones. El plugin les pone id a todos los encabezados: en
   minúsculas, sin acentos ni diacríticos y con guiones; si se repite, sigue con `-1`,
-  `-2`, como en GitHub.
+  `-2`, como en GitHub. En un caso (`firstOnTitle`), el id de la primera sección
+  (`#resumen`) lo lleva el `h1`, que pinta la página, y su `##` queda sin id: el resumen
+  empieza en el título.
 - El cargador no importa nada de Next. Lee archivos con `node:fs` y se puede probar con
   un script.
 - Nunca se usa `#` en el MDX: el `<h1>` de la página sale de `title` en el frontmatter.
@@ -439,12 +442,15 @@ type VisualEntry =
       source?: { key: string; image: Localized<ImageAsset> }[] }
   | { kind?: undefined; ratio?: Ratio; source?: undefined }; // pendiente, tipo por decidir
 
-// Una portada es pendiente, o una pieza con source obligatorio + CoverFields.
-type CoverEntry = Pendiente | (PiezaConSource & CoverFields);
+// Una portada es pendiente, o una pieza con source obligatorio + CoverFields; las dos
+// declaran su banda (la proporción en la página del caso).
+type CoverBand = { ratio: Ratio; mobile: { ratio: Ratio } };
+type CoverEntry = (Pendiente | (PiezaConSource & CoverFields)) & { band: CoverBand };
 
 // visuals/registry.ts
+const band = { ratio: "3/1", mobile: { ratio: "2/1" } } as const;
 const covers = {
-  "c1-portada": {},
+  "c1-portada": { ratio: "3/2", band },
   // …
 } as const satisfies Record<`${string}-portada`, CoverEntry>;
 
@@ -489,8 +495,28 @@ export function getVisual(id: VisualId): VisualEntry | CoverEntry { return regis
 
 ### Portadas
 
-La portada de cada caso es una entrada más del registro (`c1-portada`, etc.), pero
-declara tres campos además de su tipo y su fuente:
+La portada de cada caso es una entrada más del registro (`c1-portada`, etc.), pero no
+va en el MDX: la pinta la página. Declara su banda y, con fuente, tres campos más.
+
+- **La pinta la página, arriba del título.** `CaseCover`
+  (`components/case/case-cover.tsx`) la busca con `caseCovers` y la pone antes del `h1`.
+  Un `<Visual>` con el id de una portada en un MDX hace fallar `content:check` y el
+  build. *Por qué: la portada, el título, el contexto y la ficha son un solo bloque, y la
+  portada va arriba del título, fuera del cuerpo.*
+- **Su `alt` vive en el frontmatter del caso (`coverAlt`)**, por idioma, porque es copy.
+  Es opcional mientras la portada está pendiente y obligatorio cuando tiene `source`, como
+  el `alt` de una pieza: si falta, fallan el build y `content:check`.
+- **Dos proporciones.** En el índice del inicio, la de la entrada (`ratio`, 3:2). En la
+  página del caso, una banda más ancha (`band`): 3:1 desde 768 px y 2:1 en celular, para
+  que portada, título, contexto y ficha entren en la primera pantalla a 1440×900 y a
+  390×844. `VisualFrame` recibe las dos (`ratio` y `mobileRatio`) y una media query elige
+  cuál. La banda es solo la forma del marco: con fuente, el archivo de la portada la
+  llena recortado (`object-fit: cover`). Si la banda necesita su propia composición, se
+  decide al producir las portadas.
+- **La imagen Open Graph nunca sale de la banda:** sale de `og` o del `still` de la
+  portada (sección 9, SEO).
+
+Con fuente, la portada declara tres campos además de su tipo y su fuente:
 
 ```ts
 type CoverFields = {
@@ -582,7 +608,9 @@ definitivo y el punto de corte de `DESIGN.md`.
 | Rutas y contenido coinciden | `validateContent()` | Error |
 | `<Visual>` e imágenes de todos los MDX | `checkVisuals()` | Error |
 | Overrides de revisión en su valor normal (`theme: "system"`, `showLanguageToggle: false`) | `committedOverrides()` de `lib/review-overrides.ts` | Error |
-| Entradas del registro que ningún MDX usa | los ids que devuelve `checkVisuals()` | Aviso |
+| Una portada en un MDX (la pinta la página) | `checkVisuals()` | Error |
+| Frontmatter de los casos contra su esquema (`coverAlt` si la portada tiene `source`) | `caseFrontmatter` | Error |
+| Entradas del registro que ningún MDX usa (salvo las portadas) | los ids que devuelve `checkVisuals()` | Aviso |
 | Casos sin `description` (no el About) | `readFrontmatter()` | Aviso |
 | Textos pendientes en `content/<lang>/ui.ts` y `home.ts` | `isPending()` | Aviso |
 
@@ -610,7 +638,8 @@ decorativa (respaldo de `remarkVisuals`).
 | `video` | `<VisualFrame>` + `<VisualVideo>` (fase 9). Hasta entonces, una entrada `video` con `source` hace fallar el build con un mensaje claro. |
 | `component` | `<VisualFrame>` + `<ScaledRecreation>` con la recreación cargada bajo demanda (fase 9). Hasta entonces, igual que `video`: con `source`, el build falla. |
 
-**`<VisualFrame ratio caption? pending?>`.** Contenedor con proporción fija,
+**`<VisualFrame ratio mobileRatio? caption? pending?>`.** Contenedor con proporción fija
+(con `mobileRatio`, otra por debajo de 768 px),
 `<figure>` + `<figcaption>`. La proporción reserva el espacio antes de que llegue el
 contenido, así nada salta al cargar (CLS 0). Un bloque pendiente es decorativo
 (`aria-hidden`); el caption sigue siendo legible. Una pieza pendiente sin proporción
@@ -619,7 +648,7 @@ reserva 16:9 como mínimo.
 **`decorative`.** La portada dentro de una tarjeta del inicio va con
 `<Visual id={caseCovers[id]} decorative />`: el enlace ya se llama como el caso, así que
 la imagen lleva `alt=""`, el marco `aria-hidden` y no hay caption. En la página del caso,
-la misma portada lleva su `alt` del MDX. `caseCovers` (`Record<CaseId, CoverId>`, en el
+la misma portada la pinta `CaseCover` con su `coverAlt`. `caseCovers` (`Record<CaseId, CoverId>`, en el
 registro) une cada caso con su portada: un caso sin portada no compila.
 
 **`<ScaledRecreation designWidth label>`.** Renderiza un componente de React a un ancho
@@ -771,8 +800,11 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
   - **Cuál está activa.** Hay una línea de lectura al 25 % de la altura de la pantalla,
     desde arriba. La activa es la última sección cuyo `##` ya cruzó esa línea: con dos
     en pantalla, la de arriba, hasta que el `##` de la segunda llegue a la línea.
-  - **Arriba del primer `##`** (título, ficha de rol), ninguna: esa parte no es de
-    ninguna sección.
+  - **El primer enlace ("Resumen") lleva al título del caso**, no a su `##`: el `h1`
+    tiene el id de la primera sección. *Por qué: el título es lo que se mantiene en
+    celular y en escritorio.* Desde 1024 px el riel empieza alineado arriba con el `h1`.
+  - **Antes de que algún `##` cruce la línea** (portada, título, ficha), la marcada es
+    la primera: "Resumen" está marcado desde que carga la página.
   - **Al final de la página**, la última, aunque su `##` no haya llegado a la línea. Lo
     detecta un `<div data-section-end>` vacío al final del artículo.
   - Al cargar con `#id` o recargar a mitad de página, se calcula según dónde quedó.
@@ -985,7 +1017,7 @@ Sale de lo que se repite en los tres casos y en About. Nada fuera de esto.
 | Componente | Dónde aparece hoy | Firma | Reglas |
 | --- | --- | --- | --- |
 | `<Visual>` | Los tres casos y About | `id: VisualId`, `caption?: string`, `alt?: string`, hijos = notas | Ver sección 5. `alt` es obligatorio cuando la pieza tiene fuente. |
-| `<CaseFacts>` | Los tres casos, tras la portada | `role`, `team`, `ownership` (todos `string`) | Una vez por caso. Copy literal. |
+| `<CaseFacts>` | Los tres casos, tras el título | `role`, `team`, `ownership` (todos `string`) | Una vez por caso. Copy literal. |
 | `<CaseSummary>` + `<SummaryItem>` | Casos 1 y 3 | `kind`, `headline: string`, hijos = cuerpo | Las cinco claves, en orden, sin repetir. Opcional por caso. |
 | `<Results variant>` + `<ResultItem>` | Los tres, bajo `## Resultados` | `variant: "facts" \| "comparison" \| "before-after"`; en `comparison`, cada ítem lleva `value: string`; en `before-after`, `phase: "before" \| "after"` | Ver abajo. |
 | `<Provenance>` | Los tres, al final (hoy `---` + párrafo) | hijos = el aviso | Una vez, al final. Reemplaza el `---`: la separación la expresa el componente. |
@@ -1101,7 +1133,7 @@ Hay dos tipos de regla:
 | --- | --- | --- |
 | Inicio `/[lang]` | 1. **Espacio de la bienvenida.** El nombre (`h1`), desde `content/site.ts`; un resumen en un solo texto, desde `content/<lang>/home.ts`; y el correo y LinkedIn en texto pequeño, desde `content/site.ts`. El CV no va: ya está en el header. 2. **Índice de casos**, generado del frontmatter: portada (pendiente), título, contexto, año y etiquetas, en el orden de `order`. Sin título visible: la `<section>` lleva el ancla de `casesAnchor` y se nombra con `aria-label` (`casesHeading`); cada tarjeta es un enlace de bloque completo con el título (`h2`) como nombre y el resto como descripción. | Cada caso, correo y LinkedIn. |
 | About `/[lang]/about` | `h1` desde `title` y el cuerpo MDX con sus piezas. | Header y footer. |
-| Caso `/[lang]/work/[slug]` | `h1`, y contexto con el año detrás ("Datamart 2025") desde el frontmatter; las etiquetas no se muestran en el caso, solo en el índice del inicio; cuerpo MDX (portada, ficha de rol, secciones); aviso de procedencia. | Índice de secciones, los otros dos casos, header y footer. |
+| Caso `/[lang]/work/[slug]` | `h1`, y contexto con el año detrás ("Datamart 2025") desde el frontmatter; las etiquetas no se muestran en el caso, solo en el índice del inicio; la portada como banda arriba del título (la pinta la página); cuerpo MDX (ficha de rol, secciones); aviso de procedencia. | Índice de secciones, los otros dos casos, header y footer. |
 | CV `/[lang]/cv` | Sin página: redirige al PDF. | — |
 | 404 (cualquier URL desconocida) | Un mensaje y un botón, en el idioma de entrada (copy pendiente). Sin header ni footer: no pasa por el layout. | Botón a `/`. |
 
@@ -1337,6 +1369,19 @@ Nada de esto se rellena sin Augusto.
   de todo el historial (por ejemplo, con `git filter-repo --replace-text`) y subir el
   historial nuevo. Es irreversible: cambian los hashes de todos los commits. Se hace una
   sola vez, con aprobación explícita de Augusto en ese momento.
+
+**Por decidir con las portadas producidas**
+- ¿Se quita la portada en celular para leer más rápido? Se decide con las portadas
+  producidas.
+- Proporción final de la banda de portada en el caso (3:1 o más delgada) y si se
+  extiende hasta el riel (opción B). Se decide con una portada real; con el marco vacío
+  no se puede juzgar su peso. De borde a borde se descartó: es el mismo patrón de banner
+  que se quitó con el campo azul, y obliga a recortar la imagen distinto en cada
+  pantalla.
+
+**Detalles para el final**
+- ¿El grano cubre toda la ventana del sitio, sobre el papel? Es un detalle para el
+  final. El azul del campo se reserva para darle fuerza a las piezas visuales.
 
 **Por decidir en la fase 6**
 - **¿El build de producción falla si queda algún texto de interfaz pendiente?** (valores

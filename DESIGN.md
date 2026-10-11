@@ -143,13 +143,13 @@ Documentado desde el build terminado (fase 5, veredicto de la revisión final: s
 
 Cada página está construida como el trabajo de Augusto: una estructura que no cambia y una capa de color que se pone encima. La estructura es la línea: filetes a sangre, la retícula de cuatro columnas, las marcas de esquina que muestran dónde empieza cada pieza. El color es un solo campo azul verdoso, plano, con un grano fino, que nunca coincide exacto con la línea: siempre queda corrido 6 px a la derecha y 5 px hacia abajo. Ese desajuste mínimo es lo que hace que el sitio se sienta impreso sin decirlo.
 
-Todo lo demás es papel y tinta: neutros en claro, cálidos en oscuro. No hay sombras, ni cajas, ni tarjetas: la jerarquía sale del peso, del espacio y de dónde cae el campo. El campo abre cada página (el h1 va impreso en él) y la cierra (el footer). Un único punto cálido, el ocre, dice "aquí estás": el enlace actual, la sección que se lee y el foco del teclado. Tres voces tipográficas reparten el trabajo: Hanken Grotesk para títulos e interfaz, Source Serif 4 para leer, M PLUS 1 Code para los datos.
+Todo lo demás es papel y tinta: neutros en claro, cálidos en oscuro. No hay sombras, ni cajas, ni tarjetas: la jerarquía sale del peso, del espacio y de dónde cae el campo. El campo abre el inicio y el About (el h1 va impreso en él) y cierra cada página (el footer); la página de caso abre sobre el papel, con la portada, el título y la ficha como un solo bloque. Un único punto cálido, el ocre, dice "aquí estás": el enlace actual, la sección que se lee y el foco del teclado. Tres voces tipográficas reparten el trabajo: Hanken Grotesk para títulos e interfaz, Source Serif 4 para leer, M PLUS 1 Code para los datos.
 
 Es un café de buena marca: legible y sobrio al primer segundo, y la calidad se nota con la segunda mirada (el corrimiento, las marcas, la alineación de cada rótulo en el margen). Rechaza el portafolio por defecto: hero centrado, grilla de tarjetas iguales con sombra y una columna gris que podría ser de cualquiera. Y todo lo que dice "Lo que no es" en `docs/esencia-de-marca.md`.
 
 **Key Characteristics:**
 - Una línea estructural fija y un solo campo de color corrido (6 px, 5 px) respecto de ella.
-- El campo abre y cierra cada página; entre medio, papel limpio para leer.
+- El campo abre el inicio y el About y cierra cada página; el caso abre en papel. Entre medio, papel limpio para leer.
 - Un único acento cálido (ocre) para "dónde estás", el foco, la selección y la confirmación de una acción, nunca como color de texto en claro.
 - Tres voces: grotesca (estructura e interfaz), serif (lectura), mono (datos).
 - Esquinas rectas en todo, sin sombras, sin tarjetas.
@@ -275,16 +275,16 @@ Por qué: sin él, la ツ salía de la fuente japonesa que tuviera el sistema de
 [margin-start] 8rem [margin-end read-start] minmax(0, 35rem) [read-end space-start] minmax(0, 1fr) [space-end rail-start] 12.5rem [rail-end]
 ```
 
-- **margin** (`--container-margin`, 128 px): rótulos, Antes/Después. En el campo del caso y en las filas del inicio queda libre.
+- **margin** (`--container-margin`, 128 px): rótulos, Antes/Después. En la apertura del caso y en las filas del inicio queda libre.
 - **read** (`--container-measure`, 560 px, unos 66 caracteres de la serif): la columna de lectura.
 - **space** (flexible, unos 200 px a 1440): aire; las piezas y la lección se extienden hasta aquí (`read-start / space-end`).
 - **rail** (`--container-rail`, 200 px): el índice de secciones fijo.
 
 Los títulos, los rótulos y las piezas empiezan en la misma línea que el texto (`read-start`). La línea sobre cada h2 empieza en `margin-start` y el texto del h2 se sangra `margin + column` para caer en `read-start`. Por debajo de 1024 px todo es una columna a la medida de lectura.
 
-**Breakpoints** (los de Tailwind): `sm` 640 px (`40rem`), `md` 768 px (`48rem`), `lg` 1024 px (`64rem`), `xl` 1280 px (`80rem`). Los que cambian la composición son 640 (tablas apiladas debajo; dos piezas lado a lado en el About), 768 (la ficha pasa de pares apilados a tres columnas) y 1024 (aparecen la retícula, la columna de margen y el riel).
+**Breakpoints** (los de Tailwind): `sm` 640 px (`40rem`), `md` 768 px (`48rem`), `lg` 1024 px (`64rem`), `xl` 1280 px (`80rem`). Los que cambian la composición son 640 (tablas apiladas debajo; dos piezas lado a lado en el About), 768 (la ficha pasa de pares apilados a tres columnas; la portada del caso, de 2:1 a 3:1) y 1024 (aparecen la retícula, la columna de margen y el riel).
 
-**Orden en celular:** en la página de caso el cuerpo usa `display: contents` y `order` para poner primero la ficha y después la portada, sin reordenar el MDX (el índice de secciones no existe por debajo de 1024 px); ninguno de los dos tiene nada enfocable, así que el orden del teclado sigue siendo el del código.
+**Orden de la página de caso, igual en todos los anchos:** portada, título, contexto y año, ficha y el cuerpo desde "Resumen", en el orden del código (sin `order`). Por debajo de 1024 px es una columna y el cuerpo usa `display: contents`; desde 1024 px, portada, título, cuerpo y riel están en la misma retícula: la portada en la fila 1 y el título en la 2, donde empieza el riel.
 
 **Header pegajoso desde 1024 px.** Alto fijo `--header-height` (4,5 rem, 72 px); pegado y con la página desplazada, baja a `--header-height-compact` (48 px: el área de los enlaces, `--header-link-height`, 32 px, más 8 px arriba y abajo) sin moverse del flujo. `html` lleva `scroll-padding-top` igual al alto con que llega el contenido (compacto donde el navegador lo compacta, completo donde no), así que las anclas, el skip link y el foco nunca caen debajo de él. En celular y tablet sigue en el flujo.
 
@@ -318,7 +318,7 @@ Esquinas rectas en todo: `--radius-none: 0`, y todos los radios de shadcn apunta
 - **Filete** (`--border-hairline`, 1 px): todas las líneas, en `--color-line` (estructura) o `--color-rule` (separación). Enlaces subrayados con 1 px a 0,24 em.
 - **Marca** (`--border-mark-width`, 3 px): la barra ocre bajo el enlace actual del header (subrayado de 3 px a 0,45 em) y junto a la sección actual del índice.
 - **Marcas de esquina** (`corner-marks`): cuatro pares de trazos de 1 px fuera de cada esquina de una caja, de `--corner-mark-length` 0,625 rem (10 px) de largo, separados `--corner-mark-gap` 0,25 rem (4 px) del borde. Su color es `--color-line` (o `--corner-mark-color` si un estado lo cambia). Tienen función: muestran el borde exacto que ocupa una pieza y que su borde izquierdo es la misma línea donde empieza el texto.
-- **Proporciones de pieza:** portadas 3:2; capturas del About 16:9; galería del About 2:1; una pieza pendiente sin proporción decidida reserva 16:9. La proporción se reserva antes de que llegue el contenido.
+- **Proporciones de pieza:** portadas 3:2 en el índice del inicio y, en la página de caso, una banda 3:1 desde 768 px y 2:1 por debajo (las dos, en el registro); capturas del About 16:9; galería del About 2:1; una pieza pendiente sin proporción decidida reserva 16:9. La proporción se reserva antes de que llegue el contenido.
 - **Iconos dibujados, no glifos:** si hace falta un icono, se dibuja con líneas (trazos, gradientes o SVG), nunca con un carácter.
 
 ## Components
@@ -333,7 +333,14 @@ Primer elemento enfocable. Invisible hasta recibir foco; entonces aparece fijo a
 El último campo de cada página, a sangre, con el filete corrido encima (`rule-bleed-top`). Tres enlaces que pesan igual, en una fila centrada (`justify-content: center`), a `--text-ui` y peso 400, con 28 px entre ellos: el botón de copiar "Email", LinkedIn y el código del sitio. Si no caben en una fila, se parten centrados igual. Subrayados en `--color-on-field-muted` y `currentColor` con puntero. Relleno superior `--spacing-field-inset`, nunca menos de 3,5 rem (56 px): el espacio de la confirmación del correo encima del botón (42 px de caja + 8 px) sin cruzar la línea de arriba; solo cambia por debajo de unos 800 px. Inferior 40 px, 48 px desde 640.
 
 ### Opener (campo de apertura)
-El campo a sangre bajo el header (`field field-bleed rule-bleed`), con `--spacing-field-inset` arriba y abajo y el h1 en papel. En un caso: título a `--text-display` (máx. 20 ch), contexto a `--text-lead` a la medida de lectura, con el año detrás, separado por un espacio ("Datamart 2025"): misma familia, tamaño, peso e interlineado; el contexto en `--color-on-field` y el año en `--color-on-field-muted`, en un `<time>`. Sin etiquetas. Desde 1024 px el título y el contexto van de `read-start` a `rail-end`, y la columna de margen queda libre. En el About, solo el título. En el inicio (la bienvenida): el nombre a `--text-hero` de `margin-start` a `rail-end`; el resumen, un solo párrafo en la serif a 20 px (24 px desde 640) a la medida; correo y LinkedIn a `--text-small`. Resumen y contactos empiezan en el mismo borde que el nombre (`margin-start`), así que no queda ninguna columna vacía bajo él; 24 px entre nombre, resumen y contactos. El rol no se muestra aparte: lo dice el resumen.
+El campo a sangre bajo el header (`field field-bleed rule-bleed`), con `--spacing-field-inset` arriba y abajo y el h1 en papel, en el inicio y el About (la página de caso ya no lo usa). En el About, solo el título a `--text-display` (máx. 20 ch). En el inicio (la bienvenida): el nombre a `--text-hero` de `margin-start` a `rail-end`; el resumen, un solo párrafo en la serif a 20 px (24 px desde 640) a la medida; correo y LinkedIn a `--text-small`. Resumen y contactos empiezan en el mismo borde que el nombre (`margin-start`), así que no queda ninguna columna vacía bajo él; 24 px entre nombre, resumen y contactos. El rol no se muestra aparte: lo dice el resumen.
+
+### Apertura del caso
+Un solo bloque sobre `--color-paper`, sin campo, sin grano y sin filetes a sangre propios: portada, título, contexto y año, y la ficha, en ese orden en todos los anchos. La única línea a sangre que queda arriba es la del header (y, en /en, la del aviso de traducción); la ficha abre con su filete `--color-rule`, y la línea del h2 "Resumen" cierra el bloque.
+- **Espacios:** `--spacing-module` (40 px) del header a la portada; `--spacing-group` (24 px) de la portada al título, del título al contexto y del contexto a la ficha. "Resumen" sigue a `--spacing-module` de la ficha, como todo lo que sigue a una tabla.
+- **Portada:** la pinta la página (no el MDX), pendiente: marco `--color-line` con sus marcas de esquina, sin color. Banda 3:1 desde 768 px y 2:1 por debajo. Desde 1024 px va de `read-start` a `space-end`.
+- **Título y contexto:** los mismos tamaños de siempre (título a `--text-display`, máx. 20 ch; contexto a `--text-lead` a la medida). Título y contexto en `--color-ink`; el año en `--color-ink-muted`, en un `<time>`: la jerarquía es solo de color, como en el inicio. Sin etiquetas. Desde 1024 px van de `read-start` a `space-end`, y la columna de margen queda libre.
+- **Primera pantalla:** portada, título, contexto y ficha entran completos a 1440×900 (la ficha termina en unos 780 px) y a 390×844 (unos 690 px).
 
 ### Ficha (Rol, Equipo, Qué hice yo)
 La primera tabla de un caso, compuesta como pares rótulo/valor (con roles ARIA explícitos para que siga siendo tabla: `columnheader` y `cell`). Un filete `--color-rule` arriba y ninguno abajo: la línea del h2 que sigue cierra el bloque. Rótulos en mono `--text-meta` `--color-ink-muted`; los tres valores, "Qué hice yo" incluido, en Hanken `--text-ui` (1,4) y `--color-ink`. `--spacing-stack` sobre cada rótulo y `--spacing` (4 px) entre rótulo y valor.
@@ -341,13 +348,14 @@ La primera tabla de un caso, compuesta como pares rótulo/valor (con roles ARIA 
 - **Desde 768 px:** tres columnas (Rol, Equipo, Qué hice yo), cada rótulo sobre su valor, separadas por `--spacing-column`. Las columnas son `auto` y van juntas al inicio (`justify-content: start`): cada una mide lo que su contenido, así que un valor corto no se parte y el más largo se lleva el resto; cuando todo cabe, lo que sobra queda a la derecha y el ritmo entre columnas es el mismo en los tres casos.
 - **Desde 1024 px:** va de `read-start` a `space-end`, alineada con el título y el texto.
 
-### Pieza pendiente
-Una pieza que todavía no existe se muestra como la estructura esperando su color: un marco de 1 px en `--color-line` con sus cuatro marcas de esquina, sin relleno, sin dibujo, oculto a lectores de pantalla, con su pie si lo tiene. Nunca se dibuja lo que no existe. Las piezas del caso van de `read-start` a `space-end`. Pie de figura: 12 px por debajo, `--text-small`, `--color-ink-muted`, a la medida.
+### Pieza pendiente y portadas
+Una pieza que todavía no existe se muestra como la estructura esperando su color: un marco de 1 px en `--color-line` con sus cuatro marcas de esquina, sin relleno, sin dibujo, oculto a lectores de pantalla, con su pie si lo tiene. Nunca se dibuja lo que no existe. Las piezas del caso van de `read-start` a `space-end`. Las portadas siguen pendientes igual: en el índice del inicio 3:2, en la página de caso la banda (ver Apertura del caso). Pie de figura: 12 px por debajo, `--text-small`, `--color-ink-muted`, a la medida.
 
 ### Índice de secciones
-Los h2 del caso como lista de enlaces a `--text-small` (1,4), sin subrayado en reposo. La sección actual (la última cuyo h2 cruzó el 25 % superior del viewport) lleva peso 600 y una barra ocre de 3 px a su izquierda: una marca, no solo un color, y cambia sin animación.
+Los h2 del caso como lista de enlaces a `--text-small` (1,4), sin subrayado en reposo. La sección actual (la última cuyo h2 cruzó el 25 % superior del viewport) lleva peso 600 y una barra ocre de 3 px a su izquierda: una marca, no solo un color, y cambia sin animación. Antes de que ningún h2 cruce esa línea, la actual es la primera: "Resumen" está marcado desde que carga la página.
+- **"Resumen" lleva al título del caso**, no a su h2: el `h1` tiene el id de la primera sección (`#resumen`) y el h2 "Resumen" queda sin id, visible como título de sus párrafos.
 - **Debajo de 1024 px:** no hay índice; el caso se lee bajando.
-- **Desde 1024 px:** un riel fijo (`position: sticky`, `--rail-offset` (2 rem) debajo del header, alto máximo `100dvh − alto del header − 2 × --rail-offset` con scroll propio; el alto del header es el compacto donde el navegador lo compacta) en la columna `rail`, sin rótulo visible: la `<nav>` se nombra con `aria-label` ("En esta página" / "On this page"), y el riel empieza directamente en su primer enlace, a la altura de la línea superior de la ficha.
+- **Desde 1024 px:** un riel fijo (`position: sticky`, `--rail-offset` (2 rem) debajo del header, alto máximo `100dvh − alto del header − 2 × --rail-offset` con scroll propio; el alto del header es el compacto donde el navegador lo compacta) en la columna `rail`, sin rótulo visible: la `<nav>` se nombra con `aria-label` ("En esta página" / "On this page"). El riel empieza alineado arriba con el título del caso; la portada queda encima, sin ocupar su ancho.
 - Un solo índice en el HTML; por debajo de 1024 px, `display: none` lo saca también del árbol de accesibilidad. Sin JavaScript es una lista de enlaces; con él, la sección actual lleva `aria-current`.
 
 ### Tablas
@@ -378,7 +386,7 @@ El título en el campo, como cada página. El cuerpo en una columna sobre las l�
 Fuera del layout: sin header ni footer. La página es el campo solo, centrado en el viewport, con su marco de línea corrido para que se vea el desplazamiento; relleno `--spacing-field-inset` vertical y 24 px (40 px desde 640) lateral, ancho máximo el del marco. La cara y el h1 van en línea, misma familia, tamaño (`--text-display`), peso y color, así que la cara se lee como las primeras palabras del mensaje; la cara es una imagen con nombre (`role="img"`). "Ir al inicio" es el único botón relleno del sitio: un bloque en `--color-on-field` con texto `--color-field`, `--text-ui` semibold, relleno 12/20 px, esquinas rectas, subrayado al pasar el puntero.
 
 ### Aviso de traducción (/en)
-Cuando el cuerpo de una página en inglés cae al español, una franja en papel entre el header y el campo, cerrada por su propio filete a sangre: `--text-small` en `--color-ink-muted`, con el enlace a la otra versión en `--color-ink`, peso 500, sin cortar. Se lee antes del cuerpo y nunca se confunde con él. También aparece en el inicio en /en cuando algún caso del índice cae al español.
+Cuando el cuerpo de una página en inglés cae al español, una franja en papel entre el header y el comienzo de la página (el campo en el inicio y el About, la portada en un caso), cerrada por su propio filete a sangre: `--text-small` en `--color-ink-muted`, con el enlace a la otra versión en `--color-ink`, peso 500, sin cortar. Se lee antes del cuerpo y nunca se confunde con él. También aparece en el inicio en /en cuando algún caso del índice cae al español.
 
 ### Botón de copiar el correo y su confirmación
 En la bienvenida y en el footer, el correo es un `<button>` con el texto "Email" y el nombre accesible "Copiar email" / "Copy email" (contiene la palabra visible, WCAG 2.5.3). Se ve como los enlaces de contacto de su lugar (`.link-button`: mismo subrayado de 1 px, sobre el campo en `--color-on-field-muted`, con puntero en `currentColor`). Al activarlo (clic, Enter o Espacio) copia la dirección y muestra la confirmación: una burbuja fuera del flujo, para que nada se mueva, con fondo `--color-mark`, texto `--color-paper` a `--text-lead` (20 px) en peso 600, relleno 6/12 px, esquinas rectas y sin sombra. Es texto grande, así que el par vale con 4,0:1 en claro (6,1:1 en oscuro). Va 8 px encima del botón: en la bienvenida, alineada con su inicio; en el footer, centrada sobre él, porque tiene enlaces a los dos lados. El texto lleva exclamación: "¡Email copiado!" / "Email copied!". Desaparece sola a los 2 s y se cierra con Escape. Aparece y se va sin transición (la única sigue siendo la de la fila de caso), así que no depende de `prefers-reduced-motion`. No es un tooltip: es un mensaje de estado en una región `aria-live="polite"`, sin `role="tooltip"` ni `aria-describedby`. Sin JavaScript, o si el portapapeles falla, el correo es un enlace `mailto:` con el mismo texto.
@@ -412,7 +420,7 @@ Lo que Figma no expresa directamente:
 ### Do:
 - **Do** usar solo los tokens de `app/globals.css`; un valor nuevo se agrega primero como token, con su pareja claro/oscuro si es color.
 - **Do** correr siempre el campo 6 px y 5 px respecto de su línea (`--field-shift-x`, `--field-shift-y`), con grano solo en el campo.
-- **Do** abrir cada página con el campo y el h1 encima, y cerrarla con el footer en el campo.
+- **Do** abrir el inicio y el About con el campo y el h1 encima, el caso con su bloque en papel (portada, título, ficha), y cerrar cada página con el footer en el campo.
 - **Do** marcar "aquí estás" con el ocre y con algo más que el color (la barra de 3 px, el peso).
 - **Do** pasar el foco a `--color-on-field` dentro del campo.
 - **Do** mostrar una pieza pendiente como su marco de línea con marcas de esquina, sin dibujar lo que no existe.

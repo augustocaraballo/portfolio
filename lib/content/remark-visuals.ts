@@ -1,7 +1,7 @@
 import type { Nodes, Root } from "mdast";
 import type { MdxJsxFlowElement, MdxJsxTextElement } from "mdast-util-mdx-jsx";
 import { SKIP, visit } from "unist-util-visit";
-import { getVisual, isVisualId } from "@/visuals/registry";
+import { getVisual, isCoverId, isVisualId } from "@/visuals/registry";
 
 // The rules for <Visual> in the MDX (docs/ARCHITECTURE.md, section 5).
 // TypeScript cannot read .mdx files, so for them "fails to compile" means
@@ -96,6 +96,10 @@ function checkVisual(element: JsxElement, at: (node: Nodes) => string) {
   if (!isVisualId(id.value)) {
     problems.push(
       `${at(element)}: ${label}: el id no está en visuals/registry.ts. Agrégalo ahí o corrige el id en el MDX.`,
+    );
+  } else if (isCoverId(id.value)) {
+    problems.push(
+      `${at(element)}: ${label}: las portadas las pinta la página de caso, no el MDX. Quita este <Visual> y pon su texto alternativo en coverAlt, en el frontmatter.`,
     );
   } else {
     const entry = getVisual(id.value);

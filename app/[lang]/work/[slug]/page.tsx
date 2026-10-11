@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CaseCover } from "@/components/case/case-cover";
 import { OtherCases } from "@/components/case/other-cases";
 import { SectionIndex } from "@/components/case/section-index";
 import { TranslationNotice } from "@/components/layout/translation-notice";
@@ -9,6 +10,7 @@ import { getCase } from "@/lib/content/load";
 import { getDictionaryFor } from "@/lib/i18n/get-dictionary";
 import { caseIdFor, casePath } from "@/lib/i18n/paths";
 import { notFound } from "@/lib/platform/navigation";
+import { caseCovers } from "@/visuals/registry";
 
 // One page per case and locale; the layout already generates each locale.
 export function generateStaticParams({
@@ -58,26 +60,31 @@ export default async function CasePage({
       )}
       {/* A body that fell back keeps its own language, for screen readers. */}
       <article lang={fellBack ? contentLang : undefined}>
-        {/* The colour field, edge to edge, with the case's h1 on it. The year
-            follows the context, quieter only by colour; the tags stay on the
-            home's index. */}
-        <header className="rule-bleed field-bleed field">
-          <div className="opener page-frame page-grid">
-            <h1 className="opener-title">{frontmatter.title}</h1>
+        {/* One block on the paper, in the same grid as the body and the
+            index: cover, title with its context and year, then the facts
+            (the MDX's first table). The cover sits outside the <header> so
+            the rail can start on the title's row. The year follows the
+            context, quieter only by colour; the tags stay on the home's
+            index. The h1 carries the first section's id: the index's
+            first link (the summary) leads here. */}
+        <div className="case-layout page-frame page-grid">
+          <CaseCover id={caseCovers[id]} alt={frontmatter.coverAlt} />
+          <header className="case-opening">
+            <h1 id={sections[0]?.id} className="opener-title">
+              {frontmatter.title}
+            </h1>
             <p className="opener-context">
               {/* One text node with its space: React would separate two with a
                   comment, and Chrome then drops the space when it reads it. */}
               {`${frontmatter.context} `}
               <time
                 dateTime={String(frontmatter.year)}
-                className="text-on-field-muted"
+                className="text-ink-muted"
               >
                 {frontmatter.year}
               </time>
             </p>
-          </div>
-        </header>
-        <div className="case-layout page-frame page-grid">
+          </header>
           <SectionIndex sections={sections} label={dict.sectionIndexLabel} />
           <div className="case-body">
             <Content components={mdxComponents} />

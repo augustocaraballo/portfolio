@@ -569,7 +569,9 @@
 
 @layer components {
   /* --------------------------------------------------------------------
-   * Openers: the field below the header, with the page's h1 on it.
+   * Openers: the field below the header, with the page's h1 on it (the
+   * home and the About). A case opens on the paper instead
+   * (.case-opening), with the same title and context type.
    * ------------------------------------------------------------------ */
   .opener {
     padding-block: var(--spacing-field-inset);
@@ -599,30 +601,32 @@
   }
 
   /* --------------------------------------------------------------------
-   * The case: facts, cover, index and the reading column.
-   * Below 1024 px the body dissolves into one column (display: contents),
-   * so the facts and the cover come first without reordering the MDX; the
-   * section index only exists from 1024 px. None of them holds anything focusable, so the
-   * keyboard order stays the source order.
+   * The case: one block on the paper (cover, title with its context and
+   * year, facts), then the body, with the section index beside it from
+   * 1024 px. The block's steps are short (module above the cover, group
+   * between the rest) so it reads as one. Below 1024 px everything is one
+   * column in source order: the body dissolves (display: contents) and the
+   * section index does not exist.
    * ------------------------------------------------------------------ */
   .case-layout {
     display: flex;
     flex-direction: column;
   }
+  /* The step under the cover is its own margin, not the title's: from
+     1024 px it stays in the cover's row, so the title's row (and the rail)
+     starts exactly at the title. */
+  .case-cover {
+    margin-top: var(--spacing-module);
+    margin-bottom: var(--spacing-group);
+  }
   .case-body {
     display: contents;
   }
   .case-body > * {
-    order: 3;
     margin-top: var(--spacing-stack);
   }
-  .case-body > :first-child {
-    order: 1;
-    margin-top: var(--spacing-module);
-  }
   .case-body > table:first-of-type {
-    order: 0;
-    margin-top: var(--spacing-module);
+    margin-top: var(--spacing-group);
   }
   .case-index-rail {
     display: none;
@@ -635,28 +639,29 @@
     .case-layout {
       display: grid;
     }
+    /* Row 1 is the cover and row 2 the title: the rail starts on the
+       title's row, so the summary's link and the h1 share a top. */
+    .case-cover {
+      grid-column: read-start / space-end;
+      grid-row: 1;
+    }
+    .case-opening {
+      grid-column: read-start / space-end;
+      grid-row: 2;
+    }
     .case-body > * {
-      order: 2;
       grid-column: read;
     }
-    .case-body > table:first-of-type {
-      order: 0;
-    }
-    .case-body > :first-child {
-      order: 1;
-      grid-column: read-start / space-end;
-    }
-    /* The rail spans every row, so the index stays in view while reading.
-       It sticks --rail-offset below the header, which sticks too: while
-       the rail is stuck the page is scrolled, so where the header compacts
-       it follows the compact height. */
+    /* The rail spans every row from the title on, so the index stays in
+       view while reading. It sticks --rail-offset below the header, which
+       sticks too: while the rail is stuck the page is scrolled, so where
+       the header compacts it follows the compact height. */
     .case-index-rail {
       display: block;
       grid-column: rail;
-      grid-row: 1 / span 400;
+      grid-row: 2 / span 400;
       position: sticky;
       top: calc(var(--header-height) + var(--rail-offset));
-      margin-top: var(--spacing-module);
       max-height: calc(100dvh - var(--header-height) - 2 * var(--rail-offset));
       overflow-y: auto;
     }
@@ -737,6 +742,16 @@
      does not change, waiting for its colour. */
   .piece-pending {
     border: var(--border-hairline) solid var(--color-line);
+  }
+  /* A frame with its own ratio on phones (VisualFrame's mobileRatio): the
+     ratios come from the registry, the breakpoint from DESIGN.md. */
+  .frame-ratio-responsive {
+    aspect-ratio: var(--frame-ratio-mobile);
+  }
+  @media (width >= 48rem) {
+    .frame-ratio-responsive {
+      aspect-ratio: var(--frame-ratio);
+    }
   }
   figcaption {
     margin-top: 0.75rem;

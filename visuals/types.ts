@@ -83,6 +83,14 @@ export type CoverFields = {
   og?: Localized<ImageAsset>;
 };
 
+/**
+ * The cover as a band at the top of its case page, wider than in the home's
+ * index (its own ratio): one ratio from 768 px, another for phones. Only the
+ * frame's shape: with a source, the cover's file fills it, cropped. Open
+ * Graph never comes from the band (docs/ARCHITECTURE.md, SEO).
+ */
+export type CoverBand = { ratio: Ratio; mobile: { ratio: Ratio } };
+
 /** The same entry with its source required, kind by kind. */
 type WithSource<Entry> = Entry extends { source?: infer Source }
   ? Entry & { source: NonNullable<Source> }
@@ -90,8 +98,10 @@ type WithSource<Entry> = Entry extends { source?: infer Source }
 
 /**
  * A cover is pending, or a piece with its file plus CoverFields: once it
- * has a source, placeholder and still are required.
+ * has a source, placeholder and still are required. Either way it declares
+ * its band.
  */
-export type CoverEntry =
+export type CoverEntry = (
   | PendingEntry
-  | (WithSource<ImageEntry | VideoEntry | ComponentEntry> & CoverFields);
+  | (WithSource<ImageEntry | VideoEntry | ComponentEntry> & CoverFields)
+) & { band: CoverBand };

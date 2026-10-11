@@ -17,7 +17,8 @@ import { readFrontmatter } from "@/lib/content/compile";
 import { checkVisuals } from "@/lib/content/remark-visuals";
 import { validateContent } from "@/lib/content/validate";
 import { committedOverrides } from "@/lib/review-overrides";
-import { registry } from "@/visuals/registry";
+import { caseFrontmatter } from "@/lib/content/schemas";
+import { isCoverId, isVisualId, registry } from "@/visuals/registry";
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -69,7 +70,9 @@ for (const override of committedOverrides()) {
 }
 
 // 4. Registry entries no MDX uses.
+// Covers are drawn by the case page (caseCovers), never by an MDX.
 for (const id of Object.keys(registry)) {
+  if (isVisualId(id) && isCoverId(id)) continue;
   if (!usedIds.has(id)) {
     warnings.push(
       `visuals/registry.ts: "${id}" no la usa ningún MDX. Úsala en un <Visual> o borra la entrada.`,
@@ -77,12 +80,22 @@ for (const id of Object.keys(registry)) {
   }
 }
 
-// 5. Cases without description (the About has none on purpose).
+// 5. Case frontmatter against its schema (coverAlt once a cover has a
+// source, among others), and cases without description (the About has none
+// on purpose).
 for (const { file, source } of files.filter((f) =>
   f.file.includes("/cases/"),
 )) {
   try {
     const data = readFrontmatter(source) as { description?: unknown };
+    const parsed = caseFrontmatter.safeParse(data);
+    if (!parsed.success) {
+      errors.push(
+        ...parsed.error.issues.map(
+          (issue) => `${file}: ${issue.path.join(".")}: ${issue.message}`,
+        ),
+      );
+    }
     if (!data?.description) {
       warnings.push(
         `${file}: el caso no tiene description. Escríbela en el frontmatter; sin ella, la página sale sin description para buscadores y Open Graph.`,

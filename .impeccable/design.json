@@ -89,7 +89,7 @@
         "canonical": "light-dark(#2a5263, #2a5263)",
         "light": "#2a5263",
         "dark": "#2a5263",
-        "purpose": "La capa de color: openers, footer, hover de filas de caso, la lección. Igual en los dos temas.",
+        "purpose": "La capa de color: el opener del inicio y del About, footer, hover de filas de caso, la lección. Igual en los dos temas. La página de caso abre sin ella.",
         "contrast": {
           "againstPaper": {
             "light": "7.6:1",
@@ -481,9 +481,17 @@
       "name": "Opener",
       "kind": "custom",
       "refersTo": "opener",
-      "description": "El campo a sangre bajo el header con el h1 de la página; en un caso, el contexto con el año detrás, más tenue.",
-      "html": "<div class=\"ds-opener\"><h1 class=\"ds-opener-title\">La misma aplicación para dos bancos, construida una vez</h1><p class=\"ds-opener-context\">Datamart <time class=\"ds-opener-year\" datetime=\"2025\">2025</time></p></div>",
+      "description": "El campo a sangre bajo el header con el h1 de la página, en el inicio y el About. La página de caso ya no lo usa: abre en papel (Case opening).",
+      "html": "<div class=\"ds-opener\"><h1 class=\"ds-opener-title\">[Título del About: copy del MDX]</h1></div>",
       "css": ".ds-opener { position: relative; isolation: isolate; margin-top: var(--field-shift-y, 5px); padding: var(--spacing-field-inset, 72px) var(--spacing-gutter, 40px); color: var(--color-on-field); background-color: var(--color-field); background-image: var(--field-grain); background-size: 180px; background-blend-mode: soft-light; font-family: var(--font-sans); } .ds-opener::after { content: \"\"; position: absolute; inset-inline: 0; top: calc(-1 * (var(--field-shift-y, 5px) + 1px)); height: 1px; background: var(--color-line); mix-blend-mode: multiply; } .ds-opener-title { margin: 0; max-width: 20ch; font-size: var(--text-display, 4.25rem); line-height: 1.04; letter-spacing: -0.025em; font-weight: 600; } .ds-opener-context { margin: 1.5rem 0 0; max-width: 35rem; font-size: 1.25rem; line-height: 1.5; } .ds-opener-year { color: var(--color-on-field-muted); }"
+    },
+    {
+      "name": "Case opening",
+      "kind": "custom",
+      "refersTo": "case-opening",
+      "description": "La apertura del caso: un solo bloque en papel, sin campo. Portada como banda (3:1 desde 768 px, 2:1 en celular, pendiente con sus marcas de esquina), título, contexto con el año en tinta tenue y la ficha, separados por --spacing-group.",
+      "html": "<div class=\"ds-case-opening\"><figure class=\"ds-case-cover\" aria-hidden=\"true\"><div class=\"ds-piece-pending ds-band\"></div></figure><h1 class=\"ds-opener-title\">La misma aplicación para dos bancos, construida una vez</h1><p class=\"ds-case-context\">Datamart <time datetime=\"2025\">2025</time></p></div>",
+      "css": ".ds-case-opening { padding: var(--spacing-module, 2.5rem) var(--spacing-gutter, 40px) 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); } .ds-case-cover { margin: 0 0 var(--spacing-group, 1.5rem); } .ds-band { aspect-ratio: 2 / 1; } @media (width >= 48rem) { .ds-band { aspect-ratio: 3 / 1; } } .ds-case-context { margin-top: var(--spacing-group, 1.5rem); font-size: var(--text-lead, 1.25rem); line-height: 1.5; } .ds-case-context time { color: var(--color-ink-muted); }"
     },
     {
       "name": "Header navigation",
@@ -513,8 +521,8 @@
       "name": "Section index",
       "kind": "nav",
       "refersTo": "section-index",
-      "description": "Los h2 del caso; la sección actual lleva peso y una barra ocre de 3px, no solo color. Solo desde 1024px, como riel; sin rótulo visible (aria-label).",
-      "html": "<nav class=\"ds-index\" aria-label=\"En esta página\"><ol class=\"ds-section-list\"><li><a href=\"#\">Overview</a></li><li><a href=\"#\" aria-current=\"true\">Resultados</a></li><li><a href=\"#\">La plantilla es un flujo</a></li></ol></nav>",
+      "description": "Los h2 del caso; la sección actual lleva peso y una barra ocre de 3px, no solo color, y la primera (Resumen) está marcada desde que carga. Resumen lleva al título del caso. Solo desde 1024px, como riel alineado arriba con el título; sin rótulo visible (aria-label).",
+      "html": "<nav class=\"ds-index\" aria-label=\"En esta página\"><ol class=\"ds-section-list\"><li><a href=\"#\">Resumen</a></li><li><a href=\"#\" aria-current=\"true\">Resultados</a></li><li><a href=\"#\">La plantilla es un flujo</a></li></ol></nav>",
       "css": ".ds-index { width: 12.5rem; color: var(--color-ink); font-family: var(--font-sans); } .ds-section-list { display: grid; gap: 0.125rem; margin: 0; padding: 0 0 0 calc(0.75rem + 3px); list-style: none; font-size: 0.875rem; line-height: 1.4; } .ds-section-list a { position: relative; display: block; padding-block: 0.3rem; color: inherit; text-decoration: none; } .ds-section-list a:hover { text-decoration: underline; } .ds-section-list a:focus-visible { outline: 2px solid var(--color-mark); outline-offset: 3px; } .ds-section-list a[aria-current] { font-weight: 600; } .ds-section-list a[aria-current]::before { content: \"\"; position: absolute; left: calc(-1 * (0.75rem + 3px)); top: 0.45rem; bottom: 0.45rem; width: 3px; background-color: var(--color-mark); }"
     },
     {

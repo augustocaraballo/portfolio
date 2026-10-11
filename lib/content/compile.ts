@@ -25,13 +25,15 @@ export function readFrontmatter(source: string): unknown {
 export type Compiled = { Content: MDXContent; sections: Section[] };
 
 /**
- * Compiles a whole MDX file into a component, plus its ## sections. The
+ * Compiles a whole MDX file into a component, plus its ## sections (with
+ * firstOnTitle, the first one's id is left for the page's h1). The
  * frontmatter stays in the source so error line numbers match the file;
  * remark-frontmatter keeps it out of the output.
  */
 export async function compileMdx(
   source: string,
   file: string,
+  { firstOnTitle = false }: { firstOnTitle?: boolean } = {},
 ): Promise<Compiled> {
   const sections: Section[] = [];
   const { default: Content } = await evaluate(
@@ -47,7 +49,10 @@ export async function compileMdx(
         remarkResults,
         [remarkVisuals, { production: process.env.NODE_ENV === "production" }],
       ],
-      rehypePlugins: [[rehypeSectionIndex, { sections }], rehypeTableLabels],
+      rehypePlugins: [
+        [rehypeSectionIndex, { sections, firstOnTitle }],
+        rehypeTableLabels,
+      ],
     },
   );
   return { Content, sections };
