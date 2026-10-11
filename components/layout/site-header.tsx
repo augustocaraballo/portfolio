@@ -13,6 +13,12 @@ type SiteHeaderProps = { lang: Locale; dict: Dictionary };
 // force it to review it; any build ignores the override.
 const showLanguageToggle = entryLocale === "en" || languageToggleOverride();
 
+/** The name's initials ("AC"): the header's mark on a phone. */
+const monogram = site.name
+  .split(/\s+/)
+  .map((word) => word[0])
+  .join("");
+
 export function SiteHeader({ lang, dict }: SiteHeaderProps) {
   const home = `/${lang}`;
   const cv = site.cv[lang] ?? site.cv.es;
@@ -21,18 +27,27 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
     // Sticky from 1024 px only (DECISIONS.md), at a fixed height that the
     // scroll padding and the section rail follow (--header-height). Paper
     // underneath, so nothing shows through. The line under it runs edge to
-    // edge; every page's field starts below it.
+    // edge; every page's field starts below it. Under 640 px the name is its
+    // monogram, set apart from the links by a wider gap than theirs: both
+    // lead home, so the mark and the navigation read as two groups. The
+    // language selector, when shown, takes its own line there.
     <header className="rule-bleed bg-paper lg:sticky lg:top-0 lg:z-20">
-      <div className="page-frame flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 pt-4 pb-3 sm:py-5 lg:h-(--header-height) lg:content-center lg:py-0">
-        {/* The name is the site's identity, never marked as current. */}
+      <div className="page-frame flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 pt-4 pb-3 max-sm:justify-start max-sm:gap-x-(--spacing-module) sm:py-5 lg:h-(--header-height) lg:content-center lg:py-0">
+        {/* The name is the site's identity, never marked as current. On a
+            phone it shows the monogram; its name is still the full one
+            ("AC, Augusto Caraballo"), with the visible word in it. */}
         <Link
           href={home}
           className="py-1 font-semibold no-underline hover:underline"
         >
-          {site.name}
+          <span className="sm:hidden">
+            {monogram}
+            <span className="sr-only">, {site.name}</span>
+          </span>
+          <span className="max-sm:hidden">{site.name}</span>
         </Link>
         <nav aria-label={dict.navLabel}>
-          <ul className="site-nav flex flex-wrap gap-x-5 gap-y-1 sm:gap-x-7">
+          <ul className="site-nav flex flex-wrap gap-x-(--spacing-stack) gap-y-1 sm:gap-x-7">
             <li>
               <NavLink href={home} page={home} section={`${home}/work/`}>
                 {dict.navWork}
@@ -57,15 +72,17 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
           </ul>
         </nav>
         {showLanguageToggle && (
-          <LanguageToggle
-            current={lang}
-            equivalents={
-              Object.fromEntries(
-                locales.map((to) => [to, equivalentPaths(lang, to)]),
-              ) as Record<Locale, Record<string, string>>
-            }
-            label={dict.languageLabel}
-          />
+          <div className="max-sm:basis-full max-sm:text-right">
+            <LanguageToggle
+              current={lang}
+              equivalents={
+                Object.fromEntries(
+                  locales.map((to) => [to, equivalentPaths(lang, to)]),
+                ) as Record<Locale, Record<string, string>>
+              }
+              label={dict.languageLabel}
+            />
+          </div>
         )}
       </div>
     </header>
