@@ -780,13 +780,13 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
   - No actualiza el `#` de la URL al hacer scroll (llenaría el historial) ni anuncia el
     cambio con `aria-live` (sería ruido). La línea queda debajo del header, que es
     pegajoso desde 1024 px: es una constante de `section-index.tsx`.
-- **Al final, los otros dos casos**, según `order`: título y contexto, enlazados.
+- **Al final, los otros dos casos**, según `order`: título y año, enlazados.
   - Van fuera del `<article>`, después de él (y del aviso de procedencia): no son parte
     del caso, son navegación del sitio.
   - Un `<nav aria-labelledby>` que apunta a su `<h2>`, con una `<ul>`. Ese `h2` lo pone
     la página, no el MDX, así que no entra en el índice de secciones.
-  - Cada enlace es el bloque completo (título y contexto). Su nombre accesible es el
-    título (`aria-labelledby`) y el contexto es su descripción (`aria-describedby`).
+  - Cada enlace es el bloque completo (título y año). Su nombre accesible es el
+    título (`aria-labelledby`) y el año es su descripción (`aria-describedby`).
     Dentro no hay otro elemento interactivo. Si el caso cae al español, el enlace lleva
     `lang="es"`.
   - Los ids empiezan con `other-case`, para no chocar con los que `rehypeSectionIndex`
