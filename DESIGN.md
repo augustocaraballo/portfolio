@@ -150,7 +150,7 @@ Es un café de buena marca: legible y sobrio al primer segundo, y la calidad se 
 **Key Characteristics:**
 - Una línea estructural fija y un solo campo de color corrido (6 px, 5 px) respecto de ella.
 - El campo abre y cierra cada página; entre medio, papel limpio para leer.
-- Un único acento cálido (ocre) para "dónde estás", el foco y la selección, nunca como color de texto en claro.
+- Un único acento cálido (ocre) para "dónde estás", el foco, la selección y la confirmación de una acción, nunca como color de texto en claro.
 - Tres voces: grotesca (estructura e interfaz), serif (lectura), mono (datos).
 - Esquinas rectas en todo, sin sombras, sin tarjetas.
 - Una sola interacción con movimiento: el campo que se imprime bajo una fila de caso.
@@ -173,7 +173,7 @@ Neutros cálidos de papel y tinta, un solo campo azul verdoso y un solo punto oc
 | `--color-field` | `#2a5263` | `#2a5263` | El campo de color. El mismo en los dos temas: es la misma capa sobre otro papel. | 7,6:1 contra papel claro; 2,1:1 contra papel oscuro (borde, no texto) |
 | `--color-on-field` | `#f4f2ed` | `#eae4da` | Texto sobre el campo; foco dentro del campo. | 7,6:1 / 6,7:1 |
 | `--color-on-field-muted` | `#c3d0cf` | `#bccbcb` | Texto secundario sobre el campo: año, etiquetas, rol; subrayados sobre el campo. | 5,3:1 / 5,0:1 |
-| `--color-mark` | `#b0642c` | `#d6844a` | El único punto cálido: enlace actual, sección actual, foco, cursor de texto y fondo de la selección. | 4,0:1 / 6,1:1 sobre papel |
+| `--color-mark` | `#b0642c` | `#d6844a` | El único punto cálido: enlace actual, sección actual, foco, cursor de texto, fondo de la selección y confirmación de una acción. | 4,0:1 / 6,1:1 sobre papel |
 | `--color-danger` | `#9e2a1f` | `#e07a6a` | Reservado para errores. Ninguna superficie del sitio lo usa hoy. | 6,7:1 / 6,0:1 sobre papel |
 
 Los contrastes de tinta, texto secundario, texto sobre el campo y ocre son los de `DECISIONS.md` y los comentarios de `app/globals.css`; los de `paper-sunk`, `rule`, `line`, `field` contra papel y `danger` están calculados con la fórmula WCAG 2 a partir de los mismos hex.
@@ -182,7 +182,7 @@ Los contrastes de tinta, texto secundario, texto sobre el campo y ocre son los d
 - **Campo azul verdoso** (`--color-field`): la capa de color. Abre cada página (el opener con el h1), la cierra (footer), aparece bajo una fila de caso al pasar el puntero o el foco, y lleva la lección del caso 2. Siempre con grano y siempre corrido respecto de su línea.
 
 ### Tertiary
-- **Ocre** (`--color-mark`): "aquí estás". La barra de 3 px bajo el enlace actual del header, la barra de 3 px junto a la sección actual del índice, el contorno de foco de 2 px, el cursor de texto y el fondo de la selección de texto, con `--color-paper` encima.
+- **Ocre** (`--color-mark`): "aquí estás". La barra de 3 px bajo el enlace actual del header, la barra de 3 px junto a la sección actual del índice, el contorno de foco de 2 px, el cursor de texto, el fondo de la selección de texto, con `--color-paper` encima, y la confirmación de una acción (la burbuja de "Email copiado").
 
 ### Neutral
 - **Papel cálido** (`--color-paper`) y **papel hundido** (`--color-paper-sunk`): fondos.
@@ -195,7 +195,7 @@ Los contrastes de tinta, texto secundario, texto sobre el campo y ocre son los d
 `@theme inline` define los nombres de shadcn como **alias, no valores**: cada uno apunta a un token de arriba, para que un primitivo copiado de shadcn tome los colores del sitio. `background → paper`, `foreground → ink`, `muted → paper-sunk`, `muted-foreground → ink-muted`, `border → rule`, `input → rule`, `ring → mark`, `primary → field`, `primary-foreground → on-field`, `secondary`/`accent → paper-sunk` (con `ink` encima), `card`/`popover → paper` (con `ink`), `destructive → danger`, `--font-heading → --font-sans`, y todos los `--radius-*` de shadcn (`sm` a `4xl`) → `--radius-none`. Nunca se les asigna un valor propio.
 
 ### Named Rules
-**The One Warm Point Rule.** El ocre solo marca dónde estás, el foco y la selección. Nunca decora, nunca es un botón, nunca es texto: en papel claro mide 4,0:1, suficiente para una marca y no para leer.
+**The One Warm Point Rule.** El ocre solo marca dónde estás, el foco, la selección y la confirmación de una acción. Nunca decora, nunca es un botón, nunca es texto: en papel claro mide 4,0:1, suficiente para una marca y no para leer.
 
 **The Same Field Rule.** El campo es `#2a5263` en los dos temas. El tema cambia el papel y la tinta; la capa de color no cambia.
 
@@ -328,7 +328,7 @@ Sobre papel, cerrado por un filete a sangre en `--color-line` (`rule-bleed`). No
 Primer elemento enfocable. Invisible hasta recibir foco; entonces aparece fijo a 12 px de la esquina superior izquierda: tinta de fondo, papel de texto, peso 500, relleno 10/16 px, sin subrayado.
 
 ### Footer
-El último campo de cada página, a sangre, con el filete corrido encima (`rule-bleed-top`). El correo es la acción principal, a `--text-lead` en celular y `--text-heading` desde 640 px, peso 500; LinkedIn y el código del sitio al lado. Subrayados en `--color-on-field-muted` y `currentColor` con puntero. Relleno superior `--spacing-field`; inferior 40 px, 48 px desde 640.
+El último campo de cada página, a sangre, con el filete corrido encima (`rule-bleed-top`). El correo es la acción principal: el botón de copiar "Email", a `--text-lead` en celular y `--text-heading` desde 640 px, peso 500, con su confirmación a la derecha; LinkedIn y el código del sitio al lado. Subrayados en `--color-on-field-muted` y `currentColor` con puntero. Relleno superior `--spacing-field`; inferior 40 px, 48 px desde 640.
 
 ### Opener (campo de apertura)
 El campo a sangre bajo el header (`field field-bleed rule-bleed`), con `--spacing-field` arriba y abajo y el h1 en papel. En un caso: título a `--text-display` (máx. 20 ch), contexto a `--text-lead` a la medida de lectura, y año y etiquetas en mono `--color-on-field-muted` (cada etiqueta en una sola línea, 24 px entre ellas). Desde 1024 px el título y el contexto van de `read-start` a `rail-end`, y año y etiquetas cuelgan en la columna de margen, en columna, a la altura de la primera línea del título. En el About, solo el título. En el inicio (la bienvenida): el nombre a `--text-hero` de `margin-start` a `rail-end`; el rol en `--color-on-field-muted`, peso 500, que desde 1024 px cuelga en la columna de margen a `--text-ui`; el resumen en la serif a 20 px (24 px desde 640) a la medida; correo y LinkedIn a `--text-small`.
@@ -374,6 +374,9 @@ Fuera del layout: sin header ni footer. La página es el campo solo, centrado en
 
 ### Aviso de traducción (/en)
 Cuando el cuerpo de una página en inglés cae al español, una franja en papel entre el header y el campo, cerrada por su propio filete a sangre: `--text-small` en `--color-ink-muted`, con el enlace a la otra versión en `--color-ink`, peso 500, sin cortar. Se lee antes del cuerpo y nunca se confunde con él. También aparece en el inicio en /en cuando algún caso del índice cae al español.
+
+### Botón de copiar el correo y su confirmación
+En la bienvenida y en el footer, el correo es un `<button>` con el texto "Email" y el nombre accesible "Copiar email" / "Copy email" (contiene la palabra visible, WCAG 2.5.3). Se ve como los enlaces de contacto de su lugar (`.link-button`: mismo subrayado de 1 px, sobre el campo en `--color-on-field-muted`, con puntero en `currentColor`). Al activarlo (clic, Enter o Espacio) copia la dirección y muestra la confirmación: una burbuja fuera del flujo, para que nada se mueva, con fondo `--color-mark`, texto `--color-paper` a `--text-lead` (20 px) en peso 600, relleno 6/12 px, esquinas rectas y sin sombra. Es texto grande, así que el par vale con 4,0:1 en claro (6,1:1 en oscuro). En la bienvenida va 8 px encima del botón, porque a su derecha está LinkedIn; en el footer, 16 px a su derecha, para no cruzar la línea de arriba. Desaparece sola a los 2 s y se cierra con Escape. Aparece y se va sin transición (la única sigue siendo la de la fila de caso), así que no depende de `prefers-reduced-motion`. No es un tooltip: es un mensaje de estado en una región `aria-live="polite"`, sin `role="tooltip"` ni `aria-describedby`. Sin JavaScript, o si el portapapeles falla, el correo es un enlace `mailto:` con el mismo texto.
 
 ### Enlaces, foco y selección
 Enlaces subrayados con 1 px en `--color-rule` a 0,24 em; con puntero, en `currentColor`. Sobre el campo, subrayado en `--color-on-field-muted`. Foco: contorno de 2 px en `--color-mark` a 3 px (en el campo, `--color-on-field`). Selección de texto: fondo `--color-mark` con texto `--color-paper` (4,0:1 en claro, 6,1:1 en oscuro), también dentro del campo, donde un resaltado azul no se vería; lo activa el propio visitante, así que se acepta por debajo de 4,5:1. Cursor de texto en `--color-mark`. La scrollbar usa `--color-rule` sobre `--color-paper`.

@@ -262,14 +262,18 @@
     outline: 2px solid var(--color-mark);
     outline-offset: 3px;
   }
-  a {
+  /* .link-button: a button that sits among links and looks like one. */
+  :is(a, .link-button) {
     text-decoration-line: underline;
     text-decoration-thickness: var(--border-hairline);
     text-decoration-color: var(--color-rule);
     text-underline-offset: 0.24em;
   }
+  .link-button {
+    cursor: pointer;
+  }
   @media (hover: hover) {
-    a:hover {
+    :is(a, .link-button):hover {
       text-decoration-color: currentColor;
     }
   }
@@ -449,13 +453,52 @@
   }
 
   /* Links set on the field: underlines in the field's quieter tone. */
-  .on-field-links a {
+  .on-field-links :is(a, .link-button) {
     text-decoration-color: var(--color-on-field-muted);
   }
   @media (hover: hover) {
-    .on-field-links a:hover {
+    .on-field-links :is(a, .link-button):hover {
       text-decoration-color: currentColor;
     }
+  }
+
+  /*
+   * The confirmation of an action (CopyEmail): a box in the warm mark above
+   * or beside the control, off the flow so nothing moves. Large semibold text, so the
+   * paper on the mark counts as large text: 4.0:1 light, 6.1:1 dark. It
+   * appears and goes without a transition (the case row keeps the only one).
+   */
+  /* Not Tailwind's inline-block: --spacing-block makes that class also set
+     inline-size: 2.5rem. */
+  .action-anchor {
+    position: relative;
+    display: inline-block;
+  }
+  .action-confirmation {
+    position: absolute;
+    bottom: calc(100% + var(--spacing) * 2);
+    left: 0;
+    z-index: 2;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  /* Beside the control instead, where the space above holds a line. */
+  .action-confirmation[data-placement="end"] {
+    bottom: auto;
+    top: 50%;
+    left: calc(100% + var(--spacing) * 4);
+    translate: 0 -50%;
+  }
+  .action-confirmation > * {
+    display: block;
+    padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
+    background-color: var(--color-mark);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: var(--text-lead);
+    line-height: var(--text-lead--line-height);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: normal;
   }
 }
 

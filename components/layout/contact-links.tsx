@@ -1,10 +1,5 @@
 import type { ReactNode } from "react";
 
-/** The address itself as the text, with mailto. */
-export function EmailLink({ email }: { email: string }) {
-  return <a href={`mailto:${email}`}>{email}</a>;
-}
-
 type ExternalLinkProps = { href: string; notice: string; children: ReactNode };
 
 /** Opens in a new tab and says so to screen readers. */

@@ -1,7 +1,8 @@
 import type { Dictionary } from "@/content/dictionary";
 import type { Home } from "@/content/home";
 import { site } from "@/content/site";
-import { EmailLink, ExternalLink } from "@/components/layout/contact-links";
+import { ExternalLink } from "@/components/layout/contact-links";
+import { CopyEmail } from "@/components/layout/copy-email";
 
 type WelcomeSlotProps = { home: Home; dict: Dictionary };
 
@@ -29,7 +30,12 @@ export function WelcomeSlot({ home, dict }: WelcomeSlotProps) {
         </div>
         <ul className="mt-(--spacing-group) flex flex-wrap gap-x-6 gap-y-2 text-small lg:col-[read] lg:row-[3]">
           <li>
-            <EmailLink email={site.email} />
+            <CopyEmail
+              email={site.email}
+              label={dict.emailLabel}
+              actionLabel={dict.emailCopyLabel}
+              copiedLabel={dict.emailCopied}
+            />
           </li>
           <li>
             <ExternalLink href={site.linkedin} notice={dict.newTabNotice}>

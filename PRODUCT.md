@@ -50,7 +50,7 @@ Diseña sistemas antes que pantallas y se mueve entre Figma y el código. Propus
 
 ## Fuera de alcance
 
-No hay blog, CMS, buscador, comentarios, autenticación ni formulario de contacto. El contacto es un enlace `mailto`.
+No hay blog, CMS, buscador, comentarios, autenticación ni formulario de contacto. El contacto es un botón "Email" que copia la dirección al portapapeles; sin JavaScript, o si el portapapeles falla, abre `mailto:`.
 
 ## Brand Commitments
 

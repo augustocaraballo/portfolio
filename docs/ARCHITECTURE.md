@@ -321,7 +321,7 @@ leen de ahí.
 export const site: Site = {
   name: "Augusto Caraballo",
   role: "Product Designer",
-  email: "augustocaraballo116@gmail.com", // se enlaza como mailto:
+  email: "augustocaraballo116@gmail.com", // se copia con el botón "Email"; mailto: de respaldo
   linkedin: "https://www.linkedin.com/in/augustocaraballo",
   cv: {
     es: "/cv/Augusto-Caraballo-Product-Designer-CV-ES.pdf",
@@ -794,7 +794,8 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
     con `getCases(lang)`: el navegador recibe los enlaces ya hechos.
 
 **Footer:** desde `content/site.ts`.
-- El correo, con la dirección misma como texto y `mailto:`.
+- El correo: un botón "Email" que copia la dirección (`components/layout/copy-email.tsx`,
+  el mismo de la bienvenida); sin JavaScript o si el portapapeles falla, `mailto:`.
 - LinkedIn y el código del sitio (el repositorio del portafolio, no el perfil de
   GitHub). Los dos abren en pestaña nueva (`target="_blank"` y
   `rel="noopener noreferrer"`) y llevan un aviso oculto para lectores de pantalla ("se
@@ -1114,7 +1115,8 @@ lanzamiento, el porqué (mapas de calor y grabaciones).
   cookies, así que no necesita aviso de consentimiento.
 - Cuenta las visitas y tres eventos: `contact_email`, `contact_linkedin` y
   `cv_download`, cada uno con la página y el idioma de origen.
-- Un clic en el correo es una intención, no un correo enviado. El panel debe leerse así.
+- `contact_email` es la copia del correo al portapapeles (el botón "Email"), no la
+  apertura de un `mailto:`. Es una intención, no un correo enviado. El panel debe leerse así.
 - Solo se carga en producción: el id del sitio sale de una variable de entorno
   (`NEXT_PUBLIC_UMAMI_WEBSITE_ID`) que solo existe en el entorno de producción de Vercel.
   Ni el desarrollo local ni los previews ensucian los datos.

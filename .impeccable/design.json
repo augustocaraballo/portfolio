@@ -131,7 +131,7 @@
         "canonical": "light-dark(#b0642c, #d6844a)",
         "light": "#b0642c",
         "dark": "#d6844a",
-        "purpose": "El único punto cálido: enlace actual, sección actual, foco, cursor y fondo de la selección de texto (con paper encima). Nunca texto sobre papel claro.",
+        "purpose": "El único punto cálido: enlace actual, sección actual, foco, cursor, fondo de la selección de texto (con paper encima) y confirmación de una acción. Nunca texto sobre papel claro, salvo texto grande de una confirmación (paper sobre mark).",
         "contrast": {
           "onPaper": {
             "light": "4.0:1",
@@ -143,6 +143,10 @@
           },
           "selectionPaperOnMark": {
             "light": "4.0:1",
+            "dark": "6.1:1"
+          },
+          "confirmationPaperOnMark": {
+            "light": "4.0:1 (texto grande: 20px, 600)",
             "dark": "6.1:1"
           }
         }
@@ -544,6 +548,14 @@
       "description": "Primer elemento enfocable; visible solo con foco.",
       "html": "<a class=\"ds-skip\" href=\"#main\">Saltar al contenido</a>",
       "css": ".ds-skip { display: inline-block; padding: 0.625rem 1rem; background: var(--color-ink); color: var(--color-paper); font-family: var(--font-sans); font-weight: 500; text-decoration: none; } .ds-skip:focus-visible { outline: 2px solid var(--color-mark); outline-offset: 3px; }"
+    },
+    {
+      "name": "Copy email",
+      "kind": "custom",
+      "refersTo": "copy-email",
+      "description": "El correo como acción: un botón \"Email\" con aspecto de enlace de contacto que copia la dirección y confirma en una burbuja ocre fuera del flujo (encima del botón, o a su derecha en el footer). Estado en aria-live polite, no tooltip; sin transición; se va a los 2 s o con Escape; mailto: de respaldo.",
+      "html": "<div class=\"ds-copy\"><span class=\"ds-copy-anchor\"><button type=\"button\" class=\"ds-copy-button\" aria-label=\"Copiar email\">Email</button><span class=\"ds-copy-confirmation\" aria-live=\"polite\"><span>Email copiado</span></span></span></div>",
+      "css": ".ds-copy { padding: 4rem 2.5rem 2rem; color: var(--color-on-field); background-color: var(--color-field); font-family: var(--font-sans); font-size: 0.875rem; } .ds-copy-anchor { position: relative; display: inline-block; } .ds-copy-button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--color-on-field-muted); text-underline-offset: 0.24em; } .ds-copy-button:hover { text-decoration-color: currentColor; } .ds-copy-confirmation { position: absolute; bottom: calc(100% + 0.5rem); left: 0; white-space: nowrap; pointer-events: none; } .ds-copy-confirmation > span { display: block; padding: 0.375rem 0.75rem; background-color: var(--color-mark); color: var(--color-paper); font-size: 1.25rem; line-height: 1.5; font-weight: 600; }"
     }
   ],
   "narrative": {
@@ -552,7 +564,7 @@
     "keyCharacteristics": [
       "Una línea estructural fija y un solo campo de color corrido (6 px, 5 px) respecto de ella.",
       "El campo abre y cierra cada página; entre medio, papel limpio para leer.",
-      "Un único acento cálido (ocre) para \"dónde estás\", el foco y la selección, nunca como color de texto en claro.",
+      "Un único acento cálido (ocre) para \"dónde estás\", el foco, la selección y la confirmación de una acción, nunca como color de texto en claro.",
       "Tres voces: grotesca (estructura e interfaz), serif (lectura), mono (datos).",
       "Esquinas rectas en todo, sin sombras, sin tarjetas.",
       "Una sola interacción con movimiento: el campo que se imprime bajo una fila de caso.",
@@ -566,7 +578,7 @@
       },
       {
         "name": "The One Warm Point Rule",
-        "body": "El ocre solo marca dónde estás, el foco y la selección. Nunca decora, nunca es un botón, nunca es texto: en papel claro mide 4,0:1, suficiente para una marca y no para leer.",
+        "body": "El ocre solo marca dónde estás, el foco, la selección y la confirmación de una acción. Nunca decora, nunca es un botón, nunca es texto: en papel claro mide 4,0:1, suficiente para una marca y no para leer.",
         "section": "colors"
       },
       {
