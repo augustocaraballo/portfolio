@@ -89,7 +89,7 @@
         "canonical": "light-dark(#2a5263, #2a5263)",
         "light": "#2a5263",
         "dark": "#2a5263",
-        "purpose": "La capa de color: openers, footer, hover de filas de caso, la lección, selección de texto. Igual en los dos temas.",
+        "purpose": "La capa de color: openers, footer, hover de filas de caso, la lección. Igual en los dos temas.",
         "contrast": {
           "againstPaper": {
             "light": "7.6:1",
@@ -131,7 +131,7 @@
         "canonical": "light-dark(#b0642c, #d6844a)",
         "light": "#b0642c",
         "dark": "#d6844a",
-        "purpose": "El único punto cálido: enlace actual, sección actual, foco, cursor. Nunca texto sobre papel claro.",
+        "purpose": "El único punto cálido: enlace actual, sección actual, foco, cursor y fondo de la selección de texto (con paper encima). Nunca texto sobre papel claro.",
         "contrast": {
           "onPaper": {
             "light": "4.0:1",
@@ -140,6 +140,10 @@
           "onField": {
             "light": "1.9:1",
             "dark": "2.9:1"
+          },
+          "selectionPaperOnMark": {
+            "light": "4.0:1",
+            "dark": "6.1:1"
           }
         }
       },
@@ -548,7 +552,7 @@
     "keyCharacteristics": [
       "Una línea estructural fija y un solo campo de color corrido (6 px, 5 px) respecto de ella.",
       "El campo abre y cierra cada página; entre medio, papel limpio para leer.",
-      "Un único acento cálido (ocre) para \"dónde estás\" y el foco, nunca como color de texto en claro.",
+      "Un único acento cálido (ocre) para \"dónde estás\", el foco y la selección, nunca como color de texto en claro.",
       "Tres voces: grotesca (estructura e interfaz), serif (lectura), mono (datos).",
       "Esquinas rectas en todo, sin sombras, sin tarjetas.",
       "Una sola interacción con movimiento: el campo que se imprime bajo una fila de caso.",
@@ -562,7 +566,7 @@
       },
       {
         "name": "The One Warm Point Rule",
-        "body": "El ocre solo marca dónde estás y el foco. Nunca decora, nunca es un botón, nunca es texto: en papel claro mide 4,0:1, suficiente para una marca y no para leer.",
+        "body": "El ocre solo marca dónde estás, el foco y la selección. Nunca decora, nunca es un botón, nunca es texto: en papel claro mide 4,0:1, suficiente para una marca y no para leer.",
         "section": "colors"
       },
       {

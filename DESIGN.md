@@ -150,7 +150,7 @@ Es un café de buena marca: legible y sobrio al primer segundo, y la calidad se 
 **Key Characteristics:**
 - Una línea estructural fija y un solo campo de color corrido (6 px, 5 px) respecto de ella.
 - El campo abre y cierra cada página; entre medio, papel limpio para leer.
-- Un único acento cálido (ocre) para "dónde estás" y el foco, nunca como color de texto en claro.
+- Un único acento cálido (ocre) para "dónde estás", el foco y la selección, nunca como color de texto en claro.
 - Tres voces: grotesca (estructura e interfaz), serif (lectura), mono (datos).
 - Esquinas rectas en todo, sin sombras, sin tarjetas.
 - Una sola interacción con movimiento: el campo que se imprime bajo una fila de caso.
@@ -170,10 +170,10 @@ Neutros cálidos de papel y tinta, un solo campo azul verdoso y un solo punto oc
 | `--color-ink-muted` | `#615d57` | `#a39d93` | Texto secundario: contexto, pies, rótulos, aviso de procedencia. | 5,8:1 / 6,6:1 sobre papel |
 | `--color-rule` | `#c8c3ba` | `#4a453f` | Filete suave: entre filas, dentro de tablas, subrayado de enlaces en reposo, scrollbar. Decorativo. | 1,6:1 / 1,9:1 (no lleva información) |
 | `--color-line` | `#1f1d1b` | `#8a847a` | Línea estructural: filetes a sangre, filete sobre cada h2, bordes de la ficha, marco de pieza pendiente, marcas de esquina, marco corrido del campo. | 15:1 / 4,8:1 sobre papel |
-| `--color-field` | `#2a5263` | `#2a5263` | El campo de color. El mismo en los dos temas: es la misma capa sobre otro papel. También es el fondo de la selección de texto. | 7,6:1 contra papel claro; 2,1:1 contra papel oscuro (borde, no texto) |
+| `--color-field` | `#2a5263` | `#2a5263` | El campo de color. El mismo en los dos temas: es la misma capa sobre otro papel. | 7,6:1 contra papel claro; 2,1:1 contra papel oscuro (borde, no texto) |
 | `--color-on-field` | `#f4f2ed` | `#eae4da` | Texto sobre el campo; foco dentro del campo. | 7,6:1 / 6,7:1 |
 | `--color-on-field-muted` | `#c3d0cf` | `#bccbcb` | Texto secundario sobre el campo: año, etiquetas, rol; subrayados sobre el campo. | 5,3:1 / 5,0:1 |
-| `--color-mark` | `#b0642c` | `#d6844a` | El único punto cálido: enlace actual, sección actual, foco, cursor de texto. | 4,0:1 / 6,1:1 sobre papel |
+| `--color-mark` | `#b0642c` | `#d6844a` | El único punto cálido: enlace actual, sección actual, foco, cursor de texto y fondo de la selección. | 4,0:1 / 6,1:1 sobre papel |
 | `--color-danger` | `#9e2a1f` | `#e07a6a` | Reservado para errores. Ninguna superficie del sitio lo usa hoy. | 6,7:1 / 6,0:1 sobre papel |
 
 Los contrastes de tinta, texto secundario, texto sobre el campo y ocre son los de `DECISIONS.md` y los comentarios de `app/globals.css`; los de `paper-sunk`, `rule`, `line`, `field` contra papel y `danger` están calculados con la fórmula WCAG 2 a partir de los mismos hex.
@@ -182,7 +182,7 @@ Los contrastes de tinta, texto secundario, texto sobre el campo y ocre son los d
 - **Campo azul verdoso** (`--color-field`): la capa de color. Abre cada página (el opener con el h1), la cierra (footer), aparece bajo una fila de caso al pasar el puntero o el foco, y lleva la lección del caso 2. Siempre con grano y siempre corrido respecto de su línea.
 
 ### Tertiary
-- **Ocre** (`--color-mark`): "aquí estás". La barra de 3 px bajo el enlace actual del header, la barra de 3 px junto a la sección actual del índice, el contorno de foco de 2 px y el cursor de texto.
+- **Ocre** (`--color-mark`): "aquí estás". La barra de 3 px bajo el enlace actual del header, la barra de 3 px junto a la sección actual del índice, el contorno de foco de 2 px, el cursor de texto y el fondo de la selección de texto, con `--color-paper` encima.
 
 ### Neutral
 - **Papel cálido** (`--color-paper`) y **papel hundido** (`--color-paper-sunk`): fondos.
@@ -195,7 +195,7 @@ Los contrastes de tinta, texto secundario, texto sobre el campo y ocre son los d
 `@theme inline` define los nombres de shadcn como **alias, no valores**: cada uno apunta a un token de arriba, para que un primitivo copiado de shadcn tome los colores del sitio. `background → paper`, `foreground → ink`, `muted → paper-sunk`, `muted-foreground → ink-muted`, `border → rule`, `input → rule`, `ring → mark`, `primary → field`, `primary-foreground → on-field`, `secondary`/`accent → paper-sunk` (con `ink` encima), `card`/`popover → paper` (con `ink`), `destructive → danger`, `--font-heading → --font-sans`, y todos los `--radius-*` de shadcn (`sm` a `4xl`) → `--radius-none`. Nunca se les asigna un valor propio.
 
 ### Named Rules
-**The One Warm Point Rule.** El ocre solo marca dónde estás y el foco. Nunca decora, nunca es un botón, nunca es texto: en papel claro mide 4,0:1, suficiente para una marca y no para leer.
+**The One Warm Point Rule.** El ocre solo marca dónde estás, el foco y la selección. Nunca decora, nunca es un botón, nunca es texto: en papel claro mide 4,0:1, suficiente para una marca y no para leer.
 
 **The Same Field Rule.** El campo es `#2a5263` en los dos temas. El tema cambia el papel y la tinta; la capa de color no cambia.
 
@@ -376,7 +376,7 @@ Fuera del layout: sin header ni footer. La página es el campo solo, centrado en
 Cuando el cuerpo de una página en inglés cae al español, una franja en papel entre el header y el campo, cerrada por su propio filete a sangre: `--text-small` en `--color-ink-muted`, con el enlace a la otra versión en `--color-ink`, peso 500, sin cortar. Se lee antes del cuerpo y nunca se confunde con él. También aparece en el inicio en /en cuando algún caso del índice cae al español.
 
 ### Enlaces, foco y selección
-Enlaces subrayados con 1 px en `--color-rule` a 0,24 em; con puntero, en `currentColor`. Sobre el campo, subrayado en `--color-on-field-muted`. Foco: contorno de 2 px en `--color-mark` a 3 px (en el campo, `--color-on-field`). Selección de texto: `--color-field` con `--color-on-field`. Cursor de texto en `--color-mark`. La scrollbar usa `--color-rule` sobre `--color-paper`.
+Enlaces subrayados con 1 px en `--color-rule` a 0,24 em; con puntero, en `currentColor`. Sobre el campo, subrayado en `--color-on-field-muted`. Foco: contorno de 2 px en `--color-mark` a 3 px (en el campo, `--color-on-field`). Selección de texto: fondo `--color-mark` con texto `--color-paper` (4,0:1 en claro, 6,1:1 en oscuro), también dentro del campo, donde un resaltado azul no se vería; lo activa el propio visitante, así que se acepta por debajo de 4,5:1. Cursor de texto en `--color-mark`. La scrollbar usa `--color-rule` sobre `--color-paper`.
 
 ## Lista para Figma
 

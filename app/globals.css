@@ -255,8 +255,8 @@
     overflow-x: clip;
   }
   ::selection {
-    background-color: var(--color-field);
-    color: var(--color-on-field);
+    background-color: var(--color-mark);
+    color: var(--color-paper);
   }
   :focus-visible {
     outline: 2px solid var(--color-mark);
