@@ -1,8 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { cssRatio } from "@/visuals/ratio";
 import type { Ratio } from "@/visuals/types";
-
-const cssRatio = (ratio: Ratio) => ratio.replace("/", " / ");
 
 type VisualFrameProps = {
   /** Without one (an undecided pending piece), 16:9 is reserved. */

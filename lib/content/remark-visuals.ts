@@ -35,6 +35,50 @@ function literalOr(attr: Attribute, fallback: string): string {
   return attr.kind === "literal" ? attr.value : fallback;
 }
 
+// Just the shape of the estree node MDX attaches to `alts={{ … }}`: an
+// object of string literals, read without running it.
+type EstreeNode = {
+  type: string;
+  value?: unknown;
+  key?: EstreeNode;
+  computed?: boolean;
+  properties?: EstreeNode[];
+  expression?: EstreeNode;
+};
+
+/**
+ * A gallery's alts, by key, when `alts` is a literal object of literal
+ * strings ({{ "01": "…" }}). Anything else (missing, a variable, a
+ * computed key, a value that is not text) is `undefined`.
+ */
+function literalAlts(element: JsxElement): Record<string, string> | undefined {
+  const found = element.attributes.find(
+    (attr) => attr.type === "mdxJsxAttribute" && attr.name === "alts",
+  );
+  if (!found || found.type !== "mdxJsxAttribute") return undefined;
+  if (typeof found.value !== "object" || found.value === null) return undefined;
+  const program = found.value.data?.estree as
+    { body?: EstreeNode[] } | undefined;
+  const object = program?.body?.[0]?.expression;
+  if (object?.type !== "ObjectExpression" || !object.properties)
+    return undefined;
+  const alts: Record<string, string> = {};
+  for (const property of object.properties) {
+    const key = property.key;
+    const value = property.value as EstreeNode | undefined;
+    if (property.type !== "Property" || property.computed) return undefined;
+    const name =
+      key?.type === "Literal" && typeof key.value === "string"
+        ? key.value
+        : undefined;
+    if (name === undefined) return undefined;
+    if (value?.type !== "Literal" || typeof value.value !== "string")
+      return undefined;
+    alts[name] = value.value;
+  }
+  return alts;
+}
+
 function textOf(node: Nodes): string {
   if ("value" in node && typeof node.value === "string") return node.value;
   if ("children" in node) return node.children.map(textOf).join("");
@@ -105,8 +149,15 @@ function checkVisual(element: JsxElement, at: (node: Nodes) => string) {
     const entry = getVisual(id.value);
     const decorative = attribute(element, "decorative").kind !== "missing";
     const alt = attribute(element, "alt");
-    // A gallery's alts go by key, checked when the gallery is built.
+    const alts = attribute(element, "alts");
     const needsAlt = entry.source && entry.kind !== "gallery" && !decorative;
+    if (entry.kind === "gallery") {
+      problems.push(...checkGalleryAlts(element, label, at, entry.source));
+    } else if (alts.kind !== "missing") {
+      problems.push(
+        `${at(element)}: ${label}: alts={{ … }} es solo para una galería. Esta pieza lleva un alt="…".`,
+      );
+    }
     if (alt.kind === "expression") {
       problems.push(
         `${at(element)}: ${label}: el alt es copy y va como texto literal (alt="…"), no como expresión.`,
@@ -126,6 +177,57 @@ function checkVisual(element: JsxElement, at: (node: Nodes) => string) {
     );
   });
 
+  return problems;
+}
+
+/**
+ * A gallery takes one alt per photo, by key, in `alts={{ "01": "…" }}`:
+ * a literal object, so it can be read without running the MDX. Every key
+ * with an image needs a non-empty alt, and no alt may name a key the
+ * registry does not have.
+ */
+function checkGalleryAlts(
+  element: JsxElement,
+  label: string,
+  at: (node: Nodes) => string,
+  photos: readonly { key: string }[] | undefined,
+): string[] {
+  const problems: string[] = [];
+  if (attribute(element, "alt").kind !== "missing") {
+    problems.push(
+      `${at(element)}: ${label}: una galería no lleva alt="…": cada foto lleva el suyo en alts={{ "01": "…" }}.`,
+    );
+  }
+  if (!photos) return problems;
+  const attr = attribute(element, "alts");
+  const alts = literalAlts(element);
+  if (attr.kind === "missing") {
+    problems.push(
+      `${at(element)}: ${label}: la galería ya tiene fotos; agrega alts={{ "clave": "…" }} con un alt por foto en el MDX de este idioma.`,
+    );
+    return problems;
+  }
+  if (!alts) {
+    problems.push(
+      `${at(element)}: ${label}: alts tiene que ser un objeto de textos literales, como alts={{ "01": "…", "02": "…" }}: claves y alts entre comillas, sin variables.`,
+    );
+    return problems;
+  }
+  const keys = new Set(photos.map(({ key }) => key));
+  for (const { key } of photos) {
+    if (!alts[key]?.trim()) {
+      problems.push(
+        `${at(element)}: ${label}: falta el alt de la foto "${key}". Agrégalo en alts, en el MDX de este idioma.`,
+      );
+    }
+  }
+  for (const key of Object.keys(alts)) {
+    if (!keys.has(key)) {
+      problems.push(
+        `${at(element)}: ${label}: alts tiene la clave "${key}", que no está en visuals/registry.ts. Corrige la clave o agrega la foto al registro.`,
+      );
+    }
+  }
   return problems;
 }
 

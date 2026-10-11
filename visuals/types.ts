@@ -59,13 +59,13 @@ type ComponentEntry = {
 };
 
 /**
- * The About's photo gallery. Typed only: until it is produced, <Visual>
- * treats it as pending. Each image's alt lives in the MDX, by key.
+ * The About's photo gallery: the same photos in every language, each with
+ * its own ratio (no ratio for the whole) and its alt in the MDX, by key.
  */
 type GalleryEntry = {
   kind: "gallery";
-  ratio: Ratio;
-  source?: { key: string; image: Localized<ImageAsset> }[];
+  ratio?: never;
+  source?: { key: string; image: ImageAsset }[];
 };
 
 /** No file yet. Its kind may still be undecided. */

@@ -438,8 +438,8 @@ type VisualEntry =
   | { kind: "component"; ratio: Ratio; designWidth: number;
       source?: () => Promise<{ default: ComponentType<RecreationProps> }>;
       mobile?: { ratio: Ratio; designWidth: number; source?: /* otra recreación */ } }
-  | { kind: "gallery"; ratio: Ratio;                           // previsto, sin implementar
-      source?: { key: string; image: Localized<ImageAsset> }[] }
+  | { kind: "gallery"; ratio?: never;                          // cada foto con la suya
+      source?: { key: string; image: ImageAsset }[] }
   | { kind?: undefined; ratio?: Ratio; source?: undefined }; // pendiente, tipo por decidir
 
 // Una portada es pendiente, o una pieza con source obligatorio + CoverFields; las dos
@@ -487,16 +487,29 @@ export function getVisual(id: VisualId): VisualEntry | CoverEntry { return regis
   tipo, pero el registro nunca importa tipos de Next.
 - `Localized` permite una versión por idioma para piezas que contienen texto. Si falta
   el inglés, se usa el español.
-- **`gallery` está previsto para la galería del About y no se implementa hasta
-  producirla.** Mientras tanto, `<Visual>` la trata como pendiente. Es una lista de
-  imágenes, cada una con una `key`. El alt de cada imagen vive en el MDX, por clave
-  (`<Visual id="about-galeria-amigos" alts={{ "foto-1": "…" }}>`), porque el alt es copy y
-  cambia por idioma. El registro solo sabe qué imágenes son. `remarkVisuals` exige un alt
-  por cada `key` con imagen.
-  - **Es una galería básica:** las mismas fotos en todos los idiomas, sin pie por foto y
-    con un alt obligatorio por foto. Por eso, al implementarla (fase 9), el tipo de cada
-    imagen pasa de `Localized<ImageAsset>` a `ImageAsset`. Hoy el tipo no cambia. Ver
-    `DECISIONS.md`.
+- **`gallery` es la galería del About** (`about-galeria-amigos`). Es una lista de
+  imágenes, cada una con una `key`, en el orden en que se muestran. El alt de cada imagen
+  vive en el MDX, por clave (`<Visual id="about-galeria-amigos" alts={{ "01": "…" }}>`),
+  porque el alt es copy y cambia por idioma. El registro solo sabe qué imágenes son.
+  - **Es una galería básica:** las mismas fotos en todos los idiomas (`ImageAsset`, no
+    `Localized`), sin pie por foto y con un alt obligatorio por foto. No tiene proporción
+    de conjunto: cada foto reserva la de su archivo. Ver `DECISIONS.md`.
+  - **`alts` es un objeto literal**, con claves y alts entre comillas. `remarkVisuals` lo
+    lee sin ejecutarlo (del árbol `estree` que MDX adjunta a la expresión) y hace fallar
+    el build si falta, si no es literal, si falta o está vacío el alt de alguna `key`, si
+    nombra una `key` que no está en el registro, o si la galería lleva un `alt` suelto.
+    Un `alts` en una pieza que no es galería también falla. `content:check` usa la misma
+    función. `<Visual>` repite la revisión al renderizar, como respaldo.
+  - **Para sumar una foto** hacen falta tres cosas y nada más:
+    1. el archivo en `visuals/assets/about/` (`about-galeria-08.jpg`), sin metadatos;
+    2. su entrada en `visuals/registry.ts`: el `import` y una línea
+       `{ key: "08", image: aboutGaleria08 }` en `source`, en el lugar donde se muestra;
+    3. su alt en `alts`, con la misma `key`, en el MDX de cada idioma publicado
+       (`content/es/about.mdx` y, cuando exista, `content/en/about.mdx`; mientras tanto,
+       en `docs/publicar-en-ingles.md`).
+
+    La proporción, el espacio reservado, el blur y el `sizes` salen solos del archivo y
+    del layout.
 
 ### Portadas
 
@@ -583,8 +596,8 @@ definitivo y el punto de corte de `DESIGN.md`.
   el MDX y:
   1. exige que `id` sea un texto literal y exista en el registro;
   2. exige `alt` como texto literal si la entrada ya tiene `source` (salvo `decorative`,
-     y salvo `gallery`, cuyos alts van por `key` y se revisan al implementarla); sin
-     `source` no lo exige;
+     y salvo `gallery`, que exige `alts={{ … }}` con un alt literal por cada `key` con
+     imagen, ninguna `key` de más y ningún `alt` suelto); sin `source` no lo exige;
   3. nunca exige `caption`, porque algunas piezas no llevan pie por decisión editorial;
   4. falla si una imagen de Markdown (o un `<img>`) aparece fuera de las notas de un
      `<Visual>`: toda imagen del sitio pasa por el registro;
@@ -639,7 +652,7 @@ decorativa (respaldo de `remarkVisuals`).
 | Estado de la entrada | Qué pinta |
 | --- | --- |
 | Sin `source` | `<VisualFrame pending>`. En desarrollo muestra el rótulo ("Pieza pendiente", la proporción si ya la tiene, el id), las notas y el caption aparte. En producción, un bloque neutro (`aria-hidden`) con el caption. Sin caption (por ejemplo, las portadas), muestra el marco vacío: lo decide el interruptor `pendingWithoutCaption` (`"block"` desde la fase 5; `"hide"` no lo renderiza), en `components/visual/visual.tsx`. Ver sección 11. |
-| `gallery` | Se trata como pendiente hasta que se implemente. |
+| `gallery` | `<VisualGallery>` (`components/visual/visual-gallery.tsx`): un `<figure>` sin pie con una lista (`<ul role="list">`) de fotos. Cada `<li>` reserva la proporción de su archivo y lleva la imagen con su alt, `loading="lazy"`, el blur del import y `sizes.aboutGallery`. Sin enlace, hover ni lightbox. Dos columnas en todos los anchos (`.gallery` en `globals.css`). |
 | `image` | `<VisualFrame>` + imagen optimizada (adaptador `lib/platform/image.tsx`) con `alt`, en la proporción del registro o, sin ella, la del archivo. La portada de un caso carga primero (`loading="eager"`, `fetchPriority="high"`; en Next 16, `priority` está deprecado). |
 | `video` | `<VisualFrame>` + `<VisualVideo>` (fase 9). Hasta entonces, una entrada `video` con `source` hace fallar el build con un mensaje claro. |
 | `component` | `<VisualFrame>` + `<ScaledRecreation>` con la recreación cargada bajo demanda (fase 9). Hasta entonces, igual que `video`: con `source`, el build falla. |
@@ -718,7 +731,9 @@ atributo de HTML y se lee antes que el CSS, así que no puede usar `var(--…)`.
 - `content:check` compara cada token con `globals.css` y falla si alguno no coincide:
   copia el valor nuevo en `layoutTokens` y listo.
 - La página decide el `sizes` de sus piezas, no el MDX: el About le pasa a `<Visual>`
-  `sizes.aboutPair` (ancho completo en celular, la mitad desde 640 px).
+  `sizes.aboutPair` (ancho completo en celular, la mitad desde 640 px). La galería usa
+  el suyo, `sizes.aboutGallery` (una de dos columnas, en todos los anchos), porque solo
+  existe en el About.
 
 ### Carga diferida
 
@@ -1348,7 +1363,7 @@ Coincido con el corte propuesto, con tres ajustes:
 - `feat: agrega VisualVideo con movimiento reducido y pausa`
 - `feat: agrega avisos de presupuesto de video a content:check`
 - `feat: agrega aviso de consentimiento y Hotjar`
-- `feat: agrega tipo gallery` (cuando se produzca la galería)
+- `feat: agrega tipo gallery` (hecho el 2026-10-11, con la galería del About)
 - Al final, después de todas las piezas visuales: las portadas de los casos (que son
   también su imagen Open Graph) y la bienvenida del inicio, con su `description` e
   imagen Open Graph.

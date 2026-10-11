@@ -4,3 +4,8 @@ import type { ImageAsset, Ratio } from "./types";
 export function ratioOf(asset: ImageAsset): Ratio {
   return `${asset.width}/${asset.height}`;
 }
+
+/** A ratio as CSS writes it: "16/9" becomes "16 / 9". */
+export function cssRatio(ratio: Ratio): string {
+  return ratio.replace("/", " / ");
+}

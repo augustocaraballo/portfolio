@@ -6,6 +6,7 @@ import { ratioOf } from "@/visuals/ratio";
 import { getVisual, isCoverId, isVisualId, registry } from "@/visuals/registry";
 import type { VisualEntry } from "@/visuals/types";
 import { VisualFrame } from "./visual-frame";
+import { VisualGallery } from "./visual-gallery";
 
 /**
  * A pending piece without caption in production: "hide" renders nothing,
@@ -35,6 +36,8 @@ export type VisualProps = {
   caption?: string;
   /** Site copy: required once the piece has a source, unless decorative. */
   alt?: string;
+  /** A gallery's alts, by key: site copy, one for each photo. */
+  alts?: Record<string, string>;
   /**
    * Hidden from screen readers, with no caption: for a cover inside a card
    * whose link already names the case.
@@ -58,6 +61,7 @@ export async function Visual({
   id,
   caption,
   alt,
+  alts,
   decorative = false,
   sizes,
   children,
@@ -94,7 +98,17 @@ export async function Visual({
     );
   }
 
-  // Everything else is pending: no source yet, or a gallery (not built).
+  if (entry.kind === "gallery" && entry.source) {
+    const missing = entry.source.filter(({ key }) => !alts?.[key]?.trim());
+    if (missing.length > 0) {
+      throw new Error(
+        `<Visual id="${id}">: faltan alts en el MDX para ${missing.map(({ key }) => `"${key}"`).join(", ")}.`,
+      );
+    }
+    return <VisualGallery photos={entry.source} alts={alts ?? {}} />;
+  }
+
+  // Everything else is pending: no source yet.
 
   if (development) {
     // 16:9 is a minimum here: long notes make the frame grow.

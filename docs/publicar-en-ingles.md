@@ -36,3 +36,11 @@ entonces `/en/about` muestra el About en español, con sus alts en español.
   armies and settlements in Ulthuan.
 - **about-turin-dark-souls:** Turin in Dark Souls III: full armor and a greatsword on
   his shoulder, among ruins under the Darksign.
+- **about-galeria-amigos**, en `alts={{ … }}`, por key:
+  - **"01":** Augusto smiling during a restaurant outing.
+  - **"02":** Augusto's smiling selfie on a night out.
+  - **"03":** Augusto at home with his family during the holidays.
+  - **"04":** Augusto's selfie with three friends, indoors.
+  - **"05":** Augusto with friends at a waterfall surrounded by greenery.
+  - **"06":** Augusto and his partner smiling at a restaurant.
+  - **"07":** Augusto having an outdoor breakfast with friends in a tropical setting.

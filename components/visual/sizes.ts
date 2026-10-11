@@ -91,8 +91,15 @@ function sizesFor(width: (viewport: number) => number): string {
   ].join(", ");
 }
 
+/** The gallery's two columns, at every width: half the body, less the gap. */
+function aboutGalleryColumn(viewport: number): number {
+  return (aboutBody(viewport) - px("--spacing-column", viewport)) / 2;
+}
+
 /** Each layout's `sizes`, by where the piece sits. */
 export const sizes = {
   /** A piece in the About: full width on a phone, half from 640 px. */
   aboutPair: sizesFor(aboutPair),
+  /** A photo of the About's gallery: one of two columns, at every width. */
+  aboutGallery: sizesFor(aboutGalleryColumn),
 };

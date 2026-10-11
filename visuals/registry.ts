@@ -1,4 +1,11 @@
 import type { CaseId } from "@/content/routes";
+import aboutGaleria01 from "./assets/about/about-galeria-01.jpg";
+import aboutGaleria02 from "./assets/about/about-galeria-02.jpg";
+import aboutGaleria03 from "./assets/about/about-galeria-03.jpg";
+import aboutGaleria04 from "./assets/about/about-galeria-04.jpg";
+import aboutGaleria05 from "./assets/about/about-galeria-05.jpg";
+import aboutGaleria06 from "./assets/about/about-galeria-06.jpg";
+import aboutGaleria07 from "./assets/about/about-galeria-07.jpg";
 import aboutMapaTotalWar from "./assets/about/about-mapa-total-war.jpg";
 import aboutTurinDarkSouls from "./assets/about/about-turin-dark-souls.jpg";
 import type { CoverEntry, VisualEntry } from "./types";
@@ -50,10 +57,23 @@ const pieces = {
   "c3-estilos-de-etapa": {},
   "c3-etapas-y-estados": {},
   // About: the two screenshots side by side, with their own ratio (no
-  // ratio here: it comes from the file); the gallery as one wide block.
+  // ratio here: it comes from the file).
   "about-mapa-total-war": { kind: "image", source: aboutMapaTotalWar },
   "about-turin-dark-souls": { kind: "image", source: aboutTurinDarkSouls },
-  "about-galeria-amigos": { ratio: "2/1" },
+  // The gallery: one key per photo, in the order they are shown. Each alt
+  // goes in the MDX of every language, under the same key.
+  "about-galeria-amigos": {
+    kind: "gallery",
+    source: [
+      { key: "01", image: aboutGaleria01 },
+      { key: "02", image: aboutGaleria02 },
+      { key: "03", image: aboutGaleria03 },
+      { key: "04", image: aboutGaleria04 },
+      { key: "05", image: aboutGaleria05 },
+      { key: "06", image: aboutGaleria06 },
+      { key: "07", image: aboutGaleria07 },
+    ],
+  },
 } as const satisfies Record<string, VisualEntry>;
 
 export const registry = { ...covers, ...pieces };
