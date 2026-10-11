@@ -364,22 +364,21 @@ Hoy la ficha de rol y el resumen son tablas de Markdown. Abajo está la propuest
 firma. **La conversión de los MDX ocurre solo cuando Augusto apruebe el diseño de estos
 componentes, y sin cambiar una palabra del copy.**
 
-**Ficha de rol** (los tres casos; la tabla `Rol | Cuándo | Equipo | Qué hice yo`):
+**Ficha de rol** (los tres casos; la tabla `Rol | Equipo | Qué hice yo`):
 
 ```mdx
 <CaseFacts
   role="Product Designer"
-  period="2025"
-  team="Dos diseñadores. Lo implementó el equipo de tecnología."
-  ownership="La propuesta y el diseño de la funcionalidad. La tecnología que extraía los valores de Figma y el sistema de variables no son míos"
+  team="Dos diseñadores y el equipo de desarrollo"
+  ownership="Diseño de la funcionalidad. Las variables en Figma no son mías"
 />
 ```
 
-- Las cuatro propiedades son obligatorias y son copy literal del caso.
-- Las etiquetas visibles ("Rol", "Cuándo", "Equipo", "Qué hice yo") salen del
+- Las tres propiedades son obligatorias y son copy literal del caso.
+- Las etiquetas visibles ("Rol", "Equipo", "Qué hice yo") salen del
   diccionario de interfaz, copiadas tal cual.
-- Semánticamente es una lista de definiciones (`<dl>`), no una tabla: son cuatro pares
-  etiqueta–valor de una sola fila.
+- Semánticamente es una lista de definiciones (`<dl>`), no una tabla: son tres pares
+  etiqueta–valor de una sola fila. El año no va en la ficha: ya está junto al contexto.
 - `ownership` incluye lo que no es suyo. Ese límite es parte del dato y nunca se recorta.
 
 **Resumen del caso** (casos 1 y 3; el caso 2 no lo tiene y no se le agrega):
@@ -986,7 +985,7 @@ Sale de lo que se repite en los tres casos y en About. Nada fuera de esto.
 | Componente | Dónde aparece hoy | Firma | Reglas |
 | --- | --- | --- | --- |
 | `<Visual>` | Los tres casos y About | `id: VisualId`, `caption?: string`, `alt?: string`, hijos = notas | Ver sección 5. `alt` es obligatorio cuando la pieza tiene fuente. |
-| `<CaseFacts>` | Los tres casos, tras la portada | `role`, `period`, `team`, `ownership` (todos `string`) | Una vez por caso. Copy literal. |
+| `<CaseFacts>` | Los tres casos, tras la portada | `role`, `team`, `ownership` (todos `string`) | Una vez por caso. Copy literal. |
 | `<CaseSummary>` + `<SummaryItem>` | Casos 1 y 3 | `kind`, `headline: string`, hijos = cuerpo | Las cinco claves, en orden, sin repetir. Opcional por caso. |
 | `<Results variant>` + `<ResultItem>` | Los tres, bajo `## Resultados` | `variant: "facts" \| "comparison" \| "before-after"`; en `comparison`, cada ítem lleva `value: string`; en `before-after`, `phase: "before" \| "after"` | Ver abajo. |
 | `<Provenance>` | Los tres, al final (hoy `---` + párrafo) | hijos = el aviso | Una vez, al final. Reemplaza el `---`: la separación la expresa el componente. |
@@ -1345,6 +1344,11 @@ Nada de esto se rellena sin Augusto.
   de interfaz en inglés tienen que estar escritos antes del lanzamiento: `/en` existe
   desde el inicio aunque `/` lleve a `/es`, y sin ellos mostraría los marcadores
   `[PENDIENTE: …]`.
+
+**Para la fase 8** (tablas y componentes del MDX)
+- La tabla 'El reto' se reconoce como contenido por la longitud de su primera fila (más
+  de cuatro palabras). Depende del texto, igual que el antiguo #impacto: reemplazarla por
+  una marca explícita en el MDX cuando se conviertan las tablas a componentes (fase 8).
 
 **Huecos marcados**
 - **Descripción del inicio** para buscadores y Open Graph, una por idioma: la escribe

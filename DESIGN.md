@@ -212,8 +212,8 @@ Los contrastes de tinta, texto secundario, texto sobre el campo y ocre son los d
 Las tres se autoalojan en build con `next/font` (`lib/platform/fonts.ts`), subconjunto latino, sin pedir nada a Google en tiempo de ejecución. Sus variables (`--font-hanken`, `--font-source-serif`, `--font-m-plus-code`, `--font-kana`) se ponen en `<html>` y alimentan `--font-sans`, `--font-serif` y `--font-mono`.
 
 ### Roles
-- **`--font-sans` (Hanken Grotesk):** títulos (h1, h2, h3), header, footer, navegación, índice de secciones, la ficha (Rol, Cuándo, Equipo), Resultados, la lección, pies de figura, aviso de procedencia.
-- **`--font-serif` (Source Serif 4):** párrafos y citas del cuerpo, el resumen de la bienvenida, los valores de las tablas y "Qué hice yo".
+- **`--font-sans` (Hanken Grotesk):** títulos (h1, h2, h3), header, footer, navegación, índice de secciones, la ficha (Rol, Equipo, Qué hice yo), Resultados, la lección, pies de figura, aviso de procedencia.
+- **`--font-serif` (Source Serif 4):** párrafos y citas del cuerpo, el resumen de la bienvenida, los valores de las tablas.
 - **`--font-mono` (M PLUS 1 Code):** etiquetas, rótulos de tablas y de la ficha, rótulos de Resultados, rótulos apilados en celular, código en línea (a 0,875 em).
 
 ### Hierarchy
@@ -227,7 +227,7 @@ Valores a 390 px y a 1440 px para los tokens con `clamp()` (1 rem = 16 px; 1 vw 
 | `--text-title` | `clamp(1.375rem, 1.1rem + 1.1vw, 2rem)` | 22 px | 32 px | 1.15 | 600 | `--tracking-heading` | El título de un caso en una lista. |
 | `--text-heading` | 1.625rem | 26 px | 26 px | 1.2 | 600 | `--tracking-heading` | h2 de sección. |
 | `--text-heading-sm` | 1.1875rem | 19 px | 19 px | 1.3 | 600 | normal | h3. |
-| `--text-lead` | 1.25rem | 20 px | 20 px | 1.5 | 400 | normal | Contexto del opener, primer párrafo del About, citas, "Qué hice yo" desde 640 px, Resultados. |
+| `--text-lead` | 1.25rem | 20 px | 20 px | 1.5 | 400 | normal | Contexto del opener, primer párrafo del About, citas, Resultados. |
 | `--text-body` | 1.0625rem | 17 px | 17 px | 1.65 | 400 | normal | Texto de lectura, a la medida de 35 rem (unos 66 caracteres). |
 | `--text-ui` | 1rem | 16 px | 16 px | 1.4 | 400 | normal | Navegación e interfaz a tamaño de lectura; valores de la ficha. |
 | `--text-small` | 0.875rem | 14 px | 14 px | 1.5 | 400 | normal | Pies de figura, contexto de una fila, índice de secciones, aviso de traducción y de procedencia. |
@@ -282,7 +282,7 @@ Por qué: sin él, la ツ salía de la fuente japonesa que tuviera el sistema de
 
 Los títulos, los rótulos y las piezas empiezan en la misma línea que el texto (`read-start`). La línea sobre cada h2 empieza en `margin-start` y el texto del h2 se sangra `margin + column` para caer en `read-start`. Por debajo de 1024 px todo es una columna a la medida de lectura.
 
-**Breakpoints** (los de Tailwind): `sm` 640 px (`40rem`), `md` 768 px (`48rem`), `lg` 1024 px (`64rem`), `xl` 1280 px (`80rem`). Los que cambian la composición son 640 (tablas apiladas debajo; dos piezas lado a lado en el About; "Qué hice yo" a tamaño de entrada) y 1024 (aparecen la retícula, la columna de margen y el riel).
+**Breakpoints** (los de Tailwind): `sm` 640 px (`40rem`), `md` 768 px (`48rem`), `lg` 1024 px (`64rem`), `xl` 1280 px (`80rem`). Los que cambian la composición son 640 (tablas apiladas debajo; dos piezas lado a lado en el About), 768 (la ficha pasa de pares apilados a tres columnas) y 1024 (aparecen la retícula, la columna de margen y el riel).
 
 **Orden en celular:** en la página de caso el cuerpo usa `display: contents` y `order` para poner primero la ficha y después la portada, sin reordenar el MDX (el índice de secciones no existe por debajo de 1024 px); ninguno de los dos tiene nada enfocable, así que el orden del teclado sigue siendo el del código.
 
@@ -335,8 +335,11 @@ El último campo de cada página, a sangre, con el filete corrido encima (`rule-
 ### Opener (campo de apertura)
 El campo a sangre bajo el header (`field field-bleed rule-bleed`), con `--spacing-field-inset` arriba y abajo y el h1 en papel. En un caso: título a `--text-display` (máx. 20 ch), contexto a `--text-lead` a la medida de lectura, con el año detrás, separado por un espacio ("Datamart 2025"): misma familia, tamaño, peso e interlineado; el contexto en `--color-on-field` y el año en `--color-on-field-muted`, en un `<time>`. Sin etiquetas. Desde 1024 px el título y el contexto van de `read-start` a `rail-end`, y la columna de margen queda libre. En el About, solo el título. En el inicio (la bienvenida): el nombre a `--text-hero` de `margin-start` a `rail-end`; el resumen, un solo párrafo en la serif a 20 px (24 px desde 640) a la medida; correo y LinkedIn a `--text-small`. Resumen y contactos empiezan en el mismo borde que el nombre (`margin-start`), así que no queda ninguna columna vacía bajo él; 24 px entre nombre, resumen y contactos. El rol no se muestra aparte: lo dice el resumen.
 
-### Ficha (Rol, Cuándo, Equipo, Qué hice yo)
-La primera tabla de un caso, compuesta como pares rótulo/valor (con roles ARIA explícitos para que siga siendo tabla). Filete `--color-line` arriba. Rótulos en mono `--text-meta` `--color-ink-muted`; valores en Hanken `--text-ui` a 1,45. En celular, Rol y Cuándo comparten fila (dos columnas, 24 px entre ellas); Equipo y "Qué hice yo" ocupan el ancho. "Qué hice yo" va en la serif a `--text-body`, a `--text-lead` desde 640 px, y cierra con un filete `--color-line`. Desde 1024 px cada rótulo va en la columna de margen junto a su valor, con filetes `--color-rule` entre filas. Va antes de la portada en todos los anchos.
+### Ficha (Rol, Equipo, Qué hice yo)
+La primera tabla de un caso, compuesta como pares rótulo/valor (con roles ARIA explícitos para que siga siendo tabla: `columnheader` y `cell`). Un filete `--color-rule` arriba y ninguno abajo: la línea del h2 que sigue cierra el bloque. Rótulos en mono `--text-meta` `--color-ink-muted`; los tres valores, "Qué hice yo" incluido, en Hanken `--text-ui` (1,4) y `--color-ink`. `--spacing-stack` sobre cada rótulo y `--spacing` (4 px) entre rótulo y valor.
+- **Debajo de 768 px:** los tres pares apilados en una columna, cada rótulo sobre su valor.
+- **Desde 768 px:** tres columnas (Rol, Equipo, Qué hice yo), cada rótulo sobre su valor, separadas por `--spacing-column`. Las columnas son `auto` y van juntas al inicio (`justify-content: start`): cada una mide lo que su contenido, así que un valor corto no se parte y el más largo se lleva el resto; cuando todo cabe, lo que sobra queda a la derecha y el ritmo entre columnas es el mismo en los tres casos.
+- **Desde 1024 px:** va de `read-start` a `space-end`, alineada con el título y el texto.
 
 ### Pieza pendiente
 Una pieza que todavía no existe se muestra como la estructura esperando su color: un marco de 1 px en `--color-line` con sus cuatro marcas de esquina, sin relleno, sin dibujo, oculto a lectores de pantalla, con su pie si lo tiene. Nunca se dibuja lo que no existe. Las piezas del caso van de `read-start` a `space-end`. Pie de figura: 12 px por debajo, `--text-small`, `--color-ink-muted`, a la medida.

@@ -200,7 +200,7 @@
         "token": "--font-serif",
         "stack": "var(--font-source-serif), ui-serif, Georgia, serif",
         "family": "Source Serif 4",
-        "role": "Lectura: párrafos, citas, valores de tablas, resumen de la bienvenida, Qué hice yo."
+        "role": "Lectura: párrafos, citas, valores de tablas, resumen de la bienvenida."
       },
       "mono": {
         "token": "--font-mono",
@@ -253,7 +253,7 @@
       },
       "lead": {
         "displayName": "Entrada",
-        "purpose": "Contexto del opener, primer párrafo del About, citas, Qué hice yo desde 640 px, Resultados.",
+        "purpose": "Contexto del opener, primer párrafo del About, citas, Resultados.",
         "at390": "20px",
         "at1440": "20px"
       },
@@ -265,7 +265,7 @@
       },
       "ui": {
         "displayName": "Interfaz",
-        "purpose": "Navegación e interfaz; valores de la ficha.",
+        "purpose": "Navegación e interfaz; los tres valores de la ficha.",
         "at390": "16px",
         "at1440": "16px"
       },
@@ -521,9 +521,9 @@
       "name": "Facts table",
       "kind": "custom",
       "refersTo": "facts",
-      "description": "La ficha del caso: rótulos en mono en la columna de margen, Qué hice yo en la serif a tamaño de entrada.",
-      "html": "<dl class=\"ds-facts\"><dt>Rol</dt><dd>Product Designer</dd><dt>Cuándo</dt><dd>2025</dd><dt>Qué hice yo</dt><dd class=\"ds-facts-mine\">[Qué hice yo: copy del MDX]</dd></dl>",
-      "css": ".ds-facts { display: grid; grid-template-columns: 8rem minmax(0, 35rem); column-gap: 2.5rem; margin: 0; border-top: 1px solid var(--color-line); color: var(--color-ink); } .ds-facts dt { padding-top: 0.95rem; font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.45; color: var(--color-ink-muted); border-top: 1px solid var(--color-rule); } .ds-facts dd { margin: 0; padding-block: 0.75rem; font-family: var(--font-sans); font-size: 1rem; line-height: 1.45; border-top: 1px solid var(--color-rule); } .ds-facts dt:first-of-type, .ds-facts dd:first-of-type { border-top: 0; } .ds-facts .ds-facts-mine { padding-bottom: 1rem; border-bottom: 1px solid var(--color-line); font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.5; }"
+      "description": "La ficha del caso: Rol, Equipo y Qué hice yo con rótulos en mono sobre sus valores; apilados por debajo de 768 px y en tres columnas auto, juntas al inicio, desde 768 px, todos los valores en Hanken a tamaño de interfaz.",
+      "html": "<dl class=\"ds-facts\"><div><dt>Rol</dt><dd>Product Designer</dd></div><div><dt>Equipo</dt><dd>[Equipo: copy del MDX]</dd></div><div><dt>Qué hice yo</dt><dd>[Qué hice yo: copy del MDX]</dd></div></dl>",
+      "css": ".ds-facts { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; border-top: 1px solid var(--color-rule); color: var(--color-ink); } .ds-facts dt { padding-top: var(--spacing-stack, 1rem); padding-bottom: var(--spacing, 0.25rem); font-family: var(--font-mono); font-size: var(--text-meta, 0.8125rem); line-height: 1.45; color: var(--color-ink-muted); } .ds-facts dd { margin: 0; font-family: var(--font-sans); font-size: var(--text-ui, 1rem); line-height: 1.4; } @media (width >= 48rem) { .ds-facts { grid-template-columns: auto auto auto; justify-content: start; column-gap: var(--spacing-column, 2.5rem); } }"
     },
     {
       "name": "Lesson",
