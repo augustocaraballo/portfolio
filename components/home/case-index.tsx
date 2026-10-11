@@ -15,9 +15,9 @@ const cardId = (id: CaseId, part: string) => `case-card-${id}-${part}`;
  * Every case, in `order`, generated from the frontmatter on the server. No
  * visible heading: the section carries the anchor (casesAnchor) and is named
  * by aria-label, and each case title is an h2, right under the page's h1.
- * Each case is a row on the page's grid, not a card: year in the margin,
- * title and context on the reading column, cover on the right. On hover or
- * focus its colour field prints under it (case-row, globals.css).
+ * Each case is a row on the page's grid, not a card: title, context with
+ * its year and tags on the reading column, cover on the right. On hover or
+ * focus a quiet fill fades in under it (case-row, globals.css).
  */
 export async function CaseIndex({ lang, label }: CaseIndexProps) {
   const cases = await getCases(lang);

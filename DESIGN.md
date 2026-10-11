@@ -143,7 +143,7 @@ Documentado desde el build terminado (fase 5, veredicto de la revisión final: s
 
 Cada página está construida como el trabajo de Augusto: una estructura que no cambia y una capa de color que se pone encima. La estructura es la línea: filetes a sangre, la retícula de cuatro columnas, las marcas de esquina que muestran dónde empieza cada pieza. El color es un solo campo azul verdoso, plano, con un grano fino, que nunca coincide exacto con la línea: siempre queda corrido 6 px a la derecha y 5 px hacia abajo. Ese desajuste mínimo es lo que hace que el sitio se sienta impreso sin decirlo.
 
-Todo lo demás es papel y tinta: neutros en claro, cálidos en oscuro. No hay sombras, ni cajas, ni tarjetas: la jerarquía sale del peso, del espacio y de dónde cae el campo. Las páginas abren y cierran en papel: el h1 en tinta, sin campo (en el caso, con la portada, el título y la ficha como un solo bloque), y el footer bajo una línea a sangre, como el header. El campo queda como un gesto dentro de la página: la lección del caso 2 y la fila de caso al pasar; el azul se reserva para darle fuerza a las piezas visuales. Un único punto cálido, el ocre, dice "aquí estás": el enlace actual, la sección que se lee y el foco del teclado. Tres voces tipográficas reparten el trabajo: Hanken Grotesk para títulos e interfaz, Source Serif 4 para leer, M PLUS 1 Code para los datos.
+Todo lo demás es papel y tinta: neutros en claro, cálidos en oscuro. No hay sombras, ni cajas, ni tarjetas: la jerarquía sale del peso, del espacio y de dónde cae el campo. Las páginas abren y cierran en papel: el h1 en tinta, sin campo (en el caso, con la portada, el título y la ficha como un solo bloque), y el footer bajo una línea a sangre, como el header. El campo queda como un solo gesto dentro de la página, la lección del caso 2, y el azul se reserva para darle fuerza a las piezas visuales. Un único punto cálido, el ocre, dice "aquí estás": el enlace actual, la sección que se lee y el foco del teclado. Tres voces tipográficas reparten el trabajo: Hanken Grotesk para títulos e interfaz, Source Serif 4 para leer, M PLUS 1 Code para los datos.
 
 Es un café de buena marca: legible y sobrio al primer segundo, y la calidad se nota con la segunda mirada (el corrimiento, las marcas, la alineación de cada rótulo en el margen). Rechaza el portafolio por defecto: hero centrado, grilla de tarjetas iguales con sombra y una columna gris que podría ser de cualquiera. Y todo lo que dice "Lo que no es" en `docs/esencia-de-marca.md`.
 
@@ -153,7 +153,7 @@ Es un café de buena marca: legible y sobrio al primer segundo, y la calidad se 
 - Un único acento cálido (ocre) para "dónde estás", el foco, la selección y la confirmación de una acción, nunca como color de texto en claro.
 - Tres voces: grotesca (estructura e interfaz), serif (lectura), mono (datos).
 - Esquinas rectas en todo, sin sombras, sin tarjetas.
-- Una sola interacción con movimiento: el campo que se imprime bajo una fila de caso.
+- Una sola interacción con movimiento: el fondo de papel hundido que aparece con un fundido bajo una fila de caso.
 - Claro y oscuro de primera clase; el tema cambia el papel y la tinta, nunca la estructura ni el campo.
 
 **The Internal Vocabulary Rule.** El vocabulario del grabado (matriz, plancha, prueba, registro y sus equivalentes en cualquier idioma) es interno. Nunca aparece en el sitio: ni en pies, etiquetas, `aria-*`, metadatos, textos de interfaz ni nombres de clases. Los nombres públicos del sistema son los de este archivo: papel, tinta, filete, línea, campo, marca. El visitante siente el efecto; nadie se lo explica.
@@ -165,21 +165,21 @@ Papel y tinta neutros en claro y cálidos en oscuro, un solo campo azul verdoso 
 | Token | Claro | Oscuro | Rol | Contraste medido |
 |---|---|---|---|---|
 | `--color-paper` | `#f4f4f1` | `#1a1816` | Fondo de toda página. | (base) |
-| `--color-paper-sunk` | `#eaeae7` | `#24211e` | Un paso hacia adentro del papel: hover y rellenos quietos. | tinta sobre él 13,9:1 / 12,7:1 |
+| `--color-paper-sunk` | `#eaeae7` | `#24211e` | Un paso hacia adentro del papel: el fondo de una fila de caso al pasar el puntero o el foco (1,09:1 contra el papel, sutil a propósito) y rellenos quietos. | tinta sobre él 13,9:1 / 12,7:1 |
 | `--color-ink` | `#1f1d1b` | `#eae4da` | Texto principal. | 15,2:1 / 14:1 sobre papel |
 | `--color-ink-muted` | `#615d57` | `#a39d93` | Texto secundario: contexto, pies, rótulos, aviso de procedencia. | 5,9:1 / 6,6:1 sobre papel |
 | `--color-rule` | `#c8c3ba` | `#4a453f` | Filete suave: entre filas, dentro de tablas, subrayado de enlaces en reposo, scrollbar. Decorativo. | 1,6:1 / 1,9:1 (no lleva información) |
 | `--color-line` | `#1f1d1b` | `#8a847a` | Línea estructural: filetes a sangre, filete sobre cada h2, bordes de la ficha, marco de pieza pendiente, marcas de esquina, marco corrido del campo. | 15,2:1 / 4,8:1 sobre papel |
 | `--color-field` | `#2a5263` | `#2a5263` | El campo de color. El mismo en los dos temas: es la misma capa sobre otro papel. | 7,6:1 contra papel claro; 2,1:1 contra papel oscuro (borde, no texto) |
 | `--color-on-field` | `#f4f4f1` | `#eae4da` | Texto sobre el campo; foco dentro del campo. | 7,6:1 / 6,7:1 |
-| `--color-on-field-muted` | `#c3d0cf` | `#bccbcb` | Texto secundario sobre el campo: el año junto al contexto, etiquetas; subrayados sobre el campo. | 5,3:1 / 5,0:1 |
+| `--color-on-field-muted` | `#c3d0cf` | `#bccbcb` | Texto secundario sobre el campo. Sin uso hoy: la lección solo usa `--color-on-field` (ver ARCHITECTURE §11). | 5,3:1 / 5,0:1 |
 | `--color-mark` | `#b0642c` | `#d6844a` | El único punto cálido: enlace actual, sección actual, foco, cursor de texto, fondo de la selección y confirmación de una acción. | 4,0:1 / 6,1:1 sobre papel |
 | `--color-danger` | `#9e2a1f` | `#e07a6a` | Reservado para errores. Ninguna superficie del sitio lo usa hoy. | 6,7:1 / 6,0:1 sobre papel |
 
 Los contrastes de tinta, texto secundario, texto sobre el campo y ocre son los de `DECISIONS.md` y los comentarios de `app/globals.css`; los de `paper-sunk`, `rule`, `line`, `field` contra papel y `danger` están calculados con la fórmula WCAG 2 a partir de los mismos hex.
 
 ### Primary
-- **Campo azul verdoso** (`--color-field`): la capa de color. Ya no abre ni cierra ninguna página: aparece bajo una fila de caso al pasar el puntero o el foco y lleva la lección del caso 2, y se reserva para las piezas visuales. Siempre con grano y siempre corrido respecto de su línea.
+- **Campo azul verdoso** (`--color-field`): la capa de color. Ya no abre ni cierra ninguna página ni aparece bajo las filas: solo lleva la lección del caso 2, y se reserva para las piezas visuales. Siempre con grano y siempre corrido respecto de su línea.
 
 ### Tertiary
 - **Ocre** (`--color-mark`): "aquí estás". La barra de 3 px bajo el enlace actual del header, la barra de 3 px junto a la sección actual del índice, el contorno de foco de 2 px, el cursor de texto, el fondo de la selección de texto, con `--color-paper` encima, y la confirmación de una acción (la burbuja de "¡Email copiado!").
@@ -300,7 +300,7 @@ Los títulos, los rótulos y las piezas empiezan en la misma línea que el texto
 Plano. No hay una sola sombra en el sistema. La profundidad sale de dos capas que se superponen: el papel con su línea, y el campo de color encima, corrido. Donde la línea cruza el campo se imprime encima con `mix-blend-mode: multiply` en claro (oscurece el color como lo haría la tinta) y `normal` en oscuro.
 
 ### El corrimiento
-- **`--field-shift-x`: 6 px, `--field-shift-y`: 5 px.** El campo nunca cae exacto sobre su línea. En un campo a sangre (`field-bleed`) el color empieza 5 px por debajo del filete que lo abre y se pasa 5 px del que lo cierra. En un campo que no va a sangre (404, la lección) se corre la línea: un marco de 1 px desplazado −6 px, −5 px respecto del color (`line-frame`).
+- **`--field-shift-x`: 6 px, `--field-shift-y`: 5 px.** El campo nunca cae exacto sobre su línea. Hoy solo la lección lleva campo: su línea es un marco de 1 px desplazado −6 px, −5 px respecto del color. Las utilidades `field-bleed` (campo a sangre que empieza 5 px por debajo de su filete) y `line-frame` quedan sin uso (ver ARCHITECTURE §11).
 - El color es el fondo del propio elemento (no un pseudo-elemento), para que el texto sobre el campo se mida contra su fondo real. Lo que se corre es la línea.
 
 ### El grano
@@ -375,9 +375,9 @@ El divisor (`---`) cierra el caso: un filete `--color-line` a `--spacing-section
 ### Filas de caso (interacción insignia)
 Un caso en una lista (el índice del inicio y "otros casos") es una fila sobre la retícula, no una tarjeta: toda la fila es el enlace (nombre = el título; descripción = lo demás que se ve: en el inicio, "Datamart 2025" y las etiquetas; en "otros casos", "Datamart 2025"). Filetes `--color-rule` entre filas, relleno vertical 24 px (32 px desde 640 en el inicio). El índice del inicio no lleva título visible: la `<section>` lleva el ancla (`#casos-de-estudio` / `#work`) y se nombra con `aria-label` ("Casos de estudio" / "Work"), y el título de cada caso es un `h2`, justo debajo del `h1` de la página. La lista empieza con su propio filete `--color-rule`, sin línea `--color-line` encima, a `--spacing-module` del campo de la bienvenida en celular y a `--spacing-section` desde 640 px. En el inicio: título a `--text-title` (máx. 24 ch); debajo, contexto y año en una línea a `--text-small` ("Datamart 2025"), el contexto en `--color-ink` y el año en `--color-ink-muted`, que con hover o foco pasan a `--color-on-field` y `--color-on-field-muted`; etiquetas en mono; la columna de margen queda libre; portada 3:2 pendiente de `space-start` a `rail-end` desde 1024 px, debajo del texto en celular (máx. 28 rem entre 640 y 1024). En "otros casos": título (máx. 28 ch) y, debajo, "Datamart 2025" a `--text-small` con los mismos colores que en el inicio, sangrados a `read-start`.
 
-Al pasar el puntero o el foco, el campo se imprime debajo de la fila: una capa de campo con grano que sobresale 12 px a cada lado llega desde 2,5 veces el corrimiento (15 px, 12,5 px) con opacidad 0 y se asienta en el corrimiento de siempre (6 px, 5 px). El texto pasa a `--color-on-field`, lo secundario a `--color-on-field-muted`, el marco de la portada pendiente a `--color-on-field-muted` y sus marcas de esquina a `--color-on-field`. El foco es un contorno `--color-on-field` hacia adentro (−6 px).
+Al pasar el puntero o el foco, aparece debajo de la fila un fondo `--color-paper-sunk`, sin grano y sin corrimiento, que sobresale `--spacing-inline` (12 px) a cada lado. El texto se queda en sus colores (`--color-ink` y `--color-ink-muted`: 13,9:1 y 5,4:1 sobre el fondo en claro; 12,7:1 y 5,95:1 en oscuro), y el marco de la portada pendiente y sus marcas de esquina no cambian. El fondo es sutil a propósito (1,09:1 contra el papel en claro, 1,11:1 en oscuro): el foco de teclado no depende de él: es el contorno `--color-mark` de 2 px del sitio, dibujado en el borde del fondo, así que lo rodea igual en los cuatro lados (3,7:1 contra el fondo en claro, 5,5:1 en oscuro). La fila conserva su propio contorno, transparente, del que el fondo toma grosor y estilo; en modo de colores forzados se ve igual. A 390 px queda a 2 px del borde de la pantalla, sin scroll horizontal.
 
-**Movimiento, la única transición del sistema:** `--duration-shift` 180 ms; el desplazamiento con `--ease-shift` (`cubic-bezier(0.16, 1, 0.3, 1)`) y la opacidad lineal. Solo con `prefers-reduced-motion: no-preference`; con movimiento reducido el campo aparece ya en su sitio, sin moverse.
+**Movimiento, la única transición del sistema:** un fundido de opacidad de `--duration-shift` (180 ms), lineal, sin desplazamiento. Solo con `prefers-reduced-motion: no-preference`; con movimiento reducido el fondo aparece sin transición.
 
 ### About
 El título en tinta sobre el papel, como en el caso (ver Opener). El cuerpo en una columna sobre las líneas de la retícula, sin riel ni índice: desde 1024 px el texto empieza en `read-start` y deja libre el ancho del riel a la derecha; la línea de cada h2 empieza en `margin-start`. El primer párrafo a `--text-lead`; el resto en la serif a `--text-body`. Las piezas personales van pendientes con su marco y sus marcas: dos capturas 16:9 lado a lado desde 640 px (cada una al 50 % menos media columna) y la galería como un bloque ancho 2:1.
@@ -392,7 +392,7 @@ Cuando el cuerpo de una página en inglés cae al español, una franja en papel 
 En la bienvenida y en el footer, el correo es un `<button>` con el texto "Email" y el nombre accesible "Copiar email" / "Copy email" (contiene la palabra visible, WCAG 2.5.3). Se ve como los enlaces de contacto de su lugar (`.link-button`: mismo subrayado de 1 px, sobre el campo en `--color-on-field-muted`, con puntero en `currentColor`). Al activarlo (clic, Enter o Espacio) copia la dirección y muestra la confirmación: una burbuja fuera del flujo, para que nada se mueva, con fondo `--color-mark`, texto `--color-paper` a `--text-lead` (20 px) en peso 600, relleno 6/12 px, esquinas rectas y sin sombra. Es texto grande, así que el par vale con 4,0:1 en claro (6,1:1 en oscuro). Va 8 px encima del botón: en la bienvenida, alineada con su inicio; en el footer, centrada sobre él, porque tiene enlaces a los dos lados. Nunca queda a menos de `--spacing-inline` (12 px) del borde de la pantalla: si centrada no cabe (el footer a 320 px, o a 390 px en español), se alinea con el borde del botón, el de inicio o el de final según el lado que no cabe. Lo decide `CopyEmail` antes de pintarla, midiendo la caja. El texto lleva exclamación: "¡Email copiado!" / "Email copied!". Desaparece sola a los 2 s y se cierra con Escape. Aparece y se va sin transición (la única sigue siendo la de la fila de caso), así que no depende de `prefers-reduced-motion`. No es un tooltip: es un mensaje de estado en una región `aria-live="polite"`, sin `role="tooltip"` ni `aria-describedby`. Sin JavaScript, o si el portapapeles falla, el correo es un enlace `mailto:` con el mismo texto.
 
 ### Enlaces, foco y selección
-Enlaces subrayados con 1 px en `--color-rule` a 0,24 em; con puntero, en `currentColor`. Sobre el campo, subrayado en `--color-on-field-muted`. Foco: contorno de 2 px en `--color-mark` a 3 px (en el campo, `--color-on-field`). Selección de texto: fondo `--color-mark` con texto `--color-paper` (4,0:1 en claro, 6,1:1 en oscuro), también dentro del campo, donde un resaltado azul no se vería; lo activa el propio visitante, así que se acepta por debajo de 4,5:1. Cursor de texto en `--color-mark`. La scrollbar usa `--color-rule` sobre `--color-paper`.
+Enlaces subrayados con 1 px en `--color-rule` a 0,24 em; con puntero, en `currentColor`. Foco: contorno de 2 px en `--color-mark` a 3 px (en el campo, `--color-on-field`). Selección de texto: fondo `--color-mark` con texto `--color-paper` (4,0:1 en claro, 6,1:1 en oscuro), también dentro del campo, donde un resaltado azul no se vería; lo activa el propio visitante, así que se acepta por debajo de 4,5:1. Cursor de texto en `--color-mark`. La scrollbar usa `--color-rule` sobre `--color-paper`.
 
 ## Lista para Figma
 
@@ -405,7 +405,7 @@ Cada token de `app/globals.css` es una variable de Figma con el mismo nombre (si
 | **Spacing** | `spacing` (4), `spacing/inline`, `/stack`, `/group`, `/module`, `/section`, `/field-inset`, `/gutter`, `/column` | **Mobile (390)** y **Desktop (1440)** para `field-inset`, `gutter` y `column`. |
 | **Grid** | `container/frame` (1200), `container/measure` (560), `container/margin` (128), `container/rail` (200), `breakpoint/sm` … `/xl`, `header/height` (72), `header/height-compact` (48), `header/link-height` (32), `rail/offset` (32) | Un modo. La retícula de 1024 px en adelante es un layout grid de Figma con columnas de 128, 560, flexible y 200, separadas por `spacing/column`. |
 | **Radius/Border** | `radius/none` (0), `border/hairline` (1), `border/mark-width` (3), `corner-mark/length` (10), `corner-mark/gap` (4) | Un modo. |
-| **Effects** | `field-shift/x` (6), `field-shift/y` (5), `duration/shift` (180 ms), `ease/shift` | Un modo. |
+| **Effects** | `field-shift/x` (6), `field-shift/y` (5), `duration/shift` (180 ms), `ease/shift` (sin uso hoy) | Un modo. |
 
 Lo que Figma no expresa directamente:
 - **Tamaños con `clamp()`:** Figma no interpola. Se guardan como dos modos (Mobile 390 / Desktop 1440, con los valores de las tablas de arriba) o como dos variables (`text/display-mobile`, `text/display-desktop`). En el código siguen siendo un solo token fluido.
@@ -413,7 +413,7 @@ Lo que Figma no expresa directamente:
 - **El grano:** no es una variable; es un relleno de imagen (un PNG de 180 × 180 px exportado del SVG de `--field-grain`, en mosaico, en modo de mezcla Soft light) sobre el relleno `color/field`.
 - **Multiply de la línea sobre el campo:** modo de mezcla Multiply en la capa de línea, solo en el modo Light.
 - **Marcas de esquina y corrimiento:** se construyen como componentes (cuatro pares de trazos; el marco desplazado 6/5 px), no como variables.
-- **Easing y duración:** Figma Smart Animate acepta curvas personalizadas; `cubic-bezier(0.16, 1, 0.3, 1)` a 180 ms.
+- **Easing y duración:** el fundido de la fila es lineal a 180 ms; `cubic-bezier(0.16, 1, 0.3, 1)` (`ease/shift`) queda sin uso.
 
 ## Do's and Don'ts
 
@@ -426,7 +426,7 @@ Lo que Figma no expresa directamente:
 - **Do** mostrar una pieza pendiente como su marco de línea con marcas de esquina, sin dibujar lo que no existe.
 - **Do** alinear rótulos en la columna de margen y títulos, texto y piezas en `read-start` desde 1024 px.
 - **Do** mantener el texto de lectura a 35 rem y en la serif.
-- **Do** respetar `prefers-reduced-motion`: la impresión de la fila aparece sin moverse.
+- **Do** respetar `prefers-reduced-motion`: el fondo de la fila aparece sin fundido.
 
 ### Don't:
 - **Don't** usar en el sitio el vocabulario del grabado (matriz, plancha, prueba, registro ni equivalentes): ni en copy, etiquetas, `aria-*`, metadatos, interfaz ni nombres de clases.

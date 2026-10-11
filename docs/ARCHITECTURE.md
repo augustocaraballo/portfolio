@@ -1379,6 +1379,11 @@ Nada de esto se rellena sin Augusto.
   que se quitó con el campo azul, y obliga a recortar la imagen distinto en cada
   pantalla.
 
+**Por decidir al diseñar las piezas visuales**
+- Estilos del campo sin uso tras quitarlo de las aperturas (field, field-bleed,
+  line-frame, on-field-links, --spacing-field-inset, --color-on-field-muted,
+  --ease-shift): decidir al diseñar las piezas visuales si se reutilizan o se borran.
+
 **Detalles para el final**
 - ¿El grano cubre toda la ventana del sitio, sobre el papel? Es un detalle para el
   final. El azul del campo se reserva para darle fuerza a las piezas visuales.

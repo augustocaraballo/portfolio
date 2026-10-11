@@ -117,7 +117,7 @@
         "canonical": "light-dark(#c3d0cf, #bccbcb)",
         "light": "#c3d0cf",
         "dark": "#bccbcb",
-        "purpose": "Año, etiquetas, rol y subrayados sobre el campo.",
+        "purpose": "Texto secundario sobre el campo. Sin uso hoy (ver ARCHITECTURE §11).",
         "contrast": {
           "onField": {
             "light": "5.3:1",
@@ -396,7 +396,7 @@
       {
         "name": "ease-shift",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Desplazamiento de la capa de campo de una fila de caso."
+        "purpose": "Sin uso: era el desplazamiento de la capa de campo de una fila de caso (ver ARCHITECTURE §11)."
       },
       {
         "name": "duration-shift",
@@ -505,9 +505,9 @@
       "name": "Case row",
       "kind": "custom",
       "refersTo": "case-row",
-      "description": "Un caso en una lista. Al pasar el puntero o el foco su campo se imprime debajo y se asienta en el corrimiento en 180ms.",
+      "description": "Un caso en una lista. Al pasar el puntero o el foco aparece debajo un fondo --color-paper-sunk con un fundido de 180ms; el texto no cambia de color y el foco es el contorno ocre del sitio, en el borde del fondo.",
       "html": "<a class=\"ds-case-row\" href=\"#\"><span class=\"ds-case-row-title\">La misma aplicación para dos bancos, construida una vez</span><span class=\"ds-case-row-context\">Datamart <span class=\"ds-case-row-muted\">2025</span></span></a>",
-      "css": ".ds-case-row { position: relative; isolation: isolate; display: block; padding: 2rem 0; border-bottom: 1px solid var(--color-rule); color: var(--color-ink); font-family: var(--font-sans); text-decoration: none; } .ds-case-row::before { content: \"\"; position: absolute; inset: 0 -0.75rem; z-index: -1; background-color: var(--color-field); background-image: var(--field-grain); background-size: 180px; background-blend-mode: soft-light; opacity: 0; translate: 15px 12.5px; } .ds-case-row-title { display: block; max-width: 24ch; font-size: var(--text-title, 2rem); line-height: 1.15; letter-spacing: -0.01em; font-weight: 600; } .ds-case-row-context { display: block; margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.5; } .ds-case-row-muted { color: var(--color-ink-muted); } .ds-case-row:is(:hover, :focus-visible) { color: var(--color-on-field); outline: 2px solid var(--color-on-field); outline-offset: -0.375rem; } .ds-case-row:not(:focus-visible):hover { outline: none; } .ds-case-row:is(:hover, :focus-visible)::before { opacity: 1; translate: 6px 5px; } .ds-case-row:is(:hover, :focus-visible) .ds-case-row-muted { color: var(--color-on-field-muted); } @media (prefers-reduced-motion: no-preference) { .ds-case-row::before { transition: opacity 180ms linear, translate 180ms cubic-bezier(0.16, 1, 0.3, 1); } }"
+      "css": ".ds-case-row { position: relative; isolation: isolate; display: block; padding: 2rem 0; border-bottom: 1px solid var(--color-rule); color: var(--color-ink); font-family: var(--font-sans); text-decoration: none; } .ds-case-row::before { content: \"\"; position: absolute; inset: 0 -0.75rem; z-index: -1; background-color: var(--color-paper-sunk); opacity: 0; } .ds-case-row-title { display: block; max-width: 24ch; font-size: var(--text-title, 2rem); line-height: 1.15; letter-spacing: -0.01em; font-weight: 600; } .ds-case-row-context { display: block; margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.5; } .ds-case-row-muted { color: var(--color-ink-muted); } .ds-case-row:focus-visible { outline: 2px solid transparent; } .ds-case-row:focus-visible::before { outline: 2px solid var(--color-mark); } .ds-case-row:is(:hover, :focus-visible)::before { opacity: 1; } @media (prefers-reduced-motion: no-preference) { .ds-case-row::before { transition: opacity 180ms linear; } }"
     },
     {
       "name": "Pending piece",
@@ -576,14 +576,14 @@
   ],
   "narrative": {
     "northStar": "La línea fija y el color encima",
-    "overview": "Cada página está construida como el trabajo de Augusto: una estructura que no cambia y una capa de color que se pone encima. La estructura es la línea: filetes a sangre, la retícula de cuatro columnas, las marcas de esquina que muestran dónde empieza cada pieza. El color es un solo campo azul verdoso, plano, con un grano fino, que nunca coincide exacto con la línea: siempre queda corrido 6 px a la derecha y 5 px hacia abajo. Ese desajuste mínimo es lo que hace que el sitio se sienta impreso sin decirlo.\n\nTodo lo demás es papel cálido y tinta. No hay sombras, ni cajas, ni tarjetas: la jerarquía sale del peso, del espacio y de dónde cae el campo. Las páginas abren y cierran en papel: el h1 en tinta, sin campo, y el footer bajo una línea a sangre, como el header. El campo queda como un gesto dentro de la página: la lección del caso 2 y la fila de caso al pasar; el azul se reserva para las piezas visuales. Un único punto cálido, el ocre, dice \"aquí estás\": el enlace actual, la sección que se lee y el foco del teclado. Tres voces tipográficas reparten el trabajo: Hanken Grotesk para títulos e interfaz, Source Serif 4 para leer, M PLUS 1 Code para los datos.\n\nEs un café de buena marca: legible y sobrio al primer segundo, y la calidad se nota con la segunda mirada (el corrimiento, las marcas, la alineación de cada rótulo en el margen). Rechaza el portafolio por defecto: hero centrado, grilla de tarjetas iguales con sombra y una columna gris que podría ser de cualquiera. Y todo lo que dice \"Lo que no es\" en docs/esencia-de-marca.md.",
+    "overview": "Cada página está construida como el trabajo de Augusto: una estructura que no cambia y una capa de color que se pone encima. La estructura es la línea: filetes a sangre, la retícula de cuatro columnas, las marcas de esquina que muestran dónde empieza cada pieza. El color es un solo campo azul verdoso, plano, con un grano fino, que nunca coincide exacto con la línea: siempre queda corrido 6 px a la derecha y 5 px hacia abajo. Ese desajuste mínimo es lo que hace que el sitio se sienta impreso sin decirlo.\n\nTodo lo demás es papel cálido y tinta. No hay sombras, ni cajas, ni tarjetas: la jerarquía sale del peso, del espacio y de dónde cae el campo. Las páginas abren y cierran en papel: el h1 en tinta, sin campo, y el footer bajo una línea a sangre, como el header. El campo queda como un solo gesto dentro de la página, la lección del caso 2, y el azul se reserva para las piezas visuales. Un único punto cálido, el ocre, dice \"aquí estás\": el enlace actual, la sección que se lee y el foco del teclado. Tres voces tipográficas reparten el trabajo: Hanken Grotesk para títulos e interfaz, Source Serif 4 para leer, M PLUS 1 Code para los datos.\n\nEs un café de buena marca: legible y sobrio al primer segundo, y la calidad se nota con la segunda mirada (el corrimiento, las marcas, la alineación de cada rótulo en el margen). Rechaza el portafolio por defecto: hero centrado, grilla de tarjetas iguales con sombra y una columna gris que podría ser de cualquiera. Y todo lo que dice \"Lo que no es\" en docs/esencia-de-marca.md.",
     "keyCharacteristics": [
       "Una línea estructural fija y un solo campo de color corrido (6 px, 5 px) respecto de ella.",
       "Cada página abre y cierra en papel, entre la línea del header y la del footer; el campo es un gesto dentro de ella, no un banner.",
       "Un único acento cálido (ocre) para \"dónde estás\", el foco, la selección y la confirmación de una acción, nunca como color de texto en claro.",
       "Tres voces: grotesca (estructura e interfaz), serif (lectura), mono (datos).",
       "Esquinas rectas en todo, sin sombras, sin tarjetas.",
-      "Una sola interacción con movimiento: el campo que se imprime bajo una fila de caso.",
+      "Una sola interacción con movimiento: el fondo de papel hundido que aparece con un fundido bajo una fila de caso.",
       "Claro y oscuro de primera clase; el tema cambia el papel y la tinta, nunca la estructura ni el campo."
     ],
     "rules": [
@@ -647,7 +647,7 @@
       "Do mostrar una pieza pendiente como su marco de línea con marcas de esquina, sin dibujar lo que no existe.",
       "Do alinear rótulos en la columna de margen y títulos, texto y piezas en read-start desde 1024 px.",
       "Do mantener el texto de lectura a 35 rem y en la serif.",
-      "Do respetar prefers-reduced-motion: la impresión de la fila aparece sin moverse."
+      "Do respetar prefers-reduced-motion: el fondo de la fila aparece sin fundido."
     ],
     "donts": [
       "Don't usar en el sitio el vocabulario del grabado (matriz, plancha, prueba, registro ni equivalentes): ni en copy, etiquetas, aria-*, metadatos, interfaz ni nombres de clases.",
