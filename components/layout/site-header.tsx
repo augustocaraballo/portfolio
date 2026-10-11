@@ -24,66 +24,69 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
   const cv = site.cv[lang] ?? site.cv.es;
 
   return (
-    // Sticky from 1024 px only (DECISIONS.md), at a fixed height that the
-    // scroll padding and the section rail follow (--header-height). Paper
-    // underneath, so nothing shows through. The line under it runs edge to
-    // edge; every page's field starts below it. Under 640 px the name is its
+    // Sticky from 1024 px only (DECISIONS.md). Once stuck its row shrinks
+    // while the header keeps its place in the flow (.site-header,
+    // globals.css); the scroll padding and the section rail follow it. The
+    // bar carries the paper, so nothing shows through, and the line under
+    // it, edge to edge; every page's field starts below it. Under 640 px the name is its
     // monogram, set apart from the links by a wider gap than theirs: both
     // lead home, so the mark and the navigation read as two groups. The
     // language selector, when shown, takes its own line there.
-    <header className="rule-bleed bg-paper lg:sticky lg:top-0 lg:z-20">
-      <div className="page-frame flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 pt-4 pb-3 max-sm:justify-start max-sm:gap-x-(--spacing-module) sm:py-5 lg:h-(--header-height) lg:content-center lg:py-0">
-        {/* The name is the site's identity, never marked as current. On a
+    <header className="site-header lg:sticky lg:top-0 lg:z-20">
+      <div className="site-header-bar rule-bleed bg-paper">
+        <div className="site-header-row page-frame flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 pt-4 pb-3 max-sm:justify-start max-sm:gap-x-(--spacing-module) sm:py-5 lg:content-center lg:py-0">
+          {/* The name is the site's identity, never marked as current. On a
             phone it shows the monogram; its name is still the full one
             ("AC, Augusto Caraballo"), with the visible word in it. */}
-        <Link
-          href={home}
-          className="py-1 font-semibold no-underline hover:underline"
-        >
-          <span className="sm:hidden">
-            {monogram}
-            <span className="sr-only">, {site.name}</span>
-          </span>
-          <span className="max-sm:hidden">{site.name}</span>
-        </Link>
-        <nav aria-label={dict.navLabel}>
-          <ul className="site-nav flex flex-wrap gap-x-(--spacing-stack) gap-y-1 sm:gap-x-7">
-            <li>
-              <NavLink href={home} page={home} section={`${home}/work/`}>
-                {dict.navWork}
-              </NavLink>
-            </li>
-            <li>
-              <NavLink href={`${home}/about`} page={`${home}/about`}>
-                {dict.navAbout}
-              </NavLink>
-            </li>
-            <li>
-              {/* A file, not a page: a plain link. Falls back to the Spanish PDF,
+          <Link
+            href={home}
+            className="py-1 font-semibold no-underline hover:underline"
+          >
+            <span className="sm:hidden">
+              {monogram}
+              <span className="sr-only">, {site.name}</span>
+            </span>
+            <span className="max-sm:hidden">{site.name}</span>
+          </Link>
+          <nav aria-label={dict.navLabel}>
+            <ul className="site-nav flex flex-wrap gap-x-(--spacing-stack) gap-y-1 sm:gap-x-7">
+              <li>
+                <NavLink href={home} page={home} section={`${home}/work/`}>
+                  {dict.navWork}
+                </NavLink>
+              </li>
+              <li>
+                <NavLink href={`${home}/about`} page={`${home}/about`}>
+                  {dict.navAbout}
+                </NavLink>
+              </li>
+              <li>
+                {/* A file, not a page: a plain link. Falls back to the Spanish PDF,
                 and hrefLang tells the visitor the file is in Spanish. */}
-              <a
-                href={cv}
-                hrefLang={cv === site.cv[lang] ? undefined : "es"}
-                download
-              >
-                {dict.navCv}
-              </a>
-            </li>
-          </ul>
-        </nav>
-        {showLanguageToggle && (
-          <div className="max-sm:basis-full max-sm:text-right">
-            <LanguageToggle
-              current={lang}
-              equivalents={
-                Object.fromEntries(
-                  locales.map((to) => [to, equivalentPaths(lang, to)]),
-                ) as Record<Locale, Record<string, string>>
-              }
-              label={dict.languageLabel}
-            />
-          </div>
-        )}
+                <a
+                  href={cv}
+                  hrefLang={cv === site.cv[lang] ? undefined : "es"}
+                  download
+                >
+                  {dict.navCv}
+                </a>
+              </li>
+            </ul>
+          </nav>
+          {showLanguageToggle && (
+            <div className="max-sm:basis-full max-sm:text-right">
+              <LanguageToggle
+                current={lang}
+                equivalents={
+                  Object.fromEntries(
+                    locales.map((to) => [to, equivalentPaths(lang, to)]),
+                  ) as Record<Locale, Record<string, string>>
+                }
+                label={dict.languageLabel}
+              />
+            </div>
+          )}
+        </div>
       </div>
     </header>
   );

@@ -896,7 +896,8 @@ Ningún diccionario viaja al cliente.
 - **Skip link** al `<main>`: es lo primero enfocable de cada página.
 - **Foco visible** en todo lo interactivo. El header es pegajoso desde 1024 px, así que
   el foco no puede quedar tapado por él (2.4.11): `html` lleva `scroll-padding-top`
-  igual a su alto (`--header-height`). Ver sección 11.
+  igual a su alto (`--header-height`, o `--header-height-compact` donde el navegador lo
+  compacta al pegarse). Ver sección 11.
 - **Teclado:** orden de tabulación igual al visual. Sin trampas de foco. Las recreaciones
   son `inert`, así que no roban tabulaciones.
 - **Objetivos de clic** de al menos 24 × 24 px (2.5.8).
@@ -1301,7 +1302,9 @@ Nada de esto se rellena sin Augusto.
   fondo de papel y alto fijo (`--header-height`); en celular y tablet sigue en el flujo
   (DECISIONS.md). Desde 1024 px, `html` lleva `scroll-padding-top` igual a ese alto,
   para que las anclas, el skip link y el foco no queden tapados (sección 9,
-  accesibilidad), y el riel del índice de secciones se pega debajo del header.
+  accesibilidad), y el riel del índice de secciones se pega debajo del header. Pegado y
+  con la página desplazada se compacta a `--header-height-compact` (consulta
+  `scroll-state`; DECISIONS.md), y el `scroll-padding-top` y el riel lo siguen.
 - ~~**Pieza pendiente sin caption, en producción**~~ (por ejemplo, las portadas).
   Resuelto el 2026-10-10: se muestra su marco vacío (`pendingWithoutCaption = "block"`
   en `components/visual/visual.tsx`; DECISIONS.md). La otra opción era no renderizarla
