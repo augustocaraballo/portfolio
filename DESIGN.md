@@ -353,7 +353,7 @@ Una pieza que todavía no existe se muestra como la estructura esperando su colo
 
 ### Índice de secciones
 Los h2 del caso como lista de enlaces a `--text-small` (1,4), sin subrayado en reposo. La sección actual (la última cuyo h2 cruzó el 25 % superior del viewport) lleva peso 600 y una barra ocre de 3 px a su izquierda: una marca, no solo un color, y cambia sin animación. Antes de que ningún h2 cruce esa línea, la actual es la primera: "Resumen" está marcado desde que carga la página.
-- **"Resumen" lleva al título del caso**, no a su h2: el `h1` tiene el id de la primera sección (`#resumen`) y el h2 "Resumen" queda sin id, visible como título de sus párrafos.
+- **"Resumen" lleva a su h2**, como cada enlace del índice lleva al suyo: el h2 "Resumen" tiene su id (`#resumen`) y el `h1` no lleva ninguno. Al saltar, el h2 queda bajo el header compacto (`scroll-padding-top`) más su `scroll-margin-top` (`--spacing-stack`).
 - **Debajo de 1024 px:** no hay índice; el caso se lee bajando.
 - **Desde 1024 px:** un riel fijo (`position: sticky`, `--rail-offset` (2 rem) debajo del header, alto máximo `100dvh − alto del header − 2 × --rail-offset` con scroll propio; el alto del header es el compacto donde el navegador lo compacta) en la columna `rail`, sin rótulo visible: la `<nav>` se nombra con `aria-label` ("En esta página" / "On this page"). El riel empieza alineado arriba con el título del caso; la portada queda encima, sin ocupar su ancho.
 - Un solo índice en el HTML; por debajo de 1024 px, `display: none` lo saca también del árbol de accesibilidad. Sin JavaScript es una lista de enlaces; con él, la sección actual lleva `aria-current`.

@@ -354,9 +354,8 @@ getAbout(lang)         → { frontmatter, Content, contentLang }
 - `sections` es la lista de `##` del caso (texto e id) que arma `rehypeSectionIndex`. Es
   la fuente del índice de secciones. El plugin les pone id a todos los encabezados: en
   minúsculas, sin acentos ni diacríticos y con guiones; si se repite, sigue con `-1`,
-  `-2`, como en GitHub. En un caso (`firstOnTitle`), el id de la primera sección
-  (`#resumen`) lo lleva el `h1`, que pinta la página, y su `##` queda sin id: el resumen
-  empieza en el título.
+  `-2`, como en GitHub. Cada `##` conserva su id, también el primero (`#resumen`); el
+  `h1`, que pinta la página, no lleva ninguno.
 - El cargador no importa nada de Next. Lee archivos con `node:fs` y se puede probar con
   un script.
 - Nunca se usa `#` en el MDX: el `<h1>` de la página sale de `title` en el frontmatter.
@@ -836,9 +835,9 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
   - **Cuál está activa.** Hay una línea de lectura al 25 % de la altura de la pantalla,
     desde arriba. La activa es la última sección cuyo `##` ya cruzó esa línea: con dos
     en pantalla, la de arriba, hasta que el `##` de la segunda llegue a la línea.
-  - **El primer enlace ("Resumen") lleva al título del caso**, no a su `##`: el `h1`
-    tiene el id de la primera sección. *Por qué: el título es lo que se mantiene en
-    celular y en escritorio.* Desde 1024 px el riel empieza alineado arriba con el `h1`.
+  - **Cada enlace lleva a su `##`, también el primero ("Resumen").** *Por qué:
+    consistencia, Resumen lleva a Resumen como Resultados lleva a Resultados.* Desde
+    1024 px el riel empieza alineado arriba con el `h1`.
   - **Antes de que algún `##` cruce la línea** (portada, título, ficha), la marcada es
     la primera: "Resumen" está marcado desde que carga la página.
   - **Al final de la página**, la última, aunque su `##` no haya llegado a la línea. Lo

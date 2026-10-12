@@ -24,20 +24,13 @@ export function slugify(text: string): string {
     .replace(/^-|-$/g, "");
 }
 
-type Options = {
-  sections: Section[];
-  /**
-   * The first section starts at the page's title (a case's summary): its
-   * id goes to the h1, which the page renders, and its ## gets none.
-   */
-  firstOnTitle?: boolean;
-};
+type Options = { sections: Section[] };
 
 /**
  * Gives every heading an id and collects the ## (h2) into `sections`, the
  * source of the section index. Repeated ids get -1, -2… like GitHub's.
  */
-export function rehypeSectionIndex({ sections, firstOnTitle }: Options) {
+export function rehypeSectionIndex({ sections }: Options) {
   return (tree: Root) => {
     const used = new Map<string, number>();
 
@@ -50,8 +43,7 @@ export function rehypeSectionIndex({ sections, firstOnTitle }: Options) {
       used.set(base, count + 1);
       const id = count === 0 ? base : `${base}-${count}`;
 
-      const titled = firstOnTitle && node.tagName === "h2" && !sections.length;
-      if (!titled) node.properties.id = id;
+      node.properties.id = id;
       if (node.tagName === "h2") sections.push({ id, text });
     });
   };

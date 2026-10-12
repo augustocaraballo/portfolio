@@ -94,10 +94,7 @@ export const getCase = cache(
     id: CaseId,
   ): Promise<Page<CaseFrontmatter> & { sections: Section[] }> => {
     const source = await readSource(lang, `cases/${id}`);
-    // A case's first section (the summary) starts at its title.
-    const { Content, sections } = await compileMdx(source.source, source.file, {
-      firstOnTitle: true,
-    });
+    const { Content, sections } = await compileMdx(source.source, source.file);
     return {
       frontmatter: parseFrontmatter(caseFrontmatter, source),
       Content,

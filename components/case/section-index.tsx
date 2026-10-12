@@ -16,11 +16,11 @@ type SectionIndexProps = { sections: Section[]; label: string };
 /**
  * The case's ## as a list of links, shown as a rail from 1024 px only (below,
  * the case is read by scrolling). Its name is an aria-label: no visible
- * label. The first link goes to the case's h1, which carries the first
- * section's id: the summary starts at the title. Without JavaScript it is
- * just that list; with it, the section being read gets aria-current="true":
- * the last one whose heading has crossed the reading line, the last one at
- * the end of the page, and the first one before any has crossed.
+ * label. Every link goes to its ##, the summary's included. Without
+ * JavaScript it is just that list; with it, the section being read gets
+ * aria-current="true": the last one whose heading has crossed the reading
+ * line, the last one at the end of the page, and the first one before any
+ * has crossed.
  */
 export function SectionIndex({ sections, label }: SectionIndexProps) {
   const [active, setActive] = useState<string>();

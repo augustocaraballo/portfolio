@@ -65,14 +65,11 @@ export default async function CasePage({
             (the MDX's first table). The cover sits outside the <header> so
             the rail can start on the title's row. The year follows the
             context, quieter only by colour; the tags stay on the home's
-            index. The h1 carries the first section's id: the index's
-            first link (the summary) leads here. */}
+            index. */}
         <div className="case-layout page-frame page-grid">
           <CaseCover id={caseCovers[id]} alt={frontmatter.coverAlt} />
           <header className="case-opening">
-            <h1 id={sections[0]?.id} className="opener-title">
-              {frontmatter.title}
-            </h1>
+            <h1 className="opener-title">{frontmatter.title}</h1>
             <p className="opener-context">
               {/* One text node with its space: React would separate two with a
                   comment, and Chrome then drops the space when it reads it. */}
