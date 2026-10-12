@@ -1055,54 +1055,38 @@ Sale de lo que se repite en los tres casos y en About. Nada fuera de esto.
 | `<Visual>` | Los tres casos y About | `id: VisualId`, `caption?: string`, `alt?: string`, hijos = notas | Ver sección 5. `alt` es obligatorio cuando la pieza tiene fuente. |
 | `<CaseFacts>` | Los tres casos, tras el título | `role`, `team`, `ownership` (todos `string`) | Una vez por caso. Copy literal. |
 | `<CaseSummary>` + `<SummaryItem>` | Casos 1 y 3 | `kind`, `headline: string`, hijos = cuerpo | Las cinco claves, en orden, sin repetir. Opcional por caso. |
-| `<Results variant>` + `<ResultItem>` | Los tres, bajo `## Resultados` | `variant: "facts" \| "comparison" \| "before-after"`; en `comparison`, cada ítem lleva `value: string`; en `before-after`, `phase: "before" \| "after"` | Ver abajo. |
+| `<Results>` + `<ResultItem>` | Los tres, bajo `## Resultados` | `label: string` (obligatorio) en cada ítem; hijos = el texto | Ver abajo. |
 | `<Provenance>` | Los tres, al final (hoy `---` + párrafo) | hijos = el aviso | Una vez, al final. Reemplaza el `---`: la separación la expresa el componente. |
 | `<Recollection>` | Caso 1 ("Había leído en algún sitio…", hoy `>` con cursiva) | hijos = el recuerdo | Lo que Augusto pensó en ese momento. Se pinta como `<blockquote>`. Ver abajo. |
 | `<Lesson>` | Caso 2 ("No la diseñé para que acertara siempre…", hoy `>` con negrita) | hijos = la conclusión | Lo que Augusto concluye hoy. Se pinta como un párrafo destacado, no como `<blockquote>`. Como máximo una por caso. |
 | Tabla de datos con pie | Caso 1 (reacciones de la reunión) | `<TableFigure caption>` envolviendo la tabla Markdown | El `>` que hoy sigue a la tabla es su pie: pasa a `caption`. Se pinta como `<table>` con `<caption>`. |
 
-**`<Results>`: un concepto, tres variantes.**
+**`<Results>`: una sola forma, rótulo + texto.**
 
 ```mdx
-<Results variant="facts">
-  <ResultItem>Dos equipos construían el mismo producto en paralelo. …</ResultItem>
-  <ResultItem>…</ResultItem>
-</Results>
-
-<Results variant="comparison">
-  <ResultItem value="1 semana">Rediseñando el flujo entero en Figma, pantalla por pantalla</ResultItem>
-  <ResultItem value="2 días">…</ResultItem>
-  <ResultItem value="2-3 horas">…</ResultItem>
-</Results>
-
-<Results variant="before-after">
-  <ResultItem phase="before">Dos equipos construían el mismo producto en paralelo.</ResultItem>
-  <ResultItem phase="after">Las dos aplicaciones salieron como instancias de una misma plantilla.</ResultItem>
+<Results>
+  <ResultItem label="Antes">Dos equipos construían el mismo producto en paralelo.</ResultItem>
+  <ResultItem label="Después">Las dos aplicaciones salieron como instancias de una misma plantilla.</ResultItem>
+  <ResultItem label="Con el tiempo">…</ResultItem>
 </Results>
 ```
 
-- `facts` (casos 1 y 3) es una lista ordenada. Los números 01, 02 y 03 los genera el
-  componente según la posición; hoy están escritos a mano con `**01**`.
-- `comparison` (caso 2): cada ítem tiene un `value` obligatorio. Los `###` de hoy pasan a
-  `value`, porque no son secciones: no deben aparecer en el índice ni en el árbol de
-  encabezados.
-- `before-after` (casos 1 y 3; hoy `**Antes**` y `**Después**`): exactamente un ítem
-  `before` y uno `after`, en ese orden. Puede convivir con `facts` en la misma sección:
-  en los casos 1 y 3, el antes y después va primero y los hechos numerados después.
-  *Por qué: el antes y después cuenta el cambio de forma más directa que una lista de
-  hechos.* Las etiquetas "Antes" / "Después" se resuelven al construir el componente.
-- `value` en `facts` o su ausencia en `comparison` rompe el build. Lo mismo un `phase`
-  fuera de `before-after`, o un `before-after` que no tenga exactamente un `before` y un
-  `after`.
-- Cómo se ve cada variante lo decide Impeccable.
+- Los tres casos usan la misma forma: cada ítem es un rótulo corto (`label`, obligatorio)
+  y su texto. El rótulo puede ser una fase ("Antes", "Después", "Con el tiempo") o una
+  cifra ("1 semana"); el componente no distingue entre ellos.
+- Los `###` de hoy pasan a `label`, porque no son secciones: no deben aparecer en el
+  índice ni en el árbol de encabezados.
+- Un `<ResultItem>` sin `label`, o con `label` vacío, rompe el build.
+- Cómo se ve lo decide Impeccable (DESIGN.md, Resultados).
 
 **Recuerdo y lección: dos componentes, no uno con variantes.**
 
 La regla es la misma que separa `<Results>`. **Si cambia solo la forma del dato pero la
 función es la misma, es una variante. Si cambia la función, es otro componente.**
 
-- `<Results>` cumple siempre la misma función, mostrar lo que salió, con datos de forma
-  distinta. Por eso es un componente con variantes.
+- `<Results>` cumple siempre la misma función, mostrar lo que salió. Si algún caso
+  necesitara otra forma de dato con esa misma función, sería una variante suya, no otro
+  componente. Hoy los tres casos usan una sola forma.
 - El recuerdo y la lección tienen la misma forma (una frase en su voz) pero hacen cosas
   distintas, y eso se nota en el HTML:
   - **El recuerdo es una cita.** Reproduce lo que pensó en otro momento, así que es un
@@ -1127,7 +1111,8 @@ Igual que las tablas, `<Provenance>`, `<Recollection>`, `<Lesson>`, `<TableFigur
 `<Results>` se aplican a los MDX solo después de aprobar su diseño, sin cambiar el copy.
 
 **Hoy `<Results>` es solo una marca, sin variantes.** Envuelve la sección desde su
-`## Resultados` hasta antes de la tabla "El reto" (o hasta el siguiente `##`).
+`## Resultados` hasta antes de la tabla "El reto" (o hasta el siguiente `##`); adentro,
+cada ítem es un `###` (el rótulo) y un párrafo (el texto), igual en los tres casos.
 `remarkResults` (`lib/content/remark-results.ts`) quita el envoltorio al compilar y le pone
 `data-section="results"` a cada bloque de adentro, y `globals.css` le da estilo por ese
 atributo. *Por qué: el estilo depende de qué es la sección, no del texto de su título ni
@@ -1435,6 +1420,14 @@ Nada de esto se rellena sin Augusto.
 - La tabla 'El reto' se reconoce como contenido por la longitud de su primera fila (más
   de cuatro palabras). Depende del texto, igual que el antiguo #impacto: reemplazarla por
   una marca explícita en el MDX cuando se conviertan las tablas a componentes (fase 8).
+
+**Auditoría de valores escritos a mano** (pendiente: pasarlos a tokens o justificarlos)
+- Tamaño del rótulo de Resultados: `clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem)` (28 px a
+  390, 44 px a 1440), en `.case-body > h3[data-section="results"]`, `app/globals.css`.
+  Ningún token de texto se le acerca sin cambiar la escala.
+- Espacio entre el rótulo de Resultados y su texto: `0.5rem` (8 px), en
+  `.case-body > h3[data-section="results"] + p`, `app/globals.css`. El token más cercano
+  es `--spacing-inline` (12 px).
 
 **Huecos marcados**
 - **Descripción del inicio** para buscadores y Open Graph, una por idioma: la escribe

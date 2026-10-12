@@ -952,39 +952,18 @@
   }
 
   /* --------------------------------------------------------------------
-   * Results. Before/after and the numbered facts hang their label in the
-   * margin, so Antes and Después align on one line with the 01 and 02.
-   * Scoped by the section's meaning, not by its heading or the Markdown's
-   * shape: every block inside <Results> carries data-section="results"
-   * (remarkResults), in any language. Temporary until the Results
-   * component (phase 8).
+   * Results: in every case, a large label (an h3) and its text below, in
+   * muted ink, between rules. Scoped by the section's meaning, not by its
+   * heading or the Markdown's shape: every block inside <Results> carries
+   * data-section="results" (remarkResults), in any language. Temporary
+   * until the Results component (phase 8).
    * ------------------------------------------------------------------ */
-  .case-body > p[data-section="results"] > strong:first-child {
-    display: block;
-    margin-bottom: 0.125rem;
-    font-family: var(--font-mono);
-    font-size: var(--text-meta);
-    line-height: 1.9;
-    font-weight: var(--font-weight-regular);
-    color: var(--color-ink-muted);
-  }
   .case-body > p[data-section="results"] {
     font-family: var(--font-sans);
     font-size: var(--text-lead);
-    line-height: 1.4;
+    line-height: var(--text-ui--line-height);
   }
-  @media (width >= 64rem) {
-    .case-body > p[data-section="results"] {
-      position: relative;
-    }
-    .case-body > p[data-section="results"] > strong:first-child {
-      position: absolute;
-      top: 0.05em;
-      right: calc(100% + var(--spacing-column));
-      width: var(--container-margin);
-    }
-  }
-  /* The comparison (case 2): each value is a short heading, set large. */
+  /* Each label is a short heading, set large. */
   .case-body > h3[data-section="results"] {
     margin-top: var(--spacing-group);
     padding-top: var(--spacing-stack);
@@ -995,13 +974,23 @@
     font-weight: var(--font-weight-semibold);
     font-variant-numeric: tabular-nums;
   }
+  /* The first label: no rule, and a module under the section's title,
+     about the space between one label and the next, so the title heads
+     all of them and does not read as part of the first. */
   .case-body > h2[data-section="results"] + h3 {
+    margin-top: var(--spacing-module);
     border-top: 0;
     padding-top: 0;
   }
   .case-body > h3[data-section="results"] + p {
     margin-top: 0.5rem;
     color: var(--color-ink-muted);
+  }
+  /* Whatever follows the results (a table, a heading) closes them a
+     section below, the same in every case and never closer than one
+     label is to the next. */
+  .case-body > [data-section="results"] + :not([data-section="results"]) {
+    margin-top: var(--spacing-section);
   }
 
   /* --------------------------------------------------------------------

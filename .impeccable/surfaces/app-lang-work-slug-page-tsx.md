@@ -47,7 +47,7 @@ Un commit por etapa, cada uno con su verificación (lint, typecheck, formato, co
 
 1. **Tokens y tipografías.** `app/globals.css` por grupos (color en parejas `light-dark()`, tipografía, espacio, radios, bordes, retícula, efectos) con nombres 1:1 para variables de Figma; M PLUS 1 Code como tercera voz y la ツ de M PLUS 1 autoalojada.
 2. **Header y footer.** El mismo mundo; skip link visible al foco; enlace actual con barra ocre; footer como cierre en el campo con el correo como acción principal.
-3. **Página de caso.** Campo de apertura, ficha y portada (pendientes del QA), índice `<details>` en celular y riel fijo en escritorio, tablas apiladas con sus rótulos, Impacto con rótulos en el margen, cita, lección, divisor, aviso de procedencia y otros casos.
+3. **Página de caso.** Campo de apertura, ficha y portada (pendientes del QA), índice `<details>` en celular y riel fijo en escritorio, tablas apiladas con sus rótulos, Resultados como rótulo grande y texto, igual en los tres casos, cita, lección, divisor, aviso de procedencia y otros casos.
 4. **Inicio.** Bienvenida en el campo; índice de casos como registro con la interacción insignia. Decide si "Casos de estudio" sigue en el menú.
 5. **About.** Lo profesional primero; capturas y galería pendientes como bloques intencionales.
 6. **404.** La cara en la línea del mensaje, con CSS; fuentes en `global-not-found.tsx`.

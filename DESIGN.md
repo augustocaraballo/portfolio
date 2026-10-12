@@ -214,7 +214,7 @@ Las tres se autoalojan en build con `next/font` (`lib/platform/fonts.ts`), subco
 ### Roles
 - **`--font-sans` (Hanken Grotesk):** títulos (h1, h2, h3), header, footer, navegación, índice de secciones, la ficha (Rol, Equipo, Qué hice yo), Resultados, la lección, pies de figura, aviso de procedencia.
 - **`--font-serif` (Source Serif 4):** párrafos y citas del cuerpo, el resumen de la bienvenida, los valores de las tablas.
-- **`--font-mono` (M PLUS 1 Code):** etiquetas, rótulos de tablas y de la ficha, rótulos de Resultados, rótulos apilados en celular, código en línea (a 0,875 em).
+- **`--font-mono` (M PLUS 1 Code):** etiquetas, rótulos de tablas y de la ficha, rótulos apilados en celular, código en línea (a 0,875 em).
 
 ### Hierarchy
 
@@ -233,9 +233,9 @@ Valores a 390 px y a 1440 px para los tokens con `clamp()` (1 rem = 16 px; 1 vw 
 | `--text-small` | 0.875rem | 14 px | 14 px | 1.5 | 400 | normal | Pies de figura, contexto de una fila, índice de secciones, aviso de traducción y de procedencia. |
 | `--text-meta` | 0.8125rem | 13 px | 13 px | 1.45 | 400 | normal | La voz técnica: etiquetas, rótulos. Siempre en mono. |
 
-**Pesos:** `--font-weight-regular` 400 (texto, mono), `--font-weight-semibold` 600 (todos los títulos, cifras de Resultados, nombre del header, sección actual, `<strong>`).
+**Pesos:** `--font-weight-regular` 400 (texto, mono), `--font-weight-semibold` 600 (todos los títulos, rótulos de Resultados, nombre del header, sección actual, `<strong>`).
 
-**Tracking:** `--tracking-display` −0,025 em (hero, display, cifras de Resultados); `--tracking-heading` −0,01 em (h2, títulos de fila, la lección). El resto, sin tracking.
+**Tracking:** `--tracking-display` −0,025 em (hero, display, rótulos de Resultados); `--tracking-heading` −0,01 em (h2, títulos de fila, la lección). El resto, sin tracking.
 
 **Detalles de composición:** `text-wrap: balance` en h1–h3, `text-wrap: pretty` en párrafos, cifras tabulares en tablas, kerning activado.
 
@@ -363,7 +363,7 @@ Rótulos en mono `--text-meta` `--color-ink-muted`; valores en la serif a `--tex
 - **Debajo de 640 px:** cada tabla (salvo la ficha) se apila en pares rótulo/valor: cada fila es un bloque con su filete, y cada celda muestra encima su rótulo en mono desde `data-label`. Con rótulos en columnas, la cabecera se oculta visualmente pero sigue para lectores de pantalla.
 
 ### Resultados
-Los párrafos de la sección Resultados (cada bloque dentro de `<Results>` en el MDX lleva `data-section="results"`; el estilo no depende del título ni del idioma) van en Hanken a `--text-lead` (1,4). Su primer `<strong>` (Antes, Después, Resultado, 01, 02) se vuelve un rótulo en mono `--text-meta` `--color-ink-muted`; desde 1024 px cuelga en la columna de margen, alineado con la primera línea del valor, así que Antes y Después quedan en la misma línea que el 01 y el 02. La comparación del caso 2: cada valor es un h3 grande, de 28 px a 390 a 44 px a 1440 (`clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem)`), peso 600, interlineado 1,05, `--tracking-display`, cifras tabulares, separados por filetes `--color-rule`; la explicación que sigue va en `--color-ink-muted`.
+La sección Resultados tiene la misma forma en los tres casos (cada bloque dentro de `<Results>` en el MDX lleva `data-section="results"`; el estilo no depende del título ni del idioma): un rótulo grande en un h3 ("Antes", "Después", "Con el tiempo" o una cifra como "1 semana") y su texto debajo. Rótulo de 28 px a 390 a 44 px a 1440 (`clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem)`), peso 600, interlineado 1,05, `--tracking-display`, cifras tabulares; texto en Hanken a `--text-lead` con `--text-ui--line-height` (1,4), en `--color-ink-muted`, a 8 px del rótulo. Sin rótulos en el margen. **Ritmo vertical:** el primer rótulo, sin filete, a `--spacing-module` (64 px) del título de la sección, más o menos lo que separa una cifra de la siguiente (`--spacing-group`, 24 px, hasta un filete `--color-rule` y `--spacing-stack`, 32 px, del filete al rótulo), así que el título encabeza las tres y no se lee como parte de la primera. Lo que sigue a la última cifra (la tabla "El reto" en los casos 1 y 3, el siguiente h2 en el caso 2) queda a `--spacing-section` (80 px) en los tres casos, nunca más cerca que una cifra de la siguiente.
 
 ### Recuerdo y lección
 - **Recuerdo (cita):** un filete `--color-line` a la izquierda, 24 px de sangría, `--text-lead`. Nada más.
