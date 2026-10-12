@@ -401,10 +401,13 @@ corto para el Product Lead, antes de la narración, como acordeón.
 - Reemplaza el `<CaseSummary>` de cinco claves: "Mi rol" repetía la ficha y "Qué cambió"
   repetía Resultados. Se llama `Reasoning` y no `Summary` para no chocar con "Resumen".
 
-**Hoy `<Reasoning>` es solo una marca.** Envuelve su `## Cómo lo pensé` y un `###` por
-ítem, cada uno con sus párrafos. `remarkReasoning` (`lib/content/remark-reasoning.ts`)
-quita el envoltorio al compilar y le pone `data-section="reasoning"` a cada bloque, así que
-el `##` sigue siendo hijo directo del cuerpo y entra en el índice de secciones.
+**Hoy `<Reasoning>` es una marca.** Envuelve su `## Cómo lo pensé` y un `###` por ítem,
+cada uno con sus párrafos. `remarkReasoning` (`lib/content/remark-reasoning.ts`) la
+convierte al compilar en un acordeón exclusivo de `<details name="reasoning">`, el primero
+abierto, con el `###` como texto del `<summary>` (sin título adentro) y los párrafos debajo;
+el `##` sigue siendo hijo directo del cuerpo y entra en el índice de secciones. Todo lleva
+`data-section="reasoning"`. Un script cliente mínimo (`components/case/reasoning-anchor.tsx`)
+mantiene en su lugar la fila que se abre; sin JavaScript el acordeón funciona igual.
 `content:check` exige su forma: el `##` primero, exactamente tres `###`, cada uno con al
 menos un párrafo, y ninguna negrita. *Por qué: el bloque se reconoce por la marca, no por
 su texto ni por la longitud de una fila.* Cuando se construya el componente, reemplaza a
@@ -1116,7 +1119,7 @@ Igual que las tablas, `<Provenance>`, `<Recollection>`, `<Lesson>`, `<TableFigur
 `<Results>` se aplican a los MDX solo después de aprobar su diseño, sin cambiar el copy.
 
 **Hoy `<Results>` es solo una marca, sin variantes.** Envuelve la sección desde su
-`## Resultados` hasta antes de la tabla "El reto" (o hasta el siguiente `##`); adentro,
+`## Resultados` hasta antes del siguiente `##`; adentro,
 cada ítem es un `###` (el rótulo) y un párrafo (el texto), igual en los tres casos.
 `remarkResults` (`lib/content/remark-results.ts`) quita el envoltorio al compilar y le pone
 `data-section="results"` a cada bloque de adentro, y `globals.css` le da estilo por ese
@@ -1424,11 +1427,6 @@ Nada de esto se rellena sin Augusto.
   de interfaz en inglés tienen que estar escritos antes del lanzamiento: `/en` existe
   desde el inicio aunque `/` lleve a `/es`, y sin ellos mostraría los marcadores
   `[PENDIENTE: …]`.
-
-**Para la fase 8** (tablas y componentes del MDX)
-- La tabla 'El reto' se reconoce como contenido por la longitud de su primera fila (más
-  de cuatro palabras). Depende del texto, igual que el antiguo #impacto: reemplazarla por
-  una marca explícita en el MDX cuando se conviertan las tablas a componentes (fase 8).
 
 **Auditoría de valores escritos a mano** (pendiente: pasarlos a tokens o justificarlos)
 - Tamaño del rótulo de Resultados: `clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem)` (28 px a

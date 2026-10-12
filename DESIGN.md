@@ -359,11 +359,20 @@ Los h2 del caso como lista de enlaces a `--text-small` (1,4), sin subrayado en r
 - Un solo índice en el HTML; por debajo de 1024 px, `display: none` lo saca también del árbol de accesibilidad. Sin JavaScript es una lista de enlaces; con él, la sección actual lleva `aria-current`.
 
 ### Tablas
-Rótulos en mono `--text-meta` `--color-ink-muted`; valores en la serif a `--text-body` (1,55); solo filetes `--color-rule` bajo cada fila y un filete `--color-line` bajo la cabecera. Celdas con 14 px arriba y abajo y 24 px a la derecha. Un `<strong>` dentro de una celda se vuelve el título de la celda (Hanken `--text-ui`, en bloque). La nota que sigue a una tabla va en Hanken `--text-small` `--color-ink-muted`. Las tablas con rótulos en filas (`data-labels="rows"`) ponen esos rótulos en la columna de margen desde 1024 px; sus filetes van solo bajo los valores, así que empiezan en `read-start`, como la línea de los h2.
+Rótulos en mono `--text-meta` `--color-ink-muted`; valores en la serif a `--text-body` (1,55); solo filetes `--color-rule` bajo cada fila y un filete `--color-line` bajo la cabecera. Celdas con 14 px arriba y abajo y 24 px a la derecha. Un `<strong>` dentro de una celda se vuelve el título de la celda (Hanken `--text-ui`, en bloque). La nota que sigue a una tabla va en Hanken `--text-small` `--color-ink-muted`. Todas las tablas llevan sus rótulos arriba (`data-labels="columns"`); no quedan tablas con rótulos en filas.
 - **Debajo de 640 px:** cada tabla (salvo la ficha) se apila en pares rótulo/valor: cada fila es un bloque con su filete, y cada celda muestra encima su rótulo en mono desde `data-label`. Con rótulos en columnas, la cabecera se oculta visualmente pero sigue para lectores de pantalla.
 
 ### Resultados
 La sección Resultados tiene la misma forma en los tres casos (cada bloque dentro de `<Results>` en el MDX lleva `data-section="results"`; el estilo no depende del título ni del idioma): un rótulo grande en un h3 ("Antes", "Después", "Con el tiempo" o una cifra como "1 semana") y su texto debajo. Rótulo de 28 px a 390 a 44 px a 1440 (`clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem)`), peso 600, interlineado 1,05, `--tracking-display`, cifras tabulares; texto en Hanken a `--text-lead` con `--text-ui--line-height` (1,4), en `--color-ink-muted`, a 8 px del rótulo. Sin rótulos en el margen. **Ritmo vertical:** el primer rótulo, sin filete, a `--spacing-module` (40 px) del título de la sección, lo mismo que separa una cifra de la siguiente (`--spacing-group`, 24 px, hasta un filete `--color-rule` y `--spacing-stack`, 16 px, del filete al rótulo: 41 px), así que el título encabeza las tres y no se lee como parte de la primera. Lo que sigue a la última cifra (la tabla "El reto" en los casos 1 y 3, el siguiente h2 en el caso 2) queda a `--spacing-module` (40 px) en los tres casos, como cualquier h2 y a la misma distancia que una cifra de la siguiente.
+
+### Cómo lo pensé (acordeón)
+En los casos 1 y 3, después de Resultados: el caso en corto para el Product Lead, antes de la narración. `## Cómo lo pensé` y tres filas (El reto, Qué hice, Qué descubrimos) como acordeón exclusivo de `<details>` nativos con el mismo `name`: solo se ven los títulos, "El reto" viene abierto al cargar y al abrir una fila se cierra la otra. Funciona sin JavaScript y el texto está siempre en el HTML. El `##` entra en el índice como tercer enlace.
+- **Fila (`<summary>`):** toda la fila es el control, con clic, Enter o Espacio y el foco ocre del sitio. Solo texto, sin `h3` adentro: un título dentro de un `<summary>` se aplana en varios lectores de pantalla, que lo anuncian como botón con su estado. Hanken `--text-heading-sm` (19 px, 1,3), `--font-weight-semibold`, `--color-ink`; `--spacing-stack` (16 px) arriba y abajo, así que mide 57 px. Sin fondo ni color al pasar el puntero, solo el cursor de mano.
+- **Indicador:** "+" cerrado y "−" abierto, a la derecha de la fila, en `--color-ink-muted`, oculto para lectores de pantalla (`aria-hidden`).
+- **Texto:** Source Serif `--text-body` (17 px, 1,65), `--color-ink`, a la medida; `--spacing-stack` entre párrafos y `--spacing-group` (24 px) hasta el filete siguiente. Sin negritas.
+- **Filetes:** 1 px `--color-rule`, solo entre filas: ninguno arriba de la primera, abajo de la última ni a los lados.
+- **Espacios:** del `##` a "El reto", `--spacing-group` más el relleno de la fila (40 px), como bajo "## Resultados".
+- **Movimiento:** abre al instante, sin animación. Un script mínimo, como mejora progresiva, deja la fila que se abre donde estaba cuando la que se cierra está arriba; sin él la fila sube lo que medía el texto cerrado (108–192 px según el caso y el ancho).
 
 ### Recuerdo y lección
 - **Recuerdo (cita):** un filete `--color-line` a la izquierda, 24 px de sangría, `--text-lead`. Nada más.
@@ -424,7 +433,7 @@ Lo que Figma no expresa directamente:
 - **Do** marcar "aquí estás" con el ocre y con algo más que el color (la barra de 3 px, el peso).
 - **Do** pasar el foco a `--color-on-field` dentro del campo.
 - **Do** mostrar una pieza pendiente como su marco de línea con marcas de esquina, sin dibujar lo que no existe.
-- **Do** alinear rótulos en la columna de margen y títulos, texto y piezas en `read-start` desde 1024 px.
+- **Do** alinear títulos, texto y piezas en `read-start` desde 1024 px.
 - **Do** mantener el texto de lectura a 35 rem y en la serif.
 - **Do** respetar `prefers-reduced-motion`: el fondo de la fila aparece sin fundido.
 

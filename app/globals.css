@@ -645,7 +645,7 @@
   .case-index-rail {
     display: none;
   }
-  .case-body > :is(p, blockquote, h2, h3) {
+  .case-body > :is(p, blockquote, h2, h3, details) {
     max-width: var(--container-measure);
   }
 
@@ -828,23 +828,6 @@
     color: var(--color-ink-muted);
   }
 
-  /* Labels down the first column ("El reto"): they sit in the margin
-     column, so every value starts on the reading column's edge. The rules
-     start there too, under the values only, like the headings' lines. */
-  @media (width >= 64rem) {
-    .case-body > table[data-labels="rows"] {
-      grid-column: margin-start / read-end;
-    }
-    .case-body table[data-labels="rows"] th {
-      width: calc(var(--container-margin) + var(--spacing-column));
-      padding-top: 1.125rem;
-      border-bottom-color: transparent;
-    }
-    .case-body table[data-labels="rows"] td {
-      padding-block: 1rem;
-    }
-  }
-
   /* --------------------------------------------------------------------
    * The facts (Rol, Equipo, Qué hice yo): the first table of a case, as
    * label/value pairs in one voice. Below 768 px the pairs stack; from
@@ -1000,6 +983,53 @@
      the next. */
   .case-body > [data-section="results"] + :not([data-section="results"]) {
     margin-top: var(--spacing-module);
+  }
+
+  /* --------------------------------------------------------------------
+   * Reasoning ("Cómo lo pensé"): an exclusive accordion of native <details>
+   * (remarkReasoning). Only the rows' titles show; the first starts open.
+   * Rules only between rows, in the hairline grey; no fill, no hover colour.
+   * It opens at once, with no animation.
+   * ------------------------------------------------------------------ */
+  .case-body > details[data-section="reasoning"] + details {
+    margin-top: 0;
+    border-top: var(--border-hairline) solid var(--color-rule);
+  }
+  /* The whole row is the control: the title, and the mark at its right. */
+  .case-body > details[data-section="reasoning"] > summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--spacing-inline);
+    padding-block: var(--spacing-stack);
+    list-style: none;
+    font-family: var(--font-sans);
+    font-size: var(--text-heading-sm);
+    line-height: var(--text-heading-sm--line-height);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+  }
+  .case-body
+    > details[data-section="reasoning"]
+    > summary::-webkit-details-marker {
+    display: none;
+  }
+  .reasoning-mark::before {
+    content: "+";
+    color: var(--color-ink-muted);
+  }
+  details[open] > summary > .reasoning-mark::before {
+    content: "\2212";
+  }
+  /* The text in the reading face, a group above the next rule. */
+  .reasoning-text {
+    padding-bottom: var(--spacing-group);
+    font-family: var(--font-serif);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  .reasoning-text > * + * {
+    margin-top: var(--spacing-stack);
   }
 
   /* --------------------------------------------------------------------

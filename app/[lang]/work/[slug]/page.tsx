@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CaseCover } from "@/components/case/case-cover";
 import { OtherCases } from "@/components/case/other-cases";
+import { ReasoningAnchor } from "@/components/case/reasoning-anchor";
 import { SectionIndex } from "@/components/case/section-index";
 import { TranslationNotice } from "@/components/layout/translation-notice";
 import { mdxComponents } from "@/components/mdx";
@@ -83,6 +84,7 @@ export default async function CasePage({
             </p>
           </header>
           <SectionIndex sections={sections} label={dict.sectionIndexLabel} />
+          <ReasoningAnchor />
           <div className="case-body">
             <Content components={mdxComponents} />
             {/* Tells the section index the page has reached its end. */}

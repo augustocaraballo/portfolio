@@ -14,31 +14,94 @@ const itemCount = 3;
 const isReasoning = (node: Nodes) =>
   node.type === "mdxJsxFlowElement" && node.name === "Reasoning";
 
+/** The name that makes its items one exclusive group: one open at a time. */
+const groupName = "reasoning";
+
+type Block = RootContent;
+
+/** An mdast node that remark-rehype turns into the element named by hName. */
+const element = (
+  hName: string,
+  hProperties: Record<string, unknown>,
+  children: unknown[],
+) =>
+  ({
+    type: "reasoningElement",
+    data: { hName, hProperties },
+    children,
+  }) as unknown as Block;
+
+/**
+ * One item: its ### becomes the <summary> (text only: a heading inside a
+ * summary is flattened by several screen readers, which announce the
+ * summary as a button), with a mark the CSS draws as + or −, hidden from
+ * screen readers (the summary announces its own state). Its paragraphs go
+ * in a <div> below. The first item starts open.
+ */
+function item(heading: Block, texts: Block[], open: boolean): Block {
+  const label = "children" in heading ? heading.children : [];
+  return element(
+    "details",
+    { name: groupName, open, dataSection: reasoningSection },
+    [
+      element("summary", {}, [
+        ...label,
+        element(
+          "span",
+          { className: ["reasoning-mark"], ariaHidden: "true" },
+          [],
+        ),
+      ]),
+      element("div", { className: ["reasoning-text"] }, texts),
+    ],
+  );
+}
+
 /**
  * <Reasoning> in the MDX marks the case's "how I thought about it": a ##
  * and one ### per item, each followed by its text. It is recognised by this
- * mark, never by its text. The mark is unwrapped here: its blocks become
- * the body's own children again (the case's grid and the section index need
- * the ## as a direct child), each one tagged with data-section="reasoning".
+ * mark, never by its text. Here it becomes an exclusive accordion of native
+ * <details> sharing one name: the browser keeps one open at a time, with no
+ * JavaScript, and the text stays in the HTML. The ## stays a direct child of
+ * the body (the case's grid and the section index need it), and every block
+ * is tagged with data-section="reasoning".
  */
 export function remarkReasoning() {
   return (tree: Root) => {
     visit(tree, (node: Nodes, index, parent) => {
       if (!isReasoning(node) || !parent || index === undefined) return;
 
-      const blocks = (node as { children: RootContent[] }).children;
-      for (const block of blocks) {
-        block.data = {
-          ...block.data,
-          hProperties: {
-            ...block.data?.hProperties,
-            dataSection: reasoningSection,
-          },
-        };
+      const [title, ...rest] = (node as { children: Block[] }).children;
+      const blocks: Block[] = [];
+      let heading: Block | undefined;
+      let texts: Block[] = [];
+      const close = () => {
+        if (heading) blocks.push(item(heading, texts, blocks.length === 0));
+      };
+      for (const block of rest) {
+        if (block.type === "heading" && block.depth === 3) {
+          close();
+          heading = block;
+          texts = [];
+        } else {
+          texts.push(block);
+        }
       }
-      parent.children.splice(index, 1, ...(blocks as typeof parent.children));
-      // Visit the unwrapped blocks too: they now sit at this index.
-      return [SKIP, index];
+      close();
+
+      title.data = {
+        ...title.data,
+        hProperties: {
+          ...title.data?.hProperties,
+          dataSection: reasoningSection,
+        },
+      };
+      parent.children.splice(
+        index,
+        1,
+        ...([title, ...blocks] as typeof parent.children),
+      );
+      return [SKIP, index + 1 + blocks.length];
     });
   };
 }
