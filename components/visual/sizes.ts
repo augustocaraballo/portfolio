@@ -13,6 +13,7 @@ export const layoutTokens = {
   "--container-margin": "8rem",
   "--container-rail": "12rem",
   "--spacing-gutter": "clamp(1rem, 0.1rem + 3.75vw, 2.5rem)",
+  "--spacing-content-inset": "clamp(1rem, -10.5035rem + 31.0905vw, 9.375rem)",
   "--spacing-column": "clamp(1.5rem, 0.5rem + 2vw, 2.5rem)",
 } as const;
 
@@ -26,7 +27,7 @@ function px(token: Token, viewport: number): number {
   const rem = /^(-?[\d.]+)rem$/.exec(value);
   if (rem) return Number(rem[1]) * remPx;
   const clamp =
-    /^clamp\(([\d.]+)rem, ([\d.]+)rem \+ ([\d.]+)vw, ([\d.]+)rem\)$/.exec(
+    /^clamp\((-?[\d.]+)rem, (-?[\d.]+)rem \+ (-?[\d.]+)vw, (-?[\d.]+)rem\)$/.exec(
       value,
     );
   if (clamp) {
@@ -37,14 +38,18 @@ function px(token: Token, viewport: number): number {
   throw new Error(`components/visual/sizes.ts: no sé leer ${token}: ${value}`);
 }
 
-/** The About body's width: the frame, minus the margin column and the rail from 1024 px. */
+/**
+ * The About body's width: below 1024 px, the window less the content inset
+ * on each side; from 1024 px, the frame, minus the margin column and the rail.
+ */
 function aboutBody(viewport: number): number {
+  if (viewport < px("--breakpoint-lg", viewport))
+    return viewport - 2 * px("--spacing-content-inset", viewport);
   const gutter = px("--spacing-gutter", viewport);
   const frame = Math.min(
     px("--container-frame", viewport),
     viewport - 2 * gutter,
   );
-  if (viewport < px("--breakpoint-lg", viewport)) return frame;
   const column = px("--spacing-column", viewport);
   return (
     frame -

@@ -28,7 +28,7 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
   return (
     <nav
       aria-labelledby={headingId}
-      className="page-frame mt-(--spacing-section) page-grid"
+      className="content-inset page-frame mt-(--spacing-section) page-grid"
     >
       <h2
         id={headingId}

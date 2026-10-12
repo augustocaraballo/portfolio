@@ -78,6 +78,7 @@ spacing:
   module: "2.5rem"
   section: "4rem"
   field-inset: "clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)"
+  content-inset: "clamp(1rem, -10.5035rem + 31.0905vw, 9.375rem)"
   gutter: "clamp(1rem, 0.1rem + 3.75vw, 2.5rem)"
   column: "clamp(1.5rem, 0.5rem + 2vw, 2.5rem)"
 components:
@@ -262,6 +263,7 @@ Por qué: sin él, la ツ salía de la fuente japonesa que tuviera el sistema de
 | `--spacing-module` | 2.5rem | 40 px | 40 px | Entre bloques: sobre cada h2 (casos, About), piezas, tablas, citas y el texto que sigue a una pieza o a la ficha. |
 | `--spacing-section` | 4rem | 64 px | 64 px | Del header a la apertura (inicio, About) y a la portada del caso; al cerrar Resultados; sobre el divisor final, sobre "otros casos" y arriba en el footer. |
 | `--spacing-field-inset` | `clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)` | 40 px | 72 px | Arriba y abajo del contenido de un campo. Sin uso desde que las aperturas y el footer pasaron al papel (ver ARCHITECTURE §11). |
+| `--spacing-content-inset` | `clamp(1rem, -10.5035rem + 31.0905vw, 9.375rem)` | 16 px | — (150 px a 1023) | Solo por debajo de 1024 px, en los casos y el About: el margen del contenido a la ventana. 16 px hasta 592 px; desde ahí sube en línea recta hasta 150 px en 1023 (70,7 px a 768, 111,8 a 900). El texto nunca se angosta al agrandar la ventana (crece 0,38 px por px); a 1024 entra la retícula y vuelve a 560. La portada del caso, el header y el footer siguen con el gutter. |
 | `--spacing-gutter` | `clamp(1rem, 0.1rem + 3.75vw, 2.5rem)` | 16 px | 40 px (desde 1024 px) | Margen lateral de la página. |
 | `--spacing-column` | `clamp(1.5rem, 0.5rem + 2vw, 2.5rem)` | 24 px | 36,8 px (40 px desde 1600 px) | Entre columnas de la retícula. |
 
@@ -280,7 +282,7 @@ Por qué: sin él, la ツ salía de la fuente japonesa que tuviera el sistema de
 - **space** (flexible, unos 210 px a 1440): aire; las piezas y la lección se extienden hasta aquí (`read-start / space-end`).
 - **rail** (`--container-rail`, 192 px): el índice de secciones fijo.
 
-Los títulos, los rótulos y las piezas empiezan en la misma línea que el texto (`read-start`). La línea sobre cada h2, en `--color-rule`, empieza donde empieza su texto, en `read-start`, y llega a `space-end`. Por debajo de 1024 px todo es una columna a la medida de lectura.
+Los títulos, los rótulos y las piezas empiezan en la misma línea que el texto (`read-start`). La línea sobre cada h2, en `--color-rule`, empieza donde empieza su texto, en `read-start`, y llega a `space-end`. Por debajo de 1024 px, en los casos y el About, todo el contenido (título, contexto, ficha, h2 y sus líneas, párrafos, Resultados, "Cómo lo pensé", tablas, citas, la lección, piezas del cuerpo, el divisor y "otros casos") va a todo el ancho, sin medida, entre dos bordes a `--spacing-content-inset` de la ventana; los títulos conservan su límite (20 ch el h1, 28 ch los de "otros casos"). La portada del caso, el header y el footer siguen en el gutter, así que entre 390 y 620 px el contenido queda hasta 8 px más afuera que la portada. El inicio y el 404 no cambian. Desde 1024 px, la medida de 560 px vuelve con la retícula.
 
 **Breakpoints** (los de Tailwind): `sm` 640 px (`40rem`), `md` 768 px (`48rem`), `lg` 1024 px (`64rem`), `xl` 1280 px (`80rem`). Los que cambian la composición son 640 (tablas apiladas debajo; dos piezas lado a lado en el About), 768 (la ficha pasa de pares apilados a tres columnas; la portada del caso, de 2:1 a 3:1) y 1024 (aparecen la retícula, la columna de margen y el riel).
 
@@ -339,7 +341,7 @@ El h1 de la página en tinta sobre `--color-paper`, sin campo, sin grano y sin l
 Un solo bloque sobre `--color-paper`, sin campo, sin grano y sin filetes a sangre propios: portada, título, contexto y año, y la ficha, en ese orden en todos los anchos. La única línea a sangre que queda arriba es la del header (y, en /en, la del aviso de traducción); la ficha abre con su filete `--color-rule`, y la línea del h2 "Resumen" cierra el bloque.
 - **Espacios:** `--spacing-section` (64 px) del header a la portada; `--spacing-group` (24 px) de la portada al título, del título al contexto y del contexto a la ficha. "Resumen" sigue a `--spacing-module` (40 px) de la ficha, como todo lo que sigue a una tabla o a una pieza.
 - **Portada:** la pinta la página (no el MDX), pendiente: marco `--color-line` con sus marcas de esquina, sin color. Banda 3:1 desde 768 px y 2:1 por debajo. Desde 1024 px va de `read-start` a `space-end`.
-- **Título y contexto:** los mismos tamaños de siempre (título a `--text-display`, máx. 20 ch; contexto a `--text-lead` a la medida). Título y contexto en `--color-ink`; el año en `--color-ink-muted`, en un `<time>`: la jerarquía es solo de color, como en el inicio. Sin etiquetas. Desde 1024 px van de `read-start` a `space-end`, y la columna de margen queda libre.
+- **Título y contexto:** los mismos tamaños de siempre (título a `--text-display`, máx. 20 ch; contexto a `--text-lead`, a la medida desde 1024 px y a todo el ancho por debajo). Título y contexto en `--color-ink`; el año en `--color-ink-muted`, en un `<time>`: la jerarquía es solo de color, como en el inicio. Sin etiquetas. Desde 1024 px van de `read-start` a `space-end`, y la columna de margen queda libre.
 - **Primera pantalla:** portada, título, contexto y ficha entran completos a 1440×900 (la ficha termina en unos 780 px) y a 390×844 (unos 690 px).
 
 ### Ficha (Rol, Equipo, Qué hice yo)
@@ -349,7 +351,7 @@ La primera tabla de un caso, compuesta como pares rótulo/valor (con roles ARIA 
 - **Desde 1024 px:** va de `read-start` a `space-end`, alineada con el título y el texto.
 
 ### Pieza pendiente y portadas
-Una pieza que todavía no existe se muestra como la estructura esperando su color: un marco de 1 px en `--color-line` con sus cuatro marcas de esquina, sin relleno, sin dibujo, oculto a lectores de pantalla, con su pie si lo tiene. Nunca se dibuja lo que no existe. Las piezas del caso van de `read-start` a `space-end`. Las portadas siguen pendientes igual: en el índice del inicio 3:2, en la página de caso la banda (ver Apertura del caso). Pie de figura: 12 px por debajo, `--text-small`, `--color-ink-muted`, a la medida.
+Una pieza que todavía no existe se muestra como la estructura esperando su color: un marco de 1 px en `--color-line` con sus cuatro marcas de esquina, sin relleno, sin dibujo, oculto a lectores de pantalla, con su pie si lo tiene. Nunca se dibuja lo que no existe. Las piezas del caso van de `read-start` a `space-end`. Las portadas siguen pendientes igual: en el índice del inicio 3:2, en la página de caso la banda (ver Apertura del caso). Pie de figura: 12 px por debajo, `--text-small`, `--color-ink-muted`, a la medida desde 1024 px y a todo el ancho por debajo.
 
 ### Índice de secciones
 Los h2 del caso como lista de enlaces a `--text-small` (1,4), sin subrayado en reposo. La sección actual (la última cuyo h2 cruzó el 25 % superior del viewport) lleva peso 600 y una barra ocre de 3 px a su izquierda: una marca, no solo un color, y cambia sin animación. Antes de que ningún h2 cruce esa línea, la actual es la primera: "Resumen" está marcado desde que carga la página.
@@ -369,7 +371,7 @@ La sección Resultados tiene la misma forma en los tres casos (cada bloque dentr
 En los casos 1 y 3, después de Resultados: el caso en corto para el Product Lead, antes de la narración. `## Cómo lo pensé` y tres filas (El reto, Qué hice, Qué descubrimos) como acordeón de `<details>` nativos: solo se ven los títulos y "El reto" viene abierto al cargar. Cada fila se abre y se cierra sola y pueden quedar varias abiertas, así que abrir o cerrar una nunca mueve lo que está arriba de ella. Funciona sin JavaScript y el texto está siempre en el HTML. El `##` entra en el índice como tercer enlace.
 - **Fila (`<summary>`):** toda la fila es el control, con clic, Enter o Espacio y el foco ocre del sitio. Solo texto, sin `h3` adentro: un título dentro de un `<summary>` se aplana en varios lectores de pantalla, que lo anuncian como botón con su estado. Hanken `--text-heading-sm` (19 px, 1,3), `--font-weight-semibold`, `--color-ink`; `--spacing-stack` (16 px) arriba y abajo, así que mide 57 px. Sin fondo ni color al pasar el puntero, solo el cursor de mano.
 - **Indicador:** "+" cerrado y "−" abierto, a la derecha de la fila, en `--color-ink-muted`, oculto para lectores de pantalla (`aria-hidden`).
-- **Texto:** Source Serif `--text-body` (17 px, 1,65), `--color-ink`, a la medida; `--spacing-stack` entre párrafos y `--spacing-group` (24 px) hasta el filete siguiente. Sin negritas.
+- **Texto:** Source Serif `--text-body` (17 px, 1,65), `--color-ink`, a la medida desde 1024 px y a todo el ancho por debajo; `--spacing-stack` entre párrafos y `--spacing-group` (24 px) hasta el filete siguiente. Sin negritas.
 - **Filetes:** 1 px `--color-rule`, solo entre filas: ninguno arriba de la primera, abajo de la última ni a los lados.
 - **Espacios:** del `##` a "El reto", `--spacing-group` más el relleno de la fila (40 px), como bajo "## Resultados".
 - **Movimiento:** abre al instante, sin animación y sin JavaScript.
@@ -411,7 +413,7 @@ Cada token de `app/globals.css` es una variable de Figma con el mismo nombre (si
 |---|---|---|
 | **Color** | `color/paper`, `color/paper-sunk`, `color/ink`, `color/ink-muted`, `color/rule`, `color/line`, `color/field`, `color/on-field`, `color/on-field-muted`, `color/mark`, `color/danger` | **Light** y **Dark**: el primer valor de cada `light-dark()` va en Light y el segundo en Dark. Los alias de shadcn, si hacen falta, son variables que apuntan (alias) a estas, nunca valores. |
 | **Typography** | Familias (`font/sans`, `font/serif`, `font/mono`), tamaños e interlineados (`text/meta` … `text/hero` y su `line-height`), pesos (`font-weight/regular`, `/semibold`), tracking (`tracking/display`, `/heading`) | **Mobile (390)** y **Desktop (1440)** para `text/title`, `text/display` y `text/hero`; el resto, igual en los dos modos. |
-| **Spacing** | `spacing` (4), `spacing/inline`, `/stack`, `/group`, `/module`, `/section`, `/field-inset`, `/gutter`, `/column` | **Mobile (390)** y **Desktop (1440)** para `field-inset`, `gutter` y `column`. |
+| **Spacing** | `spacing` (4), `spacing/inline`, `/stack`, `/group`, `/module`, `/section`, `/field-inset`, `/content-inset`, `/gutter`, `/column` | **Mobile (390)** y **Desktop (1440)** para `field-inset`, `gutter` y `column`. `content-inset` solo existe por debajo de 1024 px: 16 a 390 y 150 a 1023 (un modo **Tablet (1023)** o dos variables). |
 | **Grid** | `container/frame` (1200), `container/measure` (560), `container/margin` (128), `container/rail` (192), `breakpoint/sm` … `/xl`, `header/height` (72), `header/height-compact` (48), `header/link-height` (32), `rail/offset` (32) | Un modo. La retícula de 1024 px en adelante es un layout grid de Figma con columnas de 128, 560, flexible y 192, separadas por `spacing/column`. |
 | **Radius/Border** | `radius/none` (0), `border/hairline` (1), `border/mark-width` (3), `corner-mark/length` (10), `corner-mark/gap` (4) | Un modo. |
 | **Effects** | `field-shift/x` (6), `field-shift/y` (5), `duration/shift` (180 ms), `ease/shift` (sin uso hoy) | Un modo. |

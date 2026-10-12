@@ -130,6 +130,14 @@
   --spacing-section: 4rem;
   /* Inside a colour field, above and below its content. */
   --spacing-field-inset: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+  /*
+   * Below 1024 px, the content's margin to the window (the cover, header
+   * and footer keep the gutter): 16 px up to 592 px, then growing in a
+   * straight line to 150 px at 1023 px, so on a tablet the text fills the
+   * width without running too long. The text still widens with the window
+   * (by 0.38 px per px).
+   */
+  --spacing-content-inset: clamp(1rem, -10.5035rem + 31.0905vw, 9.375rem);
   /* The page's side gutter: 16 px on a phone, 40 px from 1024 px. */
   --spacing-gutter: clamp(1rem, 0.1rem + 3.75vw, 2.5rem);
   /* Between grid columns. */
@@ -599,7 +607,6 @@
   }
   .opener-context {
     margin-top: var(--spacing-group);
-    max-width: var(--container-measure);
     font-size: var(--text-lead);
     line-height: var(--text-lead--line-height);
   }
@@ -611,6 +618,9 @@
     .opener-title,
     .opener-context {
       grid-column: read-start / rail-end;
+    }
+    .opener-context {
+      max-width: var(--container-measure);
     }
   }
 
@@ -645,8 +655,10 @@
   .case-index-rail {
     display: none;
   }
-  .case-body > :is(p, blockquote, h2, h3, details) {
-    max-width: var(--container-measure);
+  @media (width >= 64rem) {
+    .case-body > :is(p, blockquote, h2, h3, details) {
+      max-width: var(--container-measure);
+    }
   }
 
   @media (width >= 64rem) {
@@ -769,7 +781,6 @@
   }
   figcaption {
     margin-top: 0.75rem;
-    max-width: var(--container-measure);
     font-size: var(--text-small);
     line-height: var(--text-small--line-height);
     color: var(--color-ink-muted);
@@ -1111,8 +1122,13 @@
   .about-body > * {
     margin-top: var(--spacing-stack);
   }
-  .about-body > :is(p, h2) {
-    max-width: var(--container-measure);
+  @media (width >= 64rem) {
+    .about-body > :is(p, h2) {
+      max-width: var(--container-measure);
+    }
+    figcaption {
+      max-width: var(--container-measure);
+    }
   }
   .about-body > p {
     font-family: var(--font-serif);
@@ -1172,6 +1188,33 @@
       padding-right: calc(var(--container-rail) + var(--spacing-column));
     }
     .about-body > h2 {
+      max-width: none;
+    }
+  }
+
+  /* --------------------------------------------------------------------
+   * Below 1024 px, in the cases and the About: every block at the full
+   * width between the same two edges, --spacing-content-inset from the
+   * window (they sit inside the frame, which already has the gutter, so
+   * each one moves by the difference; up to 620 px it is slightly
+   * negative). The case's cover, the header and the footer keep the
+   * gutter. From 1024 px the grid takes over and none of this applies.
+   * ------------------------------------------------------------------ */
+  @media (width < 64rem) {
+    .case-opening,
+    .case-body > *,
+    .content-inset > *,
+    .about-body {
+      margin-inline: calc(var(--spacing-content-inset) - var(--spacing-gutter));
+    }
+    /* A table is 100% wide, so its margins would push it, not narrow it. */
+    .case-body > table {
+      width: calc(
+        100% - 2 * (var(--spacing-content-inset) - var(--spacing-gutter))
+      );
+    }
+    /* The lesson on its field, at the full width too. */
+    .case-body > blockquote:has(> p > strong:only-child) {
       max-width: none;
     }
   }
