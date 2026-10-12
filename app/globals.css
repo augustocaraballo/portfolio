@@ -1096,7 +1096,6 @@
     line-height: var(--text-lead--line-height);
   }
   .about-body > h2 {
-    clear: both;
     margin-top: var(--spacing-section);
     padding-top: var(--spacing-stack);
     border-top: var(--border-hairline) solid var(--color-line);
@@ -1111,19 +1110,29 @@
   .about-body > figure {
     margin-top: var(--spacing-module);
   }
-  .about-body > figure + :not(figure) {
-    clear: both;
-    padding-top: var(--spacing-module);
+  /* After pieces, text keeps a module; a heading keeps its own section. */
+  .about-body > figure + :not(figure, h2) {
+    margin-top: var(--spacing-module);
   }
-  /* Two pieces in a row sit side by side from 640 px. */
+  /* From 640 px the body is a two-column grid: everything spans both, but
+     two pieces in a row share one, side by side. A grid keeps every margin
+     (nothing floats, so nothing is cleared), so what follows the pair is
+     spaced like anywhere else. */
   @media (width >= 40rem) {
+    .about-body {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--spacing-column);
+      align-items: start;
+    }
+    .about-body > * {
+      grid-column: 1 / -1;
+    }
     .about-body > figure:has(+ figure) {
-      float: left;
-      width: calc(50% - var(--spacing-column) / 2);
+      grid-column: 1;
     }
     .about-body > figure:has(+ figure) + figure {
-      float: right;
-      width: calc(50% - var(--spacing-column) / 2);
+      grid-column: 2;
     }
   }
   /* From 1024 px: text on the reading column, headings' lines starting
