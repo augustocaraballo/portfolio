@@ -698,13 +698,14 @@
   }
 
   /*
-   * Section headings: the line above starts where the text does, on the
-   * reading column's edge, and runs to the rail.
+   * Section headings: the line above, in the hairline grey of the facts'
+   * rule (--color-rule), starts where the text does, on the reading
+   * column's edge, and runs to the rail.
    */
   .case-body > h2 {
     margin-top: var(--spacing-section);
     padding-top: var(--spacing-stack);
-    border-top: var(--border-hairline) solid var(--color-line);
+    border-top: var(--border-hairline) solid var(--color-rule);
     font-size: var(--text-heading);
     line-height: var(--text-heading--line-height);
     letter-spacing: var(--tracking-heading);
@@ -749,8 +750,8 @@
       grid-column: read-start / space-end;
     }
   }
-  /* The frame is the same line as the section rules: the structure that
-     does not change, waiting for its colour. */
+  /* The frame is the structure line, like the full-bleed rules: the
+     structure that does not change, waiting for its colour. */
   .piece-pending {
     border: var(--border-hairline) solid var(--color-line);
   }
@@ -1087,7 +1088,7 @@
   .about-body > h2 {
     margin-top: var(--spacing-section);
     padding-top: var(--spacing-stack);
-    border-top: var(--border-hairline) solid var(--color-line);
+    border-top: var(--border-hairline) solid var(--color-rule);
     font-size: var(--text-heading);
     line-height: var(--text-heading--line-height);
     letter-spacing: var(--tracking-heading);

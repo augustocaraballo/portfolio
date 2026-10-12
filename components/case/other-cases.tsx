@@ -17,6 +17,8 @@ const descriptionId = (id: CaseId) => `other-case-${id}-description`;
  * The other cases, in `order`, at the end of a case. Rendered on the server
  * at build time: the frontmatter is read from content/ and the browser only
  * gets the finished links. Each is a case row (globals.css), like the home's.
+ * The heading's line is the hairline grey (--color-rule), like the case
+ * body's ##; the footer's line below stays the structure line.
  */
 export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
   const others = (await getCases(lang)).filter(
@@ -30,7 +32,7 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
     >
       <h2
         id={headingId}
-        className="border-t border-line pt-(--spacing-stack) text-heading font-semibold tracking-(--tracking-heading) lg:col-[read-start/space-end]"
+        className="border-t border-rule pt-(--spacing-stack) text-heading font-semibold tracking-(--tracking-heading) lg:col-[read-start/space-end]"
       >
         {label}
       </h2>
