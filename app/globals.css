@@ -114,18 +114,20 @@
   --tracking-display: -0.025em;
   --tracking-heading: -0.01em;
 
-  /* Space · a 4 px unit; the steps the layout uses -------------------- */
+  /* Space · a 4 px unit; the steps the layout uses, in order:
+     inline 12 < stack 16 < group 24 < module 40 < section 64 ----------- */
   --spacing: 0.25rem;
   /* Between inline items: tags, links in a row. */
   --spacing-inline: 0.75rem;
-  /* Between paragraphs. */
-  --spacing-stack: 2rem;
+  /* Between paragraphs; from a heading's line to its text. */
+  --spacing-stack: 1rem;
   /* Inside a group: a label and its content. */
   --spacing-group: 1.5rem;
-  /* Between blocks: pieces, tables, the facts. */
-  --spacing-module: 4rem;
-  /* Above a section heading. */
-  --spacing-section: 5rem;
+  /* Between blocks: above every heading, pieces, tables, the facts, and
+     the text after a piece. */
+  --spacing-module: 2.5rem;
+  /* From the header to a page's opening; the case's close. */
+  --spacing-section: 4rem;
   /* Inside a colour field, above and below its content. */
   --spacing-field-inset: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
   /* The page's side gutter: 16 px on a phone, 40 px from 1024 px. */
@@ -581,12 +583,12 @@
 @layer components {
   /* --------------------------------------------------------------------
    * Openers: the page's h1 in ink on the paper, below the header (the home
-   * and the About), a module below it like the case's cover. What follows
+   * and the About), a section below it like the case's cover. What follows
    * brings its own margin. A case opens with its own block (.case-opening),
    * with the same title and context type.
    * ------------------------------------------------------------------ */
   .opener {
-    padding-top: var(--spacing-module);
+    padding-top: var(--spacing-section);
   }
   .opener-title {
     font-size: var(--text-display);
@@ -615,7 +617,7 @@
   /* --------------------------------------------------------------------
    * The case: one block on the paper (cover, title with its context and
    * year, facts), then the body, with the section index beside it from
-   * 1024 px. The block's steps are short (module above the cover, group
+   * 1024 px. The block's steps are short (a section above the cover, group
    * between the rest) so it reads as one. Below 1024 px everything is one
    * column in source order: the body dissolves (display: contents) and the
    * section index does not exist.
@@ -628,7 +630,7 @@
      1024 px it stays in the cover's row, so the title's row (and the rail)
      starts exactly at the title. */
   .case-cover {
-    margin-top: var(--spacing-module);
+    margin-top: var(--spacing-section);
     margin-bottom: var(--spacing-group);
   }
   .case-body {
@@ -703,7 +705,7 @@
    * column's edge, and runs to the rail.
    */
   .case-body > h2 {
-    margin-top: var(--spacing-section);
+    margin-top: var(--spacing-module);
     padding-top: var(--spacing-stack);
     border-top: var(--border-hairline) solid var(--color-rule);
     font-size: var(--text-heading);
@@ -994,10 +996,10 @@
     color: var(--color-ink-muted);
   }
   /* Whatever follows the results (a table, a heading) closes them a
-     section below, the same in every case and never closer than one
-     label is to the next. */
+     module below, the same in every case and as far as one label is from
+     the next. */
   .case-body > [data-section="results"] + :not([data-section="results"]) {
-    margin-top: var(--spacing-section);
+    margin-top: var(--spacing-module);
   }
 
   /* --------------------------------------------------------------------
@@ -1092,7 +1094,7 @@
     line-height: var(--text-lead--line-height);
   }
   .about-body > h2 {
-    margin-top: var(--spacing-section);
+    margin-top: var(--spacing-module);
     padding-top: var(--spacing-stack);
     border-top: var(--border-hairline) solid var(--color-rule);
     font-size: var(--text-heading);
@@ -1106,7 +1108,7 @@
   .about-body > figure {
     margin-top: var(--spacing-module);
   }
-  /* After pieces, text keeps a module; a heading keeps its own section. */
+  /* After pieces, text keeps a module; a heading keeps its own margin. */
   .about-body > figure + :not(figure, h2) {
     margin-top: var(--spacing-module);
   }

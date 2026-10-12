@@ -306,9 +306,9 @@
         "at1440": "12px"
       },
       "stack": {
-        "value": "2rem",
-        "at390": "32px",
-        "at1440": "32px"
+        "value": "1rem",
+        "at390": "16px",
+        "at1440": "16px"
       },
       "group": {
         "value": "1.5rem",
@@ -316,14 +316,14 @@
         "at1440": "24px"
       },
       "module": {
+        "value": "2.5rem",
+        "at390": "40px",
+        "at1440": "40px"
+      },
+      "section": {
         "value": "4rem",
         "at390": "64px",
         "at1440": "64px"
-      },
-      "section": {
-        "value": "5rem",
-        "at390": "80px",
-        "at1440": "80px"
       },
       "field-inset": {
         "value": "clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)",
