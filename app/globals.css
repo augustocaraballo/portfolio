@@ -698,8 +698,8 @@
   }
 
   /*
-   * Section headings: the line above runs from the margin column, the text
-   * starts on the reading column's edge.
+   * Section headings: the line above starts where the text does, on the
+   * reading column's edge, and runs to the rail.
    */
   .case-body > h2 {
     margin-top: var(--spacing-section);
@@ -713,9 +713,8 @@
   }
   @media (width >= 64rem) {
     .case-body > h2 {
-      grid-column: margin-start / space-end;
+      grid-column: read-start / space-end;
       max-width: none;
-      padding-left: calc(var(--container-margin) + var(--spacing-column));
     }
   }
   .case-body > h3 {
@@ -827,7 +826,8 @@
   }
 
   /* Labels down the first column ("El reto"): they sit in the margin
-     column, so every value starts on the reading column's edge. */
+     column, so every value starts on the reading column's edge. The rules
+     start there too, under the values only, like the headings' lines. */
   @media (width >= 64rem) {
     .case-body > table[data-labels="rows"] {
       grid-column: margin-start / read-end;
@@ -835,6 +835,7 @@
     .case-body table[data-labels="rows"] th {
       width: calc(var(--container-margin) + var(--spacing-column));
       padding-top: 1.125rem;
+      border-bottom-color: transparent;
     }
     .case-body table[data-labels="rows"] td {
       padding-block: 1rem;
@@ -1060,7 +1061,7 @@
   }
   @media (width >= 64rem) {
     .case-body > hr {
-      grid-column: margin-start / space-end;
+      grid-column: read-start / space-end;
     }
   }
   .case-body > hr + p {
@@ -1125,8 +1126,8 @@
       width: calc(50% - var(--spacing-column) / 2);
     }
   }
-  /* From 1024 px: text on the reading column, headings' lines from the
-     margin column, pieces as wide as the case's. */
+  /* From 1024 px: text on the reading column, headings' lines starting
+     where their text does, pieces as wide as the case's. */
   @media (width >= 64rem) {
     .about-body {
       padding-left: calc(var(--container-margin) + var(--spacing-column));
@@ -1134,8 +1135,6 @@
     }
     .about-body > h2 {
       max-width: none;
-      margin-left: calc(-1 * (var(--container-margin) + var(--spacing-column)));
-      padding-left: calc(var(--container-margin) + var(--spacing-column));
     }
   }
 

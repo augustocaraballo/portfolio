@@ -30,11 +30,11 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
     >
       <h2
         id={headingId}
-        className="border-t border-line pt-4 text-heading font-semibold tracking-(--tracking-heading) lg:col-[margin-start/space-end] lg:pl-[calc(var(--container-margin)+var(--spacing-column))]"
+        className="border-t border-line pt-4 text-heading font-semibold tracking-(--tracking-heading) lg:col-[read-start/space-end]"
       >
         {label}
       </h2>
-      <ul className="mt-6 border-t border-rule lg:col-[margin-start/space-end]">
+      <ul className="mt-6 border-t border-rule lg:col-[read-start/space-end]">
         {others.map(
           ({ frontmatter: { id, title, context, year }, contentLang }) => (
             <li key={id} className="border-b border-rule">
@@ -42,7 +42,7 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
                 name is just the title; context and year are its description,
                 apart only by colour. */}
               <Link
-                className="case-row py-6 lg:pl-[calc(var(--container-margin)+var(--spacing-column))]"
+                className="case-row py-6"
                 href={casePath(lang, id)}
                 aria-labelledby={titleId(id)}
                 aria-describedby={descriptionId(id)}
