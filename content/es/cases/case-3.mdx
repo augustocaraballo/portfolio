@@ -56,12 +56,23 @@ Salió a producción y creció durante dos años: los PM lo configuraban y los e
 
 </Results>
 
-| El reto | Cada producto que vendía Datamart necesitaba su propio Backoffice, y había que diseñarlo y construirlo entero cada vez. El listado, los filtros, el detalle con sus pestañas. Y cada equipo lo resolvía a su manera, con su propio vocabulario. |
-| --- | --- |
-| Mi rol | El PO estandarizaba el negocio con la empresa mientras que yo lo traducía al producto. La implementación del esquema fue del arquitecto. |
-| Qué hice | Abrí en Figma los diseños de Backoffice que la empresa ya había construido y busqué patrones. De ahí salió la separación entre los datos que tiene cualquier solicitud de un producto financiero, como el identificador, las fechas o la etapa, y los que cambian según el negocio. Y con qué jerarquía y en qué orden aparecían. |
-| Qué descubrimos | Cada banco extrae la información de fuentes distintas, así que el detalle de cada solicitud tuvo que armarse a la medida de cada cliente. |
-| Qué cambió | Se acabó rehacer el Backoffice cada vez. Un PM arma el Backoffice de cada cliente sin tocar código, y pasó a configurarse en horas lo que antes se diseñaba y se construía entero. |
+<Reasoning>
+
+## Cómo lo pensé
+
+### El reto
+
+Ya no podíamos estar más desorganizados. Cada producto que vendía Datamart necesitaba su propio Backoffice, diseñado y construido desde cero, y cada equipo lo resolvía a su manera, con su propio vocabulario.
+
+### Qué hice
+
+No empecé diseñando, sino auditando los Backoffice que la empresa ya había construido. De ahí salió la separación entre los datos que tiene cualquier solicitud y los que cambian según el negocio, con su jerarquía y su orden. El PO estandarizaba el negocio y yo lo traducía al producto; la implementación del esquema fue del arquitecto.
+
+### Qué descubrimos
+
+No todo se podía estandarizar, y eso definió el alcance. Cada banco extrae la información de fuentes distintas, así que el detalle de cada solicitud se armó a la medida de cada cliente.
+
+</Reasoning>
 
 ## No había nada que reutilizar
 
