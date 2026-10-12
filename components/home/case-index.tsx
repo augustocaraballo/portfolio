@@ -15,9 +15,10 @@ const cardId = (id: CaseId, part: string) => `case-card-${id}-${part}`;
  * Every case, in `order`, generated from the frontmatter on the server. No
  * visible heading: the section carries the anchor (casesAnchor) and is named
  * by aria-label, and each case title is an h2, right under the page's h1.
- * Each case is a row on the page's grid, not a card: title, context with
- * its year and tags on the reading column, cover on the right. On hover or
- * focus a quiet fill fades in under it (case-row, globals.css).
+ * Each case is a row, not a card: its cover on top (the cover invites the
+ * reading, so it never sits beside the text), then the title, the context
+ * with its year and the tags, at every width. On hover or focus a quiet fill
+ * fades in under it (case-row, globals.css).
  */
 export async function CaseIndex({ lang, label }: CaseIndexProps) {
   const cases = await getCases(lang);
@@ -27,16 +28,13 @@ export async function CaseIndex({ lang, label }: CaseIndexProps) {
     <section
       id={anchor}
       aria-label={label}
-      className="page-frame mt-(--spacing-module) page-grid sm:mt-(--spacing-section)"
+      className="home-cases mt-(--spacing-module) sm:mt-(--spacing-section) lg:mt-0 lg:pt-(--spacing-module)"
     >
-      <ul className="border-t border-rule lg:col-[margin-start/rail-end] lg:grid lg:grid-cols-subgrid">
+      <ul className="border-t border-rule">
         {cases.map(({ frontmatter, contentLang }) => {
           const { id, title, context, year, tags } = frontmatter;
           return (
-            <li
-              key={id}
-              className="border-b border-rule lg:col-span-full lg:grid lg:grid-cols-subgrid"
-            >
+            <li key={id} className="border-b border-rule">
               {/* The whole row is the link. Its name is just the title;
                   context with its year, and the tags, are its description. */}
               <Link
@@ -46,21 +44,20 @@ export async function CaseIndex({ lang, label }: CaseIndexProps) {
                   .map((part) => cardId(id, part))
                   .join(" ")}
                 lang={contentLang !== lang ? contentLang : undefined}
-                className="case-row flex flex-col py-6 sm:py-8 lg:col-span-full lg:grid lg:grid-cols-subgrid lg:grid-rows-[auto_auto_1fr]"
+                className="case-row flex flex-col py-(--spacing-group)"
               >
-                {/* Decorative: the link is already named after the case.
-                    Below the text on a phone, at the right from 1024 px. */}
+                {/* Decorative: the link is already named after the case. */}
                 <Visual id={caseCovers[id]} decorative />
                 <h2
                   id={cardId(id, "title")}
-                  className="order-2 max-w-[24ch] text-title font-semibold tracking-(--tracking-heading) lg:order-none lg:col-[read] lg:row-[1]"
+                  className="max-w-[24ch] text-title font-semibold tracking-(--tracking-heading)"
                 >
                   {title}
                 </h2>
                 {/* Context and year in one line; only colour sets them apart. */}
                 <p
                   id={cardId(id, "context")}
-                  className="order-3 mt-2 text-small lg:order-none lg:col-[read] lg:row-[2]"
+                  className="mt-(--spacing-inline) text-small"
                 >
                   {/* One text node with its space, so the description keeps it
                       (see the case page's opener). */}
@@ -69,7 +66,7 @@ export async function CaseIndex({ lang, label }: CaseIndexProps) {
                 </p>
                 <ul
                   id={cardId(id, "tags")}
-                  className="case-row-muted tag-list order-4 mt-3 flex flex-wrap gap-x-(--spacing-group) gap-y-0.5 meta lg:order-none lg:col-[read] lg:row-[3] lg:mb-0"
+                  className="case-row-muted tag-list mt-(--spacing-inline) flex flex-wrap gap-x-(--spacing-group) gap-y-(--spacing) meta"
                 >
                   {tags.map((tag) => (
                     <li key={tag}>{tag}</li>

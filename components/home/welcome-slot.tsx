@@ -14,16 +14,16 @@ type WelcomeSlotProps = { home: Home; dict: Dictionary };
  */
 export function WelcomeSlot({ home, dict }: WelcomeSlotProps) {
   return (
-    <div className="opener page-frame page-grid">
-      <h1 className="text-hero font-semibold tracking-(--tracking-display) lg:col-[margin-start/rail-end]">
+    <div className="opener home-welcome">
+      {/* From 1024 px the name breaks at its space, one word per line
+          (min-content), and its size follows its column's width. */}
+      <h1 className="text-hero font-semibold tracking-(--tracking-display) lg:w-min lg:text-hero-fit">
         {site.name}
       </h1>
-      {/* The summary and the contacts start on the name's edge, at the
-          reading measure: no column is left empty under it. */}
-      <p className="mt-(--spacing-group) max-w-measure font-serif text-lead sm:text-[1.5rem] sm:leading-[1.4] lg:col-[margin-start/space-end]">
+      <p className="mt-(--spacing-group) max-w-measure font-serif text-lead">
         {home.summary}
       </p>
-      <ul className="mt-(--spacing-group) flex flex-wrap gap-x-6 gap-y-2 text-small text-ink-muted lg:col-[margin-start/space-end]">
+      <ul className="mt-(--spacing-group) flex flex-wrap gap-x-(--spacing-group) gap-y-2 text-small text-ink-muted">
         <li>
           <CopyEmail
             email={site.email}

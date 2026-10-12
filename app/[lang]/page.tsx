@@ -24,8 +24,12 @@ export default async function Home() {
   return (
     <>
       {fellBack && <TranslationNotice href="/es" hrefLang="es" dict={dict} />}
-      <WelcomeSlot home={getHomeFor(lang)} dict={dict} />
-      <CaseIndex lang={lang} label={dict.casesHeading} />
+      {/* From 1024 px, two columns: the welcome, still at the left, and the
+          cases, the only thing that scrolls. */}
+      <div className="home-layout page-frame">
+        <WelcomeSlot home={getHomeFor(lang)} dict={dict} />
+        <CaseIndex lang={lang} label={dict.casesHeading} />
+      </div>
     </>
   );
 }

@@ -1175,6 +1175,14 @@ el header. Los contactos de la bienvenida y los del footer salen del mismo
 así que nunca se desincronizan. Cuando se diseñe la bienvenida, cambia su forma sin mover
 el índice de casos. La bienvenida y las portadas se diseñan al final.
 
+Desde 1024 px el inicio es una retícula propia (`home-layout`, dentro de `page-frame`):
+`[welcome-start] 2fr [welcome-end cases-start] 3fr [cases-end]`, separadas por
+`--spacing-column`. La página envuelve `<WelcomeSlot>` y `<CaseIndex>` en ese contenedor;
+la bienvenida queda en `welcome`, pegada (`position: sticky`, solo con la variante de alto
+`welcome-sticky`), y los casos en `cases`, uno debajo del otro, cada uno con la portada
+arriba. Por debajo de 1024 px es una columna, como antes. *Por qué: los casos se ven al
+entrar, sin scroll, y la portada invita a leer, así que nunca va al lado del texto.*
+
 ### Analítica
 
 Umami responde el qué (visitas y las tres acciones de éxito) y Hotjar, después del

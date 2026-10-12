@@ -7,6 +7,20 @@
  * unless the review override (data-theme on <html>) forces a theme.
  * Use it only for what is not a color; colors switch through light-dark().
  */
+/*
+ * The home's welcome sticks only from 1024 px and where the window is tall
+ * enough to hold it whole, so it is never cut off. The height is the
+ * welcome's own, measured at its tallest from 1024 px (389 px: its top
+ * module, the name in two lines, the summary and the contacts), plus the
+ * compact header (48 px) and --spacing-section of air below it (64 px):
+ * 501 px, rounded up to 32rem.
+ */
+@custom-variant welcome-sticky {
+  @media (width >= 64rem) and (height >= 32rem) {
+    @slot;
+  }
+}
+
 @custom-variant dark {
   @media (prefers-color-scheme: dark) {
     &:where(:root:not([data-theme="light"]) *) {
@@ -107,6 +121,14 @@
   /* The name on the home page: about 3.8rem at 390 px, 5rem from 848 px. */
   --text-hero: clamp(3rem, 2.75rem + 4.25vw, 5rem);
   --text-hero--line-height: 1;
+  /*
+   * The name in its own column on the home (from 1024 px): the hero size,
+   * or smaller when the column is narrow. "Caraballo", its longest word,
+   * measures 4.22 times its font size, so it fits when the size is at most
+   * 100 / 4.22 = 23.7% of the column (cqi); 23 leaves a 3% margin.
+   */
+  --text-hero-fit: min(var(--text-hero), 23cqi);
+  --text-hero-fit--line-height: 1;
 
   /* Typography · weights and tracking ----------------------------------- */
   --font-weight-regular: 400;
@@ -1315,21 +1337,49 @@
   .case-row-muted {
     color: var(--color-ink-muted);
   }
-  /* A row's cover: under the text on a phone, at the right from 1024 px. */
+  /* A row's cover: on top of its text at every width. The cover invites
+     the reading, so it never sits beside it. */
   .case-row > figure {
-    order: 5;
-    margin-top: var(--spacing-group);
+    margin-bottom: var(--spacing-group);
   }
   @media (width >= 40rem) and (width < 64rem) {
     .case-row > figure {
       max-width: 28rem;
     }
   }
+
+  /* --------------------------------------------------------------------
+   * The home from 1024 px: two columns on its own grid, the welcome at the
+   * left and the cases at the right. The welcome sticks below the header
+   * while the cases scroll, and the end of the grid (before the footer)
+   * lets it go. Only where the window is tall enough to hold it whole
+   * (welcome-sticky); otherwise it stays in the flow, never cut off.
+   * ------------------------------------------------------------------ */
   @media (width >= 64rem) {
-    .case-row > figure {
-      grid-column: space-start / rail-end;
-      grid-row: 1 / span 3;
-      margin-top: 0;
+    .home-layout {
+      display: grid;
+      grid-template-columns: [welcome-start] 2fr [welcome-end cases-start] 3fr [cases-end];
+      column-gap: var(--spacing-column);
+      align-items: start;
+    }
+    /* A module below the header, not the opener's section: so the cover
+       and the title of the first case fit on the first screen. */
+    .home-welcome {
+      grid-column: welcome;
+      container-type: inline-size;
+      padding-top: var(--spacing-module);
+    }
+    .home-cases {
+      grid-column: cases;
+    }
+  }
+  .home-welcome {
+    @variant welcome-sticky {
+      position: sticky;
+      top: var(--header-height);
+      @supports (container-type: scroll-state) {
+        top: var(--header-height-compact);
+      }
     }
   }
 }
