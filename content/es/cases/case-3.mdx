@@ -42,22 +42,26 @@ Lo que no tiene es color picker ni nada que obligue al PM a decidir estética. E
 
 ## Resultados
 
-**Antes** Cada nuevo producto requería un Backoffice construido desde cero.
+### Antes
 
-**Después** Todos los Backoffice posteriores se construyeron con el configurador, sin tener que empezar de cero.
+Cada nuevo producto requería un Backoffice construido desde cero.
 
-**01** Salió a producción y siguió creciendo con nuevas funcionalidades durante los dos años siguientes.
+### Después
 
-**02** Los PM configuraban el producto y los ejecutivos de los bancos usaban el resultado.
+Todos los Backoffice posteriores se construyeron con el configurador, sin tener que empezar de cero.
+
+### Con el tiempo
+
+Salió a producción y creció durante dos años: los PM lo configuraban y los ejecutivos de los bancos lo usaban.
 
 </Results>
 
-| El reto | **Ya no podíamos estar más desorganizados.**<br />Cada producto que vendía Datamart necesitaba su propio Backoffice, y había que diseñarlo y construirlo entero cada vez. El listado, los filtros, el detalle con sus pestañas. Y cada equipo lo resolvía a su manera, con su propio vocabulario. |
+| El reto | Cada producto que vendía Datamart necesitaba su propio Backoffice, y había que diseñarlo y construirlo entero cada vez. El listado, los filtros, el detalle con sus pestañas. Y cada equipo lo resolvía a su manera, con su propio vocabulario. |
 | --- | --- |
-| Mi rol | **Diseñé el producto entero, de la arquitectura de la información a las interfaces.**<br /> El PO estandarizaba el negocio con la empresa mientras que yo lo traducía al producto. La implementación del esquema fue del arquitecto. |
-| Qué hice | **No empecé diseñando. Empecé por una auditoría de lo que la empresa ya había construido.**<br />Abrí en Figma los diseños de Backoffice que la empresa ya había construido y busqué patrones. De ahí salió la separación entre los datos que tiene cualquier solicitud de un producto financiero, como el identificador, las fechas o la etapa, y los que cambian según el negocio. Y con qué jerarquía y en qué orden aparecían. |
-| Qué descubrimos | **No todo se podía estandarizar, y eso definió el alcance.**<br />Cada banco extrae la información de fuentes distintas, así que el detalle de cada solicitud tuvo que armarse a la medida de cada cliente. |
-| Qué cambió | **Se acabó rehacer el Backoffice cada vez.**<br />Un PM arma el Backoffice de cada cliente sin tocar código, y pasó a configurarse en horas lo que antes se diseñaba y se construía entero. |
+| Mi rol | El PO estandarizaba el negocio con la empresa mientras que yo lo traducía al producto. La implementación del esquema fue del arquitecto. |
+| Qué hice | Abrí en Figma los diseños de Backoffice que la empresa ya había construido y busqué patrones. De ahí salió la separación entre los datos que tiene cualquier solicitud de un producto financiero, como el identificador, las fechas o la etapa, y los que cambian según el negocio. Y con qué jerarquía y en qué orden aparecían. |
+| Qué descubrimos | Cada banco extrae la información de fuentes distintas, así que el detalle de cada solicitud tuvo que armarse a la medida de cada cliente. |
+| Qué cambió | Se acabó rehacer el Backoffice cada vez. Un PM arma el Backoffice de cada cliente sin tocar código, y pasó a configurarse en horas lo que antes se diseñaba y se construía entero. |
 
 ## No había nada que reutilizar
 
