@@ -978,11 +978,11 @@
     margin-top: 0.5rem;
     color: var(--color-ink-muted);
   }
-  /* Whatever follows the results (a table, a heading) closes them a
-     module below, the same in every case and as far as one label is from
-     the next. */
+  /* Whatever follows the results closes them a section below, the same in
+     every case: summary and results are the recruiter's block, and the
+     extra air marks where it ends. */
   .case-body > [data-section="results"] + :not([data-section="results"]) {
-    margin-top: var(--spacing-module);
+    margin-top: var(--spacing-section);
   }
 
   /* --------------------------------------------------------------------
