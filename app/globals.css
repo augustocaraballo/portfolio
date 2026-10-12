@@ -870,6 +870,11 @@
     padding-top: var(--spacing-stack);
     padding-bottom: var(--spacing);
   }
+  /* The first row's labels sit a group below the rule; stacked pairs keep
+     a stack between them. */
+  .case-body > table:first-of-type th:nth-child(1) {
+    padding-top: var(--spacing-group);
+  }
   .case-body > table:first-of-type td {
     font-family: var(--font-sans);
     font-size: var(--text-ui);
@@ -901,6 +906,7 @@
     }
     .case-body > table:first-of-type th:nth-child(n) {
       grid-row: 1;
+      padding-top: var(--spacing-group);
     }
     .case-body > table:first-of-type td:nth-child(n) {
       grid-row: 2;
