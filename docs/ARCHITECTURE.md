@@ -403,11 +403,10 @@ corto para el Product Lead, antes de la narración, como acordeón.
 
 **Hoy `<Reasoning>` es una marca.** Envuelve su `## Cómo lo pensé` y un `###` por ítem,
 cada uno con sus párrafos. `remarkReasoning` (`lib/content/remark-reasoning.ts`) la
-convierte al compilar en un acordeón exclusivo de `<details name="reasoning">`, el primero
-abierto, con el `###` como texto del `<summary>` (sin título adentro) y los párrafos debajo;
+convierte al compilar en un acordeón de `<details>` nativos, cada uno independiente (pueden
+quedar varios abiertos), el primero abierto, con el `###` como texto del `<summary>` (sin título adentro) y los párrafos debajo;
 el `##` sigue siendo hijo directo del cuerpo y entra en el índice de secciones. Todo lleva
-`data-section="reasoning"`. Un script cliente mínimo (`components/case/reasoning-anchor.tsx`)
-mantiene en su lugar la fila que se abre; sin JavaScript el acordeón funciona igual.
+`data-section="reasoning"`. Sin JavaScript.
 `content:check` exige su forma: el `##` primero, exactamente tres `###`, cada uno con al
 menos un párrafo, y ninguna negrita. *Por qué: el bloque se reconoce por la marca, no por
 su texto ni por la longitud de una fila.* Cuando se construya el componente, reemplaza a

@@ -14,9 +14,6 @@ const itemCount = 3;
 const isReasoning = (node: Nodes) =>
   node.type === "mdxJsxFlowElement" && node.name === "Reasoning";
 
-/** The name that makes its items one exclusive group: one open at a time. */
-const groupName = "reasoning";
-
 type Block = RootContent;
 
 /** An mdast node that remark-rehype turns into the element named by hName. */
@@ -40,31 +37,28 @@ const element = (
  */
 function item(heading: Block, texts: Block[], open: boolean): Block {
   const label = "children" in heading ? heading.children : [];
-  return element(
-    "details",
-    { name: groupName, open, dataSection: reasoningSection },
-    [
-      element("summary", {}, [
-        ...label,
-        element(
-          "span",
-          { className: ["reasoning-mark"], ariaHidden: "true" },
-          [],
-        ),
-      ]),
-      element("div", { className: ["reasoning-text"] }, texts),
-    ],
-  );
+  return element("details", { open, dataSection: reasoningSection }, [
+    element("summary", {}, [
+      ...label,
+      element(
+        "span",
+        { className: ["reasoning-mark"], ariaHidden: "true" },
+        [],
+      ),
+    ]),
+    element("div", { className: ["reasoning-text"] }, texts),
+  ]);
 }
 
 /**
  * <Reasoning> in the MDX marks the case's "how I thought about it": a ##
  * and one ### per item, each followed by its text. It is recognised by this
- * mark, never by its text. Here it becomes an exclusive accordion of native
- * <details> sharing one name: the browser keeps one open at a time, with no
- * JavaScript, and the text stays in the HTML. The ## stays a direct child of
- * the body (the case's grid and the section index need it), and every block
- * is tagged with data-section="reasoning".
+ * mark, never by its text. Here it becomes an accordion of native <details>,
+ * each one opening and closing on its own (several can stay open, so
+ * nothing above a row ever moves), with no JavaScript, and the text stays in
+ * the HTML. The ## stays a direct child of the body (the case's grid and the
+ * section index need it), and every block is tagged with
+ * data-section="reasoning".
  */
 export function remarkReasoning() {
   return (tree: Root) => {

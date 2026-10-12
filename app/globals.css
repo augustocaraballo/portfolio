@@ -986,8 +986,9 @@
   }
 
   /* --------------------------------------------------------------------
-   * Reasoning ("Cómo lo pensé"): an exclusive accordion of native <details>
-   * (remarkReasoning). Only the rows' titles show; the first starts open.
+   * Reasoning ("Cómo lo pensé"): an accordion of native <details>
+   * (remarkReasoning), each row on its own; several can stay open. Only the
+   * rows' titles show; the first starts open.
    * Rules only between rows, in the hairline grey; no fill, no hover colour.
    * It opens at once, with no animation.
    * ------------------------------------------------------------------ */
