@@ -149,9 +149,9 @@
   /* The reading measure: about 66 characters of the reading face. */
   --container-measure: 35rem;
   /* The margin column, left of the reading column (from 1024 px). */
-  --container-margin: 8rem;
+  --container-margin: 6rem;
   /* The right rail with the section index (from 1024 px). */
-  --container-rail: 12rem;
+  --container-rail: 14rem;
 
   /* Breakpoints: 640, 768, 1024, 1280 px (Tailwind's defaults). */
   --breakpoint-sm: 40rem;

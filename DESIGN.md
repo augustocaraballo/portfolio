@@ -274,13 +274,13 @@ Por qué: sin él, la ツ salía de la fuente japonesa que tuviera el sistema de
 **Retícula** (`page-grid`, desde 1024 px): cuatro columnas con líneas con nombre, separadas por `--spacing-column`:
 
 ```
-[margin-start] 8rem [margin-end read-start] minmax(0, 35rem) [read-end space-start] minmax(0, 1fr) [space-end rail-start] 12rem [rail-end]
+[margin-start] 6rem [margin-end read-start] minmax(0, 35rem) [read-end space-start] minmax(0, 1fr) [space-end rail-start] 14rem [rail-end]
 ```
 
-- **margin** (`--container-margin`, 128 px): rótulos, Antes/Después. En la apertura del caso y en las filas del inicio queda libre.
+- **margin** (`--container-margin`, 96 px): el espacio a la izquierda de la columna de lectura. Hoy no lleva contenido: en la apertura del caso y en las filas del inicio queda libre.
 - **read** (`--container-measure`, 560 px, unos 66 caracteres de la serif): la columna de lectura.
 - **space** (flexible, unos 210 px a 1440): aire; las piezas y la lección se extienden hasta aquí (`read-start / space-end`).
-- **rail** (`--container-rail`, 192 px): el índice de secciones fijo.
+- **rail** (`--container-rail`, 224 px): el índice de secciones fijo.
 
 Los títulos, los rótulos y las piezas empiezan en la misma línea que el texto (`read-start`). La línea sobre cada h2, en `--color-rule`, empieza donde empieza su texto, en `read-start`, y llega a `space-end`. Por debajo de 1024 px, en los casos y el About, todo el contenido (título, contexto, ficha, h2 y sus líneas, párrafos, Resultados, "Cómo lo pensé", tablas, citas, la lección, piezas del cuerpo, el divisor y "otros casos") va a todo el ancho, sin medida, entre dos bordes a `--spacing-content-inset` de la ventana; los títulos conservan su límite (20 ch el h1, 28 ch los de "otros casos"). La portada del caso, el header y el footer siguen en el gutter, así que entre 390 y 620 px el contenido queda hasta 8 px más afuera que la portada. El inicio y el 404 no cambian. Desde 1024 px, la medida de 560 px vuelve con la retícula.
 
@@ -414,7 +414,7 @@ Cada token de `app/globals.css` es una variable de Figma con el mismo nombre (si
 | **Color** | `color/paper`, `color/paper-sunk`, `color/ink`, `color/ink-muted`, `color/rule`, `color/line`, `color/field`, `color/on-field`, `color/on-field-muted`, `color/mark`, `color/danger` | **Light** y **Dark**: el primer valor de cada `light-dark()` va en Light y el segundo en Dark. Los alias de shadcn, si hacen falta, son variables que apuntan (alias) a estas, nunca valores. |
 | **Typography** | Familias (`font/sans`, `font/serif`, `font/mono`), tamaños e interlineados (`text/meta` … `text/hero` y su `line-height`), pesos (`font-weight/regular`, `/semibold`), tracking (`tracking/display`, `/heading`) | **Mobile (390)** y **Desktop (1440)** para `text/title`, `text/display` y `text/hero`; el resto, igual en los dos modos. |
 | **Spacing** | `spacing` (4), `spacing/inline`, `/stack`, `/group`, `/module`, `/section`, `/field-inset`, `/content-inset`, `/gutter`, `/column` | **Mobile (390)** y **Desktop (1440)** para `field-inset`, `gutter` y `column`. `content-inset` solo existe por debajo de 1024 px: 16 a 390 y 150 a 1023 (un modo **Tablet (1023)** o dos variables). |
-| **Grid** | `container/frame` (1200), `container/measure` (560), `container/margin` (128), `container/rail` (192), `breakpoint/sm` … `/xl`, `header/height` (72), `header/height-compact` (48), `header/link-height` (32), `rail/offset` (32) | Un modo. La retícula de 1024 px en adelante es un layout grid de Figma con columnas de 128, 560, flexible y 192, separadas por `spacing/column`. |
+| **Grid** | `container/frame` (1200), `container/measure` (560), `container/margin` (96), `container/rail` (224), `breakpoint/sm` … `/xl`, `header/height` (72), `header/height-compact` (48), `header/link-height` (32), `rail/offset` (32) | Un modo. La retícula de 1024 px en adelante es un layout grid de Figma con columnas de 96, 560, flexible y 224, separadas por `spacing/column`. |
 | **Radius/Border** | `radius/none` (0), `border/hairline` (1), `border/mark-width` (3), `corner-mark/length` (10), `corner-mark/gap` (4) | Un modo. |
 | **Effects** | `field-shift/x` (6), `field-shift/y` (5), `duration/shift` (180 ms), `ease/shift` (sin uso hoy) | Un modo. |
 
