@@ -9,14 +9,15 @@
  */
 /*
  * The home's welcome sticks only from 1024 px and where the window is tall
- * enough to hold it whole, so it is never cut off. The height is the
- * welcome's own, measured at its tallest from 1024 px (389 px: its top
- * module, the name in two lines, the summary and the contacts), plus the
- * compact header (48 px) and --spacing-section of air below it (64 px):
- * 501 px, rounded up to 32rem.
+ * enough to hold it whole, so it is never cut off. Sticky, it fills the
+ * height below the full header and centres its content, so the window
+ * needs that content at its tallest from 1024 px (349 px: the name in two
+ * lines, the summary and the contacts), the header (72 px) and
+ * --spacing-group of air above and below (48 px): 469 px, rounded up to
+ * 30rem.
  */
 @custom-variant welcome-sticky {
-  @media (width >= 64rem) and (height >= 32rem) {
+  @media (width >= 64rem) and (height >= 30rem) {
     @slot;
   }
 }
@@ -187,6 +188,9 @@
   /* Motion ----------------------------------------------------------------- */
   --ease-shift: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-shift: 180ms;
+  /* The home's cover scaling on hover or focus: long enough to read as a
+     slow approach, not a jump, on a 3% scale. */
+  --duration-scale: 320ms;
 }
 
 /*
@@ -1293,54 +1297,43 @@
   }
 
   /* --------------------------------------------------------------------
-   * Case rows: a case in a list (the home index and "other cases"). On
-   * hover or focus a quiet step into the paper (--color-paper-sunk) fades
-   * in under it, wider than the row by --spacing-inline on each side. The
-   * text, the pending cover and its corner marks keep their colours, and
-   * focus is the site's ring, drawn on the fill's edge. Without motion, it
-   * just appears.
+   * Case rows: a case in a list (the home index and "other cases"). The
+   * whole row is one link, with the site's focus ring around it. In the
+   * home, hovering or focusing it scales the cover's image or video a
+   * little from its centre, clipped inside its box: the box, its frame and
+   * marks, and the text never change. A pending cover has nothing to
+   * scale. In "other cases", with no cover, the title is underlined like
+   * any link. Without motion, no scale.
    * ------------------------------------------------------------------ */
   .case-row {
-    position: relative;
-    isolation: isolate;
     display: block;
     text-decoration-line: none;
   }
-  .case-row::before {
-    content: "";
-    position: absolute;
-    inset: 0 calc(-1 * var(--spacing-inline));
-    z-index: -1;
-    background-color: var(--color-paper-sunk);
-    opacity: 0;
-  }
-  .case-row:is(:hover, :focus-visible)::before {
-    opacity: 1;
-  }
-  /* Focus surrounds the fill on its edge, the same on all four sides: the
-     site's ring (:focus-visible) is drawn on the fill, which is wider than
-     the row. The row keeps its own ring, transparent, so its width and
-     style carry over (and forced colours still show it). */
-  .case-row:focus-visible {
-    outline-color: transparent;
-  }
-  .case-row:focus-visible::before {
-    outline-style: inherit;
-    outline-width: inherit;
-    outline-color: var(--color-mark);
+  /* Only a cover with its file clips: a pending frame draws its corner
+     marks outside its box, and clipping would cut them. */
+  .case-row > figure > div:not(.piece-pending) {
+    overflow: hidden;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .case-row::before {
-      transition: opacity var(--duration-shift) linear;
+    .case-row > figure :is(img, video) {
+      transition: transform var(--duration-scale) var(--ease-shift);
+    }
+    .case-row:focus-visible > figure :is(img, video) {
+      transform: scale(1.03);
+    }
+    @media (hover: hover) {
+      .case-row:hover > figure :is(img, video) {
+        transform: scale(1.03);
+      }
     }
   }
   .case-row-muted {
     color: var(--color-ink-muted);
   }
-  /* A row's cover: on top of its text at every width. The cover invites
-     the reading, so it never sits beside it. */
+  /* A row's cover: on top of its text at every width, 16:9. The cover
+     invites the reading, so it never sits beside it. */
   .case-row > figure {
-    margin-bottom: var(--spacing-group);
+    margin-bottom: var(--spacing-inline);
   }
   @media (width >= 40rem) and (width < 64rem) {
     .case-row > figure {
@@ -1362,8 +1355,8 @@
       column-gap: var(--spacing-column);
       align-items: start;
     }
-    /* A module below the header, not the opener's section: so the cover
-       and the title of the first case fit on the first screen. */
+    /* In the flow (a window too low for it to stick), a module below
+       the header, at the top. */
     .home-welcome {
       grid-column: welcome;
       container-type: inline-size;
@@ -1373,10 +1366,18 @@
       grid-column: cases;
     }
   }
+  /* Sticky, it fills the visible height below the full header and centres
+     its content in it, at any window height: exact when the page loads;
+     once scrolled the header compacts and it sits 12 px above the centre. */
   .home-welcome {
     @variant welcome-sticky {
       position: sticky;
       top: var(--header-height);
+      height: calc(100dvh - var(--header-height));
+      padding-top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       @supports (container-type: scroll-state) {
         top: var(--header-height-compact);
       }

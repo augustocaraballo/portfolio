@@ -17,8 +17,9 @@ const cardId = (id: CaseId, part: string) => `case-card-${id}-${part}`;
  * by aria-label, and each case title is an h2, right under the page's h1.
  * Each case is a row, not a card: its cover on top (the cover invites the
  * reading, so it never sits beside the text), then the title, the context
- * with its year and the tags, at every width. On hover or focus a quiet fill
- * fades in under it (case-row, globals.css).
+ * with its year and the tags, at every width, separated by air, without
+ * rules. On hover or focus its cover's image scales a little inside its box
+ * (case-row, globals.css).
  */
 export async function CaseIndex({ lang, label }: CaseIndexProps) {
   const cases = await getCases(lang);
@@ -28,13 +29,13 @@ export async function CaseIndex({ lang, label }: CaseIndexProps) {
     <section
       id={anchor}
       aria-label={label}
-      className="home-cases mt-(--spacing-module) sm:mt-(--spacing-section) lg:mt-0 lg:pt-(--spacing-module)"
+      className="home-cases mt-(--spacing-module) sm:mt-(--spacing-section) lg:mt-0 lg:pt-(--spacing-group)"
     >
-      <ul className="border-t border-rule">
+      <ul>
         {cases.map(({ frontmatter, contentLang }) => {
           const { id, title, context, year, tags } = frontmatter;
           return (
-            <li key={id} className="border-b border-rule">
+            <li key={id} className="mt-(--spacing-module) first:mt-0">
               {/* The whole row is the link. Its name is just the title;
                   context with its year, and the tags, are its description. */}
               <Link
@@ -44,21 +45,18 @@ export async function CaseIndex({ lang, label }: CaseIndexProps) {
                   .map((part) => cardId(id, part))
                   .join(" ")}
                 lang={contentLang !== lang ? contentLang : undefined}
-                className="case-row flex flex-col py-(--spacing-group)"
+                className="case-row flex flex-col"
               >
                 {/* Decorative: the link is already named after the case. */}
                 <Visual id={caseCovers[id]} decorative />
                 <h2
                   id={cardId(id, "title")}
-                  className="max-w-[24ch] text-title font-semibold tracking-(--tracking-heading)"
+                  className="max-w-[24ch] text-heading font-semibold tracking-(--tracking-heading)"
                 >
                   {title}
                 </h2>
                 {/* Context and year in one line; only colour sets them apart. */}
-                <p
-                  id={cardId(id, "context")}
-                  className="mt-(--spacing-inline) text-small"
-                >
+                <p id={cardId(id, "context")} className="mt-2 text-small">
                   {/* One text node with its space, so the description keeps it
                       (see the case page's opener). */}
                   {`${context} `}

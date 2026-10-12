@@ -480,7 +480,7 @@ export function getVisual(id: VisualId): VisualEntry | CoverEntry { return regis
   `ratio` es opcional: sin él, `<Visual>` reserva el ancho y el alto reales de la imagen
   (`ratioOf()`, en `visuals/ratio.ts`), así que nunca se recorta ni puede quedar con
   otra proporción. Las portadas con archivo sí declaran `ratio` (`CoverEntry` lo exige),
-  porque el índice del inicio las recorta a 3:2 a propósito.
+  porque el índice del inicio las recorta a 16:9 a propósito.
 - **`satisfies` y no una anotación de tipo:** `satisfies` revisa cada entrada sin
   convertir las claves en `string`, así que `VisualId` es la unión de los ids exactos y
   `getVisual("c1-portda")` no compila.
@@ -531,13 +531,16 @@ va en el MDX: la pinta la página. Declara su banda y, con fuente, tres campos m
 - **Su `alt` vive en el frontmatter del caso (`coverAlt`)**, por idioma, porque es copy.
   Es opcional mientras la portada está pendiente y obligatorio cuando tiene `source`, como
   el `alt` de una pieza: si falta, fallan el build y `content:check`.
-- **Dos proporciones.** En el índice del inicio, la de la entrada (`ratio`, 3:2). En la
+- **Dos proporciones.** En el índice del inicio, la de la entrada (`ratio`, 16:9). En la
   página del caso, una banda más ancha (`band`): 3:1 desde 768 px y 2:1 en celular, para
   que portada, título, contexto y ficha entren en la primera pantalla a 1440×900 y a
   390×844. `VisualFrame` recibe las dos (`ratio` y `mobileRatio`) y una media query elige
   cuál. La banda es solo la forma del marco: con fuente, el archivo de la portada la
   llena recortado (`object-fit: cover`). Si la banda necesita su propia composición, se
   decide al producir las portadas.
+- **El archivo de la portada es 16:9, 1600×900** (el tope de 1600 px del presupuesto de
+  video). Una misma portada se recorta a 16:9 en el inicio y a 3:1 (2:1 en celular) en la
+  página del caso, así que lo importante va al centro.
 - **La imagen Open Graph nunca sale de la banda:** sale de `og` o del `still` de la
   portada (sección 9, SEO).
 
@@ -1179,8 +1182,8 @@ Desde 1024 px el inicio es una retícula propia (`home-layout`, dentro de `page-
 `[welcome-start] 2fr [welcome-end cases-start] 3fr [cases-end]`, separadas por
 `--spacing-column`. La página envuelve `<WelcomeSlot>` y `<CaseIndex>` en ese contenedor;
 la bienvenida queda en `welcome`, pegada (`position: sticky`, solo con la variante de alto
-`welcome-sticky`), y los casos en `cases`, uno debajo del otro, cada uno con la portada
-arriba. Por debajo de 1024 px es una columna, como antes. *Por qué: los casos se ven al
+`welcome-sticky`, centrada en vertical en el alto visible), y los casos en `cases`, uno
+debajo del otro, sin filetes, cada uno con la portada 16:9 arriba. Por debajo de 1024 px es una columna, como antes. *Por qué: los casos se ven al
 entrar, sin scroll, y la portada invita a leer, así que nunca va al lado del texto.*
 
 ### Analítica
@@ -1414,11 +1417,14 @@ Nada de esto se rellena sin Augusto.
   no se puede juzgar su peso. De borde a borde se descartó: es el mismo patrón de banner
   que se quitó con el campo azul, y obliga a recortar la imagen distinto en cada
   pantalla.
+- Al producir las portadas: archivo 16:9 de 1600×900, con lo importante al centro,
+  porque la misma portada se recorta a 16:9 en el inicio y a 3:1 en el caso.
 
 **Por decidir al diseñar las piezas visuales**
 - Estilos del campo sin uso tras quitarlo de las aperturas (field, field-bleed,
-  line-frame, on-field-links, --spacing-field-inset, --color-on-field-muted,
-  --ease-shift): decidir al diseñar las piezas visuales si se reutilizan o se borran.
+  line-frame, on-field-links, --spacing-field-inset, --color-on-field-muted):
+  decidir al diseñar las piezas visuales si se reutilizan o se borran. `--ease-shift`
+  vuelve a usarse en la escala de las portadas del inicio.
 
 **Detalles para el final**
 - ¿El grano cubre toda la ventana del sitio, sobre el papel? Es un detalle para el

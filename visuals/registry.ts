@@ -16,16 +16,17 @@ import type { CoverEntry, VisualEntry } from "./types";
 // produced, or by DESIGN.md.
 
 /** The cover of each case. With a source, CoverFields become required. */
-// Two ratios (DESIGN.md). In the home index a cover is 3:2, short enough to
-// sit beside a title. On its case page it is a band above the title, 3:1
+// Two ratios (DESIGN.md). In the home index a cover is 16:9, short enough
+// for the second case to show on a laptop's first screen. On its case page
+// it is a band above the title, 3:1
 // from 768 px and 2:1 on a phone, so cover, title, context and facts fit the
 // first screen at 1440×900 and 390×844.
 const band = { ratio: "3/1", mobile: { ratio: "2/1" } } as const;
 
 const covers = {
-  "c1-portada": { ratio: "3/2", band },
-  "c2-portada": { ratio: "3/2", band },
-  "c3-portada": { ratio: "3/2", band },
+  "c1-portada": { ratio: "16/9", band },
+  "c2-portada": { ratio: "16/9", band },
+  "c3-portada": { ratio: "16/9", band },
 } as const satisfies Record<`${string}-portada`, CoverEntry>;
 
 const pieces = {

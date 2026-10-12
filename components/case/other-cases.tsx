@@ -44,7 +44,7 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
                 name is just the title; context and year are its description,
                 apart only by colour. */}
               <Link
-                className="case-row py-(--spacing-group)"
+                className="group case-row py-(--spacing-group)"
                 href={casePath(lang, id)}
                 aria-labelledby={titleId(id)}
                 aria-describedby={descriptionId(id)}
@@ -52,7 +52,7 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
               >
                 <span
                   id={titleId(id)}
-                  className="block max-w-[28ch] text-title font-semibold tracking-(--tracking-heading)"
+                  className="block max-w-[28ch] text-title font-semibold tracking-(--tracking-heading) decoration-(length:--border-hairline) underline-offset-[0.24em] group-hover:underline"
                 >
                   {title}
                 </span>
