@@ -30,11 +30,11 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
     >
       <h2
         id={headingId}
-        className="border-t border-line pt-4 text-heading font-semibold tracking-(--tracking-heading) lg:col-[read-start/space-end]"
+        className="border-t border-line pt-(--spacing-stack) text-heading font-semibold tracking-(--tracking-heading) lg:col-[read-start/space-end]"
       >
         {label}
       </h2>
-      <ul className="mt-6 border-t border-rule lg:col-[read-start/space-end]">
+      <ul className="mt-(--spacing-group) border-t border-rule lg:col-[read-start/space-end]">
         {others.map(
           ({ frontmatter: { id, title, context, year }, contentLang }) => (
             <li key={id} className="border-b border-rule">
@@ -42,7 +42,7 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
                 name is just the title; context and year are its description,
                 apart only by colour. */}
               <Link
-                className="case-row py-6"
+                className="case-row py-(--spacing-group)"
                 href={casePath(lang, id)}
                 aria-labelledby={titleId(id)}
                 aria-describedby={descriptionId(id)}
@@ -54,7 +54,10 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
                 >
                   {title}
                 </span>
-                <span id={descriptionId(id)} className="mt-2 block text-small">
+                <span
+                  id={descriptionId(id)}
+                  className="mt-(--spacing-inline) block text-small"
+                >
                   {/* One text node with its space, so the description keeps it
                     (see the case page's opener). */}
                   {`${context} `}
