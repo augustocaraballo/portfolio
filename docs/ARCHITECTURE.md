@@ -383,26 +383,32 @@ componentes, y sin cambiar una palabra del copy.**
   etiqueta–valor de una sola fila. El año no va en la ficha: ya está junto al contexto.
 - `ownership` incluye lo que no es suyo. Ese límite es parte del dato y nunca se recorta.
 
-**Resumen del caso** (casos 1 y 3; el caso 2 no lo tiene y no se le agrega):
+**Cómo lo pensé** (casos 1 y 3; el caso 2 no lo tiene y no se le agrega): el caso en
+corto para el Product Lead, antes de la narración, como acordeón.
 
 ```mdx
-<CaseSummary>
-  <SummaryItem kind="challenge" headline="Nos dieron la solución antes que el problema.">
-    La dirección de tecnología propuso construir un editor de temas…
-  </SummaryItem>
-  <SummaryItem kind="role" headline="…">…</SummaryItem>
-  <SummaryItem kind="approach" headline="…">…</SummaryItem>
-  <SummaryItem kind="insight" headline="…">…</SummaryItem>
-  <SummaryItem kind="outcome" headline="…">…</SummaryItem>
-</CaseSummary>
+<Reasoning>
+  <ReasoningItem kind="challenge">La dirección de tecnología propuso construir un editor de temas…</ReasoningItem>
+  <ReasoningItem kind="approach">…</ReasoningItem>
+  <ReasoningItem kind="insight">…</ReasoningItem>
+</Reasoning>
 ```
 
-- `kind` ∈ `challenge | role | approach | insight | outcome`, que corresponden a El
-  reto, Mi rol, Qué hice, Qué descubrimos y Qué cambió. Las etiquetas visibles salen del
-  diccionario.
-- Las cinco van, en ese orden y sin repetirse. Si falta o sobra alguna, el build falla.
-- `headline` es el texto en negrita de hoy y el cuerpo es lo que va después del `<br />`.
-  El `<br />` desaparece porque la separación ya la expresa la estructura.
+- `kind` ∈ `challenge | approach | insight`, que corresponden a El reto, Qué hice y Qué
+  descubrimos. Las etiquetas visibles salen del diccionario.
+- Las tres van, en ese orden y sin repetirse. Si falta o sobra alguna, el build falla.
+- Sin negritas ni titular: cada ítem es texto corrido.
+- Reemplaza el `<CaseSummary>` de cinco claves: "Mi rol" repetía la ficha y "Qué cambió"
+  repetía Resultados. Se llama `Reasoning` y no `Summary` para no chocar con "Resumen".
+
+**Hoy `<Reasoning>` es solo una marca.** Envuelve su `## Cómo lo pensé` y un `###` por
+ítem, cada uno con sus párrafos. `remarkReasoning` (`lib/content/remark-reasoning.ts`)
+quita el envoltorio al compilar y le pone `data-section="reasoning"` a cada bloque, así que
+el `##` sigue siendo hijo directo del cuerpo y entra en el índice de secciones.
+`content:check` exige su forma: el `##` primero, exactamente tres `###`, cada uno con al
+menos un párrafo, y ninguna negrita. *Por qué: el bloque se reconoce por la marca, no por
+su texto ni por la longitud de una fila.* Cuando se construya el componente, reemplaza a
+esta marca.
 
 ---
 
@@ -1053,7 +1059,7 @@ Sale de lo que se repite en los tres casos y en About. Nada fuera de esto.
 | --- | --- | --- | --- |
 | `<Visual>` | Los tres casos y About | `id: VisualId`, `caption?: string`, `alt?: string`, hijos = notas | Ver sección 5. `alt` es obligatorio cuando la pieza tiene fuente. |
 | `<CaseFacts>` | Los tres casos, tras el título | `role`, `team`, `ownership` (todos `string`) | Una vez por caso. Copy literal. |
-| `<CaseSummary>` + `<SummaryItem>` | Casos 1 y 3 | `kind`, `headline: string`, hijos = cuerpo | Las cinco claves, en orden, sin repetir. Opcional por caso. |
+| `<Reasoning>` + `<ReasoningItem>` | Casos 1 y 3, bajo `## Cómo lo pensé` | `kind: "challenge" \| "approach" \| "insight"`, hijos = el texto | Las tres claves, en orden, sin repetir, sin negritas. Opcional por caso. Ver sección 4. |
 | `<Results>` + `<ResultItem>` | Los tres, bajo `## Resultados` | `label: string` (obligatorio) en cada ítem; hijos = el texto | Ver abajo. |
 | `<Provenance>` | Los tres, al final (hoy `---` + párrafo) | hijos = el aviso | Una vez, al final. Reemplaza el `---`: la separación la expresa el componente. |
 | `<Recollection>` | Caso 1 ("Había leído en algún sitio…", hoy `>` con cursiva) | hijos = el recuerdo | Lo que Augusto pensó en ese momento. Se pinta como `<blockquote>`. Ver abajo. |
@@ -1334,7 +1340,7 @@ Coincido con el corte propuesto, con tres ajustes:
 - `ci: agrega Playwright y Lighthouse al workflow`
 
 **Fase 8. Componentes MDX** (solo después de aprobar el diseño)
-- `feat: agrega CaseFacts y CaseSummary`
+- `feat: agrega CaseFacts y Reasoning`
 - `feat: agrega Results con variantes facts, comparison y before-after`
 - `feat: agrega Provenance, Recollection, Lesson y TableFigure`
 - `refactor: convierte las tablas del caso 1 a componentes`
