@@ -38,16 +38,18 @@
   --color-paper-sunk: light-dark(#eaeae7, #24211e);
   /* 15.2:1 on paper (light), 14:1 (dark). */
   --color-ink: light-dark(#1f1d1b, #eae4da);
-  /* Secondary text: 5.9:1 on paper (light), 6.6:1 (dark). */
+  /* Secondary text: 5.9:1 on paper (light), 6.5:1 (dark). */
   --color-ink-muted: light-dark(#615d57, #a39d93);
-  /* Hairlines between rows and around tables. Decorative. */
-  --color-rule: light-dark(#c8c3ba, #4a453f);
-  /* Structure lines: the full-bleed rules and the corner marks. */
-  --color-line: light-dark(#1f1d1b, #8a847a);
+  /* Hairlines between rows and around tables. Decorative: 1.4:1 on paper
+     (light), 1.8:1 (dark). */
+  --color-rule: light-dark(#d2cec6, #4a453f);
+  /* Structure lines: the full-bleed rules and the corner marks. 2.5:1 on
+     paper (light), 4.7:1 (dark); structure, never information. */
+  --color-line: light-dark(#9e9992, #8a847a);
 
   /* The colour field: the same blue-green in both themes. */
   --color-field: light-dark(#2a5263, #2a5263);
-  /* Text on the field: 7.6:1 (light), 6.7:1 (dark). */
+  /* Text on the field: 7.6:1 (light), 6.6:1 (dark). */
   --color-on-field: light-dark(#f4f4f1, #eae4da);
   /* Secondary text on the field: 5.3:1 (light), 5.0:1 (dark). */
   --color-on-field-muted: light-dark(#c3d0cf, #bccbcb);
@@ -98,16 +100,16 @@
   /* A case title in a list. */
   --text-title: clamp(1.375rem, 1.1rem + 1.1vw, 2rem);
   --text-title--line-height: 1.15;
-  /* The h1 of a case or the About: 2rem at 390 px, 4.25rem from 1440 px. */
-  --text-display: clamp(2rem, 1.15rem + 3.5vw, 4.25rem);
-  --text-display--line-height: 1.04;
-  /* The name on the home page: 3rem at 390 px, 6rem from 1440 px. */
-  --text-hero: clamp(3rem, 1.85rem + 4.75vw, 6rem);
-  --text-hero--line-height: 0.95;
+  /* The h1 of a case or the About: 2rem up to 680 px, about 2.95rem at
+     1440 px, 3.25rem from 1680 px. */
+  --text-display: clamp(2rem, 1.15rem + 2vw, 3.25rem);
+  --text-display--line-height: 1;
+  /* The name on the home page: about 3.8rem at 390 px, 5rem from 848 px. */
+  --text-hero: clamp(3rem, 2.75rem + 4.25vw, 5rem);
+  --text-hero--line-height: 1;
 
   /* Typography · weights and tracking ----------------------------------- */
   --font-weight-regular: 400;
-  --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --tracking-display: -0.025em;
   --tracking-heading: -0.01em;
@@ -117,11 +119,11 @@
   /* Between inline items: tags, links in a row. */
   --spacing-inline: 0.75rem;
   /* Between paragraphs. */
-  --spacing-stack: 1rem;
+  --spacing-stack: 2rem;
   /* Inside a group: a label and its content. */
   --spacing-group: 1.5rem;
   /* Between blocks: pieces, tables, the facts. */
-  --spacing-module: 2.5rem;
+  --spacing-module: 4rem;
   /* Above a section heading. */
   --spacing-section: 5rem;
   /* Inside a colour field, above and below its content. */
@@ -139,7 +141,7 @@
   /* The margin column, left of the reading column (from 1024 px). */
   --container-margin: 8rem;
   /* The right rail with the section index (from 1024 px). */
-  --container-rail: 12.5rem;
+  --container-rail: 12rem;
 
   /* Breakpoints: 640, 768, 1024, 1280 px (Tailwind's defaults). */
   --breakpoint-sm: 40rem;
@@ -989,7 +991,7 @@
     font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
     line-height: 1.05;
     letter-spacing: var(--tracking-display);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-semibold);
     font-variant-numeric: tabular-nums;
   }
   .case-body > h2[data-section="results"] + h3 {

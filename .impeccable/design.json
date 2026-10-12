@@ -23,7 +23,7 @@
         "contrast": {
           "inkOn": {
             "light": "13.9:1",
-            "dark": "12.7:1"
+            "dark": "12.6:1"
           }
         }
       },
@@ -51,35 +51,35 @@
         "contrast": {
           "onPaper": {
             "light": "5.9:1",
-            "dark": "6.6:1"
+            "dark": "6.5:1"
           }
         }
       },
       "rule": {
         "role": "neutral",
         "displayName": "Filete",
-        "canonical": "light-dark(#c8c3ba, #4a453f)",
-        "light": "#c8c3ba",
+        "canonical": "light-dark(#d2cec6, #4a453f)",
+        "light": "#d2cec6",
         "dark": "#4a453f",
         "purpose": "Filetes decorativos entre filas y en tablas; subrayado de enlaces en reposo; scrollbar.",
         "contrast": {
           "onPaper": {
-            "light": "1.6:1",
-            "dark": "1.9:1"
+            "light": "1.4:1",
+            "dark": "1.8:1"
           }
         }
       },
       "line": {
         "role": "neutral",
         "displayName": "Línea estructural",
-        "canonical": "light-dark(#1f1d1b, #8a847a)",
-        "light": "#1f1d1b",
+        "canonical": "light-dark(#9e9992, #8a847a)",
+        "light": "#9e9992",
         "dark": "#8a847a",
         "purpose": "Filetes a sangre, filete sobre cada h2, bordes de la ficha, marco de pieza pendiente, marcas de esquina, marco corrido del campo.",
         "contrast": {
           "onPaper": {
-            "light": "15.2:1",
-            "dark": "4.8:1"
+            "light": "2.5:1",
+            "dark": "4.7:1"
           }
         }
       },
@@ -93,7 +93,7 @@
         "contrast": {
           "againstPaper": {
             "light": "7.6:1",
-            "dark": "2.1:1"
+            "dark": "2.0:1"
           }
         }
       },
@@ -107,7 +107,7 @@
         "contrast": {
           "onField": {
             "light": "7.6:1",
-            "dark": "6.7:1"
+            "dark": "6.6:1"
           }
         }
       },
@@ -138,7 +138,7 @@
             "dark": "6.1:1"
           },
           "onField": {
-            "light": "1.9:1",
+            "light": "1.8:1",
             "dark": "2.9:1"
           },
           "selectionPaperOnMark": {
@@ -224,14 +224,16 @@
       "hero": {
         "displayName": "Hero",
         "purpose": "El nombre en el inicio.",
-        "at390": "48px",
-        "at1440": "96px"
+        "at390": "60.6px",
+        "at1440": "80px",
+        "note": "80px desde 848px"
       },
       "display": {
         "displayName": "Display",
         "purpose": "h1 de caso, About y 404.",
         "at390": "32px",
-        "at1440": "68px"
+        "at1440": "47.2px",
+        "note": "52px desde 1680px"
       },
       "title": {
         "displayName": "Título de fila",
@@ -285,7 +287,6 @@
     "typeScale": {
       "weights": {
         "regular": 400,
-        "medium": 500,
         "semibold": 600
       },
       "tracking": {
@@ -305,9 +306,9 @@
         "at1440": "12px"
       },
       "stack": {
-        "value": "1rem",
-        "at390": "16px",
-        "at1440": "16px"
+        "value": "2rem",
+        "at390": "32px",
+        "at1440": "32px"
       },
       "group": {
         "value": "1.5rem",
@@ -315,9 +316,9 @@
         "at1440": "24px"
       },
       "module": {
-        "value": "2.5rem",
-        "at390": "40px",
-        "at1440": "40px"
+        "value": "4rem",
+        "at390": "64px",
+        "at1440": "64px"
       },
       "section": {
         "value": "5rem",
@@ -347,7 +348,7 @@
       "gutter": "var(--spacing-gutter)",
       "measure": "35rem (560px)",
       "margin": "8rem (128px)",
-      "rail": "12.5rem (200px)",
+      "rail": "12rem (192px)",
       "columnGap": "var(--spacing-column)",
       "from": "1024px",
       "template": "[margin-start] var(--container-margin) [margin-end read-start] minmax(0, var(--container-measure)) [read-end space-start] minmax(0, 1fr) [space-end rail-start] var(--container-rail) [rail-end]",
@@ -620,7 +621,7 @@
       },
       {
         "name": "The Mark-Off-The-Field Rule",
-        "body": "Dentro del campo el ocre no llega a 3:1 (1,9:1 / 2,9:1), así que ahí el foco y los contornos pasan a --color-on-field.",
+        "body": "Dentro del campo el ocre no llega a 3:1 (1,8:1 / 2,9:1), así que ahí el foco y los contornos pasan a --color-on-field.",
         "section": "colors"
       },
       {
