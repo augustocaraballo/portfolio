@@ -21,7 +21,7 @@ export function WelcomeSlot({ home, dict }: WelcomeSlotProps) {
       <h1 className="opener-title mt-(--spacing-inline) text-balance">
         {home.title}
       </h1>
-      <p className="mt-(--spacing-group) max-w-measure text-lead">
+      <p className="mt-(--spacing-group) max-w-measure text-lead lg:max-w-welcome">
         {home.summary}
       </p>
       <ul className="mt-(--spacing-group) flex flex-wrap gap-x-(--spacing-group) gap-y-2 text-small text-ink-muted">

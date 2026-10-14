@@ -11,10 +11,11 @@
  * The home's welcome sticks only from 1024 px and where the window is tall
  * enough to hold it whole, so it is never cut off. Sticky, it fills the
  * height below the full header and centres its content, so the window
- * needs that content at its tallest from 1024 px (268 px, at 1024: the
- * label, the title in two lines, the summary and the contacts), the header
- * (72 px) and --spacing-group of air above and below (48 px): 388 px. 30rem
- * (480 px), set for the earlier, taller welcome, still holds it.
+ * needs that content at its tallest from 1024 px (294 px from 1680, where
+ * the title stops growing: the label, the title in two lines, the summary
+ * in three and the contacts), the header (72 px) and --spacing-group of air
+ * above and below (48 px): 414 px. 30rem (480 px), set for the earlier,
+ * taller welcome, still holds it.
  */
 @custom-variant welcome-sticky {
   @media (width >= 64rem) and (height >= 30rem) {
@@ -166,6 +167,9 @@
   --container-frame: 75rem;
   /* The reading measure: about 70 characters of Hanken. */
   --container-measure: 35rem;
+  /* The home welcome's summary from 1024 px: about 31 characters a line at
+     --text-lead, so it stays short and clear of the case index. */
+  --container-welcome: 30ch;
   /* The margin column, left of the reading column (from 1024 px). */
   --container-margin: 6rem;
   /* The right rail with the section index (from 1024 px). */
