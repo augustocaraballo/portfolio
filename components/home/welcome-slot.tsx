@@ -20,7 +20,7 @@ export function WelcomeSlot({ home, dict }: WelcomeSlotProps) {
       <h1 className="text-hero font-semibold tracking-(--tracking-display) lg:w-min lg:text-hero-fit">
         {site.name}
       </h1>
-      <p className="mt-(--spacing-group) max-w-measure font-serif text-lead">
+      <p className="mt-(--spacing-group) max-w-measure text-lead">
         {home.summary}
       </p>
       <ul className="mt-(--spacing-group) flex flex-wrap gap-x-(--spacing-group) gap-y-2 text-small text-ink-muted">

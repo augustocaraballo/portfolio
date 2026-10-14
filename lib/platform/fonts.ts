@@ -1,23 +1,27 @@
-import {
-  Hanken_Grotesk,
-  M_PLUS_1_Code,
-  Source_Serif_4,
-} from "next/font/google";
+import { Hanken_Grotesk, M_PLUS_1_Code } from "next/font/google";
 import localFont from "next/font/local";
 
 // Self-hosted at build time by next/font: no request to Google, no layout
 // shift. Latin covers Spanish and English.
 
-/** Headings, interface and labels. */
+/** Headings, interface and reading text. */
 const hanken = Hanken_Grotesk({
   variable: "--font-hanken",
   subsets: ["latin"],
 });
 
-/** Reading text. */
-const sourceSerif = Source_Serif_4({
-  variable: "--font-source-serif",
+/**
+ * Hanken's real italic, only at the regular weight: the one emphasis the
+ * copy uses (the quote in case 1). A variable Google font takes a single
+ * style per call, so the italic is its own face. Not preloaded: the browser
+ * downloads it only on a page whose text asks for it.
+ */
+const hankenItalic = Hanken_Grotesk({
+  variable: "--font-hanken-italic",
   subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  preload: false,
 });
 
 /** The technical voice: year, tags, labels and metadata. */
@@ -43,6 +47,6 @@ const kana = localFont({
 });
 
 /** Classes that define the font variables; put them on <html>. */
-export const fontVariables = [hanken, sourceSerif, mPlusCode, kana]
+export const fontVariables = [hanken, hankenItalic, mPlusCode, kana]
   .map((font) => font.variable)
   .join(" ");

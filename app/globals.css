@@ -80,11 +80,10 @@
 
   /* Typography · families ---------------------------------------------- */
 
-  /* Hanken Grotesk; the kana face only ever draws the 404's ツ. */
+  /* Hanken Grotesk, for headings, interface and reading; the kana face
+     only ever draws the 404's ツ. */
   --font-sans:
     var(--font-hanken), var(--font-kana), ui-sans-serif, system-ui, sans-serif;
-  /* Source Serif 4. */
-  --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
   /* M PLUS 1 Code. */
   --font-mono:
     var(--font-m-plus-code), ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -286,9 +285,15 @@
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     font-kerning: normal;
+    /* No faked italic or bold: every style on the page is a real face. */
+    font-synthesis: none;
   }
   body {
     @apply bg-paper;
+  }
+  /* Emphasis in Hanken's own italic (lib/platform/fonts.ts). */
+  :is(em, i) {
+    font-family: var(--font-hanken-italic), var(--font-sans);
   }
   /* From 1024 px the header sticks: anchors, the skip link's target and
      focused elements stop below it, never under it (WCAG 2.4.11). Any jump
@@ -727,9 +732,8 @@
     }
   }
 
-  /* Prose: the reading face at the reading measure. */
+  /* Prose: the reading size at the reading measure. */
   .case-body > :is(p, blockquote) {
-    font-family: var(--font-serif);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
   }
@@ -813,7 +817,7 @@
   }
 
   /* --------------------------------------------------------------------
-   * Tables: labels in the technical voice, values in the reading face,
+   * Tables: labels in the technical voice, values at the reading size,
    * hairlines only.
    * ------------------------------------------------------------------ */
   .case-body table {
@@ -842,9 +846,6 @@
     padding-top: 0;
     padding-bottom: 0.5rem;
     border-bottom-color: var(--color-line);
-  }
-  .case-body td {
-    font-family: var(--font-serif);
   }
   .case-body td strong {
     display: block;
@@ -1059,10 +1060,9 @@
   details[open] > summary > .reasoning-mark::before {
     content: "\2212";
   }
-  /* The text in the reading face, a group above the next rule. */
+  /* The text at the reading size, a group above the next rule. */
   .reasoning-text {
     padding-bottom: var(--spacing-group);
-    font-family: var(--font-serif);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
   }
@@ -1157,7 +1157,6 @@
     }
   }
   .about-body > p {
-    font-family: var(--font-serif);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
   }
