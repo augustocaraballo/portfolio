@@ -7,18 +7,19 @@ import { CopyEmail } from "@/components/layout/copy-email";
 type WelcomeSlotProps = { home: Home; dict: Dictionary };
 
 /**
- * The welcome: who Augusto is and what he does, in one quick read, with the
- * contact on the first screen. Ink on the paper, like every page's opening:
- * name and summary in ink, the contacts quieter. A <div>, not a <section>:
+ * The welcome: a greeting, who Augusto is and what he does, in one quick
+ * read, with the contact on the first screen. Ink on the paper, like every
+ * page's opening: title and summary in ink, the label and contacts quieter. A <div>, not a <section>:
  * its heading is the page's h1.
  */
 export function WelcomeSlot({ home, dict }: WelcomeSlotProps) {
   return (
     <div className="opener home-welcome">
-      {/* From 1024 px the name breaks at its space, one word per line
-          (min-content), and its size follows its column's width. */}
-      <h1 className="text-hero font-semibold tracking-(--tracking-display) lg:w-min lg:text-hero-fit">
-        {site.name}
+      {/* The label in the technical voice, like a case's part labels. */}
+      <p className="meta text-ink-muted">{home.eyebrow}</p>
+      {/* A case's title size; balanced, so it breaks into two even lines. */}
+      <h1 className="opener-title mt-(--spacing-inline) text-balance">
+        {home.title}
       </h1>
       <p className="mt-(--spacing-group) max-w-measure text-lead">
         {home.summary}
