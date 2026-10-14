@@ -707,7 +707,7 @@
   .case-body {
     display: contents;
   }
-  .case-body > * {
+  :is(.case-body, .case-part) > * {
     margin-top: var(--spacing-stack);
   }
   .case-body > table:first-of-type {
@@ -717,7 +717,7 @@
     display: none;
   }
   @media (width >= 64rem) {
-    .case-body > :is(p, blockquote, h2, h3, details) {
+    :is(.case-body, .case-part) > :is(p, blockquote, h2, h3, details) {
       max-width: var(--container-measure);
     }
   }
@@ -736,7 +736,7 @@
       grid-column: read-start / space-end;
       grid-row: 2;
     }
-    .case-body > * {
+    :is(.case-body, .case-part) > * {
       grid-column: read;
     }
     /* The rail spans every row from the title on, so the index stays in
@@ -763,7 +763,7 @@
   }
 
   /* Prose: the reading size at the reading measure. */
-  .case-body > :is(p, blockquote) {
+  :is(.case-body, .case-part) > :is(p, blockquote) {
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
   }
@@ -776,7 +776,7 @@
    * rule (--color-rule), starts where the text does, on the reading
    * column's edge, and runs to the rail.
    */
-  .case-body > h2 {
+  :is(.case-body, .case-part) > h2 {
     margin-top: var(--spacing-module);
     padding-top: var(--spacing-stack);
     border-top: var(--border-hairline) solid var(--color-rule);
@@ -787,22 +787,58 @@
     scroll-margin-top: var(--spacing-stack);
   }
   @media (width >= 64rem) {
-    .case-body > h2 {
+    :is(.case-body, .case-part) > h2 {
       grid-column: read-start / space-end;
       max-width: none;
     }
   }
-  .case-body > h3 {
+  :is(.case-body, .case-part) > h3 {
     margin-top: var(--spacing-module);
     font-size: var(--text-heading-sm);
     line-height: var(--text-heading-sm--line-height);
     font-weight: var(--font-weight-semibold);
   }
-  .case-body > :is(h2, h3) + * {
+  :is(.case-body, .case-part) > :is(h2, h3) + * {
     margin-top: var(--spacing-group);
   }
+
+  /*
+   * Parts (remarkPart): the problem, the solution and the limits. The
+   * <section> takes no box, so its blocks are the grid's like any other.
+   * Its label opens it a section below what came before, and takes the
+   * line from its first ##: line, label, title. The label never sits above
+   * the line, where it would read as the close of the previous section.
+   */
+  .case-part {
+    display: contents;
+  }
+  .case-part > .case-part-label {
+    margin-top: var(--spacing-section);
+    padding-top: var(--spacing-stack);
+    border-top: var(--border-hairline) solid var(--color-rule);
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    line-height: var(--text-meta--line-height);
+    color: var(--color-ink-muted);
+  }
+  /* A jump to the first ## keeps its line and label in view. */
+  .case-part > .case-part-label + h2 {
+    margin-top: var(--spacing);
+    padding-top: 0;
+    border-top: 0;
+    scroll-margin-top: calc(
+      2 * var(--spacing-stack) + var(--border-hairline) + var(--text-meta) *
+        var(--text-meta--line-height) + var(--spacing)
+    );
+  }
+  @media (width >= 64rem) {
+    .case-part > .case-part-label {
+      grid-column: read-start / space-end;
+      max-width: none;
+    }
+  }
   /* A paragraph that is only a bold line titles the piece that follows it. */
-  .case-body > p:has(> strong:only-child) {
+  :is(.case-body, .case-part) > p:has(> strong:only-child) {
     margin-top: var(--spacing-module);
     font-family: var(--font-sans);
     font-size: var(--text-ui);
@@ -813,14 +849,14 @@
    * with its corner marks, and its caption. Its left edge is the reading
    * column's.
    * ------------------------------------------------------------------ */
-  .case-body > :is(figure, [data-visual-id]) {
+  :is(.case-body, .case-part) > :is(figure, [data-visual-id]) {
     margin-top: var(--spacing-module);
   }
-  .case-body > :is(figure, [data-visual-id], table) + * {
+  :is(.case-body, .case-part) > :is(figure, [data-visual-id], table) + * {
     margin-top: var(--spacing-module);
   }
   @media (width >= 64rem) {
-    .case-body > :is(figure, [data-visual-id]) {
+    :is(.case-body, .case-part) > :is(figure, [data-visual-id]) {
       grid-column: read-start / space-end;
     }
   }
@@ -974,8 +1010,9 @@
 
   /* Narrow screens: every other table stacks into label/value pairs. */
   @media (width < 40rem) {
-    .case-body > table:not(:first-of-type),
-    .case-body > table:not(:first-of-type) :is(thead, tbody, tr, th, td) {
+    :is(.case-body > table:not(:first-of-type), .case-part > table),
+    :is(.case-body > table:not(:first-of-type), .case-part > table)
+      :is(thead, tbody, tr, th, td) {
       display: block;
     }
     .case-body table[data-labels="columns"]:not(:first-of-type) thead {
@@ -986,18 +1023,20 @@
       clip-path: inset(50%);
       white-space: nowrap;
     }
-    .case-body > table:not(:first-of-type) tr {
+    :is(.case-body > table:not(:first-of-type), .case-part > table) tr {
       padding: 0.875rem 0;
       border-bottom: var(--border-hairline) solid var(--color-rule);
     }
-    .case-body > table:not(:first-of-type) :is(th, td) {
+    :is(.case-body > table:not(:first-of-type), .case-part > table)
+      :is(th, td) {
       padding: 0.125rem 0;
       border: 0;
     }
-    .case-body > table:not(:first-of-type) th {
+    :is(.case-body > table:not(:first-of-type), .case-part > table) th {
       padding-bottom: 0.375rem;
     }
-    .case-body > table:not(:first-of-type) td[data-label]::before {
+    :is(.case-body > table:not(:first-of-type), .case-part > table)
+      td[data-label]::before {
       content: attr(data-label);
       display: block;
       margin-top: 0.375rem;
@@ -1006,7 +1045,8 @@
       line-height: var(--text-meta--line-height);
       color: var(--color-ink-muted);
     }
-    .case-body > table:not(:first-of-type) td:first-child[data-label]::before {
+    :is(.case-body > table:not(:first-of-type), .case-part > table)
+      td:first-child[data-label]::before {
       margin-top: 0;
     }
   }
@@ -1103,17 +1143,17 @@
   /* --------------------------------------------------------------------
    * Voices: a recollection is a quote; the lesson is printed on the field.
    * ------------------------------------------------------------------ */
-  .case-body > blockquote {
+  :is(.case-body, .case-part) > blockquote {
     margin-top: var(--spacing-module);
     padding-left: var(--spacing-group);
     border-left: var(--border-hairline) solid var(--color-line);
     font-size: var(--text-lead);
     line-height: var(--text-lead--line-height);
   }
-  .case-body > blockquote + * {
+  :is(.case-body, .case-part) > blockquote + * {
     margin-top: var(--spacing-module);
   }
-  .case-body > blockquote:has(> p > strong:only-child) {
+  :is(.case-body, .case-part) > blockquote:has(> p > strong:only-child) {
     max-width: calc(var(--container-measure) + 2 * var(--spacing-group));
     padding: var(--spacing-group);
     border: 0;
@@ -1127,7 +1167,7 @@
     color: var(--color-on-field);
     background-color: var(--color-field);
   }
-  .case-body > blockquote:has(> p > strong:only-child)::after {
+  :is(.case-body, .case-part) > blockquote:has(> p > strong:only-child)::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -1140,7 +1180,7 @@
     }
   }
   @media (width >= 64rem) {
-    .case-body > blockquote:has(> p > strong:only-child) {
+    :is(.case-body, .case-part) > blockquote:has(> p > strong:only-child) {
       grid-column: read-start / space-end;
     }
   }
@@ -1254,19 +1294,19 @@
    * ------------------------------------------------------------------ */
   @media (width < 64rem) {
     .case-opening,
-    .case-body > *,
+    :is(.case-body, .case-part) > *,
     .content-inset > *,
     .about-body {
       margin-inline: calc(var(--spacing-content-inset) - var(--spacing-gutter));
     }
     /* A table is 100% wide, so its margins would push it, not narrow it. */
-    .case-body > table {
+    :is(.case-body, .case-part) > table {
       width: calc(
         100% - 2 * (var(--spacing-content-inset) - var(--spacing-gutter))
       );
     }
     /* The lesson on its field, at the full width too. */
-    .case-body > blockquote:has(> p > strong:only-child) {
+    :is(.case-body, .case-part) > blockquote:has(> p > strong:only-child) {
       max-width: none;
     }
   }
@@ -1320,6 +1360,22 @@
   }
   .case-index-rail .section-list {
     padding-left: calc(var(--spacing-inline) + var(--border-mark-width));
+  }
+  /* A part: its label, plain text that is never marked, over its sections,
+     indented. Their mark stays in the same column as every other one. */
+  .section-list .section-part {
+    display: block;
+    padding-block: 0.3rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    line-height: var(--text-meta--line-height);
+    color: var(--color-ink-muted);
+  }
+  .case-index-rail .section-list .section-list {
+    padding-left: var(--spacing-inline);
+  }
+  .section-list .section-list a[aria-current]::before {
+    left: calc(-1 * (2 * var(--spacing-inline) + var(--border-mark-width)));
   }
 
   /* --------------------------------------------------------------------
