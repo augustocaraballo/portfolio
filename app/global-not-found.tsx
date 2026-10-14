@@ -39,12 +39,9 @@ export default function GlobalNotFound() {
           <h1 className="inline text-display font-semibold tracking-(--tracking-display)">
             {dict.notFoundMessage}
           </h1>
-          {/* The only filled button on the site, so it reads as the way
-              out: a block of ink with paper text, like the skip link. */}
-          <Link
-            href="/"
-            className="mt-(--spacing-module) block w-fit bg-ink px-5 py-3 text-ui font-semibold text-paper no-underline hover:underline"
-          >
+          {/* A link like the footer's: the site's own link style (size,
+              colour, hairline underline, hover and focus), nothing added. */}
+          <Link href="/" className="mt-(--spacing-module) block w-fit">
             {dict.notFoundAction}
           </Link>
         </main>

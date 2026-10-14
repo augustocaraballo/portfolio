@@ -142,8 +142,8 @@ app/
   el día que se publique. Una URL con idioma nunca se redirige a otro idioma. Ver
   `DECISIONS.md`. Lo que tiene que estar listo ese día está en
   [`docs/publicar-en-ingles.md`](publicar-en-ingles.md).
-- **404: `app/global-not-found.tsx`, en el idioma de entrada.** Un mensaje y un botón
-  que lleva a `/`. Los textos salen del diccionario de `entryLocale` y `<html lang>` lo
+- **404: `app/global-not-found.tsx`, en el idioma de entrada.** Un mensaje y un enlace
+  que lleva a `/`, con el estilo de los enlaces del footer. Los textos salen del diccionario de `entryLocale` y `<html lang>` lo
   sigue, así que el 404 cambia de idioma solo cuando cambia la entrada. Requiere
   `experimental: { globalNotFound: true }` en `next.config.ts`.
   *Por qué no un 404 por idioma: con el layout raíz en `app/[lang]`, Next decide el 404
@@ -1184,7 +1184,7 @@ Hay dos tipos de regla:
 | About `/[lang]/about` | `h1` desde `title` y el cuerpo MDX con sus piezas. | Header y footer. |
 | Caso `/[lang]/work/[slug]` | `h1`, y contexto con el año detrás ("Datamart 2025") desde el frontmatter; las etiquetas no se muestran en el caso, solo en el índice del inicio; la portada como banda arriba del título (la pinta la página); cuerpo MDX (ficha de rol, secciones); aviso de procedencia. | Índice de secciones, los otros dos casos, header y footer. |
 | CV `/[lang]/cv` | Sin página: redirige al PDF. | — |
-| 404 (cualquier URL desconocida) | Un mensaje y un botón, en el idioma de entrada (copy pendiente). Sin header ni footer: no pasa por el layout. | Botón a `/`. |
+| 404 (cualquier URL desconocida) | Un mensaje y un enlace, en el idioma de entrada (copy pendiente). Sin header ni footer: no pasa por el layout. | Enlace a `/`. |
 
 Sobre el inicio: el espacio de la bienvenida es un componente propio
 (`<WelcomeSlot>`), no un `<Visual>`, porque es texto real y enlaces, no un bloque
