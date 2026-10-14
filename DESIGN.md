@@ -142,7 +142,7 @@ Documentado desde el build terminado (fase 5, veredicto de la revisión final: s
 
 **Creative North Star: "La línea fija y el color encima"**
 
-Cada página está construida como el trabajo de Augusto: una estructura que no cambia y una capa de color que se pone encima. La estructura es la línea: filetes a sangre, la retícula de cuatro columnas, las marcas de esquina que muestran dónde empieza cada pieza. El color es un solo campo azul verdoso, plano, con un grano fino, que nunca coincide exacto con la línea: siempre queda corrido 6 px a la derecha y 5 px hacia abajo. Ese desajuste mínimo es lo que hace que el sitio se sienta impreso sin decirlo.
+Cada página está construida como el trabajo de Augusto: una estructura que no cambia y una capa de color que se pone encima. La estructura es la línea: filetes a sangre, la retícula de cuatro columnas, las marcas de esquina que muestran dónde empieza cada pieza. El color es un solo campo azul verdoso, plano, que nunca coincide exacto con la línea: siempre queda corrido 6 px a la derecha y 5 px hacia abajo. Ese desajuste mínimo es lo que hace que el sitio se sienta impreso sin decirlo.
 
 Todo lo demás es papel y tinta: neutros en claro, cálidos en oscuro. No hay sombras, ni cajas, ni tarjetas: la jerarquía sale del peso, del espacio y de dónde cae el campo. Las páginas abren y cierran en papel: el h1 en tinta, sin campo (en el caso, con la portada, el título y la ficha como un solo bloque), y el footer bajo una línea a sangre, como el header. El campo queda como un solo gesto dentro de la página, la lección del caso 2, y el azul se reserva para darle fuerza a las piezas visuales. Un único punto cálido, el ocre, dice "aquí estás": el enlace actual, la sección que se lee y el foco del teclado. Dos voces tipográficas reparten el trabajo: Hanken Grotesk para títulos, interfaz y lectura, y M PLUS 1 Code para los datos.
 
@@ -180,7 +180,7 @@ Papel y tinta neutros en claro y cálidos en oscuro, un solo campo azul verdoso 
 Los contrastes de tinta, texto secundario, texto sobre el campo y ocre son los de `DECISIONS.md` y los comentarios de `app/globals.css`; los de `paper-sunk`, `rule`, `line`, `field` contra papel y `danger` están calculados con la fórmula WCAG 2 a partir de los mismos hex.
 
 ### Primary
-- **Campo azul verdoso** (`--color-field`): la capa de color. Ya no abre ni cierra ninguna página ni aparece bajo las filas: solo lleva la lección del caso 2, y se reserva para las piezas visuales. Siempre con grano y siempre corrido respecto de su línea.
+- **Campo azul verdoso** (`--color-field`): la capa de color. Ya no abre ni cierra ninguna página ni aparece bajo las filas: solo lleva la lección del caso 2, y se reserva para las piezas visuales. Siempre corrido respecto de su línea.
 
 ### Tertiary
 - **Ocre** (`--color-mark`): "aquí estás". La barra de 3 px bajo el enlace actual del header, la barra de 3 px junto a la sección actual del índice, el contorno de foco de 2 px, el cursor de texto, el fondo de la selección de texto, con `--color-paper` encima, y la confirmación de una acción (la burbuja de "¡Email copiado!").
@@ -311,7 +311,10 @@ Plano. No hay una sola sombra en el sistema. La profundidad sale de dos capas qu
 - El color es el fondo del propio elemento (no un pseudo-elemento), para que el texto sobre el campo se mida contra su fondo real. Lo que se corre es la línea.
 
 ### El grano
-- **`--field-grain`:** un SVG en línea con `feTurbulence` (`fractalNoise`, `baseFrequency .85`, 2 octavas) y una matriz que deja solo un alfa suave; mosaico de 180 px, mezclado con `background-blend-mode: soft-light`. Solo en el campo; el papel queda limpio para leer.
+- **Una capa sobre todo el sitio, fija a la ventana** (`body::after`): header, fotos y piezas incluidos. Queda quieta como un vidrio sobre la ventana: al hacer scroll la página pasa por debajo y el grano no se mueve. Mide `100lvh` de alto (la ventana con la barra del navegador móvil escondida), para que no quede una franja sin grano mientras la barra aparece o se esconde. No recibe clics, selección ni hover, y va por encima de todo (z-index 60).
+- **`--color-grain`:** el color y la fuerza del grano en un solo token por tema: tinta al 2 % sobre el papel claro, `#EAE4DA` al 5 % sobre el oscuro. Alfa simple, sin modo de mezcla.
+- **`app/grain.png`:** solo la máscara que lo dispersa, un mosaico de 128 × 128 px de ruido en el canal alfa, generado con `scripts/generate-grain.mjs` (semilla fija). Con 64 px se nota el patrón repetido.
+- Se apaga con `prefers-contrast: more`, con colores forzados y al imprimir.
 
 ### Named Rules
 **The No Shadow Rule.** Ninguna superficie lleva sombra. Si algo necesita destacar, va sobre el campo o lleva peso.
@@ -340,12 +343,12 @@ Primer elemento enfocable. Invisible hasta recibir foco; entonces aparece fijo a
 En tinta sobre `--color-paper`, sin campo, bajo una línea `--color-line` a sangre en su borde superior (`rule-bleed rule-bleed-top`), la misma del header: el header abre la página y el footer la cierra con la misma línea. En un caso, justo encima están las filas de "otros casos", cerradas con `--color-rule`; una línea `--color-rule` se leería como una fila más. Tres enlaces que pesan igual, en una fila centrada (`justify-content: center`), a `--text-ui` y peso 400, en `--color-ink`, con 28 px entre ellos: el botón de copiar "Email", LinkedIn y el código del sitio. Si no caben en una fila, se parten centrados igual. Subrayados en `--color-rule` y `currentColor` con puntero, como todos los enlaces. Relleno arriba `--spacing-section` (64 px): el espacio de la confirmación del correo encima del botón (42 px de caja + 8 px) sin cruzar la línea; abajo `--spacing-module` (40 px). Foco: el del sitio, ocre (4,0:1 en claro, 6,1:1 en oscuro sobre el papel).
 
 ### Opener (apertura del inicio y del About)
-El h1 de la página en tinta sobre `--color-paper`, sin campo, sin grano y sin líneas propias: arriba solo queda la línea del header (y, en /en, la del aviso de traducción). Empieza a `--spacing-section` (64 px) del header, como la portada del caso (en el inicio desde 1024 px, a `--spacing-module`, 40 px); abajo no lleva relleno: lo que sigue trae su margen (el índice de casos, a `--spacing-module` en celular y `--spacing-section` desde 640 px; el primer párrafo del About, a `--spacing-module`). En el About, solo el título a `--text-display` (máx. 20 ch). En el inicio (la bienvenida): el nombre a `--text-hero`; el resumen, un solo párrafo a `--text-lead` (20 px, 1,5) a la medida; correo y LinkedIn a `--text-small`, separados por `--spacing-group`. El nombre y el resumen en `--color-ink`; correo y LinkedIn, lo secundario, en `--color-ink-muted` (5,9:1 en claro, 6,5:1 en oscuro), con el subrayado de los enlaces en `--color-rule`. Resumen y contactos empiezan en el mismo borde que el nombre; 24 px entre nombre, resumen y contactos.
+El h1 de la página en tinta sobre `--color-paper`, sin campo y sin líneas propias: arriba solo queda la línea del header (y, en /en, la del aviso de traducción). Empieza a `--spacing-section` (64 px) del header, como la portada del caso (en el inicio desde 1024 px, a `--spacing-module`, 40 px); abajo no lleva relleno: lo que sigue trae su margen (el índice de casos, a `--spacing-module` en celular y `--spacing-section` desde 640 px; el primer párrafo del About, a `--spacing-module`). En el About, solo el título a `--text-display` (máx. 20 ch). En el inicio (la bienvenida): el nombre a `--text-hero`; el resumen, un solo párrafo a `--text-lead` (20 px, 1,5) a la medida; correo y LinkedIn a `--text-small`, separados por `--spacing-group`. El nombre y el resumen en `--color-ink`; correo y LinkedIn, lo secundario, en `--color-ink-muted` (5,9:1 en claro, 6,5:1 en oscuro), con el subrayado de los enlaces en `--color-rule`. Resumen y contactos empiezan en el mismo borde que el nombre; 24 px entre nombre, resumen y contactos.
 - **Desde 1024 px, la bienvenida es la columna izquierda del inicio** (ver Retícula del inicio) y queda quieta mientras los casos hacen scroll: `position: sticky`, solo con la variante `welcome-sticky`; la grilla la suelta al terminar, antes del footer. Nada de `position: fixed` ni de un contenedor con scroll propio. **Centrada en vertical:** pegada, mide `100dvh` menos el header completo (`--header-height`) y centra su contenido (nombre, resumen, Email y LinkedIn) con flex, en cualquier alto de ventana: exacta al cargar; con la página desplazada el header se compacta y queda 12 px por encima del centro. Sin sticky (una ventana demasiado baja), queda arriba, a `--spacing-module` del header, en el flujo.
 - **El nombre en dos líneas desde 1024 px:** "Augusto" arriba y "Caraballo" abajo, solo con CSS (`width: min-content`, que parte en el espacio); el HTML sigue diciendo "Augusto Caraballo" y el lector de pantalla lo lee de corrido. Su tamaño es `--text-hero-fit`, que lo hace caber en su columna. Por debajo de 1024 px, como antes. El rol no se muestra aparte: lo dice el resumen.
 
 ### Apertura del caso
-Un solo bloque sobre `--color-paper`, sin campo, sin grano y sin filetes a sangre propios: portada, título, contexto y año, y la ficha, en ese orden en todos los anchos. La única línea a sangre que queda arriba es la del header (y, en /en, la del aviso de traducción); la ficha abre con su filete `--color-rule`, y la línea del h2 "Resumen" cierra el bloque.
+Un solo bloque sobre `--color-paper`, sin campo y sin filetes a sangre propios: portada, título, contexto y año, y la ficha, en ese orden en todos los anchos. La única línea a sangre que queda arriba es la del header (y, en /en, la del aviso de traducción); la ficha abre con su filete `--color-rule`, y la línea del h2 "Resumen" cierra el bloque.
 - **Espacios:** `--spacing-section` (64 px) del header a la portada; `--spacing-group` (24 px) de la portada al título, del título al contexto y del contexto a la ficha. "Resumen" sigue a `--spacing-module` (40 px) de la ficha, como todo lo que sigue a una tabla o a una pieza.
 - **Portada:** la pinta la página (no el MDX), pendiente: marco `--color-line` con sus marcas de esquina, sin color. Banda 3:1 desde 768 px y 2:1 por debajo. Desde 1024 px va de `read-start` a `space-end`.
 - **Título y contexto:** los mismos tamaños de siempre (título a `--text-display`, máx. 20 ch; contexto a `--text-lead`, a la medida desde 1024 px y a todo el ancho por debajo). Título y contexto en `--color-ink`; el año en `--color-ink-muted`, en un `<time>`: la jerarquía es solo de color, como en el inicio. Sin etiquetas. Desde 1024 px van de `read-start` a `space-end`, y la columna de margen queda libre.
@@ -385,7 +388,7 @@ En los casos 1 y 3, después de Resultados: el caso en corto para el Product Lea
 
 ### Recuerdo y lección
 - **Recuerdo (cita):** un filete `--color-line` a la izquierda, 24 px de sangría, `--text-lead`. Nada más.
-- **Lección:** el único párrafo impreso sobre el campo. Campo con grano y su marco de línea corrido (−6 px, −5 px), relleno 24 px, ancho máximo la medida más 48 px, de `read-start` a `space-end`. Hanken, de 20 px a 390 a 26 px a 1440 (`clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem)`), interlineado 1,3, `--tracking-heading`. Un solo gesto fuerte por caso.
+- **Lección:** el único párrafo impreso sobre el campo. Campo y su marco de línea corrido (−6 px, −5 px), relleno 24 px, ancho máximo la medida más 48 px, de `read-start` a `space-end`. Hanken, de 20 px a 390 a 26 px a 1440 (`clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem)`), interlineado 1,3, `--tracking-heading`. Un solo gesto fuerte por caso.
 
 ### Divisor y procedencia
 El divisor (`---`) cierra el caso: un filete `--color-line` a `--spacing-section` (64 px) de lo anterior, de `read-start` a `space-end` desde 1024 px, alineado con el texto como la línea de los h2. Debajo, a 24 px, el aviso de procedencia en Hanken `--text-small` `--color-ink-muted`.
@@ -430,7 +433,7 @@ Cada token de `app/globals.css` es una variable de Figma con el mismo nombre (si
 Lo que Figma no expresa directamente:
 - **Tamaños con `clamp()`:** Figma no interpola. Se guardan como dos modos (Mobile 390 / Desktop 1440, con los valores de las tablas de arriba) o como dos variables (`text/display-mobile`, `text/display-desktop`). En el código siguen siendo un solo token fluido.
 - **`light-dark()`:** se traduce a los modos Light/Dark de la colección Color.
-- **El grano:** no es una variable; es un relleno de imagen (un PNG de 180 × 180 px exportado del SVG de `--field-grain`, en mosaico, en modo de mezcla Soft light) sobre el relleno `color/field`.
+- **El grano:** no es una variable; es una capa fija sobre el frame, con relleno de imagen en mosaico (`app/grain.png`, 128 × 128 px) teñido con `color/grain` (tinta al 2 % en Light, `#EAE4DA` al 5 % en Dark), en modo de mezcla Normal.
 - **Multiply de la línea sobre el campo:** modo de mezcla Multiply en la capa de línea, solo en el modo Light.
 - **Marcas de esquina y corrimiento:** se construyen como componentes (cuatro pares de trazos; el marco desplazado 6/5 px), no como variables.
 - **Easing y duración:** la escala de la portada usa `duration/scale` (320 ms) con `ease/shift`, `cubic-bezier(0.16, 1, 0.3, 1)`.
@@ -439,7 +442,7 @@ Lo que Figma no expresa directamente:
 
 ### Do:
 - **Do** usar solo los tokens de `app/globals.css`; un valor nuevo se agrega primero como token, con su pareja claro/oscuro si es color.
-- **Do** correr siempre el campo 6 px y 5 px respecto de su línea (`--field-shift-x`, `--field-shift-y`), con grano solo en el campo.
+- **Do** correr siempre el campo 6 px y 5 px respecto de su línea (`--field-shift-x`, `--field-shift-y`).
 - **Do** abrir cada página en papel, con el h1 en tinta (en el caso, su bloque de portada, título y ficha), y cerrarla con el footer en papel, bajo su línea a sangre.
 - **Do** marcar "aquí estás" con el ocre y con algo más que el color (la barra de 3 px, el peso).
 - **Do** pasar el foco a `--color-on-field` dentro del campo.

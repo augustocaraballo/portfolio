@@ -1427,8 +1427,9 @@ Nada de esto se rellena sin Augusto.
   vuelve a usarse en la escala de las portadas del inicio.
 
 **Detalles para el final**
-- ¿El grano cubre toda la ventana del sitio, sobre el papel? Es un detalle para el
-  final. El azul del campo se reserva para darle fuerza a las piezas visuales.
+- El grano cubre toda la ventana, fijo sobre el sitio: la página pasa por debajo y
+  el grano queda quieto (decidido el 2026-10-14, ver DECISIONS.md). El azul del campo
+  se reserva para darle fuerza a las piezas visuales.
 - **Sincronizar `.impeccable/design.json` con DESIGN.md** en la revisión final de
   Impeccable, antes del PR. Los tokens y contrastes del 2026-10-12 ya están al día; los
   cambios de layout posteriores (líneas alineadas con el texto, grilla del About,

@@ -78,6 +78,13 @@
 
   --color-danger: light-dark(#9e2a1f, #e07a6a);
 
+  /*
+   * The grain over the whole site: its colour and its strength, per theme,
+   * in one token. Ink specks on the light paper, light specks on the dark.
+   * app/grain.png is only the mask that scatters it (body::after).
+   */
+  --color-grain: light-dark(rgb(31 29 27 / 0.02), rgb(234 228 218 / 0.05));
+
   /* Typography · families ---------------------------------------------- */
 
   /* Hanken Grotesk, for headings, interface and reading; the kana face
@@ -225,8 +232,6 @@
   /* The colour field never sits exactly on the line: it is shifted by this. */
   --field-shift-x: 6px;
   --field-shift-y: 5px;
-  /* A fine grain in the field only; the paper stays clean for reading. */
-  --field-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 -0.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 /* Review override, applied by the layout only in development. */
@@ -290,6 +295,34 @@
   }
   body {
     @apply bg-paper;
+  }
+  /*
+   * The grain: one layer over everything the page shows, header, photos and
+   * pieces included. It is fixed to the window, like glass over it: the page
+   * scrolls underneath and the grain stays still. Its height is 100lvh, the
+   * window with the mobile browser bar hidden, so no strip is left bare while
+   * the bar slides away; with the bar shown, the extra just falls off screen.
+   * It never takes a click, a selection or a hover, and it sits above the
+   * skip link (z-50). Plain alpha, no blend mode: --color-grain through
+   * app/grain.png, a 128 px tile of alpha noise (scripts/generate-grain.mjs).
+   */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: 100vh;
+    height: 100lvh;
+    z-index: 60;
+    pointer-events: none;
+    background-color: var(--color-grain);
+    mask-image: url("./grain.png");
+    mask-size: 128px;
+  }
+  /* Off where it would get in the way: more contrast, forced colours, print. */
+  @media (prefers-contrast: more), (forced-colors: active), print {
+    body::after {
+      display: none;
+    }
   }
   /* Emphasis in Hanken's own italic (lib/platform/fonts.ts). */
   :is(em, i) {
@@ -384,9 +417,6 @@
   isolation: isolate;
   color: var(--color-on-field);
   background-color: var(--color-field);
-  background-image: var(--field-grain);
-  background-size: 180px;
-  background-blend-mode: soft-light;
   /* Focus inside the field: the warm mark does not reach 3:1 on it. */
   & :focus-visible {
     outline-color: var(--color-on-field);
@@ -1096,9 +1126,6 @@
     isolation: isolate;
     color: var(--color-on-field);
     background-color: var(--color-field);
-    background-image: var(--field-grain);
-    background-size: 180px;
-    background-blend-mode: soft-light;
   }
   .case-body > blockquote:has(> p > strong:only-child)::after {
     content: "";
