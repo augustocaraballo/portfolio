@@ -351,8 +351,9 @@ getAbout(lang)         → { frontmatter, Content, contentLang }
   `lang`, la página aplica las reglas de respaldo de la sección 3.
 - `getCases` devuelve el `contentLang` de cada caso, no solo su frontmatter. *Por qué: el
   índice del inicio marca con `lang="es"` un título que cae al español.*
-- `sections` es la lista de `##` del caso (texto e id) que arma `rehypeSectionIndex`. Es
-  la fuente del índice de secciones. El plugin les pone id a todos los encabezados: en
+- `sections` es la lista de `##` del caso (texto e id, y el grupo `<Part>` al que
+  pertenece, si pertenece a uno) que arma `rehypeSectionIndex`. Es la fuente del índice
+  de secciones. El plugin les pone id a todos los encabezados: en
   minúsculas, sin acentos ni diacríticos y con guiones; si se repite, sigue con `-1`,
   `-2`, como en GitHub. Cada `##` conserva su id, también el primero (`#resumen`); el
   `h1`, que pinta la página, no lleva ninguno.
@@ -411,6 +412,18 @@ el `##` sigue siendo hijo directo del cuerpo y entra en el índice de secciones.
 menos un párrafo, y ninguna negrita. *Por qué: el bloque se reconoce por la marca, no por
 su texto ni por la longitud de una fila.* Cuando se construya el componente, reemplaza a
 esta marca.
+
+**`<Part label="…">` agrupa las secciones del caso** en el arco que comparten los tres:
+`<Part label="El problema">`, `<Part label="La solución">` y `<Part label="Los límites">`,
+cada uno envolviendo sus `##`. El rótulo vive en el MDX porque es copy y cambia por
+idioma. Resumen, Resultados, Cómo lo pensé y el cierre (`---` y la procedencia) van
+fuera. `remarkPart` (`lib/content/remark-part.ts`) convierte cada uno en
+`<section class="case-part" data-part aria-labelledby>` con el rótulo primero, como
+`<p class="case-part-label">` con su id (`part-` más el slug del rótulo). El CSS le da a la
+sección `display: contents`, así que para la retícula los `##` siguen siendo hijos
+directos del cuerpo y no cambian de nivel. `rehypeSectionIndex` lee la sección para
+agrupar el índice. `content:check` exige que cada `<Part>` tenga `label`, que empiece con
+un `##` (el rótulo va justo encima de ese título) y que no haya uno dentro de otro.
 
 ---
 
@@ -843,6 +856,11 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
   muestra desde 1024 px, como riel fijo a la derecha; por debajo no hay índice. El estado activo lo calcula un
   componente de cliente con IntersectionObserver y lo expresa con `aria-current="true"`.
   Sin JavaScript sigue funcionando como lista de enlaces.
+  - **Grupos.** Las secciones de un `<Part>` van en una sublista dentro de un elemento de
+    la lista, debajo del rótulo del grupo: texto, no enlace, y nombre de la sublista
+    (`aria-labelledby`, con un id propio, `index-part-…`, porque el rótulo del cuerpo ya
+    usa `part-…`). Las secciones sueltas (Resumen, Resultados, Cómo lo pensé) siguen como
+    enlaces de la lista principal.
   - **Cuál está activa.** Hay una línea de lectura al 25 % de la altura de la pantalla,
     desde arriba. La activa es la última sección cuyo `##` ya cruzó esa línea: con dos
     en pantalla, la de arriba, hasta que el `##` de la segunda llegue a la línea.
