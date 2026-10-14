@@ -96,7 +96,7 @@ La imagen que une todo es **una hoguera en la oscuridad**, o una taza de café n
 
 **Tipografía**
 
-- Titulares con una serif con carácter y algo literaria, de aire antiguo pero no medieval. Que recuerde a un libro de Tolkien bien editado, no a la portada de un videojuego.
+- Una sola familia para títulos y lectura, Hanken Grotesk: sobria y legible. La personalidad la da la composición, no la letra.
 - Texto corrido en una sans sobria y muy legible. El reclutador escanea en 15 segundos.
 - Una monoespaciada como tercera voz, solo para rastros técnicos: nombres de variables, tokens, anotaciones, metadatos. Es la firma de alguien que vive entre el diseño y el código.
 
