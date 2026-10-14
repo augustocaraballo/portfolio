@@ -223,8 +223,6 @@ Valores a 390 px y a 1440 px para los tokens con `clamp()` (1 rem = 16 px; 1 vw 
 
 | Token | Tamaño | A 390 px | A 1440 px | Interlineado | Peso | Tracking | Uso |
 |---|---|---|---|---|---|---|---|
-| `--text-hero` | `clamp(3rem, 2.75rem + 4.25vw, 5rem)` | 60,6 px | 80 px (desde 848 px) | 1 | 600 | `--tracking-display` | Sin uso desde el 2026-10-14: era el nombre en el inicio. |
-| `--text-hero-fit` | `min(var(--text-hero), 23cqi)` | — (solo desde 1024 px) | 80 px (también a 1024, en una columna de 366 px) | 1 | 600 | `--tracking-display` | Sin uso desde el 2026-10-14. Era el nombre en el inicio desde 1024 px, en su columna: el tamaño hero, o menos si la columna es angosta. "Caraballo" mide 4,22 veces su tamaño de letra, así que cabe si el tamaño es como máximo 100 / 4,22 = 23,7 % del ancho de la columna (`cqi`); 23 deja un 3 % de margen. |
 | `--text-display` | `clamp(2rem, 1.15rem + 2vw, 3.25rem)` | 32 px | 47,2 px (52 px desde 1680 px) | 1 | 600 | `--tracking-display` | El h1 de un caso, del About, del 404 y de la bienvenida del inicio (máx. 20 ch en openers). |
 | `--text-title` | `clamp(1.375rem, 1.1rem + 1.1vw, 2rem)` | 22 px | 32 px | 1.15 | 600 | `--tracking-heading` | El título de un caso en una lista. |
 | `--text-heading` | 1.625rem | 26 px | 26 px | 1.2 | 600 | `--tracking-heading` | h2 de sección. |
@@ -431,7 +429,7 @@ Cada token de `app/globals.css` es una variable de Figma con el mismo nombre (si
 | Colección | Variables | Modos |
 |---|---|---|
 | **Color** | `color/paper`, `color/paper-sunk`, `color/ink`, `color/ink-muted`, `color/rule`, `color/line`, `color/field`, `color/on-field`, `color/on-field-muted`, `color/mark`, `color/danger` | **Light** y **Dark**: el primer valor de cada `light-dark()` va en Light y el segundo en Dark. Los alias de shadcn, si hacen falta, son variables que apuntan (alias) a estas, nunca valores. |
-| **Typography** | Familias (`font/sans`, `font/mono`), tamaños e interlineados (`text/meta` … `text/hero` y su `line-height`), pesos (`font-weight/regular`, `/semibold`), tracking (`tracking/display`, `/heading`) | **Mobile (390)** y **Desktop (1440)** para `text/title`, `text/display` y `text/hero`; el resto, igual en los dos modos. `text/hero-fit`: depende del ancho de la columna, sin equivalente en variables. |
+| **Typography** | Familias (`font/sans`, `font/mono`), tamaños e interlineados (`text/meta` … `text/display` y su `line-height`), pesos (`font-weight/regular`, `/semibold`), tracking (`tracking/display`, `/heading`) | **Mobile (390)** y **Desktop (1440)** para `text/title` y `text/display`; el resto, igual en los dos modos. |
 | **Spacing** | `spacing` (4), `spacing/inline`, `/stack`, `/group`, `/module`, `/section`, `/field-inset`, `/content-inset`, `/gutter`, `/column` | **Mobile (390)** y **Desktop (1440)** para `field-inset`, `gutter` y `column`. `content-inset` solo existe por debajo de 1024 px: 16 a 390 y 150 a 1023 (un modo **Tablet (1023)** o dos variables). |
 | **Grid** | `container/frame` (1200), `container/measure` (560), `container/margin` (96), `container/rail` (224), `breakpoint/sm` … `/xl`, `header/height` (72), `header/height-compact` (48), `header/link-height` (32), `rail/offset` (32) | Un modo. La retícula de 1024 px en adelante es un layout grid de Figma con columnas de 96, 560, flexible y 224, separadas por `spacing/column`. |
 | **Radius/Border** | `radius/none` (0), `border/hairline` (1), `border/mark-width` (3), `corner-mark/length` (10), `corner-mark/gap` (4) | Un modo. |

@@ -432,8 +432,7 @@
           ],
           "fluid": [
             "text/title",
-            "text/display",
-            "text/hero"
+            "text/display"
           ]
         },
         "Spacing": {
