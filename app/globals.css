@@ -1377,8 +1377,8 @@
    * home, hovering or focusing it scales the cover's image or video a
    * little from its centre, clipped inside its box: the box, its frame and
    * marks, and the text never change. A pending cover has nothing to
-   * scale. In "other cases", with no cover, the title is underlined like
-   * any link. Without motion, no scale.
+   * scale. In both, the title is underlined like a link (case-row-title).
+   * Without motion, no scale; the underline stays.
    * ------------------------------------------------------------------ */
   .case-row {
     display: block;
@@ -1404,6 +1404,20 @@
   }
   .case-row-muted {
     color: var(--color-ink-muted);
+  }
+  /* A row's title, in the home and in "other cases": underlined like a
+     link (a hairline at 0.24 em) on hover and on keyboard focus. */
+  .case-row-title {
+    text-decoration-thickness: var(--border-hairline);
+    text-underline-offset: 0.24em;
+  }
+  .case-row:focus-visible .case-row-title {
+    text-decoration-line: underline;
+  }
+  @media (hover: hover) {
+    .case-row:hover .case-row-title {
+      text-decoration-line: underline;
+    }
   }
   /* A row's cover: on top of its text at every width, 16:9. The cover
      invites the reading, so it never sits beside it. */

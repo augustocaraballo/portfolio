@@ -19,7 +19,8 @@ const cardId = (id: CaseId, part: string) => `case-card-${id}-${part}`;
  * reading, so it never sits beside the text), then the title, the context
  * with its year and the tags, at every width, separated by air, without
  * rules. On hover or focus its cover's image scales a little inside its box
- * (case-row, globals.css).
+ * and its title is underlined, like in "other cases" (case-row and
+ * case-row-title, globals.css).
  */
 export async function CaseIndex({ lang, label }: CaseIndexProps) {
   const cases = await getCases(lang);
@@ -51,7 +52,7 @@ export async function CaseIndex({ lang, label }: CaseIndexProps) {
                 <Visual id={caseCovers[id]} decorative />
                 <h2
                   id={cardId(id, "title")}
-                  className="max-w-[24ch] text-heading font-semibold tracking-(--tracking-heading)"
+                  className="case-row-title max-w-[24ch] text-heading font-semibold tracking-(--tracking-heading)"
                 >
                   {title}
                 </h2>
