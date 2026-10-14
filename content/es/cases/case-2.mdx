@@ -61,6 +61,8 @@ Ejecutando la skill, importando el modo y propagando los cambios entre archivos
 
 </Results>
 
+<Part label="El problema">
+
 ## Cien valores escritos a mano, banco por banco
 
 En 2025 propuse la arquitectura de plantillas que cambió cómo se construían estas aplicaciones. De ahí nació el sistema de diseño multimarca que construyó otro diseñador: las pantallas pasaron a ser componentes reutilizables, y los colores, tipografías y textos de cada banco se volvieron variables dentro de un archivo central con un modo por banco. Ese archivo se publicaba como librería y los archivos de cada proyecto lo consumían, así que al cambiar un valor cambiaban todos los diseños que lo usaban. Entre propuestas y proyectos llegué a crear alrededor de ocho modos.
@@ -70,6 +72,10 @@ Para armar una propuesta había que crear el modo de cada banco en el archivo ce
 Cuando el banco no compartía su sistema de diseño, esa traducción empezaba en su propia web. Inspeccionaba elementos y archivos en el navegador, leía el CSS y trataba de reconstruir cómo funcionaban sus componentes y sus estados.
 
 El trabajo no era copiar colores. Era interpretar un sistema visual y expresarlo dentro de otro.
+
+</Part>
+
+<Part label="La solución">
 
 ## El diseño de la skill
 
@@ -110,6 +116,10 @@ Y fuera del recuadro, debajo y en pequeño, la cuarta: que no inventara nunca.
 
 </Visual>
 
+</Part>
+
+<Part label="Los límites">
+
 ## Los límites de la skill
 
 Con la skill, en una hora tenía el modo aplicado y la mayoría de los valores ajustados al branding del banco. Solo quedaban detalles concretos, como la tipografía y algunos espaciados. La skill escribía la colección de estilos y nada más. La localización seguía siendo trabajo manual, aunque se resolvía una vez por país y las propuestas siguientes de ese país la reutilizaban.
@@ -137,6 +147,8 @@ Y al final, debajo del último, una nota que diga que recién ahí veías si el 
 ## Lo que la skill no podía deducir
 
 La skill entendía MUI y las variables de forma perfecta, lo que le costaba era entender la intención del sistema visual del banco y sus fundamentos. A ella le tocaba leer un sistema y escribirlo en otro. Interpretar ese sistema seguía siendo trabajo mío.
+
+</Part>
 
 ---
 

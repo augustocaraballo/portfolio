@@ -74,6 +74,8 @@ No todo se podía estandarizar, y eso definió el alcance. Cada banco extrae la 
 
 </Reasoning>
 
+<Part label="El problema">
+
 ## No había nada que reutilizar
 
 Una solicitud de un producto financiero pasa por etapas. El solicitante se registra, se evalúa su información, recibe una oferta y firma. Puede estancarse en alguna etapa o repetirla.
@@ -81,6 +83,10 @@ Una solicitud de un producto financiero pasa por etapas. El solicitante se regis
 Hasta entonces, cada equipo de desarrollo resolvía el Backoffice a su manera. No solo cambiaba cómo se veía, cambiaba cómo se llamaban las cosas. Una etapa que un equipo llamaba evaluación, otro equipo podía llamarla sincronización, aunque fuera el mismo paso del mismo proceso.
 
 Por eso cada producto nuevo empezaba desde cero. No había nada reutilizable porque tampoco había nada bien establecido.
+
+</Part>
+
+<Part label="La solución">
 
 ## La línea que hace posible un configurador
 
@@ -182,6 +188,10 @@ Ahí decidí cómo se verían las etapas y estados en el Backoffice. El PM elige
 
 </Visual>
 
+</Part>
+
+<Part label="Los límites">
+
 ## Lo que el configurador no resolvía
 
 Según el modelo de datos del producto, una etapa podía tener subetapas y cualquiera de las dos podía apuntar a cualquier otra del esquema, sin importar de quién fuera hija ni si iba antes o después. Es lo que hace falta cuando una solicitud puede volver atrás.
@@ -204,6 +214,8 @@ esta es la que menos margen tiene: si le añades más etapas o más conexiones s
 En mis últimos meses en la empresa me pidieron el diseño de un visualizador de ese flujo. En vez de diseñar en Figma pedí el esquema del producto más enredado que existía y le pedí a Claude que me lo renderizara, para ver si el problema era tan grave como creía. Lo era.
 
 El front levantó una prueba de concepto con React Flow y a partir de ahí la iteré yo. Puse una fórmula para posicionar los nodos, de modo que ninguno tapara a otro, y les di los mismos estilos que el PM había elegido en el configurador. No llegué a ver si se desarrolló.
+
+</Part>
 
 ---
 
