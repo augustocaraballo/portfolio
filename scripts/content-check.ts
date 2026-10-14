@@ -15,6 +15,7 @@ import { locales } from "@/content/locales";
 import { isPending, PENDING_PREFIX } from "@/content/pending";
 import { readFrontmatter } from "@/lib/content/compile";
 import { layoutTokens } from "@/components/visual/sizes";
+import { checkParts } from "@/lib/content/remark-part";
 import { checkReasoning } from "@/lib/content/remark-reasoning";
 import { checkVisuals } from "@/lib/content/remark-visuals";
 import { validateContent } from "@/lib/content/validate";
@@ -45,7 +46,7 @@ async function mdxFiles(): Promise<{ file: string; source: string }[]> {
 // 1. Routes and content match.
 errors.push(...(await validateContent()));
 
-// 2. <Visual> elements, images and the <Reasoning> mark, parsed (not
+// 2. <Visual> elements, images and the <Reasoning> and <Part> marks, parsed (not
 // compiled) like the build does.
 const processor = createProcessor({
   remarkPlugins: [remarkFrontmatter, remarkGfm],
@@ -58,6 +59,7 @@ for (const { file, source } of files) {
     const { problems, ids } = checkVisuals(tree, file);
     errors.push(...problems);
     errors.push(...checkReasoning(tree, file));
+    errors.push(...checkParts(tree, file));
     ids.forEach((id) => usedIds.add(id));
   } catch (error) {
     errors.push(

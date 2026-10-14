@@ -1,7 +1,12 @@
 import type { Element, Nodes, Root } from "hast";
 import { visit } from "unist-util-visit";
 
-export type Section = { id: string; text: string };
+/** A ## of the case; `part` is the <Part> it belongs to, if any. */
+export type Section = {
+  id: string;
+  text: string;
+  part?: { id: string; label: string };
+};
 
 const headings = new Set(["h2", "h3", "h4", "h5", "h6"]);
 
@@ -26,15 +31,27 @@ export function slugify(text: string): string {
 
 type Options = { sections: Section[] };
 
+/** The part a heading's parent stands for (remarkPart), if it is one. */
+function partOf(parent: Nodes | undefined): Section["part"] {
+  if (parent?.type !== "element" || !("dataPart" in parent.properties)) return;
+  const label = parent.children.find(
+    (child): child is Element =>
+      child.type === "element" && child.properties.id !== undefined,
+  );
+  if (!label) return;
+  return { id: String(label.properties.id), label: textOf(label).trim() };
+}
+
 /**
  * Gives every heading an id and collects the ## (h2) into `sections`, the
- * source of the section index. Repeated ids get -1, -2… like GitHub's.
+ * source of the section index, each with the part it belongs to. Repeated
+ * ids get -1, -2… like GitHub's.
  */
 export function rehypeSectionIndex({ sections }: Options) {
   return (tree: Root) => {
     const used = new Map<string, number>();
 
-    visit(tree, "element", (node: Element) => {
+    visit(tree, "element", (node: Element, _index, parent) => {
       if (!headings.has(node.tagName)) return;
 
       const text = textOf(node).trim();
@@ -44,7 +61,10 @@ export function rehypeSectionIndex({ sections }: Options) {
       const id = count === 0 ? base : `${base}-${count}`;
 
       node.properties.id = id;
-      if (node.tagName === "h2") sections.push({ id, text });
+      if (node.tagName === "h2") {
+        const part = partOf(parent);
+        sections.push(part ? { id, text, part } : { id, text });
+      }
     });
   };
 }
