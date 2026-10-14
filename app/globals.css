@@ -657,6 +657,10 @@
     line-height: var(--text-display--line-height);
     letter-spacing: var(--tracking-display);
     font-weight: var(--font-weight-semibold);
+  }
+  /* The home's and the About's titles keep a short line; a case's title
+     runs the full width, so the opening takes less height. */
+  .opener > .opener-title {
     max-width: 20ch;
   }
   .opener-context {

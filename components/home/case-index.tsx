@@ -52,7 +52,7 @@ export async function CaseIndex({ lang, label }: CaseIndexProps) {
                 <Visual id={caseCovers[id]} decorative />
                 <h2
                   id={cardId(id, "title")}
-                  className="case-row-title max-w-[24ch] text-heading font-semibold tracking-(--tracking-heading)"
+                  className="case-row-title text-heading font-semibold tracking-(--tracking-heading)"
                 >
                   {title}
                 </h2>
