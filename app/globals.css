@@ -696,9 +696,11 @@
   }
   /* The step under the cover is its own margin, not the title's: from
      1024 px it stays in the cover's row, so the title's row (and the rail)
-     starts exactly at the title. */
+     starts exactly at the title. Above it, 32 px from the header (eight
+     base units: the scale has no 32 step), less than a page's opening, so
+     the case starts sooner. */
   .case-cover {
-    margin-top: var(--spacing-section);
+    margin-top: calc(var(--spacing) * 8);
     margin-bottom: var(--spacing-group);
   }
   .case-body {
