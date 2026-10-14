@@ -312,7 +312,7 @@ Plano. No hay una sola sombra en el sistema. La profundidad sale de dos capas qu
 
 ### El grano
 - **Una capa sobre todo el sitio, fija a la ventana** (`body::after`): header, fotos y piezas incluidos. Queda quieta como un vidrio sobre la ventana: al hacer scroll la página pasa por debajo y el grano no se mueve. Mide `100lvh` de alto (la ventana con la barra del navegador móvil escondida), para que no quede una franja sin grano mientras la barra aparece o se esconde. No recibe clics, selección ni hover, y va por encima de todo (z-index 60).
-- **`--color-grain`:** el color y la fuerza del grano en un solo token por tema: tinta al 5,1 % sobre el papel claro, `#EAE4DA` al 3,1 % sobre el oscuro. Alfa simple, sin modo de mezcla.
+- **`--color-grain`:** el color y la fuerza del grano en un solo token por tema: tinta al 4 % sobre el papel claro, `#EAE4DA` al 4 % sobre el oscuro. Alfa simple, sin modo de mezcla.
 - **`app/grain.png`:** solo la máscara que lo dispersa, un mosaico de 128 × 128 px de ruido en el canal alfa, generado con `scripts/generate-grain.mjs` (semilla fija). Con 64 px se nota el patrón repetido.
 - Se apaga con `prefers-contrast: more`, con colores forzados y al imprimir.
 
@@ -440,7 +440,7 @@ Cada token de `app/globals.css` es una variable de Figma con el mismo nombre (si
 Lo que Figma no expresa directamente:
 - **Tamaños con `clamp()`:** Figma no interpola. Se guardan como dos modos (Mobile 390 / Desktop 1440, con los valores de las tablas de arriba) o como dos variables (`text/display-mobile`, `text/display-desktop`). En el código siguen siendo un solo token fluido.
 - **`light-dark()`:** se traduce a los modos Light/Dark de la colección Color.
-- **El grano:** no es una variable; es una capa fija sobre el frame, con relleno de imagen en mosaico (`app/grain.png`, 128 × 128 px) teñido con `color/grain` (tinta al 5,1 % en Light, `#EAE4DA` al 3,1 % en Dark), en modo de mezcla Normal.
+- **El grano:** no es una variable; es una capa fija sobre el frame, con relleno de imagen en mosaico (`app/grain.png`, 128 × 128 px) teñido con `color/grain` (tinta al 4 % en Light, `#EAE4DA` al 4 % en Dark), en modo de mezcla Normal.
 - **Multiply de la línea sobre el campo:** modo de mezcla Multiply en la capa de línea, solo en el modo Light.
 - **Marcas de esquina y corrimiento:** se construyen como componentes (cuatro pares de trazos; el marco desplazado 6/5 px), no como variables.
 - **Easing y duración:** la escala de la portada usa `duration/scale` (320 ms) con `ease/shift`, `cubic-bezier(0.16, 1, 0.3, 1)`.
