@@ -37,7 +37,7 @@ FORM: Producción de estampas por planchas: una línea registrada y una capa por
 
 Signature interaction: al pasar el puntero o el foco por un caso del índice del inicio, la imagen de su portada escala un poco (1.03) desde su centro, en 320 ms, recortada adentro de su recuadro, y el título se subraya como en "otros casos": el recuadro y su marco no cambian, y el foco es el contorno ocre del sitio alrededor de la tarjeta. En "otros casos", sin portada, el título se subraya como cualquier enlace, con el puntero o el foco. Ya no hay fondo de papel hundido ni campo azul. Con `prefers-reduced-motion`, sin escala. El tema sigue al sistema y cambia el papel y la tinta, nunca la estructura ni el campo. Ninguna entrada animada por sección; el color nunca se anima en bucle.
 
-Disciplinas que se conservan: lo suyo acotado y un resumen arriba para los 15 s; ninguna caja; el índice marca la sección actual con una marca, no solo con color; una sola medida de lectura (unos 66 caracteres); Antes y Después en el mismo encuadre, alineados en el margen.
+Disciplinas que se conservan: lo suyo acotado y un resumen arriba para los 15 s; ninguna caja; el índice marca la sección actual con una marca, no solo con color; una sola medida de lectura (unos 80 caracteres); Antes y Después en el mismo encuadre, alineados en el margen.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 

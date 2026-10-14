@@ -340,7 +340,7 @@
     "grid": {
       "frame": "75rem (1200px) de contenido; máximo 1280px con los dos gutters",
       "gutter": "var(--spacing-gutter)",
-      "measure": "35rem (560px)",
+      "measure": "40rem (640px)",
       "margin": "8rem (128px)",
       "rail": "12rem (192px)",
       "columnGap": "var(--spacing-column)",

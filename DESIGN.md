@@ -228,7 +228,7 @@ Valores a 390 px y a 1440 px para los tokens con `clamp()` (1 rem = 16 px; 1 vw 
 | `--text-heading` | 1.625rem | 26 px | 26 px | 1.2 | 600 | `--tracking-heading` | h2 de sección. |
 | `--text-heading-sm` | 1.1875rem | 19 px | 19 px | 1.3 | 600 | normal | h3. |
 | `--text-lead` | 1.25rem | 20 px | 20 px | 1.5 | 400 | normal | Contexto del opener, primer párrafo del About, citas, Resultados. |
-| `--text-body` | 1.0625rem | 17 px | 17 px | 1.65 | 400 | normal | Texto de lectura, a la medida de 35 rem (unos 70 caracteres). |
+| `--text-body` | 1.0625rem | 17 px | 17 px | 1.65 | 400 | normal | Texto de lectura, a la medida de 40 rem (unos 80 caracteres). |
 | `--text-ui` | 1rem | 16 px | 16 px | 1.4 | 400 | normal | Navegación e interfaz a tamaño de lectura; valores de la ficha. |
 | `--text-small` | 0.875rem | 14 px | 14 px | 1.5 | 400 | normal | Pies de figura, contexto de una fila, índice de secciones, aviso de traducción y de procedencia. |
 | `--text-meta` | 0.8125rem | 13 px | 13 px | 1.45 | 400 | normal | La voz técnica: etiquetas, rótulos. Siempre en mono. |
@@ -275,17 +275,17 @@ Por qué: sin él, la ツ salía de la fuente japonesa que tuviera el sistema de
 **Retícula** (`page-grid`, desde 1024 px): cuatro columnas con líneas con nombre, separadas por `--spacing-column`:
 
 ```
-[margin-start] 6rem [margin-end read-start] minmax(0, 35rem) [read-end space-start] minmax(0, 1fr) [space-end rail-start] 14rem [rail-end]
+[margin-start] 6rem [margin-end read-start] minmax(0, 40rem) [read-end space-start] minmax(0, 1fr) [space-end rail-start] 14rem [rail-end]
 ```
 
 - **margin** (`--container-margin`, 96 px): el espacio a la izquierda de la columna de lectura. Hoy no lleva contenido: en la apertura del caso y en las filas del inicio queda libre.
-- **read** (`--container-measure`, 560 px, unos 70 caracteres de Hanken): la columna de lectura.
-- **space** (flexible, unos 210 px a 1440): aire; las piezas y la lección se extienden hasta aquí (`read-start / space-end`).
+- **read** (`--container-measure`, 640 px, unos 80 caracteres de Hanken a `--text-body`): la columna de lectura. Entre 1024 y 1151 px no cabe entera y se angosta sola (`minmax(0, …)`: 524 px a 1024), con el espacio a 0; desde 1152 px mide 640. Sin scroll horizontal en ningún ancho.
+- **space** (flexible, unos 130 px a 1440): aire; las piezas y la lección se extienden hasta aquí (`read-start / space-end`).
 - **rail** (`--container-rail`, 224 px): el índice de secciones fijo.
 
 Fuera de la retícula, `--container-welcome` (30 ch, 336 px a `--text-lead`) es el ancho máximo del resumen de la bienvenida desde 1024 px.
 
-Los títulos, los rótulos y las piezas empiezan en la misma línea que el texto (`read-start`). La línea sobre cada h2, en `--color-rule`, empieza donde empieza su texto, en `read-start`, y llega a `space-end`. Por debajo de 1024 px, en los casos y el About, todo el contenido (título, contexto, ficha, h2 y sus líneas, párrafos, Resultados, "Cómo lo pensé", tablas, citas, la lección, piezas del cuerpo, el divisor y "otros casos") va a todo el ancho, sin medida, entre dos bordes a `--spacing-content-inset` de la ventana; los títulos conservan su límite (20 ch el h1 del About, 28 ch los de "otros casos"; el h1 del caso va a todo el ancho). La portada del caso, el header y el footer siguen en el gutter, así que entre 390 y 620 px el contenido queda hasta 8 px más afuera que la portada. El inicio y el 404 no cambian. Desde 1024 px, la medida de 560 px vuelve con la retícula.
+Los títulos, los rótulos y las piezas empiezan en la misma línea que el texto (`read-start`). La línea sobre cada h2, en `--color-rule`, empieza donde empieza su texto, en `read-start`, y llega a `space-end`. Por debajo de 1024 px, en los casos y el About, todo el contenido (título, contexto, ficha, h2 y sus líneas, párrafos, Resultados, "Cómo lo pensé", tablas, citas, la lección, piezas del cuerpo, el divisor y "otros casos") va a todo el ancho, sin medida, entre dos bordes a `--spacing-content-inset` de la ventana; los títulos conservan su límite (20 ch el h1 del About, 28 ch los de "otros casos"; el h1 del caso va a todo el ancho). La portada del caso, el header y el footer siguen en el gutter, así que entre 390 y 620 px el contenido queda hasta 8 px más afuera que la portada. El inicio y el 404 no cambian. Desde 1024 px, la medida vuelve con la retícula.
 
 **Breakpoints** (los de Tailwind): `sm` 640 px (`40rem`), `md` 768 px (`48rem`), `lg` 1024 px (`64rem`), `xl` 1280 px (`80rem`). Los que cambian la composición son 640 (tablas apiladas debajo; dos piezas lado a lado en el About), 768 (la ficha pasa de pares apilados a tres columnas; la portada del caso, de 2:1 a 3:1) y 1024 (aparecen la retícula, la columna de margen y el riel; el inicio pasa a dos columnas).
 
@@ -433,7 +433,7 @@ Cada token de `app/globals.css` es una variable de Figma con el mismo nombre (si
 | **Color** | `color/paper`, `color/paper-sunk`, `color/ink`, `color/ink-muted`, `color/rule`, `color/line`, `color/field`, `color/on-field`, `color/on-field-muted`, `color/mark`, `color/danger` | **Light** y **Dark**: el primer valor de cada `light-dark()` va en Light y el segundo en Dark. Los alias de shadcn, si hacen falta, son variables que apuntan (alias) a estas, nunca valores. |
 | **Typography** | Familias (`font/sans`, `font/mono`), tamaños e interlineados (`text/meta` … `text/display` y su `line-height`), pesos (`font-weight/regular`, `/semibold`), tracking (`tracking/display`, `/heading`) | **Mobile (390)** y **Desktop (1440)** para `text/title` y `text/display`; el resto, igual en los dos modos. |
 | **Spacing** | `spacing` (4), `spacing/inline`, `/stack`, `/group`, `/module`, `/section`, `/field-inset`, `/content-inset`, `/gutter`, `/column` | **Mobile (390)** y **Desktop (1440)** para `field-inset`, `gutter` y `column`. `content-inset` solo existe por debajo de 1024 px: 16 a 390 y 150 a 1023 (un modo **Tablet (1023)** o dos variables). |
-| **Grid** | `container/frame` (1200), `container/measure` (560), `container/margin` (96), `container/rail` (224), `breakpoint/sm` … `/xl`, `header/height` (72), `header/height-compact` (48), `header/link-height` (32), `rail/offset` (32) | Un modo. La retícula de 1024 px en adelante es un layout grid de Figma con columnas de 96, 560, flexible y 224, separadas por `spacing/column`. |
+| **Grid** | `container/frame` (1200), `container/measure` (640), `container/margin` (96), `container/rail` (224), `breakpoint/sm` … `/xl`, `header/height` (72), `header/height-compact` (48), `header/link-height` (32), `rail/offset` (32) | Un modo. La retícula de 1024 px en adelante es un layout grid de Figma con columnas de 96, 560, flexible y 224, separadas por `spacing/column`. |
 | **Radius/Border** | `radius/none` (0), `border/hairline` (1), `border/mark-width` (3), `corner-mark/length` (10), `corner-mark/gap` (4) | Un modo. |
 | **Effects** | `field-shift/x` (6), `field-shift/y` (5), `duration/shift` (180 ms), `duration/scale` (320 ms), `ease/shift` | Un modo. |
 
