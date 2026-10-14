@@ -786,7 +786,7 @@ app/            rutas, metadata, layouts          → Next, delgado: carga datos
 | --- | --- | --- |
 | `image.tsx` | `next/image` | `<Image>` con la firma mínima que usamos (`asset`, `alt`, `sizes`, `priority`). |
 | `link.tsx` | `next/link` | `<Link>`. |
-| `fonts.ts` | `next/font` | Las variables CSS de las fuentes que defina `DESIGN.md`: Hanken Grotesk, Source Serif 4, M PLUS 1 Code y el recorte de M PLUS 1 para la ツ. |
+| `fonts.ts` | `next/font` | Las variables CSS de las fuentes que defina `DESIGN.md`: Hanken Grotesk (con su cursiva real en 400, sin precarga), M PLUS 1 Code y el recorte de M PLUS 1 para la ツ. |
 | `locale.ts` | `next/root-params` | `getLocale()` para servidor. |
 | `navigation.ts` | `next/navigation` | `usePathname()` y `notFound()`. |
 | `analytics.tsx` | `next/script` | `<Analytics>` (carga el script de Umami), `track()` y `trackAttrs()`. |

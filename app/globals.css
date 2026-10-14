@@ -168,7 +168,7 @@
   /* Grid · widths -------------------------------------------------------- */
   /* The page's content box, gutters excluded. */
   --container-frame: 75rem;
-  /* The reading measure: about 66 characters of the reading face. */
+  /* The reading measure: about 70 characters of Hanken. */
   --container-measure: 35rem;
   /* The margin column, left of the reading column (from 1024 px). */
   --container-margin: 6rem;

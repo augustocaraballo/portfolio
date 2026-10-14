@@ -194,13 +194,7 @@
         "token": "--font-sans",
         "stack": "var(--font-hanken), var(--font-kana), ui-sans-serif, system-ui, sans-serif",
         "family": "Hanken Grotesk",
-        "role": "Títulos, interfaz, navegación, ficha, Resultados, lección, pies."
-      },
-      "serif": {
-        "token": "--font-serif",
-        "stack": "var(--font-source-serif), ui-serif, Georgia, serif",
-        "family": "Source Serif 4",
-        "role": "Lectura: párrafos, citas, valores de tablas, resumen de la bienvenida."
+        "role": "Títulos, interfaz, navegación, ficha, Resultados, lección, pies; y la lectura: párrafos, citas, valores de tablas, resumen de la bienvenida, About y \"Cómo lo pensé\". Cursiva real solo en 400 (--font-hanken-italic), sin precarga."
       },
       "mono": {
         "token": "--font-mono",
@@ -593,12 +587,12 @@
   ],
   "narrative": {
     "northStar": "La línea fija y el color encima",
-    "overview": "Cada página está construida como el trabajo de Augusto: una estructura que no cambia y una capa de color que se pone encima. La estructura es la línea: filetes a sangre, la retícula de cuatro columnas, las marcas de esquina que muestran dónde empieza cada pieza. El color es un solo campo azul verdoso, plano, con un grano fino, que nunca coincide exacto con la línea: siempre queda corrido 6 px a la derecha y 5 px hacia abajo. Ese desajuste mínimo es lo que hace que el sitio se sienta impreso sin decirlo.\n\nTodo lo demás es papel cálido y tinta. No hay sombras, ni cajas, ni tarjetas: la jerarquía sale del peso, del espacio y de dónde cae el campo. Las páginas abren y cierran en papel: el h1 en tinta, sin campo, y el footer bajo una línea a sangre, como el header. El campo queda como un solo gesto dentro de la página, la lección del caso 2, y el azul se reserva para las piezas visuales. Un único punto cálido, el ocre, dice \"aquí estás\": el enlace actual, la sección que se lee y el foco del teclado. Tres voces tipográficas reparten el trabajo: Hanken Grotesk para títulos e interfaz, Source Serif 4 para leer, M PLUS 1 Code para los datos.\n\nEs un café de buena marca: legible y sobrio al primer segundo, y la calidad se nota con la segunda mirada (el corrimiento, las marcas, la alineación de cada rótulo en el margen). Rechaza el portafolio por defecto: hero centrado, grilla de tarjetas iguales con sombra y una columna gris que podría ser de cualquiera. Y todo lo que dice \"Lo que no es\" en docs/esencia-de-marca.md.",
+    "overview": "Cada página está construida como el trabajo de Augusto: una estructura que no cambia y una capa de color que se pone encima. La estructura es la línea: filetes a sangre, la retícula de cuatro columnas, las marcas de esquina que muestran dónde empieza cada pieza. El color es un solo campo azul verdoso, plano, con un grano fino, que nunca coincide exacto con la línea: siempre queda corrido 6 px a la derecha y 5 px hacia abajo. Ese desajuste mínimo es lo que hace que el sitio se sienta impreso sin decirlo.\n\nTodo lo demás es papel cálido y tinta. No hay sombras, ni cajas, ni tarjetas: la jerarquía sale del peso, del espacio y de dónde cae el campo. Las páginas abren y cierran en papel: el h1 en tinta, sin campo, y el footer bajo una línea a sangre, como el header. El campo queda como un solo gesto dentro de la página, la lección del caso 2, y el azul se reserva para las piezas visuales. Un único punto cálido, el ocre, dice \"aquí estás\": el enlace actual, la sección que se lee y el foco del teclado. Dos voces tipográficas reparten el trabajo: Hanken Grotesk para títulos, interfaz y lectura, y M PLUS 1 Code para los datos.\n\nEs un café de buena marca: legible y sobrio al primer segundo, y la calidad se nota con la segunda mirada (el corrimiento, las marcas, la alineación de cada rótulo en el margen). Rechaza el portafolio por defecto: hero centrado, grilla de tarjetas iguales con sombra y una columna gris que podría ser de cualquiera. Y todo lo que dice \"Lo que no es\" en docs/esencia-de-marca.md.",
     "keyCharacteristics": [
       "Una línea estructural fija y un solo campo de color corrido (6 px, 5 px) respecto de ella.",
       "Cada página abre y cierra en papel, entre la línea del header y la del footer; el campo es un gesto dentro de ella, no un banner.",
       "Un único acento cálido (ocre) para \"dónde estás\", el foco, la selección y la confirmación de una acción, nunca como color de texto en claro.",
-      "Tres voces: grotesca (estructura e interfaz), serif (lectura), mono (datos).",
+      "Dos voces: grotesca (estructura, interfaz y lectura) y mono (datos).",
       "Esquinas rectas en todo, sin sombras, sin tarjetas.",
       "Una sola interacción con movimiento: el fondo de papel hundido que aparece con un fundido bajo una fila de caso.",
       "Claro y oscuro de primera clase; el tema cambia el papel y la tinta, nunca la estructura ni el campo."
@@ -625,8 +619,8 @@
         "section": "colors"
       },
       {
-        "name": "The Three Voices Rule",
-        "body": "Grotesca para estructura e interfaz, serif para leer, mono para datos. Un dato (etiqueta, rótulo) va en mono; una frase nunca. El año no: va junto al contexto, en su misma letra, y se distingue solo por el color.",
+        "name": "The Two Voices Rule",
+        "body": "Grotesca para estructura, interfaz y lectura; mono para datos. Un dato (etiqueta, rótulo) va en mono; una frase nunca. El año no: va junto al contexto, en su misma letra, y se distingue solo por el color.",
         "section": "typography"
       },
       {
@@ -663,7 +657,7 @@
       "Do pasar el foco a --color-on-field dentro del campo.",
       "Do mostrar una pieza pendiente como su marco de línea con marcas de esquina, sin dibujar lo que no existe.",
       "Do alinear rótulos en la columna de margen y títulos, texto y piezas en read-start desde 1024 px.",
-      "Do mantener el texto de lectura a 35 rem y en la serif.",
+      "Do mantener el texto de lectura a 35 rem y en Hanken.",
       "Do respetar prefers-reduced-motion: el fondo de la fila aparece sin fundido."
     ],
     "donts": [
