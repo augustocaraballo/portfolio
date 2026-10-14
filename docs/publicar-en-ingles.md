@@ -43,4 +43,5 @@ entonces `/en/about` muestra el About en español, con sus alts en español.
   - **"04":** Augusto's selfie with three friends, indoors.
   - **"05":** Augusto with friends at a waterfall surrounded by greenery.
   - **"06":** Augusto and his partner smiling at a restaurant.
-  - **"07":** Augusto having an outdoor breakfast with friends in a tropical setting.
+  - **"07":** Selfie of Augusto and a friend, smiling on a sofa.
+  - **"08":** Augusto and a friend smiling at a restaurant table surrounded by plants.

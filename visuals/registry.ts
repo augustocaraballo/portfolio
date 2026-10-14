@@ -6,6 +6,7 @@ import aboutGaleria04 from "./assets/about/about-galeria-04.jpg";
 import aboutGaleria05 from "./assets/about/about-galeria-05.jpg";
 import aboutGaleria06 from "./assets/about/about-galeria-06.jpg";
 import aboutGaleria07 from "./assets/about/about-galeria-07.jpg";
+import aboutGaleria08 from "./assets/about/about-galeria-08.jpg";
 import aboutMapaTotalWar from "./assets/about/about-mapa-total-war.jpg";
 import aboutTurinDarkSouls from "./assets/about/about-turin-dark-souls.jpg";
 import type { CoverEntry, VisualEntry } from "./types";
@@ -73,6 +74,7 @@ const pieces = {
       { key: "05", image: aboutGaleria05 },
       { key: "06", image: aboutGaleria06 },
       { key: "07", image: aboutGaleria07 },
+      { key: "08", image: aboutGaleria08 },
     ],
   },
 } as const satisfies Record<string, VisualEntry>;
