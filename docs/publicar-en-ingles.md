@@ -13,6 +13,10 @@ Lo que tiene que estar listo el día que publique la versión en inglés. Hasta 
       las de español junto con ellas.
 - [ ] Textos de interfaz en inglés, sin pendientes: ningún `pending()` en
       `content/en/ui.ts`.
+- [ ] La bienvenida en inglés, sin pendientes en `content/en/home.ts`: el rótulo, el
+      título y el resumen. En español: "Te doy la bienvenida", "Soy Augusto, Product
+      Designer" y "Cinco años en fintech B2B me llevaron a diseñar las herramientas con
+      las que otros construyen."
 - [ ] Subir el PDF en inglés a `public/cv/` y declararlo en `cv.en` de
       `content/site.ts`.
 - [ ] Cambiar `entryLocale` a `"en"` en `content/locales.ts`. Esto también muestra el
