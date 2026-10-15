@@ -354,12 +354,11 @@
       ]
     },
     "header": {
-      "height": "var(--header-height): 4.5rem (72px)",
-      "heightCompact": "var(--header-height-compact): calc(var(--header-link-height) + 2 * 2 * var(--spacing)) = 3rem (48px)",
+      "height": "var(--header-height): 3.75rem (60px)",
       "linkHeight": "var(--header-link-height): 2rem (32px)",
       "railOffset": "var(--rail-offset): 2rem (32px)",
       "from": "1024px",
-      "purpose": "Pegado y con la página desplazada, el header se compacta a 48px (consulta scroll-state(stuck: top)), sin transición y sin moverse del flujo; sin soporte, se queda en 72px. scroll-padding-top y el riel siguen el alto compacto dentro de @supports (container-type: scroll-state)."
+      "purpose": "Un solo alto, arriba y con la página desplazada: no se compacta. scroll-padding-top, el riel y la bienvenida pegada siguen --header-height."
     },
     "borders": {
       "hairline": "1px",
@@ -491,7 +490,7 @@
       "name": "Header navigation",
       "kind": "nav",
       "refersTo": "site-header",
-      "description": "Sobre papel, cerrado por la línea a sangre; el enlace actual lleva la barra ocre de 3px. Desde 1024px es pegajoso y, pegado, se compacta de 72 a 48px.",
+      "description": "Sobre papel, cerrado por la línea a sangre; el enlace actual lleva la barra ocre de 3px. Desde 1024px es pegajoso, con un solo alto de 60px.",
       "html": "<header class=\"ds-header\"><a class=\"ds-header-name\" href=\"#\">Augusto Caraballo</a><nav><ul class=\"ds-nav\"><li><a href=\"#\" aria-current=\"page\">Casos de estudio</a></li><li><a href=\"#\">Sobre mí</a></li><li><a href=\"#\">CV</a></li></ul></nav></header>",
       "css": ".ds-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 2rem; padding: 1.25rem var(--spacing-gutter, 40px); border-bottom: 1px solid var(--color-line); background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 1rem; line-height: 1.4; } .ds-header a { color: inherit; } .ds-header-name { padding-block: 0.25rem; font-weight: 600; text-decoration: none; } .ds-header-name:hover { text-decoration: underline; } .ds-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; margin: 0; padding: 0; list-style: none; } .ds-nav a { display: inline-block; padding-block: 0.25rem; text-decoration: none; } .ds-nav a:hover { text-decoration: underline; text-decoration-color: currentColor; } .ds-nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--color-mark); text-decoration-thickness: 3px; text-underline-offset: 0.45em; } .ds-header a:focus-visible { outline: 2px solid var(--color-mark); outline-offset: 3px; }"
     },

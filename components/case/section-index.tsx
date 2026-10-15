@@ -5,9 +5,8 @@ import type { Section } from "@/lib/content/rehype-section-index";
 
 /**
  * The reading line, as a fraction of the viewport height from the top. It
- * has to sit below the sticky header (from 1024 px, --header-height, or
- * --header-height-compact once stuck): a quarter of any desktop viewport is
- * well past either.
+ * has to sit below the sticky header (from 1024 px, --header-height): a
+ * quarter of any desktop viewport is well past it.
  */
 const readingLine = 0.25;
 

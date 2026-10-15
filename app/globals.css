@@ -10,11 +10,11 @@
 /*
  * The home's welcome sticks only from 1024 px and where the window is tall
  * enough to hold it whole, so it is never cut off. Sticky, it fills the
- * height below the full header and centres its content, so the window
+ * height below the header and centres its content, so the window
  * needs that content at its tallest from 1024 px (294 px from 1680, where
  * the title stops growing: the label, the title in two lines, the summary
- * in three and the contacts), the header (72 px) and --spacing-group of air
- * above and below (48 px): 414 px. 30rem (480 px), set for the earlier,
+ * in three and the contacts), the header (60 px) and --spacing-group of air
+ * above and below (48 px): 402 px. 30rem (480 px), set for the earlier,
  * taller welcome, still holds it.
  */
 @custom-variant welcome-sticky {
@@ -207,18 +207,13 @@
   --corner-mark-length: 0.625rem;
   --corner-mark-gap: 0.25rem;
 
-  /* The header's height from 1024 px, where it sticks to the top: the
-     scroll padding and the rail's offset follow it. */
-  --header-height: 4.5rem;
+  /* The header's height from 1024 px, where it sticks to the top, the same
+     at the top of the page and scrolled: the scroll padding, the rail's
+     offset and the sticky welcome follow it. */
+  --header-height: 3.75rem;
   /* The header links' touch area: 1rem of text at line height 1.5, plus
      0.25rem above and below (.site-nav a). */
   --header-link-height: 2rem;
-  /* Once stuck and scrolled, the header shrinks to its links plus 8px above
-     and below (where scroll-state queries work; elsewhere it keeps
-     --header-height). */
-  --header-height-compact: calc(
-    var(--header-link-height) + 2 * 2 * var(--spacing)
-  );
   /* The section rail's distance from the sticky header. */
   --rail-offset: 2rem;
 
@@ -322,17 +317,10 @@
     font-family: var(--font-hanken-italic), var(--font-sans);
   }
   /* From 1024 px the header sticks: anchors, the skip link's target and
-     focused elements stop below it, never under it (WCAG 2.4.11). Any jump
-     leaves the page scrolled, so where the header compacts the padding is
-     its compact height; where it cannot, the full one. */
+     focused elements stop below it, never under it (WCAG 2.4.11). */
   @media (width >= 64rem) {
     html {
       scroll-padding-top: var(--header-height);
-    }
-    @supports (container-type: scroll-state) {
-      html {
-        scroll-padding-top: var(--header-height-compact);
-      }
     }
   }
   /* Corner marks and shifted fields may reach past the gutter: clip, not
@@ -517,36 +505,11 @@
 }
 
 @layer components {
-  /*
-   * From 1024 px the header row has a fixed height, and once the header is
-   * stuck (the page scrolled) it shrinks to --header-height-compact. The
-   * header is the scroll-state container, so the query styles its row;
-   * browsers without scroll-state queries keep the full height.
-   */
+  /* From 1024 px the header row has one fixed height, at the top of the
+     page and scrolled alike. */
   @media (width >= 64rem) {
-    .site-header {
-      container-type: scroll-state;
-      pointer-events: none;
-    }
-    .site-header-bar {
-      pointer-events: auto;
-    }
     .site-header-row {
       height: var(--header-height);
-    }
-    /* The bar's margin makes up what the row loses, so the header keeps its
-       height in the flow: nothing below moves, and the browser never has to
-       correct the scroll (which would unstick it again). The freed strip
-       is see-through and lets clicks reach the page under it. */
-    @container scroll-state(stuck: top) {
-      .site-header-row {
-        height: var(--header-height-compact);
-      }
-      .site-header-bar {
-        margin-bottom: calc(
-          var(--header-height) - var(--header-height-compact)
-        );
-      }
     }
   }
   /* Header links: the current one carries the warm bar, not only a colour. */
@@ -740,8 +703,7 @@
     }
     /* The rail spans every row from the title on, so the index stays in
        view while reading. It sticks --rail-offset below the header, which
-       sticks too: while the rail is stuck the page is scrolled, so where
-       the header compacts it follows the compact height. */
+       sticks too. */
     .case-index-rail {
       display: block;
       grid-column: rail;
@@ -750,14 +712,6 @@
       top: calc(var(--header-height) + var(--rail-offset));
       max-height: calc(100dvh - var(--header-height) - 2 * var(--rail-offset));
       overflow-y: auto;
-    }
-    @supports (container-type: scroll-state) {
-      .case-index-rail {
-        top: calc(var(--header-height-compact) + var(--rail-offset));
-        max-height: calc(
-          100dvh - var(--header-height-compact) - 2 * var(--rail-offset)
-        );
-      }
     }
   }
 
@@ -1461,9 +1415,9 @@
       grid-column: cases;
     }
   }
-  /* Sticky, it fills the visible height below the full header and centres
-     its content in it, at any window height: exact when the page loads;
-     once scrolled the header compacts and it sits 12 px above the centre. */
+  /* Sticky, it fills the visible height below the header and centres its
+     content in it, at any window height. The header keeps its height, so
+     the welcome never moves while the cases scroll. */
   .home-welcome {
     @variant welcome-sticky {
       position: sticky;
@@ -1473,9 +1427,6 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      @supports (container-type: scroll-state) {
-        top: var(--header-height-compact);
-      }
     }
   }
 }
