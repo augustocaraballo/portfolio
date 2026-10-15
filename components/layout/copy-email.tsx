@@ -8,6 +8,12 @@ import {
   useSyncExternalStore,
 } from "react";
 
+/**
+ * Where the confirmation appears: above the button (from its start, centred
+ * or from its end) or beside it, before its start, centred on its line.
+ */
+type Placement = "above" | "above-center" | "above-end" | "beside-start";
+
 type CopyEmailProps = {
   email: string;
   /** Visible text ("Email"). */
@@ -16,21 +22,31 @@ type CopyEmailProps = {
   actionLabel: string;
   /** Announced once the address is in the clipboard. */
   copiedLabel: string;
-  /** Where the confirmation appears: above the button, from its start or centred. */
-  placement?: "above" | "above-center";
+  /** Where the confirmation appears first, if it fits there. */
+  placement?: Placement;
 };
 
 /**
- * Where the confirmation goes when its placement would bring it closer to
- * the screen's edge than it may be: from the button's start, or its end.
+ * Where the confirmation goes, in order, when its placement would bring it
+ * closer to the screen's edge than it may be. The last one is kept even if
+ * it does not fit.
  */
-function placementThatFits(box: HTMLElement): string | undefined {
+const fallbacks: Record<Placement, Placement[]> = {
+  "beside-start": ["above-center", "above", "above-end"],
+  "above-center": ["above", "above-end"],
+  above: ["above-end"],
+  "above-end": [],
+};
+
+/** Whether the box keeps its distance from both edges of the screen. */
+function fits(box: HTMLElement): boolean {
   // The distance it keeps from the edge is a token (--spacing-inline), read
   // through scroll-margin-inline (globals.css), which resolves it to px.
   const edge = parseFloat(getComputedStyle(box).scrollMarginInlineStart);
   const { left, right } = box.getBoundingClientRect();
-  if (left < edge) return "above";
-  if (right > document.documentElement.clientWidth - edge) return "above-end";
+  return (
+    left >= edge && right <= document.documentElement.clientWidth - edge
+  );
 }
 
 /** How long the confirmation stays on screen. */
@@ -66,15 +82,16 @@ export function CopyEmail({
   const confirmation = useRef<HTMLSpanElement>(null);
   const mailto = `mailto:${email}`;
 
-  // Before it is painted, each shown confirmation starts from its placement
-  // and moves to the button's edge if it would come too close to the
-  // screen's. Set on the element, not in state: it only moves the box.
+  // Before it is painted, each shown confirmation tries its placement and
+  // then its fallbacks, and stays at the first that keeps it off the
+  // screen's edge. Set on the element, not in state: it only moves the box.
   useLayoutEffect(() => {
     const box = confirmation.current;
     if (!open || !box) return;
-    box.dataset.placement = placement;
-    const fit = placementThatFits(box);
-    if (fit) box.dataset.placement = fit;
+    for (const candidate of [placement, ...fallbacks[placement]]) {
+      box.dataset.placement = candidate;
+      if (fits(box)) break;
+    }
   }, [open, copies, placement]);
 
   useEffect(() => {
