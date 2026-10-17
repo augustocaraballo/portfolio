@@ -8,7 +8,7 @@ export const ui: Dictionary = {
   navAbout: "Sobre mí",
   navCv: "CV",
   languageLabel: "Idioma",
-  emailLabel: "Email",
+  emailLabel: "augustocaraballo116@gmail.com",
   emailCopyLabel: "Copiar email",
   emailCopied: "¡Email copiado!",
   footerLinkedin: "LinkedIn",

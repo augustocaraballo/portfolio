@@ -192,11 +192,11 @@ Ahí decidí cómo se verían las etapas y estados en el Backoffice. El PM elige
 
 <Part label="Los límites">
 
-## Lo que el configurador no resolvía
+## Lo que el configurador no pudo
 
-Según el modelo de datos del producto, una etapa podía tener subetapas y cualquiera de las dos podía apuntar a cualquier otra del esquema, sin importar de quién fuera hija ni si iba antes o después. Es lo que hace falta cuando una solicitud puede volver atrás.
+Según el modelo de datos, una etapa podía tener subetapas y cualquiera de las dos podía apuntar a cualquier otra del esquema. Es lo que hace falta cuando el solicitante puede volver a etapas anteriores en el flujo.
 
-Eso se construía con un selector por cada conexión. Cuando tenías muchas etapas conectadas era fácil equivocarse y difícil entender lo que habías armado. Sabía que eso tenía que ser visual, y no se pudo pagar.
+Para establecer la conexión de las etapas se usaron selects, sin ninguna ayuda visual para que el PM entendiera lo que hacía. Quise un visualizador para esto pero no se pudo construir.
 
 <Visual id="c3-etapas-y-estados" caption="Las etapas son un recorrido que puede volver atrás. Los estados son transversales y cualquier etapa puede tener cualquiera.">
 
