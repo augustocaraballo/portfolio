@@ -607,8 +607,9 @@ usa la de escritorio, escalada.
 - **El punto de corte** entre celular y escritorio lo decide `DESIGN.md`.
 
 El campo `mobile` ya está en los tipos del registro. El render (`<picture>`,
-`<source media>`, la recreación para celular) se implementa con el `<Visual>`
-definitivo y el punto de corte de `DESIGN.md`.
+`<source media>`, la recreación para celular) todavía no está implementado: hoy se
+escala la versión de escritorio. Se implementa con el `<Visual>` definitivo y el punto
+de corte de `DESIGN.md` (pendiente en la sección 11).
 
 ### Ids tipados: cómo falla un id mal escrito
 
@@ -740,6 +741,22 @@ public/
   media/<case-id>/           videos (no se pueden importar; se sirven por URL)
   cv/                        PDF del CV, uno por idioma, sin teléfono
 ```
+
+### Nombres de archivo
+
+El archivo se llama como el id de la pieza en el registro.
+
+| Qué | Dónde y cómo se llama |
+| --- | --- |
+| Imagen | `visuals/assets/case-N/<id>.png`, por ejemplo `c1-plug-and-play.png`. |
+| Video | `public/media/case-N/<id>.mp4`, por ejemplo `public/media/case-1/c1-plug-and-play.mp4`. |
+| Póster del video | `visuals/assets/case-N/<id>-poster.png`. |
+| Versión para celular | Sufijo `-mobile`, siempre antes de `-poster`: `<id>-mobile.png`, `<id>-mobile.mp4` y `<id>-mobile-poster.png`, en las mismas carpetas que la de escritorio. |
+
+- **PNG y no JPG** en diagramas y piezas de colores planos, pósters incluidos. *Por
+  qué: el JPG ensucia los bordes y los planos de color con artefactos de compresión.*
+- **La versión para celular** se declara en el campo `mobile` de la pieza en el
+  registro, con su propia proporción (ver "Versión para celular").
 
 ### `sizes`: cuánto ocupa cada pieza
 
@@ -1175,6 +1192,17 @@ Hay dos tipos de regla:
 | Exportación | MP4 con `faststart`: los metadatos van al inicio del archivo, para que empiece a reproducirse antes de descargarse completo. | Obligatoria |
 | Texto alternativo | `alt` del MDX como `aria-label`. El `caption` acompaña. | Obligatoria |
 
+**Reproducción de los videos del cuerpo**
+
+- **Todos hacen loop**, arrancan solos (en silencio) cuando entran en pantalla y se
+  pausan al salir. El botón de pausa (videos de más de 5 s) no cambia eso. Con
+  movimiento reducido, sigue mandando la fila de la tabla: sin autoplay.
+- **El ritmo del loop se decide en la edición, no en el código.** Si un video no debe
+  repetirse enseguida, se exporta con el último cuadro quieto al final: por ejemplo,
+  5 s de animación + 3 s quieto = un loop cada 8 s. No hay opción `loop: false` ni
+  pausa programada. *Por qué: resolverlo en la edición no complica la arquitectura.*
+- **El último cuadro quieto suele ser también el póster.**
+
 ### Inventario de páginas
 
 | Página | Contenido mínimo | Enlaces |
@@ -1441,6 +1469,10 @@ Nada de esto se rellena sin Augusto.
   line-frame, on-field-links, --spacing-field-inset, --color-on-field-muted):
   decidir al diseñar las piezas visuales si se reutilizan o se borran. `--ease-shift`
   vuelve a usarse en la escala de las portadas del inicio.
+- **Render de la versión para celular:** el campo `mobile` existe en el registro, pero
+  todavía no se pinta; hoy se escala la versión de escritorio. Falta `<picture>` con
+  `<source media>` para imágenes y videos, y la recreación para celular, con el punto de
+  corte de `DESIGN.md` (sección 5, "Versión para celular").
 
 **Detalles para el final**
 - El grano cubre toda la ventana, fijo sobre el sitio: la página pasa por debajo y
