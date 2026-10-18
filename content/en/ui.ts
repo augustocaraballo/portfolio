@@ -11,6 +11,8 @@ export const ui: Dictionary = {
   emailLabel: "Email",
   emailCopyLabel: "Copy email",
   emailCopied: "Email copied!",
+  footerEmail: "Email",
+  footerEmailCopy: "Copy email",
   footerLinkedin: "LinkedIn",
   footerSource: "Site source",
   newTabNotice: "(opens in a new tab)",
