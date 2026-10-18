@@ -79,11 +79,11 @@ El trabajo no era copiar colores. Era interpretar un sistema visual y expresarlo
 
 ## El diseño de la skill
 
-Antes de pedirle a Claude que generara un modo, le fui dando el contexto por partes y comprobando qué entendía de cada una. Primero la documentación de MUI, que era la base de la estructura del sistema de diseño. Después el JSON del modo default para ver qué tanto entendía la estructura, desde la jerarquía de los colores hasta los valores que se asignan a un componente concreto.
+Antes de pedirle a Claude que generara un modo, le fui dando el contexto por partes y comprobando qué entendía de cada una. Primero la documentación de MUI, que era la base del sistema de diseño. Después el JSON exportado del modo default, para ver qué tanto entendía la estructura de variables.
 
-Le di los modos de bancos que ya existían en el archivo central, explicándole con qué criterio había decidido yo cada valor. Después le pasé los sitios de varios bancos, para medir hasta dónde podía llegar analizando cada web, qué estilos conseguía extraer y cómo los relacionaba con el JSON y con la documentación de MUI.
+Le di los modos de bancos que ya existían en el archivo central, explicándole el criterio con que decidí cada valor. Después le pasé los sitios de varios bancos, para medir hasta dónde podía llegar analizando cada web, qué estilos conseguía extraer y cómo los relacionaba con el JSON y con la documentación de MUI.
 
-Solo cuando supe hasta dónde llegaba y en qué empezaba a equivocarse le pedí a Claude que escribiera la skill. De ahí salieron las reglas.
+Solo cuando supe hasta dónde llegaba y en qué se equivocaba le pedí a Claude que escribiera la skill, a partir del sitio de un banco, devolvía el JSON del modo default con los valores de ese banco.
 
 <Visual id="c2-contexto-de-la-skill" caption="Diagrama de lo que le di a Claude antes de pedirle la skill, y para qué servía cada cosa.">
 
@@ -130,7 +130,7 @@ La skill no la llegó a usar nadie más. Era un concepto demasiado nuevo y nadie
 
 ## El precio de tener el diseño repartido
 
-Comprobar esa exactitud costaba el resto del tiempo. Un proyecto tenía tres archivos encadenados que consumían las variables del archivo central, y unos estaban anidados dentro de otros, así que para ver si un color había quedado bien había que publicar el archivo central, actualizar la librería en el archivo que lo consumía, publicar ese, actualizar el siguiente, y así hasta el último. La mitad de esas dos o tres horas se iba ahí.
+Comprobar esa exactitud costaba el resto del tiempo. Un proyecto tenía tres archivos encadenados que consumían las variables del archivo central, y unos estaban anidados dentro de otros, así que para ver si un color había quedado bien había que publicar el archivo central, actualizar la librería en el archivo que lo consumía, publicar ese, actualizar el siguiente, y así hasta el último.
 
 <Visual id="c2-cadena-de-publicacion" caption="Diagrama de la cadena de archivos que había que publicar y actualizar para comprobar un solo valor.">
 
