@@ -15,11 +15,14 @@ type WelcomeSlotProps = { home: Home; dict: Dictionary };
 export function WelcomeSlot({ home, dict }: WelcomeSlotProps) {
   return (
     <div className="opener home-welcome">
-      {/* The label in the technical voice, like a case's part labels. */}
-      <p className="meta text-ink-muted">{home.eyebrow}</p>
-      {/* A case's title size; balanced, so it breaks into two even lines. */}
-      <h1 className="opener-title mt-(--spacing-inline) text-balance">
-        {home.title}
+      {/* A sentence, not a label: the reading voice, not mono. */}
+      <p className="text-small text-ink-muted">{home.eyebrow}</p>
+      {/* One h1, read as one. A case's title size: the name in regular,
+          breaking where it must; the role in semibold, on its own line and
+          never broken. */}
+      <h1 className="opener-title mt-(--spacing-inline)">
+        <span className="font-regular">{home.title.name}</span>{" "}
+        <span className="block whitespace-nowrap">{home.title.role}</span>
       </h1>
       <p className="mt-(--spacing-group) max-w-measure text-lead lg:max-w-welcome">
         {home.summary}

@@ -19,8 +19,8 @@ export function SiteFooter({ dict }: { dict: Dictionary }) {
           <li>
             <CopyEmail
               email={site.email}
-              label={dict.emailLabel}
-              actionLabel={dict.emailCopyLabel}
+              label={dict.footerEmail}
+              actionLabel={dict.footerEmailCopy}
               copiedLabel={dict.emailCopied}
               placement="beside-start"
             />

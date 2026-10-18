@@ -5,8 +5,11 @@
 export type Home = {
   /** The welcome's label, above its title. */
   eyebrow: string;
-  /** The welcome's title: the page's h1. */
-  title: string;
+  /**
+   * The welcome's title: the page's h1, read as one. Who first, then the
+   * role, which always takes its own line.
+   */
+  title: { name: string; role: string };
   /** The welcome's summary: one paragraph. */
   summary: string;
 };

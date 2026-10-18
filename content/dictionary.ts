@@ -10,12 +10,16 @@ export type Dictionary = {
   navCv: string;
   /** Accessible name of the language selector. */
   languageLabel: string;
-  /** Visible text of the email button. */
+  /** Visible text of the welcome's email button. */
   emailLabel: string;
   /** Its accessible name: what it does, with the visible text in it. */
   emailCopyLabel: string;
   /** Status announced once the address is copied. */
   emailCopied: string;
+  /** Visible text of the footer's email button. */
+  footerEmail: string;
+  /** Its accessible name, with the visible text in it. */
+  footerEmailCopy: string;
   footerLinkedin: string;
   footerSource: string;
   /** Hidden from sight, read after links that open a new tab. */
