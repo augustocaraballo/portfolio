@@ -10,8 +10,18 @@ import aboutGaleria08 from "./assets/about/about-galeria-08.jpg";
 import aboutMapaTotalWar from "./assets/about/about-mapa-total-war.jpg";
 import aboutTurinDarkSouls from "./assets/about/about-turin-dark-souls.jpg";
 import c1DiagramaDeLaReunion from "./assets/case-1/c1-diagrama-de-la-reunion.png";
+import c1EstilosVsLogicaPoster from "./assets/case-1/c1-estilos-vs-logica-poster.png";
+import c1EstilosVsLogicaMobilePoster from "./assets/case-1/c1-estilos-vs-logica-mobile-poster.png";
+import c1PlugAndPlayPoster from "./assets/case-1/c1-plug-and-play-poster.png";
+import c1PlugAndPlayMobilePoster from "./assets/case-1/c1-plug-and-play-mobile-poster.png";
+import c2CadenaDePublicacionPoster from "./assets/case-2/c2-cadena-de-publicacion-poster.png";
+import c2CadenaDePublicacionMobilePoster from "./assets/case-2/c2-cadena-de-publicacion-mobile-poster.png";
+import c2ContextoDeLaSkillPoster from "./assets/case-2/c2-contexto-de-la-skill-poster.png";
+import c2ContextoDeLaSkillMobilePoster from "./assets/case-2/c2-contexto-de-la-skill-mobile-poster.png";
 import c2Restricciones from "./assets/case-2/c2-restricciones.png";
 import c2RestriccionesMobile from "./assets/case-2/c2-restricciones-mobile.png";
+import c3EtapasYEstadosPoster from "./assets/case-3/c3-etapas-y-estados-poster.png";
+import c3EtapasYEstadosMobilePoster from "./assets/case-3/c3-etapas-y-estados-mobile-poster.png";
 import c3OrigenDeLosDatos from "./assets/case-3/c3-origen-de-los-datos.png";
 import c3OrigenDeLosDatosMobile from "./assets/case-3/c3-origen-de-los-datos-mobile.png";
 import type { CoverEntry, VisualEntry } from "./types";
@@ -41,24 +51,80 @@ const pieces = {
   "c1-flujo-en-fleet-ui": {},
   "c1-auditoria-de-layers": {},
   "c1-arbol-espejo-de-layers": {},
-  "c1-estilos-vs-logica": {},
+  "c1-estilos-vs-logica": {
+    kind: "video",
+    ratio: "383/256",
+    source: {
+      mp4: "/media/case-1/c1-estilos-vs-logica.mp4",
+      poster: c1EstilosVsLogicaPoster,
+    },
+    mobile: {
+      ratio: "1/1",
+      source: {
+        mp4: "/media/case-1/c1-estilos-vs-logica-mobile.mp4",
+        poster: c1EstilosVsLogicaMobilePoster,
+      },
+    },
+  },
   "c1-componentes-de-figma": {},
   "c1-variables-de-javascript": {},
   "c1-diagrama-de-la-reunion": { kind: "image", source: c1DiagramaDeLaReunion },
   "c1-otp-como-nodo": {},
   "c1-modal-instanciar": {},
   "c1-espejo-de-variables": {},
-  "c1-plug-and-play": {},
+  "c1-plug-and-play": {
+    kind: "video",
+    ratio: "383/256",
+    source: {
+      mp4: "/media/case-1/c1-plug-and-play.mp4",
+      poster: c1PlugAndPlayPoster,
+    },
+    mobile: {
+      ratio: "45/64",
+      source: {
+        mp4: "/media/case-1/c1-plug-and-play-mobile.mp4",
+        poster: c1PlugAndPlayMobilePoster,
+      },
+    },
+  },
   "c1-dos-versiones-plantilla": {},
   // Case 2
   "c2-skill-a-modo-figma": {},
-  "c2-contexto-de-la-skill": {},
+  "c2-contexto-de-la-skill": {
+    kind: "video",
+    ratio: "383/210",
+    source: {
+      mp4: "/media/case-2/c2-contexto-de-la-skill.mp4",
+      poster: c2ContextoDeLaSkillPoster,
+    },
+    mobile: {
+      ratio: "360/683",
+      source: {
+        mp4: "/media/case-2/c2-contexto-de-la-skill-mobile.mp4",
+        poster: c2ContextoDeLaSkillMobilePoster,
+      },
+    },
+  },
   "c2-restricciones": {
     kind: "image",
     source: c2Restricciones,
     mobile: { ratio: "180/203", source: c2RestriccionesMobile },
   },
-  "c2-cadena-de-publicacion": {},
+  "c2-cadena-de-publicacion": {
+    kind: "video",
+    ratio: "383/210",
+    source: {
+      mp4: "/media/case-2/c2-cadena-de-publicacion.mp4",
+      poster: c2CadenaDePublicacionPoster,
+    },
+    mobile: {
+      ratio: "45/53",
+      source: {
+        mp4: "/media/case-2/c2-cadena-de-publicacion-mobile.mp4",
+        poster: c2CadenaDePublicacionMobilePoster,
+      },
+    },
+  },
   // Case 3
   "c3-tres-paneles": {},
   "c3-origen-de-los-datos": {
@@ -70,7 +136,21 @@ const pieces = {
   "c3-panel-de-columna": {},
   "c3-pestanas-del-detalle": {},
   "c3-estilos-de-etapa": {},
-  "c3-etapas-y-estados": {},
+  "c3-etapas-y-estados": {
+    kind: "video",
+    ratio: "383/150",
+    source: {
+      mp4: "/media/case-3/c3-etapas-y-estados.mp4",
+      poster: c3EtapasYEstadosPoster,
+    },
+    mobile: {
+      ratio: "45/59",
+      source: {
+        mp4: "/media/case-3/c3-etapas-y-estados-mobile.mp4",
+        poster: c3EtapasYEstadosMobilePoster,
+      },
+    },
+  },
   // About: the two screenshots side by side, with their own ratio (no
   // ratio here: it comes from the file).
   "about-mapa-total-war": { kind: "image", source: aboutMapaTotalWar },
