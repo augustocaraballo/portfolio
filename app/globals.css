@@ -84,7 +84,7 @@
    * in one token. Ink specks on the light paper, light specks on the dark.
    * app/grain.png is only the mask that scatters it (body::after).
    */
-  --color-grain: light-dark(rgb(31 29 27 / 0.04), rgb(234 228 218 / 0.04));
+  --color-grain: light-dark(rgb(31 29 27 / 0.04), rgb(234 228 218 / 0.02));
 
   /* Typography · families ---------------------------------------------- */
 
