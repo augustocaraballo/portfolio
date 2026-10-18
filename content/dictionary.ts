@@ -39,6 +39,9 @@ export type Dictionary = {
   notFoundFaceLabel: string;
   notFoundMessage: string;
   notFoundAction: string;
+  /** The video button's accessible name while it plays. */
   videoPause: string;
+  /** Its accessible name while it is paused, or before it starts. */
+  videoPlay: string;
   consentNotice: string;
 };

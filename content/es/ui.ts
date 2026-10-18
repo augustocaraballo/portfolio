@@ -28,6 +28,7 @@ export const ui: Dictionary = {
   notFoundMessage:
     "Esta página no existe. Si te envié este enlace, el error es mío.",
   notFoundAction: "Ir al inicio",
-  videoPause: pending("etiqueta del control de pausa del video"),
+  videoPause: "Pausar video",
+  videoPlay: "Reproducir video",
   consentNotice: pending("aviso de consentimiento de cookies"),
 };

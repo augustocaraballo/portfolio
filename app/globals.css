@@ -822,6 +822,22 @@
       grid-column: read-start / space-end;
     }
   }
+  /* The video's pause button (VisualVideo): a square of paper on the video,
+     --spacing-inline in from its bottom right corner, edged with the
+     structure line. The ochre comes only with focus, the site's own. No
+     transition. */
+  .video-control {
+    position: absolute;
+    right: var(--spacing-inline);
+    bottom: var(--spacing-inline);
+    display: grid;
+    place-items: center;
+    width: calc(var(--spacing) * 10);
+    height: calc(var(--spacing) * 10);
+    border: var(--border-hairline) solid var(--color-line);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
   /* The frame is the structure line, like the full-bleed rules: the
      structure that does not change, waiting for its colour. */
   .piece-pending {

@@ -21,7 +21,10 @@ import { checkVisuals } from "@/lib/content/remark-visuals";
 import { validateContent } from "@/lib/content/validate";
 import { committedOverrides } from "@/lib/review-overrides";
 import { caseFrontmatter } from "@/lib/content/schemas";
+import { allLocalized } from "@/visuals/localized";
 import { isCoverId, isVisualId, registry } from "@/visuals/registry";
+import type { VisualEntry } from "@/visuals/types";
+import { budgetWarnings, videoFacts } from "@/visuals/video-budget";
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -151,6 +154,28 @@ for (const [token, value] of Object.entries(layoutTokens)) {
     errors.push(
       `components/visual/sizes.ts: ${token} vale "${value}", pero en app/globals.css vale "${declared.trim()}". Copia el valor de globals.css en layoutTokens.`,
     );
+  }
+}
+
+// 8. Each body video against its budget (section 9), the phone version too.
+// Over it is a warning; a missing file is an error.
+for (const [id, entry] of Object.entries(registry) as [string, VisualEntry][]) {
+  if (entry.kind !== "video" || !entry.source) continue;
+  const sources = [entry.source, entry.mobile?.source].flatMap((source) =>
+    source ? allLocalized(source) : [],
+  );
+  for (const { mp4 } of sources) {
+    try {
+      warnings.push(
+        ...budgetWarnings(mp4, videoFacts(mp4)).map(
+          (warning) => `visuals/registry.ts: "${id}": ${warning}`,
+        ),
+      );
+    } catch (error) {
+      errors.push(
+        `visuals/registry.ts: "${id}": no puedo leer public${mp4} (${(error as Error).message}).`,
+      );
+    }
   }
 }
 

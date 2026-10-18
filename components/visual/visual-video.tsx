@@ -1,0 +1,150 @@
+"use client";
+
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+type VisualVideoProps = {
+  mp4: string;
+  webm?: string;
+  /** The poster's URL: shown until the first frame, and with reduced motion. */
+  poster: string;
+  /** The MDX alt, as the video's accessible name. None when decorative. */
+  label?: string;
+  /** Longer than 5 s: it carries a pause button (WCAG 2.2.2). */
+  pausable: boolean;
+  pauseLabel: string;
+  playLabel: string;
+};
+
+/**
+ * What the visitor chose for each video during this visit, by its URL. In
+ * memory only: it lasts across pages until a reload, never in storage. A
+ * paused video stays paused when it leaves the screen and comes back.
+ */
+const choices = new Map<string, "paused" | "playing">();
+
+const reducedMotion = "(prefers-reduced-motion: reduce)";
+const subscribe = (onChange: () => void) => {
+  const query = window.matchMedia(reducedMotion);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+const useReducedMotion = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(reducedMotion).matches,
+    () => false,
+  );
+
+// Every 5 % of the video, so the observer reports as it scrolls in and out.
+const thresholds = Array.from({ length: 21 }, (_, step) => step / 20);
+
+/**
+ * A body video (docs/ARCHITECTURE.md, section 9): muted, looping, loaded
+ * only when it is first played. It plays while at least half of it is on
+ * screen (half the window, for a video taller than it) and pauses when it
+ * leaves. With reduced motion it never starts on its own: the poster stays,
+ * with a button to play it.
+ */
+export function VisualVideo({
+  mp4,
+  webm,
+  poster,
+  label,
+  pausable,
+  pauseLabel,
+  playLabel,
+}: VisualVideoProps) {
+  const video = useRef<HTMLVideoElement>(null);
+  const motionReduced = useReducedMotion();
+  const [onScreen, setOnScreen] = useState(false);
+  const [choice, setChoice] = useState(() => choices.get(mp4));
+  const [playing, setPlaying] = useState(false);
+  // The browser refused to start it (autoplay blocked, power saving).
+  const [refused, setRefused] = useState(false);
+
+  useEffect(() => {
+    const element = video.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const viewport = entry.rootBounds?.height ?? window.innerHeight;
+        const needed = Math.min(entry.boundingClientRect.height, viewport) / 2;
+        setOnScreen(
+          entry.isIntersecting && entry.intersectionRect.height >= needed,
+        );
+      },
+      { threshold: thresholds },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  const shouldPlay =
+    onScreen &&
+    (choice === "playing" || (choice === undefined && !motionReduced));
+
+  useEffect(() => {
+    const element = video.current;
+    if (!element) return;
+    if (shouldPlay) element.play().catch(() => setRefused(true));
+    else element.pause();
+  }, [shouldPlay]);
+
+  function toggle() {
+    const next = playing ? "paused" : "playing";
+    choices.set(mp4, next);
+    setChoice(next);
+    setRefused(false);
+    // Called from the click itself, so the browser counts it as the
+    // visitor's gesture and lets it play.
+    if (next === "playing") video.current?.play().catch(() => setRefused(true));
+    else video.current?.pause();
+  }
+
+  // Without one of these, a video that does not move has no way to start.
+  const hasButton = pausable || motionReduced || refused;
+
+  return (
+    <div className="relative h-full w-full">
+      <video
+        ref={video}
+        aria-label={label}
+        poster={poster}
+        muted
+        loop
+        playsInline
+        preload="none"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        className="h-full w-full object-cover"
+      >
+        {webm && <source src={webm} type="video/webm" />}
+        <source src={mp4} type="video/mp4" />
+      </video>
+      {hasButton && (
+        <button
+          type="button"
+          className="video-control"
+          aria-label={playing ? pauseLabel : playLabel}
+          onClick={toggle}
+        >
+          <svg
+            viewBox="0 0 16 16"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            aria-hidden="true"
+          >
+            {playing ? (
+              <path d="M5.5 3v10M10.5 3v10" />
+            ) : (
+              <path d="M4.5 2.75v10.5L13 8z" strokeLinejoin="round" />
+            )}
+          </svg>
+        </button>
+      )}
+    </div>
+  );
+}

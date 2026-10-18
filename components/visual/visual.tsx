@@ -1,12 +1,25 @@
 import type { ReactNode } from "react";
-import { Image } from "@/lib/platform/image";
+import { getDictionaryFor } from "@/lib/i18n/get-dictionary";
+import { Image, imageUrl } from "@/lib/platform/image";
 import { getLocale } from "@/lib/platform/locale";
-import { resolveLocalized } from "@/visuals/localized";
+import { allLocalized, resolveLocalized } from "@/visuals/localized";
 import { ratioOf } from "@/visuals/ratio";
-import { getVisual, isCoverId, isVisualId, registry } from "@/visuals/registry";
+import {
+  getVisual,
+  isCoverId,
+  isVisualId,
+  registry,
+  type VisualId,
+} from "@/visuals/registry";
 import type { VisualEntry } from "@/visuals/types";
+import {
+  budgetWarnings,
+  pauseAfterSeconds,
+  videoFacts,
+} from "@/visuals/video-budget";
 import { VisualFrame } from "./visual-frame";
 import { VisualGallery } from "./visual-gallery";
+import { VisualVideo } from "./visual-video";
 
 /**
  * A pending piece without caption in production: "hide" renders nothing,
@@ -17,15 +30,29 @@ export const pendingWithoutCaption: "hide" | "block" = "block";
 
 const development = process.env.NODE_ENV === "development";
 
-// Video and recreations render with VisualVideo and ScaledRecreation, which
-// arrive in phase 9. Until then a source for them must fail the build, not
-// render nothing in silence. Checked once, when any page loads <Visual>.
-const renderers = { video: "VisualVideo", component: "ScaledRecreation" };
+// Checked once, when any page loads <Visual>. Recreations render with
+// ScaledRecreation, which arrives in phase 9: until then a source for one
+// must fail the build, not render nothing in silence. A cover's video has
+// rules of its own (section 5, Portadas) that VisualVideo does not follow.
+// A body video over its budget is only a warning, in the build's output.
 for (const [id, entry] of Object.entries(registry) as [string, VisualEntry][]) {
-  if ((entry.kind === "video" || entry.kind === "component") && entry.source) {
+  if (entry.kind === "component" && entry.source) {
     throw new Error(
-      `visuals/registry.ts: "${id}" es de tipo ${entry.kind}, pero ${renderers[entry.kind]} todavía no existe (fase 9). Deja la entrada sin source hasta entonces.`,
+      `visuals/registry.ts: "${id}" es de tipo component, pero ScaledRecreation todavía no existe (fase 9). Deja la entrada sin source hasta entonces.`,
     );
+  }
+  if (entry.kind !== "video" || !entry.source) continue;
+  if (isCoverId(id as VisualId)) {
+    throw new Error(
+      `visuals/registry.ts: "${id}" es una portada en video, y VisualVideo solo sigue las reglas de los videos del cuerpo. Deja la portada sin source de video.`,
+    );
+  }
+  const sources = [entry.source, entry.mobile?.source].flatMap((source) =>
+    source ? allLocalized(source) : [],
+  );
+  for (const { mp4 } of sources) {
+    for (const warning of budgetWarnings(mp4, videoFacts(mp4)))
+      console.warn(`Presupuesto de video: ${warning}`);
   }
 }
 
@@ -93,6 +120,37 @@ export async function Visual({
           alt={decorative ? "" : (alt ?? "")}
           sizes={sizes}
           priority={isCoverId(id) && !decorative}
+        />
+      </VisualFrame>
+    );
+  }
+
+  if (entry.kind === "video" && entry.source) {
+    if (!decorative && !alt) {
+      throw new Error(
+        `<Visual id="${id}">: la pieza ya tiene source y le falta el alt en el MDX.`,
+      );
+    }
+    const lang = await getLocale();
+    const dict = getDictionaryFor(lang);
+    const video = resolveLocalized(entry.source, lang);
+    // Read from the file when the page is built, so the button is there
+    // from the first paint instead of after the video loads.
+    const pausable = videoFacts(video.mp4).seconds > pauseAfterSeconds;
+    return (
+      <VisualFrame
+        ratio={entry.ratio}
+        caption={shownCaption}
+        decorative={decorative}
+      >
+        <VisualVideo
+          mp4={video.mp4}
+          webm={video.webm}
+          poster={imageUrl(video.poster)}
+          label={decorative ? undefined : alt}
+          pausable={pausable}
+          pauseLabel={dict.videoPause}
+          playLabel={dict.videoPlay}
         />
       </VisualFrame>
     );

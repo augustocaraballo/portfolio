@@ -1,5 +1,20 @@
-import NextImage from "next/image";
+import NextImage, { getImageProps } from "next/image";
 import type { ImageAsset } from "@/visuals/types";
+
+/**
+ * The URL of an optimized copy of an image, for an attribute that takes a
+ * URL instead of an <img>, such as a video's poster. It asks for the file's
+ * own width; the optimizer never makes it larger than the file.
+ */
+export function imageUrl(asset: ImageAsset): string {
+  const { props } = getImageProps({
+    src: asset.src,
+    width: asset.width,
+    height: asset.height,
+    alt: "",
+  });
+  return props.src;
+}
 
 type ImageProps = {
   asset: ImageAsset;
