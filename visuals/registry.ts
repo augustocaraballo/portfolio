@@ -9,6 +9,11 @@ import aboutGaleria07 from "./assets/about/about-galeria-07.jpg";
 import aboutGaleria08 from "./assets/about/about-galeria-08.jpg";
 import aboutMapaTotalWar from "./assets/about/about-mapa-total-war.jpg";
 import aboutTurinDarkSouls from "./assets/about/about-turin-dark-souls.jpg";
+import c1DiagramaDeLaReunion from "./assets/case-1/c1-diagrama-de-la-reunion.png";
+import c2Restricciones from "./assets/case-2/c2-restricciones.png";
+import c2RestriccionesMobile from "./assets/case-2/c2-restricciones-mobile.png";
+import c3OrigenDeLosDatos from "./assets/case-3/c3-origen-de-los-datos.png";
+import c3OrigenDeLosDatosMobile from "./assets/case-3/c3-origen-de-los-datos-mobile.png";
 import type { CoverEntry, VisualEntry } from "./types";
 
 // Every <Visual> in the MDX has one entry here, in the order the pages use
@@ -39,7 +44,7 @@ const pieces = {
   "c1-estilos-vs-logica": {},
   "c1-componentes-de-figma": {},
   "c1-variables-de-javascript": {},
-  "c1-diagrama-de-la-reunion": {},
+  "c1-diagrama-de-la-reunion": { kind: "image", source: c1DiagramaDeLaReunion },
   "c1-otp-como-nodo": {},
   "c1-modal-instanciar": {},
   "c1-espejo-de-variables": {},
@@ -48,11 +53,19 @@ const pieces = {
   // Case 2
   "c2-skill-a-modo-figma": {},
   "c2-contexto-de-la-skill": {},
-  "c2-restricciones": {},
+  "c2-restricciones": {
+    kind: "image",
+    source: c2Restricciones,
+    mobile: { ratio: "180/203", source: c2RestriccionesMobile },
+  },
   "c2-cadena-de-publicacion": {},
   // Case 3
   "c3-tres-paneles": {},
-  "c3-origen-de-los-datos": {},
+  "c3-origen-de-los-datos": {
+    kind: "image",
+    source: c3OrigenDeLosDatos,
+    mobile: { ratio: "60/123", source: c3OrigenDeLosDatosMobile },
+  },
   "c3-backoffice-chile": {},
   "c3-panel-de-columna": {},
   "c3-pestanas-del-detalle": {},
