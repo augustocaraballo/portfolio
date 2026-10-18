@@ -678,8 +678,8 @@ decorativa (respaldo de `remarkVisuals`).
 | Sin `source` | `<VisualFrame pending>`. En desarrollo muestra el rótulo ("Pieza pendiente", la proporción si ya la tiene, el id), las notas y el caption aparte. En producción, un bloque neutro (`aria-hidden`) con el caption. Sin caption (por ejemplo, las portadas), muestra el marco vacío: lo decide el interruptor `pendingWithoutCaption` (`"block"` desde la fase 5; `"hide"` no lo renderiza), en `components/visual/visual.tsx`. Ver sección 11. |
 | `gallery` | `<VisualGallery>` (`components/visual/visual-gallery.tsx`): un `<figure>` sin pie con una lista (`<ul role="list">`) de fotos. Cada `<li>` reserva la proporción de su archivo y lleva la imagen con su alt, `loading="lazy"`, el blur del import y `sizes.aboutGallery`. Sin enlace, hover ni lightbox. Dos columnas en todos los anchos (`.gallery` en `globals.css`). |
 | `image` | `<VisualFrame>` + imagen optimizada (adaptador `lib/platform/image.tsx`) con `alt`, en la proporción del registro o, sin ella, la del archivo. La portada de un caso carga primero (`loading="eager"`, `fetchPriority="high"`; en Next 16, `priority` está deprecado). |
-| `video` | `<VisualFrame>` + `<VisualVideo>` (fase 9). Hasta entonces, una entrada `video` con `source` hace fallar el build con un mensaje claro. |
-| `component` | `<VisualFrame>` + `<ScaledRecreation>` con la recreación cargada bajo demanda (fase 9). Hasta entonces, igual que `video`: con `source`, el build falla. |
+| `video` | `<VisualFrame>` + `<VisualVideo>` (adelantado de la fase 9, el 2026-10-18), con el `alt` como `aria-label`. El póster sale optimizado por el adaptador (`imageUrl` en `lib/platform/image.tsx`). La duración se lee del MP4 al compilar, para decidir el botón de pausa. Una portada con `source` de video hace fallar el build: sus reglas (sección 5, Portadas) no son las de `VisualVideo`. |
+| `component` | `<VisualFrame>` + `<ScaledRecreation>` con la recreación cargada bajo demanda (fase 9). Hasta entonces, una entrada `component` con `source` hace fallar el build con un mensaje claro. |
 
 **`<VisualFrame ratio mobileRatio? caption? pending?>`.** Contenedor con proporción fija
 (con `mobileRatio`, otra por debajo de 768 px),
@@ -708,7 +708,8 @@ de diseño fijo (por ejemplo, 1440 px) y lo escala al ancho del contenedor con
   JavaScript. Solo una recreación animada se marca como cliente.
 
 **`<VisualVideo>`.** Video de cliente con las reglas de la sección 9 (presupuesto de
-video).
+video), en `components/visual/visual-video.tsx`. Es lo único de la pieza que necesita
+JavaScript: el IntersectionObserver, la preferencia de movimiento y el botón.
 
 ### Notas de producción
 
@@ -780,7 +781,8 @@ atributo de HTML y se lee antes que el CSS, así que no puede usar `var(--…)`.
 - **Imágenes:** `loading="lazy"` por defecto. La portada de cada caso es la única
   prioritaria (`priority`), porque está arriba.
 - **Videos:** `preload="none"`. Se cargan y se reproducen cuando entran en pantalla
-  (IntersectionObserver) y se pausan al salir.
+  (IntersectionObserver) y se pausan al salir. Cuenta como en pantalla cuando se ve al
+  menos la mitad del video, o la mitad de la ventana si el video es más alto que ella.
 - **Recreaciones:** `source` es un `import()` dinámico, así que solo se carga el código
   de las que la página usa. Como son HTML de servidor, el marco usa
   `content-visibility: auto` para que el navegador no las pinte hasta acercarse a ellas.
@@ -1170,12 +1172,14 @@ Hay dos tipos de regla:
 
 - **Advertencias:** duración, peso y resolución. Si un video las supera, `content:check`
   y el build lo avisan con el nombre del archivo y el valor medido, pero no bloquean la
-  publicación. El peso se lee del archivo y la duración de la cabecera del MP4 (la caja
-  `mvhd`), sin dependencias nuevas.
+  publicación. El peso se lee del archivo, la duración de la cabecera del MP4 (la caja
+  `mvhd`), el ancho de la pista de video (`tkhd`) y el audio de sus pistas, sin
+  dependencias nuevas (`visuals/video-budget.ts`). Revisa también la versión para
+  celular.
 - **Obligatorias:** todo lo demás. Casi todas las aplica `<VisualVideo>` siempre, sin
   depender del archivo. El póster lo exige el tipo `VideoAsset` del registro, así que
-  falta un póster y no compila. La prueba de Playwright verifica que el botón de pausa
-  existe.
+  falta un póster y no compila. La prueba de Playwright (cuando exista) verificará que el
+  botón de pausa existe.
 
 | Regla | Valor | Tipo |
 | --- | --- | --- |
@@ -1195,8 +1199,15 @@ Hay dos tipos de regla:
 **Reproducción de los videos del cuerpo**
 
 - **Todos hacen loop**, arrancan solos (en silencio) cuando entran en pantalla y se
-  pausan al salir. El botón de pausa (videos de más de 5 s) no cambia eso. Con
-  movimiento reducido, sigue mandando la fila de la tabla: sin autoplay.
+  pausan al salir. Con movimiento reducido, sigue mandando la fila de la tabla: sin
+  autoplay; se ve el póster con el botón para reproducir.
+- **La pausa del visitante se respeta.** Un video que el visitante pausa con el botón
+  se queda pausado aunque salga de la pantalla y vuelva, hasta que lo reproduzca. Dura
+  solo la visita: se guarda en memoria, sin `localStorage`. Lo mismo al revés: uno que
+  reproduce con movimiento reducido vuelve a moverse al volver a la pantalla.
+- **El botón** aparece en los videos de más de 5 s, con movimiento reducido y cuando el
+  navegador no deja arrancar el video solo. Su forma la define `DESIGN.md` (Botón de
+  pausa del video).
 - **El ritmo del loop se decide en la edición, no en el código.** Si un video no debe
   repetirse enseguida, se exporta con el último cuadro quieto al final: por ejemplo,
   5 s de animación + 3 s quieto = un loop cada 8 s. No hay opción `loop: false` ni
@@ -1296,7 +1307,8 @@ Coincido con el corte propuesto, con tres ajustes:
    Lighthouse sobre el portafolio de un diseñador. Automatizarla sí puede esperar.*
 3. **`ScaledRecreation` y `VisualVideo` van después.** Al lanzar, todas las piezas son
    pendientes, así que no hay recreaciones ni videos que pintar. Se construyen cuando
-   llegue la primera pieza de ese tipo, antes de publicarla.
+   llegue la primera pieza de ese tipo, antes de publicarla. `VisualVideo` se adelantó
+   el 2026-10-18, con los videos del bloque C (ver DECISIONS.md).
 
 ### MVP
 
@@ -1408,8 +1420,8 @@ Coincido con el corte propuesto, con tres ajustes:
 
 **Fase 9. Piezas con comportamiento** (cuando llegue la primera de cada tipo)
 - `feat: agrega ScaledRecreation` ✍️ *el hook con ResizeObserver.*
-- `feat: agrega VisualVideo con movimiento reducido y pausa`
-- `feat: agrega avisos de presupuesto de video a content:check`
+- `feat: agrega VisualVideo con movimiento reducido y pausa` (hecho el 2026-10-18,
+  adelantado, con los avisos de presupuesto en `content:check` y el build)
 - `feat: agrega aviso de consentimiento y Hotjar`
 - `feat: agrega tipo gallery` (hecho el 2026-10-11, con la galería del About)
 - Al final, después de todas las piezas visuales: las portadas de los casos (que son
