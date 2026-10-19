@@ -1181,8 +1181,8 @@ Hay dos tipos de regla:
   celular.
 - **Obligatorias:** todo lo demás. Casi todas las aplica `<VisualVideo>` siempre, sin
   depender del archivo. El póster lo exige el tipo `VideoAsset` del registro, así que
-  falta un póster y no compila. La prueba de Playwright (cuando exista) verificará que el
-  botón de pausa existe.
+  falta un póster y no compila. Las pruebas de Playwright (`tests/visual-video.spec.ts`)
+  verifican los controles; todavía corren en local, no en CI.
 
 | Regla | Valor | Tipo |
 | --- | --- | --- |
@@ -1208,9 +1208,19 @@ Hay dos tipos de regla:
   se queda pausado aunque salga de la pantalla y vuelva, hasta que lo reproduzca. Dura
   solo la visita: se guarda en memoria, sin `localStorage`. Lo mismo al revés: uno que
   reproduce con movimiento reducido vuelve a moverse al volver a la pantalla.
-- **El botón** aparece en los videos de más de 5 s, con movimiento reducido y cuando el
-  navegador no deja arrancar el video solo. Su forma la define `DESIGN.md` (Botón de
-  pausa del video).
+- **Los controles** van en fila en la esquina superior derecha del video: pausa en la
+  esquina y reiniciar a su izquierda, los dos en los videos de más de 5 s. Reiniciar
+  vuelve a 0 y reproduce, y borra la pausa del visitante; el video sigue en loop. El de
+  reproducir aparece también con movimiento reducido y cuando el navegador no deja
+  arrancar el video solo. Su forma la define `DESIGN.md` (Controles del video).
+- **Tocar el video** (clic o dedo) hace lo mismo que el botón de pausa, en los videos de
+  más de 5 s y sin movimiento reducido. Solo para mouse y dedo: el video no recibe foco
+  ni tiene rol, y los botones siguen siendo el control accesible. El `onClick` va en el
+  `<video>` y los botones son sus hermanos, así que un clic en un botón nunca llega al
+  video.
+- **Pruebas:** `tests/visual-video.spec.ts` (Playwright, `npm run test:e2e`) cubre el
+  toque, la pausa respetada, reiniciar, que los botones no disparen el toque, los videos
+  cortos, el orden de foco, los nombres en es y en, y la posición de los controles.
 - **El ritmo del loop se decide en la edición, no en el código.** Si un video no debe
   repetirse enseguida, se exporta con el último cuadro quieto al final: por ejemplo,
   5 s de animación + 3 s quieto = un loop cada 8 s. No hay opción `loop: false` ni
