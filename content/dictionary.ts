@@ -43,5 +43,7 @@ export type Dictionary = {
   videoPause: string;
   /** Its accessible name while it is paused, or before it starts. */
   videoPlay: string;
+  /** The video's restart button: back to the start, playing. */
+  videoRestart: string;
   consentNotice: string;
 };

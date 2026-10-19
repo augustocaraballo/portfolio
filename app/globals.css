@@ -845,14 +845,20 @@
       grid-column: read-start / space-end;
     }
   }
-  /* The video's pause button (VisualVideo): a square of paper on the video,
-     --spacing-inline in from its bottom right corner, edged with the
-     structure line. The ochre comes only with focus, the site's own. No
-     transition. */
-  .video-control {
+  /* The video's controls (VisualVideo): a row at its top right corner,
+     --spacing-inline in from both edges, where they show first and take
+     the least height on a small video. Pause sits in the corner, restart
+     at its left, 8 px apart (two base units). */
+  .video-controls {
     position: absolute;
+    top: var(--spacing-inline);
     right: var(--spacing-inline);
-    bottom: var(--spacing-inline);
+    display: flex;
+    gap: calc(var(--spacing) * 2);
+  }
+  /* Each control: a square of paper, edged with the structure line. The
+     ochre comes only with focus, the site's own. No transition. */
+  .video-control {
     display: grid;
     place-items: center;
     width: calc(var(--spacing) * 10);

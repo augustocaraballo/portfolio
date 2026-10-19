@@ -1,6 +1,8 @@
 "use client";
 
+import { RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { cn } from "@/lib/utils";
 
 type VisualVideoProps = {
   mp4: string;
@@ -9,10 +11,14 @@ type VisualVideoProps = {
   poster: string;
   /** The MDX alt, as the video's accessible name. None when decorative. */
   label?: string;
-  /** Longer than 5 s: it carries a pause button (WCAG 2.2.2). */
+  /**
+   * Longer than 5 s: it carries a pause button (WCAG 2.2.2) and a restart
+   * button, and a click on the video itself pauses or plays it.
+   */
   pausable: boolean;
   pauseLabel: string;
   playLabel: string;
+  restartLabel: string;
 };
 
 /**
@@ -53,6 +59,7 @@ export function VisualVideo({
   pausable,
   pauseLabel,
   playLabel,
+  restartLabel,
 }: VisualVideoProps) {
   const video = useRef<HTMLVideoElement>(null);
   const motionReduced = useReducedMotion();
@@ -101,8 +108,26 @@ export function VisualVideo({
     else video.current?.pause();
   }
 
+  // From the start and playing, whatever it was doing; it keeps looping.
+  // An explicit choice, so it plays with reduced motion too.
+  function restart() {
+    const element = video.current;
+    if (!element) return;
+    choices.set(mp4, "playing");
+    setChoice("playing");
+    setRefused(false);
+    element.currentTime = 0;
+    element.play().catch(() => setRefused(true));
+  }
+
   // Without one of these, a video that does not move has no way to start.
   const hasButton = pausable || motionReduced || refused;
+  // A click or tap on the video does what the pause button does: for mouse
+  // and finger only. The buttons stay the control for keyboard and screen
+  // readers, so the video takes no focus, no role and no name of its own.
+  // The buttons are its siblings, not its children, so a click on one never
+  // reaches the video.
+  const tappable = pausable && !motionReduced;
 
   return (
     <div className="relative h-full w-full">
@@ -116,34 +141,56 @@ export function VisualVideo({
         preload="none"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
-        className="h-full w-full object-cover"
+        onClick={tappable ? toggle : undefined}
+        className={cn(
+          "h-full w-full object-cover",
+          tappable && "cursor-pointer",
+        )}
       >
         {webm && <source src={webm} type="video/webm" />}
         <source src={mp4} type="video/mp4" />
       </video>
       {hasButton && (
-        <button
-          type="button"
-          className="video-control"
-          aria-label={playing ? pauseLabel : playLabel}
-          onClick={toggle}
-        >
-          <svg
-            viewBox="0 0 16 16"
-            width="16"
-            height="16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            aria-hidden="true"
+        // Restart first, so Tab goes left to right: restart, then pause.
+        <div className="video-controls">
+          {pausable && (
+            <button
+              type="button"
+              className="video-control"
+              aria-label={restartLabel}
+              onClick={restart}
+            >
+              <RotateCcw
+                size={16}
+                strokeWidth={1.5}
+                absoluteStrokeWidth
+                aria-hidden="true"
+              />
+            </button>
+          )}
+          <button
+            type="button"
+            className="video-control"
+            aria-label={playing ? pauseLabel : playLabel}
+            onClick={toggle}
           >
-            {playing ? (
-              <path d="M5.5 3v10M10.5 3v10" />
-            ) : (
-              <path d="M4.5 2.75v10.5L13 8z" strokeLinejoin="round" />
-            )}
-          </svg>
-        </button>
+            <svg
+              viewBox="0 0 16 16"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              aria-hidden="true"
+            >
+              {playing ? (
+                <path d="M5.5 3v10M10.5 3v10" />
+              ) : (
+                <path d="M4.5 2.75v10.5L13 8z" strokeLinejoin="round" />
+              )}
+            </svg>
+          </button>
+        </div>
       )}
     </div>
   );

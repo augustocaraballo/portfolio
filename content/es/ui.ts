@@ -30,5 +30,6 @@ export const ui: Dictionary = {
   notFoundAction: "Ir al inicio",
   videoPause: "Pausar video",
   videoPlay: "Reproducir video",
+  videoRestart: "Reiniciar video",
   consentNotice: pending("aviso de consentimiento de cookies"),
 };

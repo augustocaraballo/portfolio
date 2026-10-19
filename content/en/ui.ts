@@ -31,5 +31,6 @@ export const ui: Dictionary = {
   notFoundAction: pending("botón de la página 404 que lleva al inicio"),
   videoPause: pending("etiqueta del control de pausa del video"),
   videoPlay: pending("etiqueta del control para reproducir el video"),
+  videoRestart: "Restart video",
   consentNotice: pending("aviso de consentimiento de cookies"),
 };

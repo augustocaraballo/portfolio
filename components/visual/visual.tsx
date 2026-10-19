@@ -151,6 +151,7 @@ export async function Visual({
           pausable={pausable}
           pauseLabel={dict.videoPause}
           playLabel={dict.videoPlay}
+          restartLabel={dict.videoRestart}
         />
       </VisualFrame>
     );
