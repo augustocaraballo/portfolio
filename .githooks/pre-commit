@@ -1,0 +1,35 @@
+#!/bin/sh
+# Prettier over the files in stage, before each commit (DECISIONS.md,
+# 2026-10-19). It only checks, it never rewrites: whatever Prettier would
+# change stays in sight before committing. It reads each file as it is on
+# disk, so a file staged in part is checked whole. Typecheck and the build
+# stay in CI: too slow for every commit.
+
+staged=$(mktemp) || exit 1
+trap 'rm -f "$staged"' EXIT
+
+# NUL-separated, so a name with spaces stays one name.
+git diff --cached --name-only -z --diff-filter=ACMR >"$staged"
+[ -s "$staged" ] || exit 0
+
+# .prettierignore applies; files Prettier cannot format are skipped.
+if xargs -0 npx prettier --check --ignore-unknown <"$staged"; then
+  exit 0
+fi
+
+failing=$(xargs -0 npx prettier --list-different --ignore-unknown <"$staged")
+echo ""
+if [ -z "$failing" ]; then
+  echo "pre-commit: Prettier no pudo leer algún archivo en stage (mira el error de arriba)."
+  exit 1
+fi
+
+echo "pre-commit: estos archivos en stage no tienen el formato de Prettier:"
+printf '%s\n' "$failing" | sed 's/^/  - /'
+# Each name in single quotes, so the command works with spaces.
+quoted=$(printf '%s\n' "$failing" | sed "s/'/'\\\\''/g; s/.*/'&'/" | tr '\n' ' ' | sed 's/ $//')
+echo ""
+echo "Para arreglarlos:"
+echo "  npx prettier --write $quoted"
+echo "Después vuelve a ponerlos en stage (git add) y commitea."
+exit 1
