@@ -66,4 +66,6 @@ const png = Buffer.concat([
 
 const out = new URL("../app/grain.png", import.meta.url);
 writeFileSync(out, png);
-console.log(`app/grain.png: ${size}×${size}, ${levels} levels, ${png.length} bytes`);
+console.log(
+  `app/grain.png: ${size}×${size}, ${levels} levels, ${png.length} bytes`,
+);

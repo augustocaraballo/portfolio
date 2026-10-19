@@ -44,9 +44,7 @@ function fits(box: HTMLElement): boolean {
   // through scroll-margin-inline (globals.css), which resolves it to px.
   const edge = parseFloat(getComputedStyle(box).scrollMarginInlineStart);
   const { left, right } = box.getBoundingClientRect();
-  return (
-    left >= edge && right <= document.documentElement.clientWidth - edge
-  );
+  return left >= edge && right <= document.documentElement.clientWidth - edge;
 }
 
 /** How long the confirmation stays on screen. */
