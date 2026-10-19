@@ -138,9 +138,9 @@ Documentado desde el build terminado (fase 5, veredicto de la revisión final: s
 
 Cada página está construida como el trabajo de Augusto: una estructura que no cambia y una capa de color que se pone encima. La estructura es la línea: filetes a sangre, la retícula de cuatro columnas, las marcas de esquina que muestran dónde empieza cada pieza. El color es un solo campo azul verdoso, plano, que nunca coincide exacto con la línea: siempre queda corrido 6 px a la derecha y 5 px hacia abajo. Ese desajuste mínimo es lo que hace que el sitio se sienta impreso sin decirlo.
 
-Todo lo demás es papel y tinta: neutros en claro, cálidos en oscuro. No hay sombras, ni cajas, ni tarjetas: la jerarquía sale del peso, del espacio y de dónde cae el campo. Las páginas abren y cierran en papel: el h1 en tinta, sin campo (en el caso, con la portada, el título y la ficha como un solo bloque), y el footer bajo una línea a sangre, como el header. El campo queda como un solo gesto dentro de la página, la lección del caso 2, y el azul se reserva para darle fuerza a las piezas visuales. Un único punto cálido, el ocre, dice "aquí estás": el enlace actual, la sección que se lee y el foco del teclado. Dos voces tipográficas reparten el trabajo: Hanken Grotesk para títulos, interfaz y lectura, y M PLUS 1 Code para los datos.
+Todo lo demás es papel y tinta: neutros en claro, cálidos en oscuro. No hay sombras, ni cajas, ni tarjetas: la jerarquía sale del peso, del espacio y de dónde cae el campo. Las páginas abren y cierran en papel: el h1 en tinta, sin campo (en el caso, con la portada, el título y la ficha como un solo bloque), y el footer bajo una línea a sangre, como el header. El azul ya no se imprime en ninguna página: se reserva para darle fuerza a las piezas visuales. La lección del caso 2 destaca con su marco y su aire, sin color. Un único punto cálido, el ocre, dice "aquí estás": el enlace actual, la sección que se lee y el foco del teclado. Dos voces tipográficas reparten el trabajo: Hanken Grotesk para títulos, interfaz y lectura, y M PLUS 1 Code para los datos.
 
-Es un café de buena marca: legible y sobrio al primer segundo, y la calidad se nota con la segunda mirada (el corrimiento, las marcas, la alineación de cada rótulo en el margen). Rechaza el portafolio por defecto: hero centrado, grilla de tarjetas iguales con sombra y una columna gris que podría ser de cualquiera. Y todo lo que dice "Lo que no es" en `docs/esencia-de-marca.md`.
+Es un café de buena marca: legible y sobrio al primer segundo, y la calidad se nota con la segunda mirada (las marcas de esquina, la alineación de cada rótulo en el margen). Rechaza el portafolio por defecto: hero centrado, grilla de tarjetas iguales con sombra y una columna gris que podría ser de cualquiera. Y todo lo que dice "Lo que no es" en `docs/esencia-de-marca.md`.
 
 **Key Characteristics:**
 - Una línea estructural fija y un solo campo de color corrido (6 px, 5 px) respecto de ella.
@@ -174,7 +174,7 @@ Papel y tinta neutros en claro y cálidos en oscuro, un solo campo azul verdoso 
 Los contrastes de tinta, texto secundario, texto sobre el campo y ocre son los de `DECISIONS.md` y los comentarios de `app/globals.css`; los de `paper-sunk`, `rule`, `line`, `field` contra papel y `danger` están calculados con la fórmula WCAG 2 a partir de los mismos hex.
 
 ### Primary
-- **Campo azul verdoso** (`--color-field`): la capa de color. Ya no abre ni cierra ninguna página ni aparece bajo las filas: solo lleva la lección del caso 2, y se reserva para las piezas visuales. Siempre corrido respecto de su línea.
+- **Campo azul verdoso** (`--color-field`): la capa de color. Ya no abre ni cierra ninguna página ni aparece bajo las filas, y desde el 2026-10-19 tampoco lleva la lección del caso 2: no se imprime en ninguna página y se reserva para las piezas visuales. El token sigue definido (y como alias `--color-primary`), sin uso visible.
 
 ### Tertiary
 - **Ocre** (`--color-mark`): "aquí estás". La barra de 3 px bajo el enlace actual del header, la barra de 3 px junto a la sección actual del índice, el contorno de foco de 2 px, el cursor de texto, el fondo de la selección de texto, con `--color-paper` encima, y la confirmación de una acción (la burbuja de "¡Email copiado!").
@@ -301,7 +301,7 @@ Los títulos, los rótulos y las piezas empiezan en la misma línea que el texto
 Plano. No hay una sola sombra en el sistema. La profundidad sale de dos capas que se superponen: el papel con su línea, y el campo de color encima, corrido. Donde la línea cruza el campo se imprime encima con `mix-blend-mode: multiply` en claro (oscurece el color como lo haría la tinta) y `normal` en oscuro.
 
 ### El corrimiento
-- **`--field-shift-x`: 6 px, `--field-shift-y`: 5 px.** El campo nunca cae exacto sobre su línea. Hoy solo la lección lleva campo: su línea es un marco de 1 px desplazado −6 px, −5 px respecto del color. Las utilidades `field-bleed` (campo a sangre que empieza 5 px por debajo de su filete) y `line-frame` quedan sin uso (ver ARCHITECTURE §11).
+- **`--field-shift-x`: 6 px, `--field-shift-y`: 5 px.** El campo nunca cae exacto sobre su línea. Hoy ninguna página lleva campo ni corrimiento: la lección perdió los dos el 2026-10-19 y su marco quedó alineado con su caja. Los tokens siguen definidos, sin uso visible. Las utilidades `field-bleed` (campo a sangre que empieza 5 px por debajo de su filete) y `line-frame` quedan sin uso (ver ARCHITECTURE §11).
 - El color es el fondo del propio elemento (no un pseudo-elemento), para que el texto sobre el campo se mida contra su fondo real. Lo que se corre es la línea.
 
 ### El grano
@@ -389,7 +389,7 @@ Después del resumen (Resumen, Resultados y, en los casos 1 y 3, Cómo lo pensé
 
 ### Recuerdo y lección
 - **Recuerdo (cita):** un filete `--color-line` a la izquierda, 24 px de sangría, `--text-lead`. Nada más.
-- **Lección:** el único párrafo impreso sobre el campo. Campo y su marco de línea corrido (−6 px, −5 px), relleno 24 px, ancho máximo la medida más 48 px, de `read-start` a `space-end`. Hanken, de 20 px a 390 a 26 px a 1440 (`clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem)`), interlineado 1,3, `--tracking-heading`. Un solo gesto fuerte por caso.
+- **Lección:** una sola frase en negrita, en tinta sobre el papel como el cuerpo (`--color-ink`), sin campo ni ocre: destaca con su marco y su aire, no con color. Marco de 1 px en `--color-line` alineado con su caja, sin corrimiento ni modo de mezcla; relleno 24 px, ancho máximo la medida más 48 px, de `read-start` a `space-end`. Hanken, un escalón por debajo de los títulos para no competir con ellos: `--text-heading-sm` (19 px) en celular y `--text-lead` (20 px) desde 640 px, con su interlineado y `--tracking-heading`. Un solo gesto por caso.
 
 ### Divisor y procedencia
 El divisor (`---`) cierra el caso: un filete `--color-line` a `--spacing-section` (64 px) de lo anterior, de `read-start` a `space-end` desde 1024 px, alineado con el texto como la línea de los h2. Debajo, a 24 px, el aviso de procedencia en Hanken `--text-small` `--color-ink-muted`.
