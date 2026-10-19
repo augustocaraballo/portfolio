@@ -316,11 +316,16 @@
   :is(em, i) {
     font-family: var(--font-hanken-italic), var(--font-sans);
   }
-  /* From 1024 px the header sticks: anchors, the skip link's target and
-     focused elements stop below it, never under it (WCAG 2.4.11). */
+  /* Anchors, the skip link's target and focused elements stop below the
+     header, never under it (WCAG 2.4.11), hidden or not. Headroom measures
+     it into --header-offset at every width; without JavaScript the header
+     sticks only from 1024 px, at --header-height. */
+  html {
+    scroll-padding-top: var(--header-offset, 0px);
+  }
   @media (width >= 64rem) {
     html {
-      scroll-padding-top: var(--header-height);
+      scroll-padding-top: var(--header-offset, var(--header-height));
     }
   }
   /* Corner marks and shifted fields may reach past the gutter: clip, not
@@ -505,6 +510,24 @@
 }
 
 @layer components {
+  /* Headroom (components/layout/headroom.tsx): once it runs, the header
+     sticks at every width and slides up by its own height while the page
+     scrolls down, line included. The second transition of the system, and
+     only without reduced motion: with it, the header goes and comes at
+     once. */
+  .site-header[data-headroom] {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .site-header[data-hidden] {
+    transform: translateY(-100%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header[data-headroom] {
+      transition: transform var(--duration-shift) var(--ease-shift);
+    }
+  }
   /* From 1024 px the header row has one fixed height, at the top of the
      page and scrolled alike. */
   @media (width >= 64rem) {
