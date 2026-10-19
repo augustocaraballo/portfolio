@@ -49,3 +49,8 @@ next-env.d.ts
 .impeccable/build/
 .impeccable/live/
 .impeccable/questions/
+
+# playwright: results and reports of the last run
+/test-results/
+/playwright-report/
+/blob-report/
