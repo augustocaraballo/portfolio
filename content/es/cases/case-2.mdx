@@ -79,13 +79,13 @@ El trabajo no era copiar colores. Era interpretar un sistema visual y expresarlo
 
 ## El diseño de la skill
 
-Antes de pedirle a Claude que generara un modo, le fui dando el contexto por partes y comprobando qué entendía de cada una. Primero la documentación de MUI, que era la base del sistema de diseño. Después el JSON exportado del modo default, para ver qué tanto entendía la estructura de variables.
+Antes de pedirle a Claude que generara un modo le fui dando el contexto por partes y comprobando qué entendía de cada una. Primero la documentación de MUI, que era la base del sistema de diseño. Después el JSON exportado del modo default, para ver qué tanto entendía la estructura de variables.
 
 Le di los modos de bancos que ya existían en el archivo central, explicándole el criterio con que decidí cada valor. Después le pasé los sitios de varios bancos, para medir hasta dónde podía llegar analizando cada web, qué estilos conseguía extraer y cómo los relacionaba con el JSON y con la documentación de MUI.
 
 Solo cuando supe hasta dónde llegaba y en qué se equivocaba le pedí a Claude que escribiera la skill, a partir del sitio de un banco, devolvía el JSON del modo default con los valores de ese banco.
 
-<Visual id="c2-contexto-de-la-skill" alt='Aparecen una a una cuatro entradas (la documentación de MUI, el modo default de Figma, los modos de bancos ya hechos y los sitios de varios bancos), una flecha con "La skill" y, al final, un JSON con los valores del banco nuevo.' caption="Diagrama de lo que le di a Claude antes de pedirle la skill, y para qué servía cada cosa.">
+<Visual id="c2-contexto-de-la-skill" alt='Aparecen una a una cuatro entradas (la documentación de MUI, el modo default de Figma, los modos de bancos ya hechos y los sitios de varios bancos), una flecha con "La skill" y, al final, un JSON con los valores del banco nuevo.'>
 
 **Pieza visual.**
 **Qué muestra.** Cuatro entradas a la izquierda, una flecha, y la salida a la derecha.
@@ -98,7 +98,7 @@ A la derecha, el JSON que devuelve, insinuado en cuatro o cinco líneas en monoe
 
 </Visual>
 
-Le di bastantes restricciones. No podía alterar la estructura, solo los valores. Si tenía duda de qué valores asignar debía preguntarme. Si aun así la duda seguía, tenía que dejar los del modo default. No podía inventar.
+Le di bastantes restricciones. Un valor adivinado se iba a ver bien en la propuesta y a salir mal en producción, así que preferí que la skill se detuviera antes que inventar.
 
 <Visual id="c2-restricciones" alt='"Las reglas que le puse a la skill". Recuadro con tres reglas numeradas: no alterar la estructura, solo los valores; ante la duda, preguntarme; si la duda sigue, dejar el valor del modo default. Debajo, fuera del recuadro: "Y nunca inventar."'>
 

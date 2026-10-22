@@ -21,18 +21,12 @@ Diseñé un configurador para que un PM pudiera armar el Backoffice de cada clie
 <Visual id="c3-tres-paneles" caption="Recreación de cómo se configura encima de la propia tabla, y cualquier cambio en uno de los tres paneles aparece en los otros dos.">
 
 **Pieza visual.**
-Mudo, en bucle, nueve segundos. Sin cambios de encuadre y sin zoom: el dibujo lo haces tú, así que los paneles se dibujan grandes desde el principio, igual que hicimos con P1 y P8 en el caso 1.
-**Uno, dos segundos.** Los tres paneles cargados y quietos. Izquierda el listado con sus grupos, centro la tabla con sus filtros arriba, derecha el panel vacío o cerrado. Tiempo para que el ojo entienda la estructura.
-**Dos, dos segundos y medio.** El cursor arrastra la cabecera de Etapa a otra posición. Al soltar, la tabla se recompone **y al mismo tiempo el elemento sube o baja en la lista de la izquierda**. Dos segundos y medio, con el reordenamiento de los dos paneles ocurriendo a la vez.
-**Tres, tres segundos.** El cursor hace clic en un elemento del panel izquierdo. Tres cosas ocurren a la vez: ese elemento se marca en la lista, la columna correspondiente recibe un outline en la tabla, y el panel derecho se abre con su configuración. Pausa de un segundo con todo en pantalla.
-**panel derecho:**
-Arriba, el nombre visible de la columna, que es lo que se ve en la cabecera. Solicitante. Editable, porque es el displayName.
-Debajo, la lista de los datos que esa columna muestra. Dos filas: el nombre de la empresa y su documento de identificación, en el orden en que aparecen, con la posibilidad de reordenarlos y de añadir uno más desde ahí. Cada uno con su propio nombre visible, aunque en esta columna no se vean porque están apilados sin etiqueta.
-Después, cómo se muestra cada dato. El nombre como texto principal, el documento como texto secundario. Ahí es donde vive el mapeo de tipo de dato a componente: si en vez del documento pusieras la etapa, el control cambiaría a badge y aparecerían los colores.
-Y abajo, las opciones de la columna en sí. Si se puede ordenar por ella, si se fija al hacer scroll, y su ancho.
-Lo que no tiene es color picker ni nada que obligue al PM a decidir estética. Elige el dato, elige cómo se muestra de una lista corta, y el resto ya viene resuelto.
-
+**Formato.** Vídeo mudo, en bucle, unos nueve segundos. Configuración › Listado: sidebar de la app colapsado, panel izquierdo en el tab Columnas, la tabla como vista previa con dos filas y el panel derecho cerrado.
+**Uno, dos segundos.** Todo quieto, para que el ojo entienda la estructura.
+**Dos, dos segundos y medio.** En el panel izquierdo, el cursor arrastra "#4 stage" a la posición 3. Al soltar se actualizan los números y la columna Etapa cambia de lugar en la tabla al mismo tiempo.
+**Tres, tres segundos.** Clic en "#2 applicantName, applicantDocument". El ítem se marca, la columna Solicitante recibe un outline y se abre el panel derecho con la misma configuración de la pieza c3-panel-de-columna. Pausa de un segundo.
 **Cuatro, un segundo y medio de reposo**, y reinicia.
+**Lo que no puede aparecer.** Arrastrar desde la cabecera de la tabla, el ancho de columna o un color picker.
 
 ![b1_storyboard_tres_paneles_configurador.svg](case-3/b1_storyboard_tres_paneles_configurador.svg)
 
@@ -123,9 +117,10 @@ Esos datos, sin embargo, no los entendía un ejecutivo. En el modelo cada dato t
 <Visual id="c3-backoffice-chile" caption="Recreación con datos ficticios. El Backoffice de un cliente en Chile, tal como lo usa su ejecutivo. Las columnas y los filtros son los que el PM dejó configurados.">
 
 **Pieza visual.**
-**Qué muestra.** El Backoffice de un cliente en Chile, tal como lo ve un ejecutivo. Una fila de filtros arriba, con el de fecha desplegado y su calendario. Debajo, la tabla de solicitudes.
-Las columnas, en su orden: el número de solicitud, el solicitante con su nombre y su documento uno debajo del otro, el producto, la etapa y la situación. Y al final de cada fila un enlace para entrar a la solicitud. **Lo que hace la pieza.** Las cabeceras están escritas en el vocabulario del cliente, no en el del sistema. Solicitante, no `applicantName`. Eso son los displayName funcionando, sin que el texto tenga que señalarlo.
-Y el filtro de fecha abierto con un calendario prueba el párrafo del mapeo, que dice que el filtro ya sabe cómo mostrarse según el dato. **Lo que no puede aparecer.** Ni un panel lateral, ni un outline de selección, ni nada que sugiera que se puede configurar desde ahí. Esto es el resultado, no la herramienta. Si se cuela cualquier rastro del configurador, la pieza y su pie se contradicen.
+**Qué muestra.** El Backoffice de un cliente en Chile, tal como lo ve un ejecutivo. Arriba la fila de filtros (N° de solicitud, Empresa, Fecha de creación, Etapa y Estado) con el botón Aplicar filtros al final, y el de fecha desplegado con su calendario. Debajo, la tabla de solicitudes.
+Las columnas, en su orden: el número de solicitud, el solicitante con su nombre y su RUT uno debajo del otro, el producto, la etapa y el estado. Se entra a una solicitud con clic en la fila.
+**Lo que hace la pieza.** Las cabeceras están escritas en el vocabulario del cliente, no en el del sistema. Solicitante, no `applicantName`. Y el filtro de fecha abierto con un calendario prueba que el filtro ya sabe cómo mostrarse según el dato.
+**Lo que no puede aparecer.** Ni un panel lateral, ni un outline de selección, ni la sección Configuración en el sidebar, ni nada que sugiera que se puede configurar desde ahí.
 
 ![b4_backoffice_configurado_filtro_abierto.svg](case-3/b4_backoffice_configurado_filtro_abierto.svg)
 
@@ -142,7 +137,7 @@ Antes de diseñar revisé patrones de productos enterprise, especialmente de tab
 <Visual id="c3-panel-de-columna" caption="Recreación del panel de una columna. El PM elige qué datos lleva, en qué orden y cómo se ven.">
 
 **Pieza visual.**
-**Qué muestra.** El panel de configuración de la columna del solicitante, estático y de cerca. Arriba el nombre visible de la columna. Debajo, los dos datos que lleva, en su orden, con un control para reordenarlos y otro para añadir uno más. Y para cada dato, cómo se muestra.
+**Qué muestra.** De cerca, solo el panel de la columna Solicitante. Arriba el nombre visible. Debajo, dos cards de dato en orden (applicantName y applicantDocument), cada una con su texto si no llega el dato y su diseño (color y tamaño), y un botón para añadir otra. Después las opciones de la columna (Permitir ordenar y Fijar columna) y al final Eliminar columna.
 **Qué tiene que entenderse.** Que una columna no es un dato, es un contenedor de datos con su propio orden y su propia presentación.
 
 ![u6_panel_columna_solicitante.svg](case-3/u6_panel_columna_solicitante.svg)
@@ -156,11 +151,11 @@ Cada pestaña se alimenta de dos formas. Si el dato viene de una fuente que el s
 <Visual id="c3-pestanas-del-detalle" caption="Recreación de cómo se crean las pestañas del detalle desde un modal. El contenido de cada una se conecta a una fuente o tiene una maqueta propia.">
 
 **Pieza visual.**
-**Formato.** Vídeo mudo, en bucle, cinco segundos y medio. Sin zoom: el prototipo lo dibujas tú, así que el modal se hace grande desde el principio.
-**Uno, un segundo y medio.** El detalle de una solicitud. Arriba la cabecera con los datos del sistema. Debajo, un solo tab, Información general, seleccionado, con contenido dummy. A la derecha de los tabs, el botón de editar.
-**Dos, un segundo.** Clic en editar. Se abre el modal con la lista de tabs, que de momento tiene uno.
-**Tres, dos segundos.** Se añade un tab. Se escribe el nombre y se elige el tipo entre las dos opciones. Aquí hay que dar tiempo: es lo único que el vídeo tiene que enseñar de verdad.
-**Cuatro, un segundo.** Guardar. El modal se cierra y aparece el segundo tab al lado del primero. El primero sigue seleccionado y su contenido no cambia.
+**Formato.** Vídeo mudo, en bucle, unos siete segundos y medio. Configuración › Detalle, con la solicitud de Panadería Los Almendros.
+**Uno, un segundo y medio.** La cabecera con los datos de la solicitud. Debajo, un solo tab, Información general, seleccionado, con su vista previa. A la derecha de los tabs, el botón +.
+**Dos, un segundo.** Clic en +. Se abre el modal con la lista de pestañas, que de momento tiene una.
+**Tres, tres segundos y medio.** Clic en Añadir pestaña. Se escribe "Riesgo", se elige el tipo API entre Custom y API, y en el selector que aparece se elige la API de Riesgo. Aquí hay que dar tiempo: es lo único que el vídeo tiene que enseñar de verdad.
+**Cuatro, un segundo.** Guardar. El modal se cierra y aparece Riesgo al lado de Información general, que sigue seleccionada y su contenido no cambia.
 **Reposo, un segundo, y reinicia.**
 **Lo que arruina la pieza.** Que el tab nuevo se seleccione solo al crearse, porque entonces el lector cree que configurar es navegar. Que el modal tarde en abrirse. Y que aparezca cualquier rastro del editor visual.
 
@@ -170,16 +165,16 @@ Cada pestaña se alimenta de dos formas. Si el dato viene de una fuente que el s
 
 </Visual>
 
-## Lo que vino después del lanzamiento
+## Después del lanzamiento
 
 El configurador salió a producción. Seguí diseñando funcionalidades que lo ampliaron, como los permisos por roles, la configuración de acciones, y el constructor de etapas y estados.
 
-Ahí decidí cómo se verían las etapas y estados en el Backoffice. El PM elige entre siete colores y cuatro jerarquías visuales, al final ve un preview antes de guardar. Con dos clics podía elegir entre veintiocho combinaciones.
+Ahí decidí cómo se verían las etapas y los estados en el Backoffice. El PM elegía una jerarquía visual entre cuatro y un color entre siete, y veía el resultado mientras lo elegía. Con dos clics tenía veintiocho combinaciones, y podía aplicar el mismo estilo a varias etapas a la vez.
 
 <Visual id="c3-estilos-de-etapa" caption="Recreación de un color y una jerarquía. El PM ve cómo queda la etapa antes de guardarla.">
 
 **Pieza visual.**
-**Qué muestra.** Las siete opciones de color en una fila, las cuatro jerarquías en otra, una elegida en cada una, y el badge resultante.
+**Qué muestra.** Configuración › Etapas y estados, en Diseño. A la izquierda, el árbol de etapas con Evaluación seleccionada. A la derecha, de arriba abajo: la vista previa del badge, las cuatro jerarquías (relleno claro elegido) y los siete colores (amarillo elegido). El botón Guardar está en el header.
 **Qué tiene que entenderse.** Que son dos clics y que el resultado se ve antes de guardar.
 
 ![u7_configurador_estilos_etapa.svg](case-3/u7_configurador_estilos_etapa.svg)
@@ -190,26 +185,26 @@ Ahí decidí cómo se verían las etapas y estados en el Backoffice. El PM elige
 
 <Part label="Los límites">
 
-## Lo que el configurador no pudo
+## Lo que el MVP no pudo
 
-Según el modelo de datos, una etapa podía tener subetapas y cualquiera de las dos podía apuntar a cualquier otra del esquema. Es lo que hace falta cuando el solicitante puede volver a etapas anteriores en el flujo.
+Quería que el PM pudiera darle diseño a todos los datos de una vez, pero no entró en el MVP. Para cambiar un color había que hacerlo columna por columna, dato por dato. Lo dejé todo predefinido en un gris y al final casi nadie lo cambió. Si lo hubiera sabido, no lo habría pedido desarrollar.
 
-Para establecer la conexión de las etapas se usaron selects, sin ninguna ayuda visual para que el PM entendiera lo que hacía. Quise un visualizador para esto pero no se pudo construir.
+Con las etapas pasaba algo parecido. Una etapa podía tener subetapas, y cualquiera de las dos podía apuntar a cualquier otra del esquema. Esa conexión se configuraba con un select por etapa, así que con muchas etapas era difícil entender lo que se había armado. Quise un visualizador para esto pero no se pudo construir.
 
 <Visual id="c3-etapas-y-estados" alt="Un punto ocre recorre las etapas: de Registro pasa por OTP a Evaluación, vuelve a Registro y sigue por Evaluación y Oferta hasta Firma.">
 
 **Pieza visual.**
-**Qué muestra.** Las etapas en una fila, con sus conexiones, incluida una que vuelve atrás. Y los estados como una banda transversal, sin secuencia.
-**Qué tiene que entenderse.** Que son dos ejes distintos: uno es un recorrido que puede ir y volver, el otro es una condición que puede darse en cualquier punto.
-esta es la que menos margen tiene: si le añades más etapas o más conexiones se convierte en el desastre que el visualizador vino a resolver, y entonces la pieza contradice al párrafo. Cuatro etapas, una subetapa y un retorno es el máximo.
+**Qué muestra.** Un punto ocre recorre las etapas: de Registro pasa por OTP a Evaluación, vuelve a Registro y sigue por Evaluación y Oferta hasta Firma.
+**Qué tiene que entenderse.** Que las etapas son un recorrido que puede volver atrás.
+**Límite.** Cuatro etapas, una subetapa y un retorno es el máximo: con más, la pieza se convierte en el desastre que el visualizador vino a resolver.
 
 ![u7_etapas_estados_con_otp.svg](case-3/u7_etapas_estados_con_otp.svg)
 
 </Visual>
 
-## Dejé de entregar diseños
+## La última funcionalidad
 
-En mis últimos meses en la empresa me pidieron el diseño de un visualizador de ese flujo. En vez de diseñar en Figma pedí el esquema del producto más enredado que existía y le pedí a Claude que me lo renderizara, para ver si el problema era tan grave como creía. Lo era.
+En meses posteriores me pidieron el diseño del visualizador de las etapas. En vez de diseñar en Figma pedí el esquema del producto más enredado que existía y le pedí a Claude que me lo renderizara, para ver si el problema era tan grave como creía. Lo era.
 
 El front levantó una prueba de concepto con React Flow y a partir de ahí la iteré yo. Puse una fórmula para posicionar los nodos, de modo que ninguno tapara a otro, y les di los mismos estilos que el PM había elegido en el configurador. No llegué a ver si se desarrolló.
 
