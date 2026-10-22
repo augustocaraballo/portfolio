@@ -20,6 +20,7 @@ import c2ContextoDeLaSkillPoster from "./assets/case-2/c2-contexto-de-la-skill-p
 import c2ContextoDeLaSkillMobilePoster from "./assets/case-2/c2-contexto-de-la-skill-mobile-poster.png";
 import c2Restricciones from "./assets/case-2/c2-restricciones.png";
 import c2RestriccionesMobile from "./assets/case-2/c2-restricciones-mobile.png";
+import c3BackofficeChile from "./assets/case-3/c3-backoffice-chile.png";
 import c3EtapasYEstadosPoster from "./assets/case-3/c3-etapas-y-estados-poster.png";
 import c3EtapasYEstadosMobilePoster from "./assets/case-3/c3-etapas-y-estados-mobile-poster.png";
 import c3OrigenDeLosDatos from "./assets/case-3/c3-origen-de-los-datos.png";
@@ -132,7 +133,7 @@ const pieces = {
     source: c3OrigenDeLosDatos,
     mobile: { ratio: "1/2", source: c3OrigenDeLosDatosMobile },
   },
-  "c3-backoffice-chile": {},
+  "c3-backoffice-chile": { kind: "image", source: c3BackofficeChile },
   "c3-panel-de-columna": {},
   "c3-pestanas-del-detalle": {},
   "c3-estilos-de-etapa": {},
