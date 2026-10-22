@@ -23,6 +23,7 @@ import c2RestriccionesMobile from "./assets/case-2/c2-restricciones-mobile.png";
 import c3BackofficeChile from "./assets/case-3/c3-backoffice-chile.png";
 import c3EtapasYEstadosPoster from "./assets/case-3/c3-etapas-y-estados-poster.png";
 import c3EtapasYEstadosMobilePoster from "./assets/case-3/c3-etapas-y-estados-mobile-poster.png";
+import c3PanelDeColumnaPoster from "./assets/case-3/c3-panel-de-columna-poster.png";
 import c3OrigenDeLosDatos from "./assets/case-3/c3-origen-de-los-datos.png";
 import c3OrigenDeLosDatosMobile from "./assets/case-3/c3-origen-de-los-datos-mobile.png";
 import type { CoverEntry, VisualEntry } from "./types";
@@ -134,7 +135,14 @@ const pieces = {
     mobile: { ratio: "1/2", source: c3OrigenDeLosDatosMobile },
   },
   "c3-backoffice-chile": { kind: "image", source: c3BackofficeChile },
-  "c3-panel-de-columna": {},
+  "c3-panel-de-columna": {
+    kind: "video",
+    ratio: "1040/728",
+    source: {
+      mp4: "/media/case-3/c3-panel-de-columna.mp4",
+      poster: c3PanelDeColumnaPoster,
+    },
+  },
   "c3-pestanas-del-detalle": {},
   "c3-estilos-de-etapa": {},
   "c3-etapas-y-estados": {
