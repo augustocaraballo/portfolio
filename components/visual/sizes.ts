@@ -11,6 +11,7 @@ export const layoutTokens = {
   "--breakpoint-xl": "80rem",
   "--container-frame": "75rem",
   "--container-margin": "6rem",
+  "--container-column": "44rem",
   "--container-rail": "14rem",
   "--spacing-gutter": "clamp(1rem, 0.1rem + 3.75vw, 2.5rem)",
   "--spacing-content-inset": "clamp(1rem, -10.5035rem + 31.0905vw, 9.375rem)",
@@ -40,7 +41,8 @@ function px(token: Token, viewport: number): number {
 
 /**
  * The About body's width: below 1024 px, the window less the content inset
- * on each side; from 1024 px, the frame, minus the margin column and the rail.
+ * on each side; from 1024 px, the case's read column: the frame less the
+ * margin column, the rail and their gaps, at most --container-column.
  */
 function aboutBody(viewport: number): number {
   if (viewport < px("--breakpoint-lg", viewport))
@@ -51,10 +53,11 @@ function aboutBody(viewport: number): number {
     viewport - 2 * gutter,
   );
   const column = px("--spacing-column", viewport);
-  return (
+  return Math.min(
+    px("--container-column", viewport),
     frame -
-    (px("--container-margin", viewport) + column) -
-    (px("--container-rail", viewport) + column)
+      (px("--container-margin", viewport) + column) -
+      (px("--container-rail", viewport) + 2 * column),
   );
 }
 

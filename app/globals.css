@@ -1239,9 +1239,6 @@
     margin-top: var(--spacing-stack);
   }
   @media (width >= 64rem) {
-    .about-body > :is(p, h2) {
-      max-width: var(--container-measure);
-    }
     figcaption {
       max-width: var(--container-measure);
     }
@@ -1295,15 +1292,18 @@
       grid-column: 2;
     }
   }
-  /* From 1024 px: text on the reading column, headings' lines starting
-     where their text does, pieces as wide as the case's. */
+  /* From 1024 px: the case's column, text and pieces edge to edge. It
+     starts on read-start and is as wide as the case's read column: at most
+     --container-column, and less where the window is narrower, with the
+     rail's width and its two gaps still free at the right. */
   @media (width >= 64rem) {
     .about-body {
       padding-left: calc(var(--container-margin) + var(--spacing-column));
-      padding-right: calc(var(--container-rail) + var(--spacing-column));
-    }
-    .about-body > h2 {
-      max-width: none;
+      padding-right: max(
+        var(--container-rail) + 2 * var(--spacing-column),
+        100% - var(--container-margin) - var(--spacing-column) -
+          var(--container-column)
+      );
     }
   }
 
