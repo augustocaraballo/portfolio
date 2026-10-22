@@ -59,7 +59,7 @@ const pieces = {
   "c1-arbol-espejo-de-layers": {},
   "c1-estilos-vs-logica": {
     kind: "video",
-    ratio: "383/256",
+    ratio: "383/224",
     source: {
       mp4: "/media/case-1/c1-estilos-vs-logica.mp4",
       poster: c1EstilosVsLogicaPoster,
