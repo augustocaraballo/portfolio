@@ -1458,17 +1458,17 @@
   }
 
   /* --------------------------------------------------------------------
-   * The home from 1024 px: two columns on its own grid, the welcome at the
-   * left and the cases at the right. The welcome sticks below the header
-   * while the cases scroll, and the end of the grid (before the footer)
-   * lets it go. Only where the window is tall enough to hold it whole
-   * (welcome-sticky); otherwise it stays in the flow, never cut off.
+   * The home from 1024 px: two columns, the welcome at the left and the
+   * cases at the right, on the page's own grid (the body's, in the
+   * utilities layer at the end of this file). The welcome sticks below the
+   * header while the cases scroll, and its column runs to the end of the
+   * page, so it never lets go. Only where the window is tall enough to
+   * hold it whole (welcome-sticky); otherwise it stays in the flow, never
+   * cut off.
    * ------------------------------------------------------------------ */
   @media (width >= 64rem) {
     .home-layout {
       display: grid;
-      grid-template-columns: [welcome-start] 2fr [welcome-end cases-start] 3fr [cases-end];
-      column-gap: var(--spacing-column);
       align-items: start;
     }
     /* In the flow (a window too low for it to stick), a module below
@@ -1494,6 +1494,96 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
+    }
+  }
+}
+
+/*
+ * The home from 1024 px: the body is the grid, so the welcome's column can
+ * run past <main> to the end of the page, beside the footer. The DOM does
+ * not change: the footer stays the body's own (contentinfo), after <main>.
+ * Columns: the frame's width (as page-frame: the gutter at least, at most
+ * --container-frame), split 2:3 around --spacing-column, with the margins
+ * outside. Rows: the header, the translation notice (empty when there is
+ * none), the content and the footer. <main> and .home-layout take the
+ * body's lines through subgrid. Here, in the utilities layer, it overrides
+ * the body's flex, page-frame and <main>'s padding.
+ */
+@layer utilities {
+  @media (width >= 64rem) {
+    body:has(.home-layout) {
+      --home-frame: min(
+        100% - 2 * var(--spacing-gutter),
+        var(--container-frame)
+      );
+      display: grid;
+      grid-template-columns:
+        [full-start] minmax(0, 1fr)
+        [welcome-start] calc(
+          (var(--home-frame) - var(--spacing-column)) * 2 / 5
+        )
+        [welcome-end] var(--spacing-column)
+        [cases-start] calc((var(--home-frame) - var(--spacing-column)) * 3 / 5)
+        [cases-end] minmax(0, 1fr)
+        [full-end];
+      grid-template-rows:
+        [header-start] var(--header-height)
+        [header-end notice-start] auto
+        [notice-end content-start] 1fr
+        [content-end footer-start] auto
+        [footer-end];
+    }
+    /* The header's row is its fixed height from 1024 px, but its area runs
+       to the end: a sticky element sticks only inside its grid area. */
+    body:has(.home-layout) > header {
+      grid-column: full;
+      grid-row: header-start / footer-end;
+      align-self: start;
+    }
+    body:has(.home-layout) > main {
+      grid-column: full;
+      grid-row: notice-start / footer-end;
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-template-rows: subgrid;
+      padding-bottom: 0;
+    }
+    /* The translation notice, edge to edge as on any page. */
+    body:has(.home-layout) > main > :not(.home-layout) {
+      grid-column: full;
+      grid-row: notice;
+    }
+    body:has(.home-layout) .home-layout {
+      grid-column: full;
+      grid-row: content-start / footer-end;
+      grid-template-columns: subgrid;
+      grid-template-rows: subgrid;
+      max-width: none;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+    body:has(.home-layout) .home-welcome {
+      grid-row: content-start / footer-end;
+    }
+    /* <main>'s space before the footer, now the cases' own. */
+    body:has(.home-layout) .home-cases {
+      grid-row: content;
+      padding-bottom: calc(var(--spacing) * 32);
+    }
+    /* The footer under the cases only: its line bleeds from the cases'
+       column to the page's right edge, like the header's; its links stay
+       centred on the cases' column. */
+    body:has(.home-layout) > footer {
+      grid-column: cases-start / full-end;
+      grid-row: footer;
+      display: grid;
+      grid-template-columns: subgrid;
+    }
+    body:has(.home-layout) > footer > .page-frame {
+      grid-column: cases;
+      max-width: none;
+      margin-inline: 0;
+      padding-inline: 0;
     }
   }
 }
