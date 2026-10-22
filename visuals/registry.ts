@@ -16,6 +16,8 @@ import c1EstilosVsLogicaPoster from "./assets/case-1/c1-estilos-vs-logica-poster
 import c1EstilosVsLogicaMobilePoster from "./assets/case-1/c1-estilos-vs-logica-mobile-poster.png";
 import c1PlugAndPlayPoster from "./assets/case-1/c1-plug-and-play-poster.png";
 import c1PlugAndPlayMobilePoster from "./assets/case-1/c1-plug-and-play-mobile-poster.png";
+import c1VariablesDeJavascript from "./assets/case-1/c1-variables-de-javascript.svg";
+import c1VariablesDeJavascriptMobile from "./assets/case-1/c1-variables-de-javascript-mobile.svg";
 import c2CadenaDePublicacionPoster from "./assets/case-2/c2-cadena-de-publicacion-poster.png";
 import c2CadenaDePublicacionMobilePoster from "./assets/case-2/c2-cadena-de-publicacion-mobile-poster.png";
 import c2ContextoDeLaSkillPoster from "./assets/case-2/c2-contexto-de-la-skill-poster.png";
@@ -75,7 +77,11 @@ const pieces = {
     source: c1ComponentesDeFigma,
     mobile: { ratio: "1/1", source: c1ComponentesDeFigmaMobile },
   },
-  "c1-variables-de-javascript": {},
+  "c1-variables-de-javascript": {
+    kind: "image",
+    source: c1VariablesDeJavascript,
+    mobile: { ratio: "1/1", source: c1VariablesDeJavascriptMobile },
+  },
   "c1-diagrama-de-la-reunion": { kind: "image", source: c1DiagramaDeLaReunion },
   "c1-otp-como-nodo": {},
   "c1-modal-instanciar": {},
