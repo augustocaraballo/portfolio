@@ -9,6 +9,8 @@ import aboutGaleria07 from "./assets/about/about-galeria-07.jpg";
 import aboutGaleria08 from "./assets/about/about-galeria-08.jpg";
 import aboutMapaTotalWar from "./assets/about/about-mapa-total-war.jpg";
 import aboutTurinDarkSouls from "./assets/about/about-turin-dark-souls.jpg";
+import c1ComponentesDeFigma from "./assets/case-1/c1-componentes-de-figma.png";
+import c1ComponentesDeFigmaMobile from "./assets/case-1/c1-componentes-de-figma-mobile.png";
 import c1DiagramaDeLaReunion from "./assets/case-1/c1-diagrama-de-la-reunion.png";
 import c1EstilosVsLogicaPoster from "./assets/case-1/c1-estilos-vs-logica-poster.png";
 import c1EstilosVsLogicaMobilePoster from "./assets/case-1/c1-estilos-vs-logica-mobile-poster.png";
@@ -68,7 +70,11 @@ const pieces = {
       },
     },
   },
-  "c1-componentes-de-figma": {},
+  "c1-componentes-de-figma": {
+    kind: "image",
+    source: c1ComponentesDeFigma,
+    mobile: { ratio: "1/1", source: c1ComponentesDeFigmaMobile },
+  },
   "c1-variables-de-javascript": {},
   "c1-diagrama-de-la-reunion": { kind: "image", source: c1DiagramaDeLaReunion },
   "c1-otp-como-nodo": {},
