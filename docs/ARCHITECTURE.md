@@ -1488,6 +1488,8 @@ Nada de esto se rellena sin Augusto.
   pantalla.
 - Al producir las portadas: archivo 16:9 de 1600×900, con lo importante al centro,
   porque la misma portada se recorta a 16:9 en el inicio y a 3:1 en el caso.
+- Por explorar, sin implementar: portada del caso a todo el ancho en las páginas
+  internas de los casos.
 
 **Por decidir al diseñar las piezas visuales**
 - Estilos del campo sin uso tras quitarlo de las aperturas (field, field-bleed,
