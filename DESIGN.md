@@ -217,8 +217,8 @@ Valores a 390 px y a 1440 px para los tokens con `clamp()` (1 rem = 16 px; 1 vw 
 
 | Token | Tamaño | A 390 px | A 1440 px | Interlineado | Peso | Tracking | Uso |
 |---|---|---|---|---|---|---|---|
-| `--text-display` | `clamp(2rem, 1.15rem + 2vw, 3.25rem)` | 32 px | 47,2 px (52 px desde 1680 px) | 1 | 600 | `--tracking-display` | El h1 de un caso, del About, del 404 y de la bienvenida del inicio (máx. 20 ch en openers). |
-| `--text-title` | `clamp(1.375rem, 1.1rem + 1.1vw, 2rem)` | 22 px | 32 px | 1.15 | 600 | `--tracking-heading` | El título de un caso en una lista. |
+| `--text-display` | `clamp(2rem, 1.15rem + 2vw, 3.25rem)` | 32 px | 47,2 px (52 px desde 1680 px) | 1 | 600 | `--tracking-display` | El h1 del About, del 404 y de la bienvenida del inicio (máx. 20 ch en openers). |
+| `--text-title` | `clamp(1.375rem, 1.1rem + 1.1vw, 2rem)` | 22 px | 32 px | 1.15 | 600 | `--tracking-heading` | El título de un caso en una lista y el h1 de la página de un caso. |
 | `--text-heading` | 1.625rem | 26 px | 26 px | 1.2 | 600 | `--tracking-heading` | h2 de sección. |
 | `--text-heading-sm` | 1.1875rem | 19 px | 19 px | 1.3 | 600 | normal | h3. |
 | `--text-lead` | 1.25rem | 20 px | 20 px | 1.5 | 400 | normal | Contexto del opener, primer párrafo del About, citas, Resultados. |
@@ -251,9 +251,9 @@ Por qué: sin él, la ツ salía de la fuente japonesa que tuviera el sistema de
 | Token | Valor | A 390 px | A 1440 px | Uso |
 |---|---|---|---|---|
 | `--spacing-inline` | 0.75rem | 12 px | 12 px | Entre elementos en línea; lo que la capa de una fila sobresale a cada lado; la sangría de la barra de sección actual. |
-| `--spacing-stack` | 1rem | 16 px | 16 px | Entre párrafos; de la línea de un h2 a su texto; su `scroll-margin-top`; del filete al rótulo en Resultados; entre pares apilados de la ficha. |
+| `--spacing-stack` | 1rem | 16 px | 16 px | Entre párrafos; de la línea de un h2 del About a su texto; el `scroll-margin-top` de los h2; del filete al rótulo en Resultados; entre pares apilados de la ficha. |
 | `--spacing-group` | 1.5rem | 24 px | 24 px | Dentro de un grupo: un rótulo y su contenido, un h2 y lo que sigue, entre etiquetas; arriba y abajo en el footer. |
-| `--spacing-module` | 2.5rem | 40 px | 40 px | Entre bloques: sobre cada h2 (casos, About), piezas, tablas, citas y el texto que sigue a una pieza o a la ficha. |
+| `--spacing-module` | 2.5rem | 40 px | 40 px | Entre bloques: sobre cada h2 del About (en los casos, 48 px), piezas, tablas, citas y el texto que sigue a una pieza o a la ficha. |
 | `--spacing-section` | 4rem | 64 px | 64 px | Del header a la apertura (inicio, About); al cerrar Resultados; sobre el divisor final y sobre "otros casos". |
 | `--spacing-field-inset` | `clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)` | 40 px | 72 px | Arriba y abajo del contenido de un campo. Sin uso desde que las aperturas y el footer pasaron al papel (ver ARCHITECTURE §11). |
 | `--spacing-content-inset` | `clamp(1rem, -10.5035rem + 31.0905vw, 9.375rem)` | 16 px | — (150 px a 1023) | Solo por debajo de 1024 px, en los casos y el About: el margen del contenido a la ventana. 16 px hasta 592 px; desde ahí sube en línea recta hasta 150 px en 1023 (70,7 px a 768, 111,8 a 900). El texto nunca se angosta al agrandar la ventana (crece 0,38 px por px); a 1024 entra la retícula y vuelve a 560. La portada del caso, el header y el footer siguen con el gutter. |
@@ -344,7 +344,7 @@ El h1 de la página en tinta sobre `--color-paper`, sin campo y sin líneas prop
 Un solo bloque sobre `--color-paper`, sin campo y sin filetes a sangre propios: portada, título, contexto y año, y la ficha, en ese orden en todos los anchos. La única línea a sangre que queda arriba es la del header (y, en /en, la del aviso de traducción); la ficha abre con su filete `--color-rule`, y la línea del h2 "Resumen" cierra el bloque.
 - **Espacios:** 32 px del header a la portada (`calc(var(--spacing) * 8)`, ocho unidades base: la escala no tiene un paso de 32); `--spacing-group` (24 px) de la portada al título, del título al contexto y del contexto a la ficha. "Resumen" sigue a `--spacing-module` (40 px) de la ficha, como todo lo que sigue a una tabla o a una pieza.
 - **Portada:** la pinta la página (no el MDX), pendiente: marco `--color-line` con sus marcas de esquina, sin color. Banda 3:1 desde 768 px y 2:1 por debajo. Desde 1024 px va de `read-start` a `space-end`.
-- **Título y contexto:** los mismos tamaños de siempre (título a `--text-display`, a todo el ancho, sin límite de caracteres, con `text-wrap: balance`; contexto a `--text-lead`, a la medida desde 1024 px y a todo el ancho por debajo). Título y contexto en `--color-ink`; el año en `--color-ink-muted`, en un `<time>`: la jerarquía es solo de color, como en el inicio. Sin etiquetas. Desde 1024 px van de `read-start` a `space-end`, y la columna de margen queda libre.
+- **Título y contexto:** los mismos tamaños de siempre (título a `--text-title`, un paso debajo de los otros openers, a todo el ancho, sin límite de caracteres, con `text-wrap: balance`; contexto a `--text-lead`, a la medida desde 1024 px y a todo el ancho por debajo). Título y contexto en `--color-ink`; el año en `--color-ink-muted`, en un `<time>`: la jerarquía es solo de color, como en el inicio. Sin etiquetas. Desde 1024 px van de `read-start` a `space-end`, y la columna de margen queda libre.
 - **Primera pantalla:** portada, título, contexto y ficha entran completos a 1440×900 (la ficha termina en unos 780 px) y a 390×844 (unos 690 px).
 
 ### Ficha (Rol, Equipo, Qué hice yo)
@@ -383,7 +383,7 @@ En los casos 1 y 3, después de Resultados: el caso en corto para el Product Lea
 ### Grupos del caso: el problema, la solución y los límites
 Después del resumen (Resumen, Resultados y, en los casos 1 y 3, Cómo lo pensé) empieza el caso de verdad, y los tres casos se segmentan igual, con el arco que comparten: "El problema", "La solución" y "Los límites". Cada grupo abre con un rótulo entre la línea y el título de su primer h2: **línea → rótulo → título**. Nunca arriba de la línea, donde se leería como el cierre de la sección anterior. Resumen, Resultados, Cómo lo pensé y el cierre (divisor y procedencia) van fuera de los grupos, sin rótulo.
 - **Rótulo:** la voz mono de los rótulos de la ficha (`--font-mono`, `--text-meta`), en `--color-ink-muted`, sin mayúsculas forzadas. Desde 1024 px va de `read-start` a `space-end`, como la línea.
-- **Espacios:** el rótulo lleva la línea (`--color-rule`, como la de los h2) a `--spacing-section` (64 px) de lo anterior y `--spacing-stack` (16 px) de la línea al texto; del rótulo al título, `--spacing` (4 px). Los demás h2 del grupo siguen a `--spacing-module` (40 px). En el caso 2 el primer grupo viene después de Resultados: los 64 px son los del rótulo y no se suman a otros.
+- **Espacios:** el rótulo lleva la línea (`--color-rule`, como la de los h2) a `--spacing-section` (64 px) de lo anterior y 32 px (`--spacing` × 8) de la línea al texto; del rótulo al título, 8 px (`--spacing` × 2). Los demás h2 del caso van a 48 px (`--spacing` × 12) de lo anterior, con 32 px de la línea a su texto. En el caso 2 el primer grupo viene después de Resultados: los 64 px son los del rótulo y no se suman a otros.
 - **Al saltar** desde el índice al primer h2 de un grupo, su `scroll-margin-top` cuenta el rótulo, así que la línea queda bajo el header en el mismo lugar que la de cualquier h2.
 - **Estructura:** cada grupo es una `<section>` nombrada por su rótulo (`aria-labelledby`), con `display: contents`: no ocupa caja y sus bloques siguen siendo celdas de la retícula del cuerpo. Los h2 no cambian de nivel. Verificado: VoiceOver en Safari anuncia "El problema, región", y Chrome expone la sección como región.
 

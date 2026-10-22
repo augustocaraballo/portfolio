@@ -658,6 +658,13 @@
   .opener > .opener-title {
     max-width: 20ch;
   }
+  /* A case's title a step below the other openers: the next step down the
+     scale, so the case's own content weighs more. */
+  .case-opening > .opener-title {
+    font-size: var(--text-title);
+    line-height: var(--text-title--line-height);
+    letter-spacing: var(--tracking-heading);
+  }
   .opener-context {
     margin-top: var(--spacing-group);
     font-size: var(--text-lead);
@@ -759,11 +766,13 @@
   /*
    * Section headings: the line above, in the hairline grey of the facts'
    * rule (--color-rule), starts where the text does, on the reading
-   * column's edge, and runs to the rail.
+   * column's edge, and runs to the rail. 48 px above the line and 32 px
+   * from the line to the text, in base units: the scale has no 48 or 32
+   * step.
    */
   :is(.case-body, .case-part) > h2 {
-    margin-top: var(--spacing-module);
-    padding-top: var(--spacing-stack);
+    margin-top: calc(var(--spacing) * 12);
+    padding-top: calc(var(--spacing) * 8);
     border-top: var(--border-hairline) solid var(--color-rule);
     font-size: var(--text-heading);
     line-height: var(--text-heading--line-height);
@@ -799,7 +808,7 @@
   }
   .case-part > .case-part-label {
     margin-top: var(--spacing-section);
-    padding-top: var(--spacing-stack);
+    padding-top: calc(var(--spacing) * 8);
     border-top: var(--border-hairline) solid var(--color-rule);
     font-family: var(--font-mono);
     font-size: var(--text-meta);
@@ -808,12 +817,12 @@
   }
   /* A jump to the first ## keeps its line and label in view. */
   .case-part > .case-part-label + h2 {
-    margin-top: var(--spacing);
+    margin-top: calc(var(--spacing) * 2);
     padding-top: 0;
     border-top: 0;
     scroll-margin-top: calc(
-      2 * var(--spacing-stack) + var(--border-hairline) + var(--text-meta) *
-        var(--text-meta--line-height) + var(--spacing)
+      var(--spacing-stack) + var(--spacing) * 8 + var(--border-hairline) +
+        var(--text-meta) * var(--text-meta--line-height) + var(--spacing) * 2
     );
   }
   @media (width >= 64rem) {
