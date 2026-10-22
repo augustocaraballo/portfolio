@@ -11,7 +11,7 @@ import aboutMapaTotalWar from "./assets/about/about-mapa-total-war.jpg";
 import aboutTurinDarkSouls from "./assets/about/about-turin-dark-souls.jpg";
 import c1ComponentesDeFigma from "./assets/case-1/c1-componentes-de-figma.png";
 import c1ComponentesDeFigmaMobile from "./assets/case-1/c1-componentes-de-figma-mobile.png";
-import c1DiagramaDeLaReunion from "./assets/case-1/c1-diagrama-de-la-reunion.png";
+import c1DiagramaDeLaReunion from "./assets/case-1/c1-diagrama-de-la-reunion.svg";
 import c1EstilosVsLogicaPoster from "./assets/case-1/c1-estilos-vs-logica-poster.png";
 import c1EstilosVsLogicaMobilePoster from "./assets/case-1/c1-estilos-vs-logica-mobile-poster.png";
 import c1PlugAndPlayPoster from "./assets/case-1/c1-plug-and-play-poster.png";
@@ -22,14 +22,14 @@ import c2CadenaDePublicacionPoster from "./assets/case-2/c2-cadena-de-publicacio
 import c2CadenaDePublicacionMobilePoster from "./assets/case-2/c2-cadena-de-publicacion-mobile-poster.png";
 import c2ContextoDeLaSkillPoster from "./assets/case-2/c2-contexto-de-la-skill-poster.png";
 import c2ContextoDeLaSkillMobilePoster from "./assets/case-2/c2-contexto-de-la-skill-mobile-poster.png";
-import c2Restricciones from "./assets/case-2/c2-restricciones.png";
-import c2RestriccionesMobile from "./assets/case-2/c2-restricciones-mobile.png";
+import c2Restricciones from "./assets/case-2/c2-restricciones.svg";
+import c2RestriccionesMobile from "./assets/case-2/c2-restricciones-mobile.svg";
 import c3BackofficeChile from "./assets/case-3/c3-backoffice-chile.png";
 import c3EtapasYEstadosPoster from "./assets/case-3/c3-etapas-y-estados-poster.png";
 import c3EtapasYEstadosMobilePoster from "./assets/case-3/c3-etapas-y-estados-mobile-poster.png";
 import c3PanelDeColumnaPoster from "./assets/case-3/c3-panel-de-columna-poster.png";
-import c3OrigenDeLosDatos from "./assets/case-3/c3-origen-de-los-datos.png";
-import c3OrigenDeLosDatosMobile from "./assets/case-3/c3-origen-de-los-datos-mobile.png";
+import c3OrigenDeLosDatos from "./assets/case-3/c3-origen-de-los-datos.svg";
+import c3OrigenDeLosDatosMobile from "./assets/case-3/c3-origen-de-los-datos-mobile.svg";
 import type { CoverEntry, VisualEntry } from "./types";
 
 // Every <Visual> in the MDX has one entry here, in the order the pages use
