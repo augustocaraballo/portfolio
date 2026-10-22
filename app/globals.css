@@ -1570,17 +1570,14 @@
       grid-row: content;
       padding-bottom: calc(var(--spacing) * 32);
     }
-    /* The footer under the cases only: its line bleeds from the cases'
-       column to the page's right edge, like the header's; its links stay
-       centred on the cases' column. */
+    /* The footer under the cases only, as wide as their column: its line
+       starts and ends with the index's rows, and its links are centred
+       on them. */
     body:has(.home-layout) > footer {
-      grid-column: cases-start / full-end;
+      grid-column: cases;
       grid-row: footer;
-      display: grid;
-      grid-template-columns: subgrid;
     }
     body:has(.home-layout) > footer > .page-frame {
-      grid-column: cases;
       max-width: none;
       margin-inline: 0;
       padding-inline: 0;
