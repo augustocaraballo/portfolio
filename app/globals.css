@@ -773,9 +773,9 @@
    * rule (--color-rule), starts where the text does, on the reading
    * column's edge, and runs to the rail. 48 px above the line and 32 px
    * from the line to the text, in base units: the scale has no 48 or 32
-   * step.
+   * step. The About's h2 share the rule, so both pages keep one rhythm.
    */
-  :is(.case-body, .case-part) > h2 {
+  :is(.case-body, .case-part, .about-body) > h2 {
     margin-top: calc(var(--spacing) * 12);
     padding-top: calc(var(--spacing) * 8);
     border-top: var(--border-hairline) solid var(--color-rule);
@@ -797,7 +797,7 @@
     line-height: var(--text-heading-sm--line-height);
     font-weight: var(--font-weight-semibold);
   }
-  :is(.case-body, .case-part) > :is(h2, h3) + * {
+  :is(.case-body, .case-part, .about-body) > :is(h2, h3) + * {
     margin-top: var(--spacing-group);
   }
 
@@ -1251,18 +1251,6 @@
     margin-top: var(--spacing-module);
     font-size: var(--text-lead);
     line-height: var(--text-lead--line-height);
-  }
-  .about-body > h2 {
-    margin-top: var(--spacing-module);
-    padding-top: var(--spacing-stack);
-    border-top: var(--border-hairline) solid var(--color-rule);
-    font-size: var(--text-heading);
-    line-height: var(--text-heading--line-height);
-    letter-spacing: var(--tracking-heading);
-    font-weight: var(--font-weight-semibold);
-  }
-  .about-body > h2 + * {
-    margin-top: var(--spacing-group);
   }
   .about-body > figure {
     margin-top: var(--spacing-module);
