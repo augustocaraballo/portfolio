@@ -167,6 +167,9 @@
   --container-frame: 75rem;
   /* The reading measure: about 80 characters of Hanken at --text-body. */
   --container-measure: 40rem;
+  /* A case's one column from 1024 px: its text and its pieces, edge to
+     edge, as on a tablet. */
+  --container-column: 44rem;
   /* The home welcome's summary from 1024 px: about 31 characters a line at
      --text-lead, so it stays short and clear of the case index. */
   --container-welcome: 30ch;
@@ -628,7 +631,7 @@
     display: grid;
     grid-template-columns:
       [margin-start] var(--container-margin)
-      [margin-end read-start] minmax(0, var(--container-measure))
+      [margin-end read-start] minmax(0, var(--container-column))
       [read-end space-start] minmax(0, 1fr)
       [space-end rail-start] var(--container-rail)
       [rail-end];
@@ -721,7 +724,7 @@
   }
   @media (width >= 64rem) {
     :is(.case-body, .case-part) > :is(p, blockquote, h2, h3, details) {
-      max-width: var(--container-measure);
+      max-width: none;
     }
   }
 
@@ -732,11 +735,11 @@
     /* Row 1 is the cover and row 2 the title: the rail starts on the
        title's row, so the summary's link and the h1 share a top. */
     .case-cover {
-      grid-column: read-start / space-end;
+      grid-column: read;
       grid-row: 1;
     }
     .case-opening {
-      grid-column: read-start / space-end;
+      grid-column: read;
       grid-row: 2;
     }
     :is(.case-body, .case-part) > * {
@@ -784,7 +787,7 @@
   }
   @media (width >= 64rem) {
     :is(.case-body, .case-part) > h2 {
-      grid-column: read-start / space-end;
+      grid-column: read;
       max-width: none;
     }
   }
@@ -829,7 +832,7 @@
   }
   @media (width >= 64rem) {
     .case-part > .case-part-label {
-      grid-column: read-start / space-end;
+      grid-column: read;
       max-width: none;
     }
   }
@@ -853,7 +856,7 @@
   }
   @media (width >= 64rem) {
     :is(.case-body, .case-part) > :is(figure, [data-visual-id]) {
-      grid-column: read-start / space-end;
+      grid-column: read;
     }
   }
   /* The video's controls (VisualVideo): a row at its top right corner,
@@ -1022,7 +1025,7 @@
   /* From 1024 px it starts where the title and the text do. */
   @media (width >= 64rem) {
     .case-body > table:first-of-type {
-      grid-column: read-start / space-end;
+      grid-column: read;
     }
   }
 
@@ -1176,7 +1179,7 @@
      scale, so it does not compete with the titles: --text-heading-sm on a
      phone, --text-lead from 640 px. */
   :is(.case-body, .case-part) > blockquote:has(> p > strong:only-child) {
-    max-width: calc(var(--container-measure) + 2 * var(--spacing-group));
+    max-width: none;
     padding: var(--spacing-group);
     border: 0;
     font-family: var(--font-sans);
@@ -1201,7 +1204,7 @@
   }
   @media (width >= 64rem) {
     :is(.case-body, .case-part) > blockquote:has(> p > strong:only-child) {
-      grid-column: read-start / space-end;
+      grid-column: read;
     }
   }
 
@@ -1214,7 +1217,7 @@
   }
   @media (width >= 64rem) {
     .case-body > hr {
-      grid-column: read-start / space-end;
+      grid-column: read;
     }
   }
   .case-body > hr + p {
