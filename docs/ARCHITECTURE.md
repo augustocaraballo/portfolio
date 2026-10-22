@@ -1532,8 +1532,8 @@ Nada de esto se rellena sin Augusto.
   video y aviso de consentimiento.
 - **Imagen Open Graph del inicio:** se decide después de diseñar los casos, junto con
   la bienvenida. La de cada caso sale de su portada (sección 9, SEO).
-- **Caso 1, subtítulos `**1 · …**` y `**2 · …**`:** ¿son subtítulos de las dos piezas que
-  acompañan, o un `###`? Se quedan en Markdown hasta decidirlo.
+- ~~**Caso 1, subtítulos `**1 · …**` y `**2 · …**`:**~~ Resuelto el 2026-10-22: pasan a
+  caption de sus piezas, y las dos piezas quedan seguidas (DECISIONS.md).
 - **Recreaciones en inglés:** tienen datos ficticios en español. ¿Se traducen o se dejan
   en español con datos neutros?
 - **URL de producción:** sin decidir; se resuelve en la fase 6.
