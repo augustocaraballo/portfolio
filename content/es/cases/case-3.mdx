@@ -104,17 +104,15 @@ A la derecha, los antecedentes, solo con sus nombres y sin valores: antecedentes
 
 ## Un Backoffice armado con los nombres del cliente
 
-Esa misma separación de los datos decidía qué venía armado por defecto en cada Backoffice nuevo.
-
-Un PM le carga el modelo de datos del producto y lo primero que ve es una tabla con sus columnas y sus filtros ya ordenados. No empieza por una tabla vacía a la que hay que añadirle su primera columna, porque se usan desde el inicio los datos estandarizados. 
-
-La primera columna tiene el identificador de la solicitud, que es lo que distingue un flujo de otro. La segunda, los datos del solicitante con su nombre y su documento de identificación uno debajo del otro.
+Esa separación decidía qué venía armado en cada Backoffice nuevo. Un PM le carga el modelo de datos del producto y no empieza por una tabla vacía, porque los datos estandarizados ya llegan como columnas y filtros ordenados. Primero el identificador de la solicitud, que es lo que distingue un flujo de otro. Después el solicitante, con su nombre y su documento de identificación uno debajo del otro.
 
 Cada filtro se comporta según el tipo de dato que se le asigne. Un rango para un número, un calendario para una fecha, un campo de búsqueda para un texto. El PM elige el dato y el filtro ya sabe cómo mostrarse.
 
-Esos datos, sin embargo, no los entendía un ejecutivo. En el modelo cada dato tenía su llave, por eso funcionaba sin importar el negocio o la localización, pero era nuestro modelo, no suyo. Propuse que cada dato tuviera además un nombre visible y editable. En Perú la identidad de una empresa es RUC y en Chile es RUT, y en la configuración de cada Backoffice se podía llamar a los datos como los llamaba su ejecutivo.
+Esos datos, sin embargo, no los entendía un ejecutivo. En el modelo cada dato tenía su clave, por eso funcionaba sin importar el negocio o el país, pero era nuestro modelo, no el suyo. Propuse que cada dato tuviera además un nombre visible y editable. En Perú la identidad de una empresa es el RUC y en Chile es el RUT, y cada Backoffice podía llamar a los datos como los llamaba su ejecutivo.
 
-<Visual id="c3-backoffice-chile" alt="Recreación del Backoffice: la lista de solicitudes con las columnas N° de solicitud, Solicitante, Producto, Etapa y Estado, y el filtro Fecha de creación abierto en un calendario de marzo con el rango del 4 al 15." caption="Recreación del Backoffice de un cliente en Chile: el ejecutivo trabaja con las columnas y los filtros que dejó el PM.">
+Para este caso, los estándares no eran los nuestros sino los de ellos.
+
+<Visual id="c3-backoffice-chile" alt="Recreación del Backoffice: la lista de solicitudes con las columnas N° de solicitud, Solicitante, Producto, Etapa y Estado, y el filtro Fecha de creación abierto en un calendario de marzo con el rango del 4 al 15." caption="Recreación del Backoffice de un cliente en Chile. El ejecutivo trabaja con las columnas y los filtros que dejó el PM.">
 
 **Pieza visual.**
 **Qué muestra.** El Backoffice de un cliente en Chile, tal como lo ve un ejecutivo. Arriba la fila de filtros (N° de solicitud, Empresa, Fecha de creación, Etapa y Estado) con el botón Aplicar filtros al final, y el de fecha desplegado con su calendario. Debajo, la tabla de solicitudes.
