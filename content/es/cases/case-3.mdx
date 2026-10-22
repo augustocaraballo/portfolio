@@ -124,13 +124,13 @@ Las columnas, en su orden: el número de solicitud, el solicitante con su nombre
 
 ## Configurar sobre el objeto real
 
-Entre el modelo de datos y el Backoffice que usa el ejecutivo hay una herramienta, y mi primera decisión fue cómo se iba a configurar.
+Para configurar el Backoffice descarté un wizard secuencial, porque obligaría al PM a seguir un orden. Preferí que trabajara directamente sobre el Backoffice y empezara por la parte que necesitara en cada momento.
 
-Descarté un wizard secuencial porque obligaría al PM a seguir un orden de configuración. Preferí que pudiera trabajar directamente sobre el Backoffice y empezar por la parte que necesitara en cada momento.
+Antes de diseñar revisé patrones de productos enterprise, especialmente de tablas y filtros, con análisis como [Data Table Design UX Patterns](https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-data-tables) y [Filter UX Design Patterns](https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-filtering), de Fanny Vassilatos y Ceara Crawshaw en Pencil & Paper.
 
-Antes de diseñar revisé patrones de productos enterprise, especialmente de tablas y filtros, con análisis como [Data Table Design UX Patterns](https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-data-tables) y [Filter UX Design Patterns](https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-filtering), de Fanny Vassilatos y Ceara Crawshaw en Pencil & Paper. A partir de ahí diseñé la experiencia para que se trabajara encima del propio Backoffice. En la tabla de solicitudes, el PM puede arrastrar una columna para moverla, seleccionarla para abrir su configuración y decidir qué datos contiene, en qué orden aparecen y cómo se muestran.
+Al seleccionar una columna se abre a la derecha su panel de configuración. Una columna no es un dato sino un contenedor de datos, y en ese panel el PM decide cuáles lleva, en qué orden van y cómo se muestra cada uno. Así se arma la columna Solicitante, con el nombre y el documento uno debajo del otro.
 
-<Visual id="c3-panel-de-columna" caption="Recreación del panel de una columna. El PM elige qué datos lleva, en qué orden y cómo se ven.">
+<Visual id="c3-panel-de-columna" caption="Recreación del panel de configuración de la columna Solicitante. Cada dato es una card que se expande para elegir su clave, qué mostrar si el dato falta y su color y tamaño.">
 
 **Pieza visual.**
 **Qué muestra.** De cerca, solo el panel de la columna Solicitante. Arriba el nombre visible. Debajo, dos cards de dato en orden (applicantName y applicantDocument), cada una con su texto si no llega el dato y su diseño (color y tamaño), y un botón para añadir otra. Después las opciones de la columna (Permitir ordenar y Fijar columna) y al final Eliminar columna.
