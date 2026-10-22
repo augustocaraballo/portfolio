@@ -665,8 +665,10 @@
     line-height: var(--text-title--line-height);
     letter-spacing: var(--tracking-heading);
   }
+  /* The context and year sit close under the title: they read as its
+     subtitle. */
   .opener-context {
-    margin-top: var(--spacing-group);
+    margin-top: var(--spacing-inline);
     font-size: var(--text-lead);
     line-height: var(--text-lead--line-height);
   }
