@@ -18,17 +18,9 @@ Cuando una empresa solicita un producto financiero, un ejecutivo del banco tiene
 
 Diseñé un configurador para que un PM pudiera armar el Backoffice de cada cliente sin escribir una línea de código, en vez de construirlo de nuevo cada vez.
 
-<Visual id="c3-tres-paneles" alt="El configurador del Listado, con la lista de columnas a la izquierda y la tabla con las claves al centro. Se arrastra stage una posición hacia arriba y la columna Etapa cambia de lugar en la tabla. Luego se selecciona Solicitante, que recibe un borde azul, y se abre su panel de configuración a la derecha." caption="Recreación de cómo se configura encima de la propia tabla, y cualquier cambio en uno de los tres paneles aparece en los otros dos.">
+<Visual id="c3-tres-paneles" alt="El configurador del Listado, con la lista de columnas a la izquierda y la tabla con las claves al centro. Se arrastra stage una posición hacia arriba y la columna Etapa cambia de lugar en la tabla. Luego se selecciona Solicitante, que recibe un borde azul, y se abre su panel de configuración a la derecha." caption="Recreación del configurador del Listado. Al mover una columna en la lista la tabla cambia, y al seleccionarla se abre su configuración.">
 
-**Pieza visual.**
-**Formato.** Vídeo mudo, en bucle, unos nueve segundos. Configuración › Listado: sidebar de la app colapsado, panel izquierdo en el tab Columnas, la tabla como vista previa con dos filas y el panel derecho cerrado.
-**Uno, dos segundos.** Todo quieto, para que el ojo entienda la estructura.
-**Dos, dos segundos y medio.** En el panel izquierdo, el cursor arrastra "#4 stage" a la posición 3. Al soltar se actualizan los números y la columna Etapa cambia de lugar en la tabla al mismo tiempo.
-**Tres, tres segundos.** Clic en "#2 applicantName, applicantDocument". El ítem se marca, la columna Solicitante recibe un outline y se abre el panel derecho con la misma configuración de la pieza c3-panel-de-columna. Pausa de un segundo.
-**Cuatro, un segundo y medio de reposo**, y reinicia.
-**Lo que no puede aparecer.** Arrastrar desde la cabecera de la tabla, el ancho de columna o un color picker.
-
-![b1_storyboard_tres_paneles_configurador.svg](case-3/b1_storyboard_tres_paneles_configurador.svg)
+Recreación final: repo recreaciones, docs/pieces/c3-tres-paneles.md
 
 </Visual>
 
@@ -112,13 +104,7 @@ Los nombres de esos datos, sin embargo, no los entendía un ejecutivo. En el mod
 
 <Visual id="c3-backoffice-chile" alt="Recreación del Backoffice: la lista de solicitudes con las columnas N° de solicitud, Solicitante, Producto, Etapa y Estado, y el filtro Fecha de creación abierto en un calendario de marzo con el rango del 4 al 15." caption="Recreación del Backoffice de un cliente en Chile, tal como lo ve su ejecutivo. Las columnas llevan los nombres del cliente y el filtro de fecha se abre como calendario.">
 
-**Pieza visual.**
-**Qué muestra.** El Backoffice de un cliente en Chile, tal como lo ve un ejecutivo. Arriba la fila de filtros (N° de solicitud, Empresa, Fecha de creación, Etapa y Estado) con el botón Aplicar filtros al final, y el de fecha desplegado con su calendario. Debajo, la tabla de solicitudes.
-Las columnas, en su orden: el número de solicitud, el solicitante con su nombre y su RUT uno debajo del otro, el producto, la etapa y el estado. Se entra a una solicitud con clic en la fila.
-**Lo que hace la pieza.** Las cabeceras están escritas en el vocabulario del cliente, no en el del sistema. Solicitante, no `applicantName`. Y el filtro de fecha abierto con un calendario prueba que el filtro ya sabe cómo mostrarse según el dato.
-**Lo que no puede aparecer.** Ni un panel lateral, ni un outline de selección, ni la sección Configuración en el sidebar, ni nada que sugiera que se puede configurar desde ahí.
-
-![b4_backoffice_configurado_filtro_abierto.svg](case-3/b4_backoffice_configurado_filtro_abierto.svg)
+Recreación final: repo recreaciones, docs/pieces/c3-backoffice-chile.md
 
 </Visual>
 
@@ -132,32 +118,17 @@ Diseñé la columna como un contenedor de datos y no como un dato. Al selecciona
 
 <Visual id="c3-panel-de-columna" alt="El panel de configuración de la columna Solicitante, con las cards applicantName y applicantDocument cerradas. Se abre applicantDocument y muestra su clave, el texto Sin datos y los selects Gris y 14 px." caption="Recreación del panel de configuración de la columna Solicitante. Cada dato es una card que se expande para elegir su clave, qué mostrar si el dato falta y su color y tamaño.">
 
-**Pieza visual.**
-**Qué muestra.** De cerca, solo el panel de la columna Solicitante. Arriba el nombre visible. Debajo, dos cards de dato en orden (applicantName y applicantDocument), cada una con su texto si no llega el dato y su diseño (color y tamaño), y un botón para añadir otra. Después las opciones de la columna (Permitir ordenar y Fijar columna) y al final Eliminar columna.
-**Qué tiene que entenderse.** Que una columna no es un dato, es un contenedor de datos con su propio orden y su propia presentación.
-
-![u6_panel_columna_solicitante.svg](case-3/u6_panel_columna_solicitante.svg)
+Recreación final: repo recreaciones, docs/pieces/c3-panel-de-columna.md
 
 </Visual>
 
-El detalle de una solicitud necesitaba funcionalidades específicas. Diseñé la configuración para que la información se organizara en pestañas, y que el PM decidiera cuáles hay, cómo se llaman y en qué orden van.
+El detalle no se podía estandarizar como el listado. Cada banco pedía pestañas ligadas a sus propias fuentes de información, y construir la lógica para insertarlas según el negocio no cabía en el tiempo que teníamos. Diseñé la configuración para que el PM decidiera qué pestañas hay, cómo se llaman y en qué orden van.
 
-Cada pestaña se alimenta de dos formas. Si el dato viene de una fuente que el sistema ya sabe consultar, se conecta esa API y su contenido se renderiza dentro de la pestaña. Si varía demasiado de un banco a otro, se diseña una maqueta HTML a la medida, que recibe los datos dinámicos y se muestra ahí mismo.
+Cada pestaña se alimenta de dos formas. La firma y las reglas de riesgo se veían siempre igual, así que una API entregaba esa vista ya armada y la pestaña solo la mostraba. Todo lo que cambiaba de un banco a otro se maquetaba en un HTML a la medida, que recibía los datos dinámicos.
 
-<Visual id="c3-pestanas-del-detalle" alt="El detalle de la solicitud de Panadería Los Almendros con la pestaña Información general. Se abre el modal de pestañas, se añade una pestaña Riesgo de tipo API y se elige la API Riesgo. Al guardar, Riesgo aparece junto a Información general, que sigue activa." caption="Recreación de cómo se crean las pestañas del detalle desde un modal. El contenido de cada una se conecta a una fuente o tiene una maqueta propia.">
+<Visual id="c3-pestanas-del-detalle" alt="El detalle de la solicitud de Panadería Los Almendros con la pestaña Información general. Se abre el modal de pestañas, se añade una pestaña Riesgo de tipo API y se elige la API Riesgo. Al guardar, Riesgo aparece junto a Información general, que sigue activa." caption="Recreación del modal de pestañas. Riesgo se conecta a la API que entrega su vista, y al guardar la pestaña activa no cambia.">
 
-**Pieza visual.**
-**Formato.** Vídeo mudo, en bucle, unos siete segundos y medio. Configuración › Detalle, con la solicitud de Panadería Los Almendros.
-**Uno, un segundo y medio.** La cabecera con los datos de la solicitud. Debajo, un solo tab, Información general, seleccionado, con su vista previa. A la derecha de los tabs, el botón +.
-**Dos, un segundo.** Clic en +. Se abre el modal con la lista de pestañas, que de momento tiene una.
-**Tres, tres segundos y medio.** Clic en Añadir pestaña. Se escribe "Riesgo", se elige el tipo API entre Custom y API, y en el selector que aparece se elige la API de Riesgo. Aquí hay que dar tiempo: es lo único que el vídeo tiene que enseñar de verdad.
-**Cuatro, un segundo.** Guardar. El modal se cierra y aparece Riesgo al lado de Información general, que sigue seleccionada y su contenido no cambia.
-**Reposo, un segundo, y reinicia.**
-**Lo que arruina la pieza.** Que el tab nuevo se seleccione solo al crearse, porque entonces el lector cree que configurar es navegar. Que el modal tarde en abrirse. Y que aparezca cualquier rastro del editor visual.
-
-![u6_storyboard_tabs_detalle.svg](case-3/u6_storyboard_tabs_detalle.svg)
-
-![Screenshot 2026-09-29 at 9.38.05 PM.png](case-3/Screenshot_2026-09-29_at_9.38.05_PM.png)
+Recreación final: repo recreaciones, docs/pieces/c3-pestanas-del-detalle.md
 
 </Visual>
 
@@ -169,11 +140,7 @@ Ahí decidí cómo se verían las etapas y los estados en el Backoffice. El PM e
 
 <Visual id="c3-estilos-de-etapa" alt="La vista Etapas y estados, con cada etapa y estado y su muestra de estilo. Se selecciona otp y se abre su panel. Se elige relleno oscuro y después el color royal, y cambian a la vez la vista previa y la muestra de otp en la lista." caption="Recreación del diseño de una subetapa. Cada clic cambia la vista previa y su muestra en la lista, antes de guardar.">
 
-**Pieza visual.**
-**Qué muestra.** Configuración › Etapas y estados, en Diseño. A la izquierda, el árbol de etapas con Evaluación seleccionada. A la derecha, de arriba abajo: la vista previa del badge, las cuatro jerarquías (relleno claro elegido) y los siete colores (amarillo elegido). El botón Guardar está en el header.
-**Qué tiene que entenderse.** Que son dos clics y que el resultado se ve antes de guardar.
-
-![u7_configurador_estilos_etapa.svg](case-3/u7_configurador_estilos_etapa.svg)
+Recreación final: repo recreaciones, docs/pieces/c3-estilos-de-etapa.md
 
 </Visual>
 
