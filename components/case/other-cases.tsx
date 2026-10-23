@@ -32,11 +32,11 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
     >
       <h2
         id={headingId}
-        className="border-t border-rule pt-(--spacing-stack) text-heading font-semibold tracking-(--tracking-heading) lg:col-[read-start/space-end]"
+        className="border-t border-rule pt-(--spacing-stack) text-heading font-semibold tracking-(--tracking-heading) lg:col-[read]"
       >
         {label}
       </h2>
-      <ul className="mt-(--spacing-group) border-t border-rule lg:col-[read-start/space-end]">
+      <ul className="mt-(--spacing-group) border-t border-rule lg:col-[read]">
         {others.map(
           ({ frontmatter: { id, title, context, year }, contentLang }) => (
             <li key={id} className="border-b border-rule">
