@@ -27,7 +27,10 @@ import c2RestriccionesMobile from "./assets/case-2/c2-restricciones-mobile.svg";
 import c3BackofficeChile from "./assets/case-3/c3-backoffice-chile.png";
 import c3EtapasYEstadosPoster from "./assets/case-3/c3-etapas-y-estados-poster.png";
 import c3EtapasYEstadosMobilePoster from "./assets/case-3/c3-etapas-y-estados-mobile-poster.png";
+import c3EstilosDeEtapaPoster from "./assets/case-3/c3-estilos-de-etapa-poster.png";
 import c3PanelDeColumnaPoster from "./assets/case-3/c3-panel-de-columna-poster.png";
+import c3PestanasDelDetallePoster from "./assets/case-3/c3-pestanas-del-detalle-poster.png";
+import c3TresPanelesPoster from "./assets/case-3/c3-tres-paneles-poster.png";
 import c3OrigenDeLosDatos from "./assets/case-3/c3-origen-de-los-datos.svg";
 import c3OrigenDeLosDatosMobile from "./assets/case-3/c3-origen-de-los-datos-mobile.svg";
 import type { CoverEntry, VisualEntry } from "./types";
@@ -140,7 +143,14 @@ const pieces = {
     },
   },
   // Case 3
-  "c3-tres-paneles": {},
+  "c3-tres-paneles": {
+    kind: "video",
+    ratio: "800/517",
+    source: {
+      mp4: "/media/case-3/c3-tres-paneles.mp4",
+      poster: c3TresPanelesPoster,
+    },
+  },
   "c3-origen-de-los-datos": {
     kind: "image",
     source: c3OrigenDeLosDatos,
@@ -155,8 +165,22 @@ const pieces = {
       poster: c3PanelDeColumnaPoster,
     },
   },
-  "c3-pestanas-del-detalle": {},
-  "c3-estilos-de-etapa": {},
+  "c3-pestanas-del-detalle": {
+    kind: "video",
+    ratio: "40/21",
+    source: {
+      mp4: "/media/case-3/c3-pestanas-del-detalle.mp4",
+      poster: c3PestanasDelDetallePoster,
+    },
+  },
+  "c3-estilos-de-etapa": {
+    kind: "video",
+    ratio: "80/43",
+    source: {
+      mp4: "/media/case-3/c3-estilos-de-etapa.mp4",
+      poster: c3EstilosDeEtapaPoster,
+    },
+  },
   "c3-etapas-y-estados": {
     kind: "video",
     ratio: "383/150",
