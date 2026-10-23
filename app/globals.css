@@ -870,15 +870,18 @@
     display: flex;
     gap: calc(var(--spacing) * 2);
   }
-  /* Each control: a square of paper, edged with the structure line. The
-     ochre comes only with focus, the site's own. No transition. */
+  /* Each control: a 32 px square of paper at 90 %, edged with the
+     structure line, so it hides less of the piece behind it. Icon and edge
+     stay opaque: the icon keeps 10.5:1 at worst (dark mode over a white
+     frame). The ochre comes only with focus, the site's own. No
+     transition. */
   .video-control {
     display: grid;
     place-items: center;
-    width: calc(var(--spacing) * 10);
-    height: calc(var(--spacing) * 10);
+    width: calc(var(--spacing) * 8);
+    height: calc(var(--spacing) * 8);
     border: var(--border-hairline) solid var(--color-line);
-    background-color: var(--color-paper);
+    background-color: color-mix(in srgb, var(--color-paper) 90%, transparent);
     color: var(--color-ink);
   }
   /* The frame is the structure line, like the full-bleed rules: the

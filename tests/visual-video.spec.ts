@@ -146,4 +146,9 @@ test("los controles van arriba a la derecha y en fila, reiniciar a la izquierda 
   // Restart in the same row, at its left, 8 px apart.
   expect(Math.round(restart.y)).toBe(Math.round(pause.y));
   expect(Math.round(pause.x - (restart.x + restart.width))).toBe(8);
+  // Each control is a 32 px square.
+  for (const box of [restart, pause]) {
+    expect(Math.round(box.width)).toBe(32);
+    expect(Math.round(box.height)).toBe(32);
+  }
 });
