@@ -778,16 +778,13 @@
   }
 
   /*
-   * Section headings: the line above, in the hairline grey of the facts'
-   * rule (--color-rule), starts where the text does, on the reading
-   * column's edge, and runs to the rail. 48 px above the line and 32 px
-   * from the line to the text, in base units: the scale has no 48 or 32
-   * step. The About's h2 share the rule, so both pages keep one rhythm.
+   * Section headings, without a line above: a section (64 px) from
+   * whatever precedes them, text, a piece, a table or a quote alike, so the
+   * air alone marks where a section starts. The About's h2 share the rule,
+   * so both pages keep one rhythm.
    */
   :is(.case-body, .case-part, .about-body) > h2 {
-    margin-top: calc(var(--spacing) * 12);
-    padding-top: calc(var(--spacing) * 8);
-    border-top: var(--border-hairline) solid var(--color-rule);
+    margin-top: var(--spacing-section);
     font-size: var(--text-heading);
     line-height: var(--text-heading--line-height);
     letter-spacing: var(--tracking-heading);
@@ -813,30 +810,25 @@
   /*
    * Parts (remarkPart): the problem, the solution and the limits. The
    * <section> takes no box, so its blocks are the grid's like any other.
-   * Its label opens it a section below what came before, and takes the
-   * line from its first ##: line, label, title. The label never sits above
-   * the line, where it would read as the close of the previous section.
+   * Its label opens it a section below what came before, right above its
+   * first ##, without a line, like every h2.
    */
   .case-part {
     display: contents;
   }
   .case-part > .case-part-label {
     margin-top: var(--spacing-section);
-    padding-top: calc(var(--spacing) * 8);
-    border-top: var(--border-hairline) solid var(--color-rule);
     font-family: var(--font-mono);
     font-size: var(--text-meta);
     line-height: var(--text-meta--line-height);
     color: var(--color-ink-muted);
   }
-  /* A jump to the first ## keeps its line and label in view. */
+  /* A jump to the first ## keeps its label in view. */
   .case-part > .case-part-label + h2 {
     margin-top: calc(var(--spacing) * 2);
-    padding-top: 0;
-    border-top: 0;
     scroll-margin-top: calc(
-      var(--spacing-stack) + var(--spacing) * 8 + var(--border-hairline) +
-        var(--text-meta) * var(--text-meta--line-height) + var(--spacing) * 2
+      var(--spacing-stack) + var(--text-meta) * var(--text-meta--line-height) +
+        var(--spacing) * 2
     );
   }
   @media (width >= 64rem) {
@@ -860,7 +852,9 @@
   :is(.case-body, .case-part) > :is(figure, [data-visual-id]) {
     margin-top: var(--spacing-module);
   }
-  :is(.case-body, .case-part) > :is(figure, [data-visual-id], table) + * {
+  :is(.case-body, .case-part)
+    > :is(figure, [data-visual-id], table)
+    + :not(h2) {
     margin-top: var(--spacing-module);
   }
   @media (width >= 64rem) {
@@ -1157,7 +1151,7 @@
     font-size: var(--text-lead);
     line-height: var(--text-lead--line-height);
   }
-  :is(.case-body, .case-part) > blockquote + * {
+  :is(.case-body, .case-part) > blockquote + :not(h2) {
     margin-top: var(--spacing-module);
   }
   /* The lesson stands out with its shifted frame and its air, not with

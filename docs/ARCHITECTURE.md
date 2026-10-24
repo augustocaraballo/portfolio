@@ -1536,7 +1536,8 @@ Nada de esto se rellena sin Augusto.
 - **Sincronizar `.impeccable/design.json` con DESIGN.md** en la revisión final de
   Impeccable, antes del PR. Los tokens y contrastes del 2026-10-12 ya están al día; los
   cambios de layout posteriores (líneas alineadas con el texto, grilla del About,
-  Resultados, la línea de los h2 en `--color-rule`) todavía no.
+  Resultados, h2 sin línea, portada del caso a todo el ancho, ficha en filas) todavía
+  no.
 
 **Por decidir en la fase 6**
 - **¿El build de producción falla si queda algún texto de interfaz pendiente?** (valores
