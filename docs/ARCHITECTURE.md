@@ -462,14 +462,13 @@ type VisualEntry =
       source?: { key: string; image: ImageAsset }[] }
   | { kind?: undefined; ratio?: Ratio; source?: undefined }; // pendiente, tipo por decidir
 
-// Una portada es pendiente, o una pieza con source obligatorio + CoverFields. La banda
-// de la página del caso es aparte y opcional: sus propios archivos, escritorio y celular.
-type CoverBand = { source: Localized<ImageAsset>; mobile: Localized<ImageAsset> };
-type CoverEntry = (Pendiente | (PiezaConSource & CoverFields & { ratio: Ratio })) & { band?: CoverBand };
+// Una portada es pendiente, o una pieza con source obligatorio + CoverFields. Un solo
+// archivo 16:9 para el índice del inicio y para el cover de la página del caso.
+type CoverEntry = Pendiente | (PiezaConSource & CoverFields & { ratio: Ratio });
 
 // visuals/registry.ts
 const covers = {
-  "c1-portada": { ratio: "16/9" },          // con archivos: { …, band: { source, mobile } }
+  "c1-portada": { ratio: "16/9" },
   // …
 } as const satisfies Record<`${string}-portada`, CoverEntry>;
 
@@ -533,63 +532,112 @@ export function getVisual(id: VisualId): VisualEntry | CoverEntry { return regis
 ### Portadas
 
 La portada de cada caso es una entrada más del registro (`c1-portada`, etc.), pero no
-va en el MDX: la pinta la página. Declara su banda y, con fuente, tres campos más.
+va en el MDX: la pinta la página. Un solo archivo 16:9 por caso sirve para los dos
+usos, y con fuente declara tres campos más.
 
-- **La pinta la página, arriba del título, a todo el ancho.** `CaseCover`
-  (`components/case/case-cover.tsx`) la busca con `caseCovers` y la pone antes del
-  bloque del título, fuera del marco de la página: va de borde a borde de la ventana,
-  pegada a la línea del header. Un `<Visual>` con el id de una portada en un MDX hace
-  fallar `content:check` y el build. *Por qué: la portada abre el caso con fuerza y va
-  arriba del título, fuera del cuerpo.*
+- **Un archivo, dos usos.** La misma entrada (`ratio: "16/9"` y `source`) la pintan el
+  índice del inicio, completa en 16:9, y `CaseCover` (`components/case/case-cover.tsx`)
+  en la página del caso, recortada. No hay un segundo archivo ni un segundo campo: el
+  recorte lo hace el CSS. *Por qué: un solo diseño de portada por caso.*
+- **La pinta la página, arriba del título, a todo el ancho.** `CaseCover` la busca con
+  `caseCovers` y la pone antes del bloque del título, fuera del marco de la página: va
+  de borde a borde de la ventana, pegada a la línea del header. Un `<Visual>` con el id
+  de una portada en un MDX hace fallar `content:check` y el build.
+- **Alto según la pantalla, no por proporción.** Por debajo de 1024 px, la portada se
+  ve completa en 16:9, como en el índice. Desde 1024 px mide `--cover-height` (en
+  `globals.css`): `min(clamp(420px, 70svh, 760px), 100svh − header − 40 − 64)`. Es decir,
+  70 % del alto de la ventana, entre 420 y 760 px, con un tope que deja asomar el título
+  al menos 64 px (`--spacing-section`) sobre el borde inferior, a `--spacing-module`
+  (40 px) del cover. El archivo la llena desde el centro (`object-fit: cover`,
+  `object-position` por defecto). Carga primero (`loading="eager"`,
+  `fetchPriority="high"`) y con `sizes="100vw"`.
+- **Por qué `svh`:** es el alto de la ventana con las barras del navegador visibles, el
+  más chico. No cambia cuando las barras se esconden al hacer scroll (`dvh` sí, y el
+  cover saltaría), y como es el peor caso, el título asoma también con las barras
+  visibles. En escritorio `svh`, `dvh` y `vh` miden lo mismo; la diferencia está en
+  tablets de 1024 px o más.
 - **Su `alt` vive en el frontmatter del caso (`coverAlt`)**, por idioma, porque es copy.
-  Es opcional mientras la portada está pendiente y obligatorio cuando la portada o su
-  banda tienen archivo, como el `alt` de una pieza: si falta, fallan el build y
-  `content:check`. La banda dice lo mismo que la portada con otra composición, así que
-  comparte el `alt`.
-- **Dos piezas distintas.** En el índice del inicio, la portada de la entrada (`ratio`,
-  16:9, con `source`). En la página del caso, la banda (`band`), con sus propios
-  archivos: `source` para 768 px en adelante y `mobile` para celular, los dos
-  obligatorios cuando hay banda. *Por qué: a todo el ancho la proporción va de 2:1 a
-  10:1 según la ventana; un archivo 16:9 recortado ahí perdería casi todo.* Cada una
-  puede tener archivo sin la otra. Sin banda, la página muestra el bloque pendiente
-  (papel hundido, `--color-paper-sunk`, sin marco ni marcas de esquina, que se saldrían
-  de la ventana), aunque la portada del inicio ya tenga archivo.
-- **Alto fijo, proporción variable.** La banda no tiene proporción: tiene alto,
-  `--cover-band-height` (`clamp(min(12rem, 50vw), 16vw, 16rem)` en `globals.css`): 2:1
-  en un celular angosto, 192 px desde 384 px de ancho, 16vw desde 1200 y como máximo
-  256 px desde 1600. Más o menos el alto que tenía dentro de la columna, así que el
-  título casi no se mueve. El archivo la llena desde el centro (`object-fit: cover`,
-  `object-position` por defecto), y `<picture>` elige el archivo por ancho (adaptador
-  `lib/platform/image.tsx`, con `getImageProps`; punto de corte `md`, 768 px). Carga
-  primero (`loading="eager"`, `fetchPriority="high"`) y con `sizes="100vw"`.
-- **La portada del inicio es 16:9, 1600×900** (el tope de 1600 px del presupuesto de
-  video), con lo importante al centro.
-- **La imagen Open Graph nunca sale de la banda:** sale de `og` o del `still` de la
-  portada (sección 9, SEO).
+  Es opcional mientras la portada está pendiente y obligatorio cuando tiene `source`,
+  como el `alt` de una pieza: si falta, fallan el build y `content:check`.
+- **Pendiente:** el bloque de color, papel hundido (`--color-paper-sunk`), con el mismo
+  alto que tendrá el cover; sin marco ni marcas de esquina, que se saldrían de la
+  ventana.
+- **La imagen Open Graph** sale de `og` o del `still` de la portada (sección 9, SEO).
 
-#### Especificación de los archivos de la banda
+**Medido** (Playwright, ventana interior; el título es el `h1`):
 
-| | Escritorio (`band.source`) | Celular (`band.mobile`) |
-| --- | --- | --- |
-| Se ve | desde 768 px | por debajo de 768 px |
-| Exportación | 3840 × 640 px (6:1) | 1600 × 800 px (2:1) |
-| Proporción en pantalla | de 4:1 (768 px) a 10:1 (2560 px); 6,25:1 a 1440 | 2:1 hasta 384 px; de ahí a 4:1 (767 px) |
-| Zona segura, centrada | 2560 × 384 px | 1600 × 400 px (todo el ancho) |
-| Fuera de la zona segura | solo fondo o textura: se recorta según la ventana | solo fondo o textura |
+| Ventana | Alto del cover | El título asoma | Se ve del 16:9 (ancho × alto) |
+| --- | --- | --- | --- |
+| 1280 × 800 | 560 px (70 %) | 140 px | 100 % × 77,8 % |
+| 1440 × 900 | 630 px (70 %) | 170 px | 100 % × 77,8 % |
+| 1920 × 1080 | 756 px (70 %) | 224 px | 100 % × 70,0 % |
+| 1440 × 790 (laptop con barras) | 553 px | 137 px | 100 % × 68,3 % |
+| 2560 × 1300 | 760 px (tope) | 440 px | 100 % × 52,8 % |
+| 2560 × 950 (21:9 con barras) | 665 px | 185 px | 100 % × 46,2 % |
+| 1024 × 1366 (tablet vertical) | 760 px (tope) | 506 px | 75,8 % × 100 % |
+| 390 × 844 y 768 × 1024 | 16:9 completo | — | 100 % × 100 % |
 
-- **Zona segura:** lo que se ve en todos los anchos. En escritorio, a 768 px se ven los
-  2560 px centrales del ancho, y a 2560 px los 384 centrales del alto. En celular nunca se
-  recorta el ancho, y a 767 px se ven los 400 centrales del alto.
-  Texto, interfaces y lo que identifica el caso van dentro; nada importante pegado a
-  los bordes.
-- **Ancho de exportación:** 3840 px cubre 1920 px de ventana a 2× (y es el ancho mayor
-  que genera `next/image`); 1600 px cubre un celular de 767 px a 2×.
-- **Formato:** PNG si es plana (interfaz, diagrama, colores lisos); JPG si es
-  fotográfica o con degradados. En sRGB. Nunca AVIF ni WebP: `next/image` los convierte.
-- **Nombres:** `cN-portada-banda.png` y `cN-portada-banda-mobile.png`, en
-  `visuals/assets/case-N/`.
-- **Sin movimiento por ahora:** la banda es una imagen fija. Si algún día se mueve,
-  hereda las reglas de movimiento de abajo.
+#### Área segura de la portada
+
+Lo que se ve siempre del 16:9, en cualquier ventana que soportamos: de 1024 a 2560 px
+de ancho, de 600 px de alto o más y no más ancha que 2,7:1 (un monitor 21:9 con las
+barras del navegador). Los dos peores casos:
+
+- **Alto:** la ventana más ancha y baja, 2,7:1 (por ejemplo, 2560 × 950): el cover
+  mide 70 % del alto y muestra el **46 %** central del alto del archivo.
+- **Ancho:** la más angosta y alta, 1024 px de ancho con el cover en su tope de 760 px:
+  muestra el **75,8 %** central del ancho.
+
+Con un margen de redondeo, el área segura es un rectángulo centrado de **75 % del
+ancho × 45 % del alto**:
+
+| Sobre el archivo | Área segura | Desde la izquierda | Desde arriba |
+| --- | --- | --- | --- |
+| Porcentaje | 75 % × 45 % | 12,5 % | 27,5 % |
+| 2560 × 1440 (exportación) | 1920 × 648 px | 320 px | 396 px |
+| 1920 × 1080 | 1440 × 486 px | 240 px | 297 px |
+
+```
+┌──────────────────────────── 2560 ─────────────────────────────┐
+│                       solo fondo                     ↑ 396    │
+│        ┌──────────────── 1920 ────────────────┐      ↓        │
+│  320   │                                      │               │
+│ ←────→ │   área segura: la animación, el      │ 648           │
+│        │   texto y lo que identifica el caso  │               │
+│        └──────────────────────────────────────┘      ↑        │
+│                       solo fondo                     ↓ 396    │
+└───────────────────────────────────────────────────────────────┘ 1440
+```
+
+- **Adentro:** la animación, el texto, las interfaces y lo que identifica el caso.
+- **Afuera:** solo fondo, que puede continuar el del área segura (color, textura,
+  degradado suave), porque según la ventana se ve o se recorta. En el índice del inicio
+  y en celular se ve completo, así que tiene que verse bien, aunque no diga nada.
+- **Fuera del rango:** en una ventana más ancha que 2,7:1 o de menos de 600 px de alto,
+  el recorte entra en el área segura (a 2560 × 600 se vería el 29 % del alto). Se acepta:
+  son ventanas raras en escritorio.
+
+#### Exportación de la portada
+
+| | Valor |
+| --- | --- |
+| Tamaño | 2560 × 1440 px (16:9) |
+| Video | MP4 H.264, 30 fps, sin audio, con `faststart`; 10 s o menos sugerido |
+| Póster y `still` | El mismo tamaño, PNG si es plana, JPG si es fotográfica, en sRGB |
+| Nombres | `cN-portada.mp4` en `public/media/case-N/`; `cN-portada-poster.png` en `visuals/assets/case-N/` |
+
+- **Por qué 2560:** a todo el ancho, una laptop de 1440 px a 2× pide 2880 px de imagen;
+  un monitor de 1920 a 1×, 1920. Con 1600 px el cover se estira 1,8× en una laptop
+  retina y la interfaz se ve borrosa; con 1920, 1,5×, todavía blando en el texto. 2560
+  queda a 1,1× en la laptop retina y cubre 1920 y 2560 a 1×.
+- **Peso estimado:** los videos de interfaz del caso 3 a 1600 px pesan entre 17 y 23 KB
+  por segundo. A 2560 × 1440 (2,7 veces los píxeles) serían unos 50 a 90 KB/s: 0,5 a
+  0,9 MB para 10 s, dentro de los 150 KB/s y los 6 MB. Una portada con degradados,
+  fotos o mucho movimiento puede pasar de 150 KB/s; el build lo avisa.
+- **Presupuesto (por decidir):** el ancho máximo de video es 1600 px (sección 9), así que
+  una portada de 2560 da una advertencia. Propuesta: una excepción solo de ancho para las
+  portadas, hasta 2560 px; el peso por segundo y el total no cambian. Pendiente de
+  decisión de Augusto (sección 11).
 
 Con fuente, la portada declara tres campos además de su tipo y su fuente:
 
@@ -613,8 +661,8 @@ type CoverFields = {
 - **Formato de archivo:** una portada fija o un `still` se guardan en PNG o JPG;
   `next/image` los convierte a AVIF o WebP para la web. Nunca se exportan directamente en
   AVIF ni WebP.
-- **Movimiento.** Las reglas valen para toda portada animada: video, SVG animado, CSS
-  animado o shader.
+- **Movimiento.** Las reglas valen para toda portada animada, en el índice y en el caso:
+  video, SVG animado, CSS animado o shader.
   - Se carga cuando la tarjeta se acerca a la pantalla (en video, `preload="none"` +
     IntersectionObserver) y se detiene al salir. Una sola portada se mueve a la vez.
   - Mientras carga se ve el bloque de `placeholder`, con un fundido al aparecer.
@@ -623,6 +671,20 @@ type CoverFields = {
   - WCAG 2.2.2: cada animación dura 5 s o menos y se queda en el último cuadro, o, si es
     en bucle, hay un solo control de pausa para todas las portadas del inicio. Cuál de las
     dos se decide al diseñar las tarjetas (sección 11).
+- **Lo que cambia en el cover del caso:**
+  - **No espera a acercarse:** está arriba de todo, así que el póster carga primero
+    (`fetchPriority="high"`) y el video arranca al cargar la página, no con
+    IntersectionObserver. Se pausa al salir de la pantalla, como el resto.
+  - **Botón de pausa propio:** arranca solo, en bucle y es lo primero que se ve, así que
+    lleva su botón visible de pausa (WCAG 2.2.2), el mismo de `VisualVideo` en su esquina,
+    aunque las portadas del inicio compartan uno solo. Si la animación dura 5 s o menos y
+    se queda en el último cuadro, no hace falta.
+  - **El botón va dentro del área segura**, o en una esquina que se vea siempre: con el
+    recorte, la esquina del archivo puede quedar fuera de la ventana, así que el botón se
+    ancla al cover, no al archivo.
+  - Con movimiento reducido, `still`, sin reproducción, como en el índice.
+  - Hoy una portada en video hace fallar el build (`components/visual/visual.tsx`):
+    estas reglas se implementan cuando llegue el primer video de portada.
 
 ### Versión para celular
 
@@ -1267,7 +1329,7 @@ Hay dos tipos de regla:
 | --- | --- | --- |
 | Inicio `/[lang]` | 1. **Espacio de la bienvenida.** El nombre (`h1`), desde `content/site.ts`; un resumen en un solo texto, desde `content/<lang>/home.ts`; y el correo y LinkedIn en texto pequeño, desde `content/site.ts`. El CV no va: ya está en el header. 2. **Índice de casos**, generado del frontmatter: portada (pendiente), título, contexto, año y etiquetas, en el orden de `order`. Sin título visible: la `<section>` lleva el ancla de `casesAnchor` y se nombra con `aria-label` (`casesHeading`); cada tarjeta es un enlace de bloque completo con el título (`h2`) como nombre y el resto como descripción. | Cada caso, correo y LinkedIn. |
 | About `/[lang]/about` | `h1` desde `title` y el cuerpo MDX con sus piezas. | Header y footer. |
-| Caso `/[lang]/work/[slug]` | `h1`, y contexto con el año detrás ("Datamart 2025") desde el frontmatter; las etiquetas no se muestran en el caso, solo en el índice del inicio; la portada como banda arriba del título (la pinta la página); cuerpo MDX (ficha de rol, secciones); aviso de procedencia. | Índice de secciones, los otros dos casos, header y footer. |
+| Caso `/[lang]/work/[slug]` | `h1`, y contexto con el año detrás ("Datamart 2025") desde el frontmatter; las etiquetas no se muestran en el caso, solo en el índice del inicio; la portada a todo el ancho arriba del título (la pinta la página); cuerpo MDX (ficha de rol, secciones); aviso de procedencia. | Índice de secciones, los otros dos casos, header y footer. |
 | CV `/[lang]/cv` | Sin página: redirige al PDF. | — |
 | 404 (cualquier URL desconocida) | Un mensaje y un enlace, en el idioma de entrada (copy pendiente). Sin header ni footer: no pasa por el layout. | Enlace a `/`. |
 
@@ -1515,9 +1577,11 @@ Nada de esto se rellena sin Augusto.
 **Por decidir con las portadas producidas**
 - ¿Se quita la portada en celular para leer más rápido? Se decide con las portadas
   producidas.
-- Alto final de la banda (`--cover-band-height`): se revisa con una portada real; con
-  el bloque pendiente no se puede juzgar su peso. Resuelto el 2026-10-24: la portada del
-  caso va de borde a borde, con su propio archivo (sección 5, Portadas).
+- Alto final del cover del caso (`--cover-height`, 70 % del alto de la ventana): se
+  revisa con una portada real.
+- **Excepción de ancho para las portadas en video:** hasta 2560 px en lugar de 1600, sin
+  tocar el peso por segundo ni el total (sección 5, Exportación de la portada). Lo decide
+  Augusto.
 
 **Por decidir al diseñar las piezas visuales**
 - Estilos del campo sin uso tras quitarlo de las aperturas (field, field-bleed,
