@@ -462,15 +462,14 @@ type VisualEntry =
       source?: { key: string; image: ImageAsset }[] }
   | { kind?: undefined; ratio?: Ratio; source?: undefined }; // pendiente, tipo por decidir
 
-// Una portada es pendiente, o una pieza con source obligatorio + CoverFields; las dos
-// declaran su banda (la proporción en la página del caso).
-type CoverBand = { ratio: Ratio; mobile: { ratio: Ratio } };
-type CoverEntry = (Pendiente | (PiezaConSource & CoverFields & { ratio: Ratio })) & { band: CoverBand };
+// Una portada es pendiente, o una pieza con source obligatorio + CoverFields. La banda
+// de la página del caso es aparte y opcional: sus propios archivos, escritorio y celular.
+type CoverBand = { source: Localized<ImageAsset>; mobile: Localized<ImageAsset> };
+type CoverEntry = (Pendiente | (PiezaConSource & CoverFields & { ratio: Ratio })) & { band?: CoverBand };
 
 // visuals/registry.ts
-const band = { ratio: "3/1", mobile: { ratio: "2/1" } } as const;
 const covers = {
-  "c1-portada": { ratio: "3/2", band },
+  "c1-portada": { ratio: "16/9" },          // con archivos: { …, band: { source, mobile } }
   // …
 } as const satisfies Record<`${string}-portada`, CoverEntry>;
 
@@ -536,26 +535,61 @@ export function getVisual(id: VisualId): VisualEntry | CoverEntry { return regis
 La portada de cada caso es una entrada más del registro (`c1-portada`, etc.), pero no
 va en el MDX: la pinta la página. Declara su banda y, con fuente, tres campos más.
 
-- **La pinta la página, arriba del título.** `CaseCover`
-  (`components/case/case-cover.tsx`) la busca con `caseCovers` y la pone antes del `h1`.
-  Un `<Visual>` con el id de una portada en un MDX hace fallar `content:check` y el
-  build. *Por qué: la portada, el título, el contexto y la ficha son un solo bloque, y la
-  portada va arriba del título, fuera del cuerpo.*
+- **La pinta la página, arriba del título, a todo el ancho.** `CaseCover`
+  (`components/case/case-cover.tsx`) la busca con `caseCovers` y la pone antes del
+  bloque del título, fuera del marco de la página: va de borde a borde de la ventana,
+  pegada a la línea del header. Un `<Visual>` con el id de una portada en un MDX hace
+  fallar `content:check` y el build. *Por qué: la portada abre el caso con fuerza y va
+  arriba del título, fuera del cuerpo.*
 - **Su `alt` vive en el frontmatter del caso (`coverAlt`)**, por idioma, porque es copy.
-  Es opcional mientras la portada está pendiente y obligatorio cuando tiene `source`, como
-  el `alt` de una pieza: si falta, fallan el build y `content:check`.
-- **Dos proporciones.** En el índice del inicio, la de la entrada (`ratio`, 16:9). En la
-  página del caso, una banda más ancha (`band`): 3:1 desde 768 px y 2:1 en celular, para
-  que portada, título, contexto y ficha entren en la primera pantalla a 1440×900 y a
-  390×844. `VisualFrame` recibe las dos (`ratio` y `mobileRatio`) y una media query elige
-  cuál. La banda es solo la forma del marco: con fuente, el archivo de la portada la
-  llena recortado (`object-fit: cover`). Si la banda necesita su propia composición, se
-  decide al producir las portadas.
-- **El archivo de la portada es 16:9, 1600×900** (el tope de 1600 px del presupuesto de
-  video). Una misma portada se recorta a 16:9 en el inicio y a 3:1 (2:1 en celular) en la
-  página del caso, así que lo importante va al centro.
+  Es opcional mientras la portada está pendiente y obligatorio cuando la portada o su
+  banda tienen archivo, como el `alt` de una pieza: si falta, fallan el build y
+  `content:check`. La banda dice lo mismo que la portada con otra composición, así que
+  comparte el `alt`.
+- **Dos piezas distintas.** En el índice del inicio, la portada de la entrada (`ratio`,
+  16:9, con `source`). En la página del caso, la banda (`band`), con sus propios
+  archivos: `source` para 768 px en adelante y `mobile` para celular, los dos
+  obligatorios cuando hay banda. *Por qué: a todo el ancho la proporción va de 2:1 a
+  10:1 según la ventana; un archivo 16:9 recortado ahí perdería casi todo.* Cada una
+  puede tener archivo sin la otra. Sin banda, la página muestra el bloque pendiente
+  (papel hundido, `--color-paper-sunk`, sin marco ni marcas de esquina, que se saldrían
+  de la ventana), aunque la portada del inicio ya tenga archivo.
+- **Alto fijo, proporción variable.** La banda no tiene proporción: tiene alto,
+  `--cover-band-height` (`clamp(min(12rem, 50vw), 16vw, 16rem)` en `globals.css`): 2:1
+  en un celular angosto, 192 px desde 384 px de ancho, 16vw desde 1200 y como máximo
+  256 px desde 1600. Más o menos el alto que tenía dentro de la columna, así que el
+  título casi no se mueve. El archivo la llena desde el centro (`object-fit: cover`,
+  `object-position` por defecto), y `<picture>` elige el archivo por ancho (adaptador
+  `lib/platform/image.tsx`, con `getImageProps`; punto de corte `md`, 768 px). Carga
+  primero (`loading="eager"`, `fetchPriority="high"`) y con `sizes="100vw"`.
+- **La portada del inicio es 16:9, 1600×900** (el tope de 1600 px del presupuesto de
+  video), con lo importante al centro.
 - **La imagen Open Graph nunca sale de la banda:** sale de `og` o del `still` de la
   portada (sección 9, SEO).
+
+#### Especificación de los archivos de la banda
+
+| | Escritorio (`band.source`) | Celular (`band.mobile`) |
+| --- | --- | --- |
+| Se ve | desde 768 px | por debajo de 768 px |
+| Exportación | 3840 × 640 px (6:1) | 1600 × 800 px (2:1) |
+| Proporción en pantalla | de 4:1 (768 px) a 10:1 (2560 px); 6,25:1 a 1440 | 2:1 hasta 384 px; de ahí a 4:1 (767 px) |
+| Zona segura, centrada | 2560 × 384 px | 1600 × 400 px (todo el ancho) |
+| Fuera de la zona segura | solo fondo o textura: se recorta según la ventana | solo fondo o textura |
+
+- **Zona segura:** lo que se ve en todos los anchos. En escritorio, a 768 px se ven los
+  2560 px centrales del ancho, y a 2560 px los 384 centrales del alto. En celular nunca se
+  recorta el ancho, y a 767 px se ven los 400 centrales del alto.
+  Texto, interfaces y lo que identifica el caso van dentro; nada importante pegado a
+  los bordes.
+- **Ancho de exportación:** 3840 px cubre 1920 px de ventana a 2× (y es el ancho mayor
+  que genera `next/image`); 1600 px cubre un celular de 767 px a 2×.
+- **Formato:** PNG si es plana (interfaz, diagrama, colores lisos); JPG si es
+  fotográfica o con degradados. En sRGB. Nunca AVIF ni WebP: `next/image` los convierte.
+- **Nombres:** `cN-portada-banda.png` y `cN-portada-banda-mobile.png`, en
+  `visuals/assets/case-N/`.
+- **Sin movimiento por ahora:** la banda es una imagen fija. Si algún día se mueve,
+  hereda las reglas de movimiento de abajo.
 
 Con fuente, la portada declara tres campos además de su tipo y su fuente:
 
@@ -1481,15 +1515,9 @@ Nada de esto se rellena sin Augusto.
 **Por decidir con las portadas producidas**
 - ¿Se quita la portada en celular para leer más rápido? Se decide con las portadas
   producidas.
-- Proporción final de la banda de portada en el caso (3:1 o más delgada) y si se
-  extiende hasta el riel (opción B). Se decide con una portada real; con el marco vacío
-  no se puede juzgar su peso. De borde a borde se descartó: es el mismo patrón de banner
-  que se quitó con el campo azul, y obliga a recortar la imagen distinto en cada
-  pantalla.
-- Al producir las portadas: archivo 16:9 de 1600×900, con lo importante al centro,
-  porque la misma portada se recorta a 16:9 en el inicio y a 3:1 en el caso.
-- Por explorar, sin implementar: portada del caso a todo el ancho en las páginas
-  internas de los casos.
+- Alto final de la banda (`--cover-band-height`): se revisa con una portada real; con
+  el bloque pendiente no se puede juzgar su peso. Resuelto el 2026-10-24: la portada del
+  caso va de borde a borde, con su propio archivo (sección 5, Portadas).
 
 **Por decidir al diseñar las piezas visuales**
 - Estilos del campo sin uso tras quitarlo de las aperturas (field, field-bleed,

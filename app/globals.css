@@ -219,6 +219,12 @@
   --header-link-height: 2rem;
   /* The section rail's distance from the sticky header. */
   --rail-offset: 2rem;
+  /* A case's cover band (CaseCover), the window's full width: 2:1 on a
+     narrow phone, 192 px from 384 px, 16vw from 1200 px and at most 256 px
+     from 1600 px, about the height it had inside the column. Its ratio
+     goes from 2:1 (320 px) to 10:1 (2560 px): docs/ARCHITECTURE.md
+     (Portadas) gives the file's size and safe zone. */
+  --cover-band-height: clamp(min(12rem, 50vw), 16vw, 16rem);
 
   /* The colour field never sits exactly on the line: it is shifted by this. */
   --field-shift-x: 6px;
@@ -690,25 +696,31 @@
   }
 
   /* --------------------------------------------------------------------
-   * The case: one block on the paper (cover, title with its context and
-   * year, facts), then the body, with the section index beside it from
-   * 1024 px. The block's steps are short (a section above the cover, group
-   * between the rest) so it reads as one. Below 1024 px everything is one
-   * column in source order: the body dissolves (display: contents) and the
-   * section index does not exist.
+   * The case: the cover band, then one block on the paper (title with its
+   * context and year, facts), then the body, with the section index beside
+   * it from 1024 px. The block's steps are short (inline and group) so it
+   * reads as one. Below 1024 px everything is one column in source order:
+   * the body dissolves (display: contents) and the section index does not
+   * exist.
    * ------------------------------------------------------------------ */
   .case-layout {
     display: flex;
     flex-direction: column;
   }
-  /* The step under the cover is its own margin, not the title's: from
-     1024 px it stays in the cover's row, so the title's row (and the rail)
-     starts exactly at the title. Above it, 32 px from the header (eight
-     base units: the scale has no 32 step), less than a page's opening, so
-     the case starts sooner. */
+  /* The cover: the window's full width, flush with the header's line, at
+     its own height. Its file fills it from the centre (object-fit: cover,
+     the image adapter); pending, it is a block of sunk paper, without the
+     frame and its corner marks, which would run off the window. The step
+     under it is its own margin, so the title's row (and the rail) starts
+     exactly at the title. */
   .case-cover {
-    margin-top: calc(var(--spacing) * 8);
-    margin-bottom: var(--spacing-group);
+    height: var(--cover-band-height);
+    overflow: hidden;
+    margin-bottom: var(--spacing-module);
+  }
+  .case-cover.piece-pending {
+    border: 0;
+    background-color: var(--color-paper-sunk);
   }
   .case-body {
     display: contents;
@@ -732,15 +744,11 @@
     .case-layout {
       display: grid;
     }
-    /* Row 1 is the cover and row 2 the title: the rail starts on the
-       title's row, so the summary's link and the h1 share a top. */
-    .case-cover {
-      grid-column: read;
-      grid-row: 1;
-    }
+    /* Row 1 is the title: the rail starts on its row, so the summary's
+       link and the h1 share a top. */
     .case-opening {
       grid-column: read;
-      grid-row: 2;
+      grid-row: 1;
     }
     :is(.case-body, .case-part) > * {
       grid-column: read;
@@ -751,7 +759,7 @@
     .case-index-rail {
       display: block;
       grid-column: rail;
-      grid-row: 2 / span 400;
+      grid-row: 1 / span 400;
       position: sticky;
       top: calc(var(--header-height) + var(--rail-offset));
       max-height: calc(100dvh - var(--header-height) - 2 * var(--rail-offset));

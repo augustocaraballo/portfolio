@@ -1,4 +1,3 @@
-import { VisualFrame } from "@/components/visual/visual-frame";
 import { Image } from "@/lib/platform/image";
 import { getLocale } from "@/lib/platform/locale";
 import { resolveLocalized } from "@/visuals/localized";
@@ -12,38 +11,31 @@ type CaseCoverProps = {
 
 /**
  * The cover at the top of a case page, above its title: the page draws it,
- * not the MDX. It takes the band's ratios (CoverBand), not the 3:2 of the
- * home's index. Pending, it is the frame with its corner marks, without
- * colour; video and recreations fail the build until phase 9 (visual.tsx).
+ * not the MDX. A band the window's full width, flush with the header, with
+ * its own files (CoverBand), not the home's 16:9 cover: the desktop file
+ * from 768 px and the phone file below, both cropped to the band's height
+ * (globals.css). Without a band it is the pending block, hidden from
+ * screen readers.
  */
 export async function CaseCover({ id, alt }: CaseCoverProps) {
-  const entry = getCover(id);
-  const { band } = entry;
+  const { band } = getCover(id);
 
-  if (entry.kind === "image" && entry.source) {
-    if (!alt) {
-      throw new Error(
-        `${id}: la portada ya tiene source y le falta coverAlt en el frontmatter del caso.`,
-      );
-    }
-    const image = resolveLocalized(entry.source, await getLocale());
-    return (
-      <VisualFrame
-        ratio={band.ratio}
-        mobileRatio={band.mobile.ratio}
-        className="case-cover"
-      >
-        <Image asset={image} alt={alt} priority />
-      </VisualFrame>
+  if (!band) return <div aria-hidden className="case-cover piece-pending" />;
+
+  if (!alt) {
+    throw new Error(
+      `${id}: la banda de la portada ya tiene archivo y le falta coverAlt en el frontmatter del caso.`,
     );
   }
-
+  const locale = await getLocale();
   return (
-    <VisualFrame
-      ratio={band.ratio}
-      mobileRatio={band.mobile.ratio}
-      pending
-      className="case-cover"
-    />
+    <figure className="case-cover">
+      <Image
+        asset={resolveLocalized(band.source, locale)}
+        mobile={resolveLocalized(band.mobile, locale)}
+        alt={alt}
+        priority
+      />
+    </figure>
   );
 }

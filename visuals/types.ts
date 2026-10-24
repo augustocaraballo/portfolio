@@ -85,12 +85,18 @@ export type CoverFields = {
 };
 
 /**
- * The cover as a band at the top of its case page, wider than in the home's
- * index (its own ratio): one ratio from 768 px, another for phones. Only the
- * frame's shape: with a source, the cover's file fills it, cropped. Open
- * Graph never comes from the band (docs/ARCHITECTURE.md, SEO).
+ * The cover as a band at the top of its case page: the window's full width,
+ * flush with the header, with a height of its own (--cover-band-height in
+ * globals.css), so its ratio changes with the window and its file is
+ * cropped (object-fit: cover). Its own files, not the home's 16:9 cover:
+ * one for 768 px and up, one for phones (docs/ARCHITECTURE.md, Portadas).
+ * Without a band, the page shows the pending block. Open Graph never comes
+ * from the band (docs/ARCHITECTURE.md, SEO).
  */
-export type CoverBand = { ratio: Ratio; mobile: { ratio: Ratio } };
+export type CoverBand = {
+  source: Localized<ImageAsset>;
+  mobile: Localized<ImageAsset>;
+};
 
 /** The same entry with its source required, kind by kind. */
 type WithSource<Entry> = Entry extends { source?: infer Source }
@@ -100,10 +106,11 @@ type WithSource<Entry> = Entry extends { source?: infer Source }
 /**
  * A cover is pending, or a piece with its file plus CoverFields: once it
  * has a source, placeholder and still are required, and so is its ratio
- * (the home's index crops it on purpose). Either way it declares its band.
+ * (the home's index crops it on purpose). The band is apart: either can
+ * have its files without the other.
  */
 export type CoverEntry = (
   | PendingEntry
   | (WithSource<ImageEntry | VideoEntry | ComponentEntry> &
       CoverFields & { ratio: Ratio })
-) & { band: CoverBand };
+) & { band?: CoverBand };

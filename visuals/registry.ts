@@ -41,17 +41,14 @@ import type { CoverEntry, VisualEntry } from "./types";
 // produced, or by DESIGN.md.
 
 /** The cover of each case. With a source, CoverFields become required. */
-// Two ratios (DESIGN.md). In the home index a cover is 16:9, short enough
-// for the second case to show on a laptop's first screen. On its case page
-// it is a band above the title, 3:1
-// from 768 px and 2:1 on a phone, so cover, title, context and facts fit the
-// first screen at 1440×900 and 390×844.
-const band = { ratio: "3/1", mobile: { ratio: "2/1" } } as const;
-
+// In the home index a cover is 16:9, short enough for the second case to
+// show on a laptop's first screen. On its case page it is a full-width band
+// with its own files (`band`, docs/ARCHITECTURE.md, Portadas); until they
+// exist, the page shows the pending block.
 const covers = {
-  "c1-portada": { ratio: "16/9", band },
-  "c2-portada": { ratio: "16/9", band },
-  "c3-portada": { ratio: "16/9", band },
+  "c1-portada": { ratio: "16/9" },
+  "c2-portada": { ratio: "16/9" },
+  "c3-portada": { ratio: "16/9" },
 } as const satisfies Record<`${string}-portada`, CoverEntry>;
 
 const pieces = {
@@ -227,7 +224,7 @@ export function getVisual(id: VisualId): VisualEntry | CoverEntry {
   return registry[id];
 }
 
-/** A cover's entry, with its band. */
+/** A cover's entry, with its band if it has one. */
 export function getCover(id: CoverId): CoverEntry {
   return covers[id];
 }
