@@ -728,6 +728,7 @@
   :is(.case-body, .case-part) > * {
     margin-top: var(--spacing-stack);
   }
+  /* The facts sit close under the title's context: a group, no rule. */
   .case-body > table:first-of-type {
     margin-top: var(--spacing-group);
   }
@@ -966,18 +967,20 @@
 
   /* --------------------------------------------------------------------
    * The facts (Rol, Equipo, Qué hice yo): the first table of a case, as
-   * label/value pairs in one voice. Below 768 px the pairs stack; from
-   * 768 px each pair is a column, its label above its value. The columns
-   * are auto and packed to the start: each is as wide as its content, so a
-   * short value never breaks, the longest one gets what is left, and when
-   * everything fits the spare room stays at the end instead of spreading
-   * the columns apart. Explicit ARIA roles keep it a table while the grid
-   * places its cells.
+   * label/value rows, close under the title and without a rule. At every
+   * width, each pair is a row: the label in the technical voice in a fixed
+   * column (--container-margin, the page's label column), its value at the
+   * right, on one baseline. On a phone the rows still fit and take less
+   * height than stacked pairs: a long value wraps in its column instead of
+   * adding a line for every label. Explicit ARIA roles keep it a table
+   * while the grid places its cells.
    * ------------------------------------------------------------------ */
   .case-body > table:first-of-type {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    border-top: var(--border-hairline) solid var(--color-rule);
+    grid-template-columns: var(--container-margin) minmax(0, 1fr);
+    column-gap: var(--spacing-group);
+    row-gap: var(--spacing-inline);
+    align-items: baseline;
   }
   .case-body > table:first-of-type :is(thead, tbody, tr) {
     display: contents;
@@ -988,50 +991,22 @@
     border: 0;
   }
   .case-body > table:first-of-type th {
-    padding-top: var(--spacing-stack);
-    padding-bottom: var(--spacing);
-  }
-  /* The first row's labels sit a group below the rule; stacked pairs keep
-     a stack between them. */
-  .case-body > table:first-of-type th:nth-child(1) {
-    padding-top: var(--spacing-group);
+    grid-column: 1;
   }
   .case-body > table:first-of-type td {
+    grid-column: 2;
     font-family: var(--font-sans);
     font-size: var(--text-ui);
     line-height: var(--text-ui--line-height);
   }
-  .case-body > table:first-of-type th:nth-child(1) {
+  .case-body > table:first-of-type :is(th, td):nth-child(1) {
     grid-row: 1;
   }
-  .case-body > table:first-of-type td:nth-child(1) {
+  .case-body > table:first-of-type :is(th, td):nth-child(2) {
     grid-row: 2;
   }
-  .case-body > table:first-of-type th:nth-child(2) {
+  .case-body > table:first-of-type :is(th, td):nth-child(3) {
     grid-row: 3;
-  }
-  .case-body > table:first-of-type td:nth-child(2) {
-    grid-row: 4;
-  }
-  .case-body > table:first-of-type th:nth-child(3) {
-    grid-row: 5;
-  }
-  .case-body > table:first-of-type td:nth-child(3) {
-    grid-row: 6;
-  }
-  @media (width >= 48rem) {
-    .case-body > table:first-of-type {
-      grid-template-columns: auto auto auto;
-      justify-content: start;
-      column-gap: var(--spacing-column);
-    }
-    .case-body > table:first-of-type th:nth-child(n) {
-      grid-row: 1;
-      padding-top: var(--spacing-group);
-    }
-    .case-body > table:first-of-type td:nth-child(n) {
-      grid-row: 2;
-    }
   }
   /* From 1024 px it starts where the title and the text do. */
   @media (width >= 64rem) {
