@@ -34,7 +34,8 @@ const development = process.env.NODE_ENV === "development";
 // ScaledRecreation, which arrives in phase 9: until then a source for one
 // must fail the build, not render nothing in silence. A cover's video has
 // rules of its own (section 5, Portadas) that VisualVideo does not follow.
-// A body video over its budget is only a warning, in the build's output.
+// A video over its budget is only a warning, in the build's output; a cover
+// may be wider than a body video.
 for (const [id, entry] of Object.entries(registry) as [string, VisualEntry][]) {
   if (entry.kind === "component" && entry.source) {
     throw new Error(
@@ -42,7 +43,8 @@ for (const [id, entry] of Object.entries(registry) as [string, VisualEntry][]) {
     );
   }
   if (entry.kind !== "video" || !entry.source) continue;
-  if (isCoverId(id as VisualId)) {
+  const cover = isCoverId(id as VisualId);
+  if (cover) {
     throw new Error(
       `visuals/registry.ts: "${id}" es una portada en video, y VisualVideo solo sigue las reglas de los videos del cuerpo. Deja la portada sin source de video.`,
     );
@@ -51,7 +53,7 @@ for (const [id, entry] of Object.entries(registry) as [string, VisualEntry][]) {
     source ? allLocalized(source) : [],
   );
   for (const { mp4 } of sources) {
-    for (const warning of budgetWarnings(mp4, videoFacts(mp4)))
+    for (const warning of budgetWarnings(mp4, videoFacts(mp4), { cover }))
       console.warn(`Presupuesto de video: ${warning}`);
   }
 }

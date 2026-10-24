@@ -157,17 +157,18 @@ for (const [token, value] of Object.entries(layoutTokens)) {
   }
 }
 
-// 8. Each body video against its budget (section 9), the phone version too.
-// Over it is a warning; a missing file is an error.
+// 8. Each video against its budget (section 9), the phone version too; a
+// cover may be wider. Over it is a warning; a missing file is an error.
 for (const [id, entry] of Object.entries(registry) as [string, VisualEntry][]) {
   if (entry.kind !== "video" || !entry.source) continue;
+  const cover = isVisualId(id) && isCoverId(id);
   const sources = [entry.source, entry.mobile?.source].flatMap((source) =>
     source ? allLocalized(source) : [],
   );
   for (const { mp4 } of sources) {
     try {
       warnings.push(
-        ...budgetWarnings(mp4, videoFacts(mp4)).map(
+        ...budgetWarnings(mp4, videoFacts(mp4), { cover }).map(
           (warning) => `visuals/registry.ts: "${id}": ${warning}`,
         ),
       );

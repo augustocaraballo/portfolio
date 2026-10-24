@@ -12,6 +12,8 @@ export const videoBudget = {
   maxKBPerSecond: 150,
   maxBytes: 6 * 1024 * 1024,
   maxWidth: 1600,
+  /** Covers run the window's full width: at 1600 px they would look soft on a retina screen. */
+  maxCoverWidth: 2560,
 } as const;
 
 /** From this length on, a video that starts on its own needs a pause button (WCAG 2.2.2). */
@@ -105,8 +107,16 @@ export function videoFacts(url: string): VideoFacts {
   return facts;
 }
 
-/** What a video goes over, as messages for the build and content:check. */
-export function budgetWarnings(url: string, facts: VideoFacts): string[] {
+/**
+ * What a video goes over, as messages for the build and content:check. A
+ * cover only differs in its width (maxCoverWidth).
+ */
+export function budgetWarnings(
+  url: string,
+  facts: VideoFacts,
+  { cover = false }: { cover?: boolean } = {},
+): string[] {
+  const maxWidth = cover ? videoBudget.maxCoverWidth : videoBudget.maxWidth;
   const kb = facts.bytes / 1024;
   const perSecond = kb / facts.seconds;
   const warnings: string[] = [];
@@ -122,10 +132,8 @@ export function budgetWarnings(url: string, facts: VideoFacts): string[] {
     warnings.push(
       `pesa ${Math.round(perSecond)} KB por segundo (máximo ${videoBudget.maxKBPerSecond})`,
     );
-  if (facts.width > videoBudget.maxWidth)
-    warnings.push(
-      `mide ${facts.width} px de ancho (máximo ${videoBudget.maxWidth})`,
-    );
+  if (facts.width > maxWidth)
+    warnings.push(`mide ${facts.width} px de ancho (máximo ${maxWidth})`);
   if (facts.hasAudio)
     warnings.push("tiene pista de audio (se exporta sin ella)");
   return warnings.map((warning) => `${url}: ${warning}.`);

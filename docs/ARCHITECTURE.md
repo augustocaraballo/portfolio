@@ -634,10 +634,10 @@ ancho × 45 % del alto**:
   por segundo. A 2560 × 1440 (2,7 veces los píxeles) serían unos 50 a 90 KB/s: 0,5 a
   0,9 MB para 10 s, dentro de los 150 KB/s y los 6 MB. Una portada con degradados,
   fotos o mucho movimiento puede pasar de 150 KB/s; el build lo avisa.
-- **Presupuesto (por decidir):** el ancho máximo de video es 1600 px (sección 9), así que
-  una portada de 2560 da una advertencia. Propuesta: una excepción solo de ancho para las
-  portadas, hasta 2560 px; el peso por segundo y el total no cambian. Pendiente de
-  decisión de Augusto (sección 11).
+- **Presupuesto:** las portadas tienen una excepción solo de ancho, hasta 2560 px
+  (`videoBudget.maxCoverWidth`, en `visuals/video-budget.ts`; la aplican
+  `content:check` y el build). El peso por segundo (150 KB/s) y el total (6 MB) son los
+  mismos que para cualquier video.
 
 Con fuente, la portada declara tres campos además de su tipo y su fuente:
 
@@ -1284,7 +1284,7 @@ Hay dos tipos de regla:
 | --- | --- | --- |
 | Duración | ≤ 45 s. El más largo de los storyboards, el del caso 2, suma unos 40 s. | Advertencia |
 | Peso | ≤ 150 KB por segundo de video, con un tope de 6 MB por archivo. | Advertencia |
-| Resolución | Ancho máximo de 1600 px, 30 fps. | Advertencia |
+| Resolución | Ancho máximo de 1600 px, 30 fps. Las portadas, hasta 2560 px: van a todo el ancho (sección 5, Exportación de la portada). | Advertencia |
 | Formato | MP4 H.264 como base; WebM/AV1 opcional como primera `<source>`. | Obligatoria (`VideoAsset` exige el MP4) |
 | Audio | Sin pista de audio: se elimina al exportar. Aunque la tenga, `<VisualVideo>` siempre lo reproduce en `muted`. | Advertencia |
 | Atributos | `muted`, `loop`, `playsInline`, `preload="none"`. | Obligatoria |
@@ -1579,9 +1579,6 @@ Nada de esto se rellena sin Augusto.
   producidas.
 - Alto final del cover del caso (`--cover-height`, 70 % del alto de la ventana): se
   revisa con una portada real.
-- **Excepción de ancho para las portadas en video:** hasta 2560 px en lugar de 1600, sin
-  tocar el peso por segundo ni el total (sección 5, Exportación de la portada). Lo decide
-  Augusto.
 
 **Por decidir al diseñar las piezas visuales**
 - Estilos del campo sin uso tras quitarlo de las aperturas (field, field-bleed,
