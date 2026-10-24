@@ -813,25 +813,29 @@
   /*
    * Parts (remarkPart): the problem, the solution and the limits. The
    * <section> takes no box, so its blocks are the grid's like any other.
-   * Its label opens it a section below what came before, right above its
-   * first ##, without a line, like every h2.
+   * Its label opens it a section below what came before, and takes a line
+   * above it: line, label, title. The only h2 with a line are these, the
+   * case's big cuts. The label never sits above the line, where it would
+   * read as the close of the previous section.
    */
   .case-part {
     display: contents;
   }
   .case-part > .case-part-label {
     margin-top: var(--spacing-section);
+    padding-top: calc(var(--spacing) * 8);
+    border-top: var(--border-hairline) solid var(--color-rule);
     font-family: var(--font-mono);
     font-size: var(--text-meta);
     line-height: var(--text-meta--line-height);
     color: var(--color-ink-muted);
   }
-  /* A jump to the first ## keeps its label in view. */
+  /* A jump to the first ## keeps its line and label in view. */
   .case-part > .case-part-label + h2 {
     margin-top: calc(var(--spacing) * 2);
     scroll-margin-top: calc(
-      var(--spacing-stack) + var(--text-meta) * var(--text-meta--line-height) +
-        var(--spacing) * 2
+      var(--spacing-stack) + var(--spacing) * 8 + var(--border-hairline) +
+        var(--text-meta) * var(--text-meta--line-height) + var(--spacing) * 2
     );
   }
   @media (width >= 64rem) {

@@ -182,7 +182,7 @@ Los contrastes de tinta, texto secundario, texto sobre el campo y ocre son los d
 ### Neutral
 - **Papel** (`--color-paper`, neutro en claro y cálido en oscuro) y **papel hundido** (`--color-paper-sunk`): fondos.
 - **Tinta** (`--color-ink`) y **tinta suave** (`--color-ink-muted`): texto.
-- **Filete** (`--color-rule`): divisores que no estructuran, solo separan. Los h2 no llevan línea: los separa el aire.
+- **Filete** (`--color-rule`): divisores que no estructuran, solo separan. Los h2 no llevan línea, los separa el aire; solo los rótulos de parte llevan una encima.
 - **Línea** (`--color-line`): la estructura que no cambia. Un gris entre el filete y la tinta: en claro `#9e9992`, en oscuro `#8a847a`, para no competir con el texto.
 - **Texto sobre el campo** (`--color-on-field`, `--color-on-field-muted`).
 
@@ -255,7 +255,7 @@ Por qué: sin él, la ツ salía de la fuente japonesa que tuviera el sistema de
 | `--spacing-stack` | 1rem | 16 px | 16 px | Entre párrafos; el `scroll-margin-top` de los h2; del filete al rótulo en Resultados. |
 | `--spacing-group` | 1.5rem | 24 px | 24 px | Dentro de un grupo: un rótulo y su contenido, un h2 y lo que sigue, entre etiquetas; arriba y abajo en el footer. |
 | `--spacing-module` | 2.5rem | 40 px | 40 px | Entre bloques: piezas, tablas, citas y el texto que sigue a una pieza o a la ficha. |
-| `--spacing-section` | 4rem | 64 px | 64 px | Del header a la apertura (inicio, About); sobre cada h2 de los casos y del About, venga después de texto, de una pieza, de una tabla o de una cita; sobre cada rótulo de parte; al cerrar Resultados; sobre el divisor final y sobre "otros casos". |
+| `--spacing-section` | 4rem | 64 px | 64 px | Del header a la apertura (inicio, About); sobre cada h2 de los casos y del About, venga después de texto, de una pieza, de una tabla o de una cita; sobre la línea de cada rótulo de parte; al cerrar Resultados; sobre el divisor final y sobre "otros casos". |
 | `--spacing-field-inset` | `clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)` | 40 px | 72 px | Arriba y abajo del contenido de un campo. Sin uso desde que las aperturas y el footer pasaron al papel (ver ARCHITECTURE §11). |
 | `--spacing-content-inset` | `clamp(1rem, -10.5035rem + 31.0905vw, 9.375rem)` | 16 px | — (150 px a 1023) | Solo por debajo de 1024 px, en los casos y el About: el margen del contenido a la ventana. 16 px hasta 592 px; desde ahí sube en línea recta hasta 150 px en 1023 (70,7 px a 768, 111,8 a 900). El texto nunca se angosta al agrandar la ventana (crece 0,38 px por px); a 1024 entra la retícula y vuelve a 560. El header y el footer siguen con el gutter; la portada del caso va a todo el ancho. |
 | `--spacing-gutter` | `clamp(1rem, 0.1rem + 3.75vw, 2.5rem)` | 16 px | 40 px (desde 1024 px) | Margen lateral de la página. |
@@ -382,10 +382,10 @@ En los casos 1 y 3, después de Resultados: el caso en corto para el Product Lea
 - **Movimiento:** abre al instante, sin animación y sin JavaScript.
 
 ### Grupos del caso: el problema, la solución y los límites
-Después del resumen (Resumen, Resultados y, en los casos 1 y 3, Cómo lo pensé) empieza el caso de verdad, y los tres casos se segmentan igual, con el arco que comparten: "El problema", "La solución" y "Los límites". Cada grupo abre con un rótulo encima del título de su primer h2: **rótulo → título**, sin línea, como todos los h2. Resumen, Resultados, Cómo lo pensé y el cierre (divisor y procedencia) van fuera de los grupos, sin rótulo.
-- **Rótulo:** la voz mono de los rótulos de la ficha (`--font-mono`, `--text-meta`), en `--color-ink-muted`, sin mayúsculas forzadas. Desde 1024 px va en la columna `read`, como el título.
-- **Espacios:** el rótulo va a `--spacing-section` (64 px) de lo anterior; del rótulo al título, 8 px (`--spacing` × 2). Los demás h2 del caso también van a `--spacing-section` de lo anterior: el rótulo es lo único que distingue el arranque de un grupo. En el caso 2 el primer grupo viene después de Resultados: los 64 px son los del rótulo y no se suman a otros.
-- **Al saltar** desde el índice al primer h2 de un grupo, su `scroll-margin-top` cuenta el rótulo, así que el rótulo queda bajo el header en el mismo lugar que el título de cualquier h2.
+Después del resumen (Resumen, Resultados y, en los casos 1 y 3, Cómo lo pensé) empieza el caso de verdad, y los tres casos se segmentan igual, con el arco que comparten: "El problema", "La solución" y "Los límites". Cada grupo abre con una línea `--color-rule` y un rótulo encima del título de su primer h2: **línea → rótulo → título**. Es la única línea sobre un h2: marca los grandes cortes del caso. El rótulo nunca va arriba de la línea, donde se leería como el cierre de la sección anterior. Resumen, Resultados, Cómo lo pensé y el cierre (divisor y procedencia) van fuera de los grupos, sin rótulo.
+- **Rótulo:** la voz mono de los rótulos de la ficha (`--font-mono`, `--text-meta`), en `--color-ink-muted`, sin mayúsculas forzadas. Desde 1024 px va en la columna `read`, como la línea y el título.
+- **Espacios:** la línea va a `--spacing-section` (64 px) de lo anterior y a 32 px (`--spacing` × 8) del rótulo; del rótulo al título, 8 px (`--spacing` × 2). Los demás h2 del caso también van a `--spacing-section` de lo anterior, sin línea. En el caso 2 el primer grupo viene después de Resultados: los 64 px son los del rótulo y no se suman a otros.
+- **Al saltar** desde el índice al primer h2 de un grupo, su `scroll-margin-top` cuenta la línea y el rótulo, así que la línea queda bajo el header en el mismo lugar que el título de cualquier h2.
 - **Estructura:** cada grupo es una `<section>` nombrada por su rótulo (`aria-labelledby`), con `display: contents`: no ocupa caja y sus bloques siguen siendo celdas de la retícula del cuerpo. Los h2 no cambian de nivel. Verificado: VoiceOver en Safari anuncia "El problema, región", y Chrome expone la sección como región.
 
 ### Recuerdo y lección
