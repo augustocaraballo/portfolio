@@ -11,31 +11,29 @@ type CaseCoverProps = {
 
 /**
  * The cover at the top of a case page, above its title: the page draws it,
- * not the MDX. A band the window's full width, flush with the header, with
- * its own files (CoverBand), not the home's 16:9 cover: the desktop file
- * from 768 px and the phone file below, both cropped to the band's height
- * (globals.css). Without a band it is the pending block, hidden from
- * screen readers.
+ * not the MDX. The same 16:9 file as in the home's index, the window's full
+ * width and flush with the header: whole below 1024 px, and from 1024 px
+ * cropped from its centre to a share of the window's height (globals.css),
+ * so only its safe area is sure to show. Pending, it is a block of colour,
+ * hidden from screen readers. A cover in video fails the build until its
+ * rules exist (visual.tsx).
  */
 export async function CaseCover({ id, alt }: CaseCoverProps) {
-  const { band } = getCover(id);
+  const entry = getCover(id);
 
-  if (!band) return <div aria-hidden className="case-cover piece-pending" />;
-
-  if (!alt) {
-    throw new Error(
-      `${id}: la banda de la portada ya tiene archivo y le falta coverAlt en el frontmatter del caso.`,
+  if (entry.kind === "image" && entry.source) {
+    if (!alt) {
+      throw new Error(
+        `${id}: la portada ya tiene source y le falta coverAlt en el frontmatter del caso.`,
+      );
+    }
+    const image = resolveLocalized(entry.source, await getLocale());
+    return (
+      <figure className="case-cover">
+        <Image asset={image} alt={alt} priority />
+      </figure>
     );
   }
-  const locale = await getLocale();
-  return (
-    <figure className="case-cover">
-      <Image
-        asset={resolveLocalized(band.source, locale)}
-        mobile={resolveLocalized(band.mobile, locale)}
-        alt={alt}
-        priority
-      />
-    </figure>
-  );
+
+  return <div aria-hidden className="case-cover piece-pending" />;
 }

@@ -222,12 +222,16 @@
   --header-link-height: 2rem;
   /* The section rail's distance from the sticky header. */
   --rail-offset: 2rem;
-  /* A case's cover band (CaseCover), the window's full width: 2:1 on a
-     narrow phone, 192 px from 384 px, 16vw from 1200 px and at most 256 px
-     from 1600 px, about the height it had inside the column. Its ratio
-     goes from 2:1 (320 px) to 10:1 (2560 px): docs/ARCHITECTURE.md
-     (Portadas) gives the file's size and safe zone. */
-  --cover-band-height: clamp(min(12rem, 50vw), 16vw, 16rem);
+  /* A case's cover from 1024 px (CaseCover): 70 % of the window's height,
+     between 420 and 760 px, and never so tall that the title (a module
+     below it) shows less than a section above the window's bottom edge. In
+     svh, the height with the browser's bars shown: it does not jump when
+     they hide, and the title shows even then. */
+  --cover-height: min(
+    clamp(26.25rem, 70svh, 47.5rem),
+    100svh - var(--header-height) - var(--spacing-module) -
+      var(--spacing-section)
+  );
 
   /* The colour field never sits exactly on the line: it is shifted by this. */
   --field-shift-x: 6px;
@@ -710,16 +714,23 @@
     display: flex;
     flex-direction: column;
   }
-  /* The cover: the window's full width, flush with the header's line, at
-     its own height. Its file fills it from the centre (object-fit: cover,
-     the image adapter); pending, it is a block of sunk paper, without the
-     frame and its corner marks, which would run off the window. The step
-     under it is its own margin, so the title's row (and the rail) starts
-     exactly at the title. */
+  /* The cover: the window's full width, flush with the header's line.
+     Below 1024 px it is whole, 16:9 as in the home's index; from 1024 px it
+     takes --cover-height and its file fills it from the centre
+     (object-fit: cover, the image adapter). Pending, it is a block of sunk
+     paper, without the frame and its corner marks, which would run off the
+     window. The step under it is its own margin, so the title's row (and
+     the rail) starts exactly at the title. */
   .case-cover {
-    height: var(--cover-band-height);
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     margin-bottom: var(--spacing-module);
+  }
+  @media (width >= 64rem) {
+    .case-cover {
+      aspect-ratio: auto;
+      height: var(--cover-height);
+    }
   }
   .case-cover.piece-pending {
     border: 0;

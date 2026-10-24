@@ -10,8 +10,7 @@ const description = z.string().min(1).optional();
 // being silently ignored.
 // The cover's alt is copy, so it lives here, by language; the page draws the
 // cover from caseCovers. Optional while the cover is pending, required once
-// it or its band has a source, like a piece's alt in the MDX. The band says
-// the same as the cover, so it shares the alt.
+// it has a source, like a piece's alt in the MDX.
 export const caseFrontmatter = z
   .strictObject({
     id: z.enum(caseIds),
@@ -24,12 +23,11 @@ export const caseFrontmatter = z
     coverAlt: z.string().trim().min(1).optional(),
   })
   .superRefine(({ id, coverAlt }, ctx) => {
-    const cover = getCover(caseCovers[id]);
-    if ((cover.source || cover.band) && !coverAlt) {
+    if (getCover(caseCovers[id]).source && !coverAlt) {
       ctx.addIssue({
         code: "custom",
         path: ["coverAlt"],
-        message: `la portada (${caseCovers[id]}) ya tiene archivo: agrega coverAlt con su texto alternativo.`,
+        message: `la portada (${caseCovers[id]}) ya tiene source: agrega coverAlt con su texto alternativo.`,
       });
     }
   });
