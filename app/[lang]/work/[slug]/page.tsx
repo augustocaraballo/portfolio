@@ -65,7 +65,7 @@ export default async function CasePage({
             it sits outside the frame. Below it, one block on the paper, in
             the same grid as the body and the index: title with its context
             and duration, then the facts (the MDX's first table). The duration
-            follows the context, quieter only by colour; the tags stay on
+            follows the context after a slash, both quieter; the tags stay on
             the home's index. */}
         <CaseCover id={caseCovers[id]} alt={frontmatter.coverAlt} />
         <div className="case-layout page-frame page-grid">
@@ -75,6 +75,10 @@ export default async function CasePage({
               {/* One text node with its space: React would separate two with a
                   comment, and Chrome then drops the space when it reads it. */}
               {`${frontmatter.context} `}
+              {/* The slash only shows the split; read, the space is enough. */}
+              <span aria-hidden="true" className="text-ink-muted">
+                /{" "}
+              </span>
               <time
                 dateTime={isoDuration(frontmatter.duration)}
                 className="text-ink-muted"

@@ -42,7 +42,7 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
             <li key={id} className="border-b border-rule">
               {/* The whole block is the link, so all of it can be tapped. Its
                 name is just the title; context and duration are its description,
-                apart only by colour. */}
+                apart by a slash and colour. */}
               <Link
                 className="case-row py-(--spacing-group)"
                 href={casePath(lang, id)}
@@ -63,7 +63,11 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
                   {/* One text node with its space, so the description keeps it
                     (see the case page's opener). */}
                   {`${context} `}
-                  <span className="case-row-muted">{duration}</span>
+                  <span className="case-row-muted">
+                    {/* The slash only shows the split; read, the space is enough. */}
+                    <span aria-hidden="true">/ </span>
+                    {duration}
+                  </span>
                 </span>
               </Link>
             </li>

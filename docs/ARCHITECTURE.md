@@ -1002,7 +1002,7 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
   - No actualiza el `#` de la URL al hacer scroll (llenaría el historial) ni anuncia el
     cambio con `aria-live` (sería ruido). La línea queda debajo del header, que es
     pegajoso desde 1024 px: es una constante de `section-index.tsx`.
-- **Al final, los otros dos casos**, según `order`: título, y contexto con duración ("Datamart 4 meses"), enlazados.
+- **Al final, los otros dos casos**, según `order`: título, y contexto con duración ("Datamart / 4 meses", la barra decorativa), enlazados.
   - Van fuera del `<article>`, después de él (y del aviso de procedencia): no son parte
     del caso, son navegación del sitio.
   - Un `<nav aria-labelledby>` que apunta a su `<h2>`, con una `<ul>`. Ese `h2` lo pone
@@ -1341,7 +1341,7 @@ Hay dos tipos de regla:
 | --- | --- | --- |
 | Inicio `/[lang]` | 1. **Espacio de la bienvenida.** El nombre (`h1`), desde `content/site.ts`; un resumen en un solo texto, desde `content/<lang>/home.ts`; y el correo y LinkedIn en texto pequeño, desde `content/site.ts`. El CV no va: ya está en el header. 2. **Índice de casos**, generado del frontmatter: portada (pendiente), título, contexto, duración y etiquetas, en el orden de `order`. Sin título visible: la `<section>` lleva el ancla de `casesAnchor` y se nombra con `aria-label` (`casesHeading`); cada tarjeta es un enlace de bloque completo con el título (`h2`) como nombre y el resto como descripción. | Cada caso, correo y LinkedIn. |
 | About `/[lang]/about` | `h1` desde `title` y el cuerpo MDX con sus piezas. | Header y footer. |
-| Caso `/[lang]/work/[slug]` | `h1`, y contexto con la duración detrás ("Datamart 4 meses") desde el frontmatter; las etiquetas no se muestran en el caso, solo en el índice del inicio; la portada a todo el ancho arriba del título (la pinta la página); cuerpo MDX (ficha de rol, secciones); aviso de procedencia. | Índice de secciones, los otros dos casos, header y footer. |
+| Caso `/[lang]/work/[slug]` | `h1`, y contexto con la duración detrás, tras una barra decorativa ("Datamart / 4 meses") desde el frontmatter; las etiquetas no se muestran en el caso, solo en el índice del inicio; la portada a todo el ancho arriba del título (la pinta la página); cuerpo MDX (ficha de rol, secciones); aviso de procedencia. | Índice de secciones, los otros dos casos, header y footer. |
 | CV `/[lang]/cv` | Sin página: redirige al PDF. | — |
 | 404 (cualquier URL desconocida) | Un mensaje y un enlace, en el idioma de entrada (copy pendiente). Sin header ni footer: no pasa por el layout. | Enlace a `/`. |
 

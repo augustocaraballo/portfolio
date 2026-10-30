@@ -56,12 +56,16 @@ export async function CaseIndex({ lang, label }: CaseIndexProps) {
                 >
                   {title}
                 </h2>
-                {/* Context and duration in one line; only colour sets them apart. */}
+                {/* Context and duration in one line, apart by a slash and colour. */}
                 <p id={cardId(id, "context")} className="mt-2 text-small">
                   {/* One text node with its space, so the description keeps it
                       (see the case page's opener). */}
                   {`${context} `}
-                  <span className="case-row-muted">{duration}</span>
+                  <span className="case-row-muted">
+                    {/* The slash only shows the split; read, the space is enough. */}
+                    <span aria-hidden="true">/ </span>
+                    {duration}
+                  </span>
                 </p>
                 <ul
                   id={cardId(id, "tags")}
