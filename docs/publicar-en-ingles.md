@@ -7,8 +7,8 @@ Lo que tiene que estar listo el día que publique la versión en inglés. Hasta 
       defenderlos en inglés.
 - [ ] Traducir los tres casos y el About: `content/en/cases/case-1.mdx`, `case-2.mdx`,
       `case-3.mdx` y `content/en/about.mdx`.
-- [ ] Traducir los rótulos de los grupos (`<Part label="…">`: El problema, La solución,
-      Los límites) junto con los casos.
+- [ ] Traducir los rótulos de los grupos (`<Part label="…">`, propios de cada caso: tres
+      por caso) junto con los casos.
 - [ ] Escribir las descriptions en inglés (campo `description` del frontmatter) y revisar
       las de español junto con ellas.
 - [ ] Textos de interfaz en inglés, sin pendientes: ningún `pending()` en

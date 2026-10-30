@@ -31,9 +31,9 @@ const element = (
   }) as unknown as RootContent;
 
 /**
- * <Part label="…"> in the MDX groups the case's ## into the arc the three
- * cases share: the problem, the solution and the limits. The label is copy,
- * so it lives in the MDX and changes by language. Here the part becomes a
+ * <Part label="…"> in the MDX groups the case's ## into the big turns of
+ * its story. Each case writes its own labels, to read on into the ## below
+ * them. The label is copy, so it lives in the MDX and changes by language. Here the part becomes a
  * <section class="case-part" data-part> named by its label (a <p> with an
  * id, first inside it, and aria-labelledby). globals.css gives the section
  * display: contents, so for the case's grid its ## stay direct children of
@@ -72,7 +72,7 @@ export function checkParts(tree: Root, file: string): string[] {
     if (!isPart(node)) return;
     if (labelOf(node) === undefined) {
       problems.push(
-        `${at(node)}: <Part> lleva su rótulo en label (por ejemplo, <Part label="El problema">).`,
+        `${at(node)}: <Part> lleva su rótulo en label (por ejemplo, <Part label="Rótulo de la parte">).`,
       );
     }
     const [first] = node.children;

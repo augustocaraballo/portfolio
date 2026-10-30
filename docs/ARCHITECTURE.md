@@ -415,9 +415,10 @@ menos un párrafo, y ninguna negrita. *Por qué: el bloque se reconoce por la ma
 su texto ni por la longitud de una fila.* Cuando se construya el componente, reemplaza a
 esta marca.
 
-**`<Part label="…">` agrupa las secciones del caso** en el arco que comparten los tres:
-`<Part label="El problema">`, `<Part label="La solución">` y `<Part label="Los límites">`,
-cada uno envolviendo sus `##`. El rótulo vive en el MDX porque es copy y cambia por
+**`<Part label="…">` agrupa las secciones del caso** en tres grupos, los grandes cortes de
+su historia, cada uno envolviendo sus `##`. Cada caso escribe sus propios rótulos, para
+leerse de corrido con el `##` que tienen debajo (por ejemplo, `<Part label="La plantilla">`
+en el caso 1). El rótulo vive en el MDX porque es copy y cambia por
 idioma. Resumen, Resultados, Cómo lo pensé y el cierre (`---` y la procedencia) van
 fuera. `remarkPart` (`lib/content/remark-part.ts`) convierte cada uno en
 `<section class="case-part" data-part aria-labelledby>` con el rótulo primero, como
