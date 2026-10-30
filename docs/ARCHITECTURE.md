@@ -1092,7 +1092,7 @@ Todo es componente de servidor salvo estas islas de cliente, cada una con su mot
 | --- | --- |
 | `LanguageToggle` | `usePathname()`, para enlazar a la misma página en el otro idioma. |
 | `NavLink` | `usePathname()`, para marcar `aria-current` en la navegación del header. |
-| `Headroom` | Escucha el scroll (con umbral y `requestAnimationFrame`) y el foco, para esconder el header al bajar y mostrarlo al subir; mide su alto con ResizeObserver para `scroll-padding-top`. |
+| `Headroom` | Pega el header en todos los anchos y mide su alto con ResizeObserver para `scroll-padding-top`. Solo en los casos (`usePathname()` dentro de `/work/`) escucha el scroll (con umbral y `requestAnimationFrame`) y el foco, para esconder el header al bajar y mostrarlo al subir. |
 | `HashHistory` | Escucha `hashchange` y llama a `history.replaceState`, para que el back después de un salto a un ancla muestre la página correcta. Ver `DECISIONS.md`. |
 | `SectionIndex` (estado activo) | IntersectionObserver. |
 | `ScaledRecreation` | ResizeObserver. |
@@ -1107,8 +1107,8 @@ Ningún diccionario viaja al cliente.
 - **Semántica:** `header`, `nav`, `main`, `footer`, `article` y un solo `h1` por página.
   Los niveles de encabezado siguen la jerarquía del MDX, sin saltos.
 - **Skip link** al `<main>`: es lo primero enfocable de cada página.
-- **Foco visible** en todo lo interactivo. El header es headroom en todos los anchos
-  (pegado, se esconde al bajar), así que el foco no puede quedar tapado por él (2.4.11):
+- **Foco visible** en todo lo interactivo. El header va pegado en todos los anchos (en los
+  casos, además, se esconde al bajar), así que el foco no puede quedar tapado por él (2.4.11):
   `html` lleva `scroll-padding-top` igual a su alto, escondido o no (`--header-offset`,
   medido por `Headroom`; sin JavaScript, `--header-height` desde 1024 px). Si el foco
   entra al header, el header aparece. Ver sección 11.

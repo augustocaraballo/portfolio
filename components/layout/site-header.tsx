@@ -25,16 +25,21 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
   const cv = site.cv[lang] ?? site.cv.es;
 
   return (
-    // Headroom at every width (DECISIONS.md): it slides away while reading
-    // down and comes back on the way up. Without JavaScript, sticky from
-    // 1024 px only, with one fixed height (.site-header-row, globals.css);
-    // the section rail follows that height. The bar carries the paper, so
+    // Sticky at every width (DECISIONS.md). In the cases, headroom: it
+    // slides away while reading down and comes back on the way up; on the
+    // home and the About, the main navigation, it stays. Without
+    // JavaScript, sticky from 1024 px only, with one fixed height
+    // (.site-header-row, globals.css); the section rail and the home's
+    // welcome follow that height. The bar carries the paper, so
     // nothing shows through, and the line under it, edge to edge; the page
     // starts below it. Under 640 px the name is its monogram, set apart
     // from the links by a wider gap than theirs: both lead home, so the
     // mark and the navigation read as two groups. The language selector,
     // when shown, takes its own line there.
-    <Headroom className="site-header lg:sticky lg:top-0 lg:z-20">
+    <Headroom
+      retractsWithin={`${home}/work/`}
+      className="site-header lg:sticky lg:top-0 lg:z-20"
+    >
       <div className="rule-bleed bg-paper">
         <div className="site-header-row page-frame flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 pt-4 pb-3 max-sm:justify-start max-sm:gap-x-(--spacing-module) sm:py-5 lg:content-center lg:py-0">
           {/* The name is the site's identity, never marked as current. On a

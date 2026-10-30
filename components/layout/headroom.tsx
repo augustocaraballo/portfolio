@@ -1,30 +1,36 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { usePathname } from "@/lib/platform/navigation";
 
 /** How far the page must travel one way before the header follows. */
 const travelNeeded = 12;
 
 /**
- * The header's <header>, sticky at every width once it runs: it slides away
- * while the page scrolls down and comes back as soon as it scrolls up. At
- * the top of the page, and while focus is inside it, it always shows.
- * Without JavaScript none of this runs: the header is what the CSS alone
- * makes of it (sticky from 1024 px, in the flow below).
+ * The header's <header>, sticky at every width once it runs. Inside
+ * `retractsWithin` (the cases, long reads) it slides away while the page
+ * scrolls down and comes back as soon as it scrolls up; at the top of the
+ * page, and while focus is inside it, it always shows. Everywhere else it
+ * stays in view. Without JavaScript none of this runs: the header is what
+ * the CSS alone makes of it (sticky from 1024 px, in the flow below).
  *
  * It also writes the header's height to --header-offset on <html>, for
  * scroll-padding-top: below 1024 px that height changes with the wrap.
  */
 export function Headroom({
+  retractsWithin,
   className,
   children,
 }: {
+  /** Path prefix of the pages where the header hides while reading down. */
+  retractsWithin: string;
   className?: string;
   children: ReactNode;
 }) {
   const header = useRef<HTMLElement>(null);
   const [active, setActive] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const retracts = usePathname().startsWith(retractsWithin);
 
   useEffect(() => {
     const element = header.current;
@@ -36,6 +42,16 @@ export function Headroom({
       root.style.setProperty("--header-offset", `${element.offsetHeight}px`);
     });
     resize.observe(element);
+    return () => {
+      resize.disconnect();
+      root.style.removeProperty("--header-offset");
+    };
+  }, []);
+
+  useEffect(() => {
+    const element = header.current;
+    if (!element || !retracts) return;
+    const root = document.documentElement;
 
     let focusInside = false;
     let last = window.scrollY;
@@ -91,10 +107,10 @@ export function Headroom({
       element.removeEventListener("focusin", onFocusIn);
       element.removeEventListener("focusout", onFocusOut);
       cancelAnimationFrame(frame);
-      resize.disconnect();
-      root.style.removeProperty("--header-offset");
+      // Leaving a case for a page where it stays, the header comes back.
+      setHidden(false);
     };
-  }, []);
+  }, [retracts]);
 
   return (
     <header

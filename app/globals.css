@@ -527,8 +527,9 @@
 
 @layer components {
   /* Headroom (components/layout/headroom.tsx): once it runs, the header
-     sticks at every width and slides up by its own height while the page
-     scrolls down, line included. The second transition of the system, and
+     sticks at every width; in the cases only, it slides up by its own
+     height while the page scrolls down, line included. The second
+     transition of the system, and
      only without reduced motion: with it, the header goes and comes at
      once. */
   .site-header[data-headroom] {
