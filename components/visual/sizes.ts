@@ -11,7 +11,7 @@ export const layoutTokens = {
   "--breakpoint-xl": "80rem",
   "--container-frame": "75rem",
   "--container-margin": "6rem",
-  "--container-column": "44rem",
+  "--container-column": "48rem",
   "--container-rail": "14rem",
   "--spacing-gutter": "clamp(1rem, 0.1rem + 3.75vw, 2.5rem)",
   "--spacing-content-inset": "clamp(1rem, -10.5035rem + 31.0905vw, 9.375rem)",
