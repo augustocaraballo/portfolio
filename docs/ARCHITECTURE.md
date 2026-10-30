@@ -259,6 +259,8 @@ const caseFrontmatter = z.strictObject({
   id: z.enum(caseIds),
   order: z.number().int().positive(),
   title: z.string().min(1),
+  product: z.string().min(1), // nombre corto del producto ("Fleet UI")
+  outcome: z.string().min(1), // el resultado, en primera persona
   context: z.string().min(1),
   duration: z.string().regex(/^\d+\s\S/), // "4 meses": en meses, con cifras; <time dateTime="P4M">
   tags: z.array(z.string().min(1)).min(1),
