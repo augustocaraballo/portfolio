@@ -72,9 +72,9 @@ Un sistema de temas no quitaba trabajo, lo sumaba. Había que construirlo, mante
 
 </Reasoning>
 
-<Part label="Dos equipos, la misma app">
+<Part label="La misma app dos veces">
 
-## La herramienta en la que se construía todo
+## La herramienta
 
 Fleet era la herramienta interna con la que Datamart construía la lógica de las aplicaciones. La parte visual la generaba Quest, un proveedor que convertía los diseños de Figma en código React. Quest quebró y anunció el cierre del servicio, así que Datamart construyó su reemplazo. Se llamó Fleet UI.
 
@@ -132,7 +132,7 @@ Estuve en desacuerdo. Fleet UI existía para que el desarrollador dejara de ajus
 
 <Part label="La plantilla">
 
-## Dónde estaba el trabajo de verdad
+## El trabajo de verdad
 
 Dediqué los dos días siguientes a entender el problema. Encontré que el trabajo de Fleet UI no estaba en generar los componentes sino en la interacción entre ellos. Los scripts, los eventos, las condiciones. Eso era lo que se volvía a construir entero cada vez.
 
@@ -152,7 +152,7 @@ La inspiración para resolverlo estaba en dos cosas que ya usaba a diario, los c
 
 De ahí salió la idea para una primera propuesta. Que una instancia trajera la construcción ya hecha y que solo cambiaran los valores guardados en variables. Sin volver a montar el flujo ni su lógica, sin desarrollar funcionalidad nueva en Fleet, y sin devolverle trabajo de diseño a los desarrolladores.
 
-## Preferí equivocarme en dos días, no en una semana
+## Equivocarme en dos días
 
 Llevé la propuesta como un modelo de objetos y relaciones, al estilo de OOUX, porque lo que tenía que explicar era cómo un flujo construido en Fleet UI se compartía como plantilla y qué pasaba cuando otro equipo la instanciaba. No llevé ni una pantalla ni un flujo bonito en FigJam. No estaba validando una interfaz, estaba validando si el modelo de plantilla podía funcionar dentro de la arquitectura existente de Fleet. Si la idea no convencía prefería que el error saliera barato.
 
@@ -217,7 +217,7 @@ Que alguien toque algo dentro del OTP.** Se abre para mirar, no para editar.
 
 </Visual>
 
-## Para usar el trabajo de otro equipo, hay que confiar en él
+## Confiar en otro equipo
 
 Reutilizar solo funciona si el equipo que instancia una plantilla confía en ella.
 
@@ -243,7 +243,7 @@ El equipo que quería instanciar una plantilla la seleccionaba desde el listado 
 
 Mientras la arquitectura de plantillas estaba en desarrollo, el equipo que iba a construir la aplicación del primer banco estaba detenido esperándola, y en varias reuniones preguntaron cuándo iba a estar lista. Cuando lo estuvo, ese equipo instanció la plantilla para el primer banco y la aplicación trabajada por el segundo equipo salió como otra instancia de la misma plantilla.
 
-## Los estilos se fueron a las variables
+## Los estilos pasan a variables
 
 Para que la segunda instancia saliera con el branding de su banco, había que resolver cómo cambiaban los estilos y textos de una plantilla. Fleet UI ya se sincronizaba con Figma para generar los componentes, así que lo natural era probar si también podía leer sus variables. Las primeras pruebas se hicieron con un flujo de OTP, y a partir de ahí esos estilos y textos quedaron en colecciones de variables con un modo por banco. Yo diseñé en Fleet la pestaña de variables y el selector de modo como espejo de lo que había en Figma. Otro diseñador convirtió esa misma estructura en el sistema de diseño multimarca de la empresa, donde adaptar una aplicación a otro banco era crear su modo en Figma y elegirlo en Fleet.
 
@@ -267,7 +267,7 @@ No lo planeé así. Resolví el problema que teníamos delante, que la empresa s
 
 <Part label="Cada producto es distinto">
 
-## Lo que no se pudo estandarizar
+## Elegir qué contratar
 
 Para solicitudes digitales de productos financieros hay pasos que son iguales en cualquier banco. Registrarte como empresa, o que te evalúen para saber si aplicas. Cada uno de esos pasos era una plantilla y servía para cada banco nuevo sin rediseñar nada.
 
