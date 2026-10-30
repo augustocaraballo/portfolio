@@ -167,7 +167,7 @@
 
   /* Grid · widths -------------------------------------------------------- */
   /* The page's content box, gutters excluded. */
-  --container-frame: 75rem;
+  --container-frame: 75.5rem;
   /* The reading measure: about 80 characters of Hanken at --text-body. */
   --container-measure: 40rem;
   /* A case's one column from 1024 px: its text and its pieces, edge to

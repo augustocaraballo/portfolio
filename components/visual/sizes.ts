@@ -9,7 +9,7 @@ export const layoutTokens = {
   "--breakpoint-sm": "40rem",
   "--breakpoint-lg": "64rem",
   "--breakpoint-xl": "80rem",
-  "--container-frame": "75rem",
+  "--container-frame": "75.5rem",
   "--container-margin": "6rem",
   "--container-column": "48rem",
   "--container-rail": "14rem",
