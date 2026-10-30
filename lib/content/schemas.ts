@@ -17,7 +17,9 @@ export const caseFrontmatter = z
     order: z.number().int().positive(),
     title: z.string().min(1),
     context: z.string().min(1),
-    year: z.number().int(),
+    // How long the work took, in months, written as copy ("4 meses"): it
+    // starts with the number, which the page turns into an ISO duration.
+    duration: z.string().regex(/^\d+\s\S/),
     tags: z.array(z.string().min(1)).min(1),
     description,
     coverAlt: z.string().trim().min(1).optional(),
@@ -38,6 +40,10 @@ export const aboutFrontmatter = z.strictObject({
   id: z.literal("about"),
   title: z.string().min(1),
 });
+
+/** A case's duration as an ISO 8601 duration ("4 meses" → "P4M"), for <time>. */
+export const isoDuration = (duration: string) =>
+  `P${Number.parseInt(duration, 10)}M`;
 
 export type CaseFrontmatter = z.infer<typeof caseFrontmatter>;
 export type AboutFrontmatter = z.infer<typeof aboutFrontmatter>;

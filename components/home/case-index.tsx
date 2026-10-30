@@ -17,7 +17,7 @@ const cardId = (id: CaseId, part: string) => `case-card-${id}-${part}`;
  * by aria-label, and each case title is an h2, right under the page's h1.
  * Each case is a row, not a card: its cover on top (the cover invites the
  * reading, so it never sits beside the text), then the title, the context
- * with its year and the tags, at every width, separated by air, without
+ * with its duration and the tags, at every width, separated by air, without
  * rules. On hover or focus its cover's image scales a little inside its box
  * and its title is underlined, like in "other cases" (case-row and
  * case-row-title, globals.css).
@@ -34,11 +34,11 @@ export async function CaseIndex({ lang, label }: CaseIndexProps) {
     >
       <ul>
         {cases.map(({ frontmatter, contentLang }) => {
-          const { id, title, context, year, tags } = frontmatter;
+          const { id, title, context, duration, tags } = frontmatter;
           return (
             <li key={id} className="mt-(--spacing-module) first:mt-0">
               {/* The whole row is the link. Its name is just the title;
-                  context with its year, and the tags, are its description. */}
+                  context with its duration, and the tags, are its description. */}
               <Link
                 href={casePath(lang, id)}
                 aria-labelledby={cardId(id, "title")}
@@ -56,12 +56,12 @@ export async function CaseIndex({ lang, label }: CaseIndexProps) {
                 >
                   {title}
                 </h2>
-                {/* Context and year in one line; only colour sets them apart. */}
+                {/* Context and duration in one line; only colour sets them apart. */}
                 <p id={cardId(id, "context")} className="mt-2 text-small">
                   {/* One text node with its space, so the description keeps it
                       (see the case page's opener). */}
                   {`${context} `}
-                  <span className="case-row-muted">{year}</span>
+                  <span className="case-row-muted">{duration}</span>
                 </p>
                 <ul
                   id={cardId(id, "tags")}

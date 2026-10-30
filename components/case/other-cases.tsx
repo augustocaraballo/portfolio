@@ -38,10 +38,10 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
       </h2>
       <ul className="mt-(--spacing-group) border-t border-rule lg:col-[read]">
         {others.map(
-          ({ frontmatter: { id, title, context, year }, contentLang }) => (
+          ({ frontmatter: { id, title, context, duration }, contentLang }) => (
             <li key={id} className="border-b border-rule">
               {/* The whole block is the link, so all of it can be tapped. Its
-                name is just the title; context and year are its description,
+                name is just the title; context and duration are its description,
                 apart only by colour. */}
               <Link
                 className="case-row py-(--spacing-group)"
@@ -63,7 +63,7 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
                   {/* One text node with its space, so the description keeps it
                     (see the case page's opener). */}
                   {`${context} `}
-                  <span className="case-row-muted">{year}</span>
+                  <span className="case-row-muted">{duration}</span>
                 </span>
               </Link>
             </li>

@@ -98,7 +98,7 @@
 
   /* Typography · sizes, each with its line height ------------------------ */
 
-  /* Metadata in the technical voice: year, tags, labels. */
+  /* Metadata in the technical voice: tags, labels. */
   --text-meta: 0.8125rem;
   --text-meta--line-height: 1.45;
   /* Captions, interface, notes. */
@@ -517,7 +517,7 @@
   }
 }
 
-/* The technical voice: year, tags, labels. */
+/* The technical voice: tags, labels. */
 @utility meta {
   font-family: var(--font-mono);
   font-size: var(--text-meta);
@@ -682,7 +682,7 @@
     line-height: var(--text-title--line-height);
     letter-spacing: var(--tracking-heading);
   }
-  /* The context and year sit close under the title: they read as its
+  /* The context and duration sit close under the title: they read as its
      subtitle. */
   .opener-context {
     margin-top: var(--spacing-inline);
@@ -705,7 +705,7 @@
 
   /* --------------------------------------------------------------------
    * The case: the cover band, then one block on the paper (title with its
-   * context and year, facts), then the body, with the section index beside
+   * context and duration, facts), then the body, with the section index beside
    * it from 1024 px. The block's steps are short (inline and group) so it
    * reads as one. Below 1024 px everything is one column in source order:
    * the body dissolves (display: contents) and the section index does not

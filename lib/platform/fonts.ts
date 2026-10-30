@@ -24,7 +24,7 @@ const hankenItalic = Hanken_Grotesk({
   preload: false,
 });
 
-/** The technical voice: year, tags, labels and metadata. */
+/** The technical voice: tags, labels and metadata. */
 const mPlusCode = M_PLUS_1_Code({
   variable: "--font-m-plus-code",
   subsets: ["latin"],

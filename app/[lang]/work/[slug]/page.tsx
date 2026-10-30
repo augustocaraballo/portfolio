@@ -7,6 +7,7 @@ import { mdxComponents } from "@/components/mdx";
 import { hasLocale } from "@/content/locales";
 import { caseIds, routes } from "@/content/routes";
 import { getCase } from "@/lib/content/load";
+import { isoDuration } from "@/lib/content/schemas";
 import { getDictionaryFor } from "@/lib/i18n/get-dictionary";
 import { caseIdFor, casePath } from "@/lib/i18n/paths";
 import { notFound } from "@/lib/platform/navigation";
@@ -63,7 +64,7 @@ export default async function CasePage({
         {/* The cover runs the window's full width, flush with the header, so
             it sits outside the frame. Below it, one block on the paper, in
             the same grid as the body and the index: title with its context
-            and year, then the facts (the MDX's first table). The year
+            and duration, then the facts (the MDX's first table). The duration
             follows the context, quieter only by colour; the tags stay on
             the home's index. */}
         <CaseCover id={caseCovers[id]} alt={frontmatter.coverAlt} />
@@ -75,10 +76,10 @@ export default async function CasePage({
                   comment, and Chrome then drops the space when it reads it. */}
               {`${frontmatter.context} `}
               <time
-                dateTime={String(frontmatter.year)}
+                dateTime={isoDuration(frontmatter.duration)}
                 className="text-ink-muted"
               >
-                {frontmatter.year}
+                {frontmatter.duration}
               </time>
             </p>
           </header>
