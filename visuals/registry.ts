@@ -18,6 +18,12 @@ import c1PlugAndPlayPoster from "./assets/case-1/c1-plug-and-play-poster.png";
 import c1PlugAndPlayMobilePoster from "./assets/case-1/c1-plug-and-play-mobile-poster.png";
 import c1VariablesDeJavascript from "./assets/case-1/c1-variables-de-javascript.svg";
 import c1VariablesDeJavascriptMobile from "./assets/case-1/c1-variables-de-javascript-mobile.svg";
+import c1InstanciarYCambiarBancoPoster from "./assets/case-1/c1-instanciar-y-cambiar-banco-poster.png";
+import c1FlujoEnFleetUiPoster from "./assets/case-1/c1-flujo-en-fleet-ui-poster.png";
+import c1ArbolEspejoDeLayersPoster from "./assets/case-1/c1-arbol-espejo-de-layers-poster.png";
+import c1OtpComoNodoPoster from "./assets/case-1/c1-otp-como-nodo-poster.png";
+import c1ModalInstanciarPoster from "./assets/case-1/c1-modal-instanciar-poster.png";
+import c1DosVersionesPlantilla from "./assets/case-1/c1-dos-versiones-plantilla.png";
 import c2CadenaDePublicacionPoster from "./assets/case-2/c2-cadena-de-publicacion-poster.png";
 import c2CadenaDePublicacionMobilePoster from "./assets/case-2/c2-cadena-de-publicacion-mobile-poster.png";
 import c2ContextoDeLaSkillPoster from "./assets/case-2/c2-contexto-de-la-skill-poster.png";
@@ -53,10 +59,31 @@ const covers = {
 
 const pieces = {
   // Case 1
-  "c1-instanciar-y-cambiar-banco": {},
-  "c1-flujo-en-fleet-ui": {},
+  "c1-instanciar-y-cambiar-banco": {
+    kind: "video",
+    ratio: "20/13",
+    source: {
+      mp4: "/media/case-1/c1-instanciar-y-cambiar-banco.mp4",
+      poster: c1InstanciarYCambiarBancoPoster,
+    },
+  },
+  "c1-flujo-en-fleet-ui": {
+    kind: "video",
+    ratio: "20/13",
+    source: {
+      mp4: "/media/case-1/c1-flujo-en-fleet-ui.mp4",
+      poster: c1FlujoEnFleetUiPoster,
+    },
+  },
   "c1-auditoria-de-layers": {},
-  "c1-arbol-espejo-de-layers": {},
+  "c1-arbol-espejo-de-layers": {
+    kind: "video",
+    ratio: "20/13",
+    source: {
+      mp4: "/media/case-1/c1-arbol-espejo-de-layers.mp4",
+      poster: c1ArbolEspejoDeLayersPoster,
+    },
+  },
   "c1-estilos-vs-logica": {
     kind: "video",
     ratio: "383/224",
@@ -83,8 +110,22 @@ const pieces = {
     mobile: { ratio: "1/1", source: c1VariablesDeJavascriptMobile },
   },
   "c1-diagrama-de-la-reunion": { kind: "image", source: c1DiagramaDeLaReunion },
-  "c1-otp-como-nodo": {},
-  "c1-modal-instanciar": {},
+  "c1-otp-como-nodo": {
+    kind: "video",
+    ratio: "20/13",
+    source: {
+      mp4: "/media/case-1/c1-otp-como-nodo.mp4",
+      poster: c1OtpComoNodoPoster,
+    },
+  },
+  "c1-modal-instanciar": {
+    kind: "video",
+    ratio: "20/13",
+    source: {
+      mp4: "/media/case-1/c1-modal-instanciar.mp4",
+      poster: c1ModalInstanciarPoster,
+    },
+  },
   "c1-espejo-de-variables": {},
   "c1-plug-and-play": {
     kind: "video",
@@ -101,7 +142,10 @@ const pieces = {
       },
     },
   },
-  "c1-dos-versiones-plantilla": {},
+  "c1-dos-versiones-plantilla": {
+    kind: "image",
+    source: c1DosVersionesPlantilla,
+  },
   // Case 2
   "c2-skill-a-modo-figma": {},
   "c2-contexto-de-la-skill": {

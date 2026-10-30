@@ -20,7 +20,7 @@ En 2025 tuvimos dos proyectos para dos bancos distintos, cada uno con su propio 
 
 Propuse convertir una aplicación terminada en una plantilla reutilizable, para que el segundo equipo pudiera instanciarla en lugar de reconstruirla.
 
-<Visual id="c1-instanciar-y-cambiar-banco" caption="Recreación de cómo un equipo instancia una aplicación entera que hizo otro equipo, y la adapta a otro banco cambiando estilos y textos.">
+<Visual id="c1-instanciar-y-cambiar-banco" alt="El listado de componentes de Fleet en el espacio de Banco Cardinal. Se abre Cuenta corriente para empresas, con plantilla de origen de Banco Norte, y se pasa a la pestaña Variables, con una tabla de colores y tipografías junto a ocho pantallas en verde. Al cambiar el modo de Banco Norte a Banco Cardinal, la tabla y todas las pantallas pasan a magenta y cambian de tipografía." caption="Recreación de cómo un equipo instancia una aplicación entera que hizo otro equipo, y la adapta a otro banco cambiando estilos y textos.">
 
 **Pieza visual.**
 **Uno. El listado.** 2,5 s Estás dentro del espacio de un equipo, creando un flujo nuevo. En vez de empezar en blanco, aparece el listado de plantillas disponibles. Tres o cuatro filas, cada una con su nombre, una descripción de una línea y, debajo, la procedencia: de qué cuenta viene y de qué espacio. Esa línea es la que hay que cuidar, porque es lo que le dice al lector que esto lo hizo otro equipo. El cursor recorre la lista y elige **Solicitud de cuenta corriente**. Clic.
@@ -80,12 +80,12 @@ Fleet era la herramienta interna con la que Datamart construía la lógica de la
 
 Dentro de Fleet UI una aplicación no era un conjunto de pantallas sueltas sino un flujo, un lienzo donde cada pantalla se conectaba con la siguiente según lo que hacía el usuario.
 
-<Visual id="c1-flujo-en-fleet-ui" caption="Recreación de una aplicación en Fleet UI. Cada nodo es una pantalla y las conexiones son lo que hace el usuario para pasar de una pantalla a otra.">
+<Visual id="c1-flujo-en-fleet-ui" alt="El canvas de Fleet con el flujo Cuenta corriente para empresas, que se recorre de izquierda a derecha. Las pantallas van unidas por conexiones desde la Entrada hasta la Salida, y en el medio un nodo de decisión abre dos caminos, uno hacia la oferta y otro hacia un modal de rechazo." caption="Recreación de una aplicación en Fleet UI. Cada nodo es una pantalla y las conexiones son lo que hace el usuario para pasar de una pantalla a otra.">
 
 **Pieza visual.** El canvas con una aplicación entera, vista desde lejos. Seis o siete nodos de pantalla conectados con cables, de izquierda a derecha, y una bifurcación en algún punto con un nodo de decisión que abre dos caminos.
 **Nombres genéricos en los nodos.**  es **solicitud de cuenta corriente para persona natural**, Registro, OTP, Evaluación y Firma, en ese orden y con ese aspecto. El OTP cerrado, igual que los demás. En la unidad 3 el lector todavía no sabe qué es una plantilla, y así debe ser.
 **Zoom lejano a propósito.** Nada de detalle dentro de los nodos. Lo que tiene que quedar es la topología, los cables y la bifurcación. Si se ve el contenido de las pantallas, el lector mira las pantallas en vez de las conexiones.
-**Estática, no animada.** La unidad 3 ya tiene un vídeo al final. Dos vídeos en la misma unidad compiten, y además lo que esta pieza cuenta no tiene movimiento.
+**Ahora es un video.** La vista recorre el flujo de izquierda a derecha, de la Entrada a la Salida.
 
 ![p0_flujo_solicitud_cuenta_corriente_en_fleet_ui.svg](case-1/p0_flujo_solicitud_cuenta_corriente_en_fleet_ui.svg)
 
@@ -101,7 +101,7 @@ Fleet UI tenía que clasificar lo que llegaba desde Figma y esa clasificación n
 
 Lo que Fleet UI generaba lo miraban dos personas con perspectivas distintas. El diseñador, que sabía cómo había hecho sus componentes en Figma, y el desarrollador, que iba a ponerle lógica encima. Diseñé el árbol de nodos de Fleet como un espejo de los layers de Figma, para que los dos vieran la misma estructura y se refirieran a lo mismo.
 
-<Visual id="c1-arbol-espejo-de-layers" caption="Recreación de la herramienta. Al seleccionar un nodo en el árbol el visualizador lo señala y el panel de la derecha muestra lo que se le puede configurar.">
+<Visual id="c1-arbol-espejo-de-layers" alt="El editor de ScreenRegister en Fleet, en tres paneles, con el árbol de nodos a la izquierda, la pantalla de registro al centro y sus props, hooks y ciclos de vida a la derecha. Al pasar el cursor por el árbol, cada nodo se marca con un borde azul en la pantalla. Al elegir ButtonContinue, el botón Continuar queda marcado y el panel muestra sus props y sus triggers." caption="Recreación de la herramienta. Al seleccionar un nodo en el árbol el visualizador lo señala y el panel de la derecha muestra lo que se le puede configurar.">
 
 **Pieza visual.** Un vídeo mudo, en bucle, del editor. Tres paneles. A la izquierda el árbol de nodos, en el centro el visualizador con el componente renderizado, a la derecha el panel de propiedades. El cursor toca un nodo en el árbol. Ese nodo se resalta con un contorno en el visualizador y el panel de la derecha cambia y pasa a mostrar lo que se puede editar de ese nodo.
 
@@ -187,7 +187,7 @@ Por eso una plantilla funcionaba como una pieza de Lego que podía ir dentro de 
 
 A los arquitectos les costó verlo, pero significaba que un equipo podía convertir en plantilla un flujo pequeño y bien iterado, y reutilizarlo dentro de aplicaciones distintas. Eso es lo que hacía escalable la producción.
 
-<Visual id="c1-otp-como-nodo" caption="Recreación de cómo un flujo de OTP hecho por otro equipo entra como un nodo más dentro de otro flujo.">
+<Visual id="c1-otp-como-nodo" alt="El canvas de Fleet con un espacio vacío entre ScreenRegister y ScreenEvaluation. Se agrega un nodo vacío y un panel a la derecha pide elegir un componente, con un error y dos advertencias. Al elegir OTP por SMS, el nodo se llena con ScreenOtp y ModalOtpError y se conecta con las pantallas de cada lado. Al final la vista se aleja y muestra el flujo completo." caption="Recreación de cómo un flujo de OTP hecho por otro equipo entra como un nodo más dentro de otro flujo.">
 
 **Pieza visual.**
 
@@ -225,7 +225,7 @@ Marcar un flujo como plantilla desbloqueaba una descripción propia, la pestaña
 
 El equipo que quería instanciar una plantilla la seleccionaba desde el listado de plantillas publicadas, elegía la versión que necesitaba leyendo su descripción y la instanciaba en su espacio. Si después el equipo que construyó la plantilla publicaba una versión nueva, esa instancia no cambiaba.
 
-<Visual id="c1-modal-instanciar" caption="Recreación del modal para instanciar una plantilla. Cada versión publicada trae su propia descripción.">
+<Visual id="c1-modal-instanciar" alt="El listado de componentes de Fleet en el espacio Squad Cuentas de Banco Cardinal. En el modal Crear componente se elige Instanciar plantilla, luego la plantilla Cuenta corriente para empresas de Banco Norte y después su versión v2.0, con la descripción de la versión a la derecha. Tras un aviso de carga, la plantilla aparece primera en el listado." caption="Recreación del modal para instanciar una plantilla. Cada versión publicada trae su propia descripción.">
 
 **Pieza visual.**
 
@@ -275,7 +275,7 @@ El paso de elegir qué producto contratar dependía de cada banco. La plantilla 
 
 Cuando tuvimos que desarrollar una aplicación para un banco nuevo, la plantilla de selección de productos ya estaba construida y en producción. Lo natural era intentar aprovecharla, porque la aplicación se había vendido como plug and play. Pero una de sus piezas estaba hecha a la medida del banco que vendía terminales. Los diseñadores del banco nuevo querían cambiarla entera y tenían razón. Terminamos manteniendo dos versiones que se parecían tan poco que eran casi dos plantillas distintas.
 
-<Visual id="c1-dos-versiones-plantilla" caption="Recreación de la misma plantilla en dos bancos. Los dos primeros pasos sirvieron igual, y el de elegir qué contratar terminó en dos versiones que no se parecían.">
+<Visual id="c1-dos-versiones-plantilla" alt="Dos pantallas lado a lado. A la izquierda, Terminales para comercios de Banco Cardinal, con tres terminales que se eligen por cantidad, cada uno con su arriendo mensual, un total y un botón Continuar magenta. A la derecha, Cuenta corriente para empresas de Banco Norte, con una sola oferta, Cuenta Corriente Pyme, y un botón Continuar verde." caption="Recreación del paso de elegir qué contratar en dos bancos. La misma plantilla terminó en dos versiones que no se parecían.">
 
 ![p11_misma_plantilla_dos_versiones_boceto.svg](case-1/p11_misma_plantilla_dos_versiones_boceto.svg)
 
