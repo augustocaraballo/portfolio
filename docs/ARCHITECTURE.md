@@ -326,7 +326,7 @@ export const site: Site = {
   linkedin: "https://www.linkedin.com/in/augustocaraballo",
   cv: {
     es: "/cv/Augusto-Caraballo-Product-Designer-CV-ES.pdf",
-    en: null, // hasta que exista el PDF en inglés
+    en: null, // hasta que exista: "/cv/Augusto-Caraballo-Product-Designer-CV-EN.pdf"
   },
   theme: "system", // "system" | "light" | "dark"; ver sección 8
   showLanguageToggle: false, // solo en desarrollo; ver sección 3
@@ -956,9 +956,20 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
     casos. La `<section>` del índice conserva el ancla (`#casos-de-estudio`,
     `#work`, en `content/routes.ts`) para enlazarlo desde fuera.
   - **Sobre mí / About** lleva al About.
-  - **CV / Resume** enlaza directo al PDF del idioma activo (o al español, si no existe)
-    con el atributo `download`, y `hreflang="es"` cuando cae al español; `/[lang]/cv`
-    existe como URL para compartir. Rutas, código y eventos usan `cv` en los dos idiomas.
+  - **CV / Resume** abre el PDF del idioma activo (o el español, si no existe) en una
+    pestaña nueva, en el visor del navegador, que ya tiene su botón de descargar: sin el
+    atributo `download`, con `target="_blank"` y `rel="noopener"`, y `hreflang="es"` cuando
+    cae al español. Lleva, solo para lectores de pantalla, "(se abre en una pestaña nueva)" /
+    "(opens in a new tab)": la misma clave `newTabNotice` de `ui.ts` que los enlaces
+    externos. El PDF se sirve para verse, no para descargarse: desde `public/` alcanza,
+    porque Vercel lo entrega como `application/pdf` sin `Content-Disposition: attachment`,
+    y el navegador lo muestra; no hace falta un header en Vercel. Lo único que forzaba la
+    descarga era `download`. `/[lang]/cv` existe como URL para compartir y también abre el
+    visor. Rutas, código y eventos usan `cv` en los dos idiomas. Se implementa cuando suba
+    el PDF.
+  - **Un CV por idioma**, con nombre claro: `Augusto-Caraballo-Product-Designer-CV-ES.pdf` y
+    `Augusto-Caraballo-Product-Designer-CV-EN.pdf`, en `public/cv/`. Es el nombre que ve
+    quien lo guarda desde el visor.
 - Toggle de idioma (sección 3).
 - **Página actual.** En el inicio, Casos de estudio lleva `aria-current="page"`; en un
   caso, `aria-current="true"`, porque se está dentro de la sección pero no en su página.
