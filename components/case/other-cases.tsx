@@ -11,15 +11,12 @@ type OtherCasesProps = { lang: Locale; currentId: CaseId; label: string };
 // collide with a heading of the case unless one were literally titled that way.
 const headingId = "other-cases-heading";
 const titleId = (id: CaseId) => `other-case-${id}-title`;
-const outcomeId = (id: CaseId) => `other-case-${id}-outcome`;
 const descriptionId = (id: CaseId) => `other-case-${id}-description`;
 
 /**
  * The other cases, in `order`, at the end of a case. Rendered on the server
  * at build time: the frontmatter is read from content/ and the browser only
- * gets the finished links. Each is a case row (globals.css), like the home's:
- * the case's title small on top, the outcome large below, then the context
- * with its duration.
+ * gets the finished links. Each is a case row (globals.css), like the home's.
  * The heading has no line above, like the case body's ##; the rows keep
  * their rules, and the footer's line below stays the structure line.
  */
@@ -41,32 +38,23 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
       </h2>
       <ul className="mt-(--spacing-group) border-t border-rule lg:col-[read]">
         {others.map(
-          ({
-            frontmatter: { id, title, outcome, context, duration },
-            contentLang,
-          }) => (
+          ({ frontmatter: { id, title, context, duration }, contentLang }) => (
             <li key={id} className="border-b border-rule">
               {/* The whole block is the link, so all of it can be tapped. Its
-                name is just the outcome; the title, and the context with its
-                duration (apart only by colour), are its description. */}
+                name is just the title; context and duration are its description,
+                apart only by colour. */}
               <Link
                 className="case-row py-(--spacing-group)"
                 href={casePath(lang, id)}
-                aria-labelledby={outcomeId(id)}
-                aria-describedby={`${titleId(id)} ${descriptionId(id)}`}
+                aria-labelledby={titleId(id)}
+                aria-describedby={descriptionId(id)}
                 lang={contentLang !== lang ? contentLang : undefined}
               >
                 <span
                   id={titleId(id)}
-                  className="case-row-muted block text-small"
+                  className="case-row-title block max-w-[28ch] text-title font-semibold tracking-(--tracking-heading)"
                 >
                   {title}
-                </span>
-                <span
-                  id={outcomeId(id)}
-                  className="case-row-title mt-2 block max-w-[28ch] text-title font-semibold tracking-(--tracking-heading)"
-                >
-                  {outcome}
                 </span>
                 <span
                   id={descriptionId(id)}

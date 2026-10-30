@@ -14,15 +14,13 @@ const cardId = (id: CaseId, part: string) => `case-card-${id}-${part}`;
 /**
  * Every case, in `order`, generated from the frontmatter on the server. No
  * visible heading: the section carries the anchor (casesAnchor) and is named
- * by aria-label, and each case's outcome is an h2, right under the page's
- * h1. Each case is a row, not a card: its cover on top (the cover invites
- * the reading, so it never sits beside the text), then the case's title,
- * small, so the same case is recognised inside; the outcome, the first
- * thing read, at --text-heading-sm, so the next case's cover shows; and the context with its duration
- * and the tags, at every width, separated by air, without rules. On hover
- * or focus its cover's image scales a little inside its box and its
- * outcome is underlined, as in "other cases" (case-row and case-row-title,
- * globals.css).
+ * by aria-label, and each case title is an h2, right under the page's h1.
+ * Each case is a row, not a card: its cover on top (the cover invites the
+ * reading, so it never sits beside the text), then the title, the context
+ * with its duration and the tags, at every width, separated by air, without
+ * rules. On hover or focus its cover's image scales a little inside its box
+ * and its title is underlined, like in "other cases" (case-row and
+ * case-row-title, globals.css).
  */
 export async function CaseIndex({ lang, label }: CaseIndexProps) {
   const cases = await getCases(lang);
@@ -36,36 +34,27 @@ export async function CaseIndex({ lang, label }: CaseIndexProps) {
     >
       <ul>
         {cases.map(({ frontmatter, contentLang }) => {
-          const { id, title, outcome, context, duration, tags } = frontmatter;
+          const { id, title, context, duration, tags } = frontmatter;
           return (
             <li key={id} className="mt-(--spacing-module) first:mt-0">
-              {/* The whole row is the link. Its name is just the outcome;
-                  the title, the context with its duration, and the tags
-                  are its description. */}
+              {/* The whole row is the link. Its name is just the title;
+                  context with its duration, and the tags, are its description. */}
               <Link
                 href={casePath(lang, id)}
-                aria-labelledby={cardId(id, "outcome")}
-                aria-describedby={["title", "context", "tags"]
+                aria-labelledby={cardId(id, "title")}
+                aria-describedby={["context", "tags"]
                   .map((part) => cardId(id, part))
                   .join(" ")}
                 lang={contentLang !== lang ? contentLang : undefined}
                 className="case-row flex flex-col"
               >
-                {/* Decorative: the link is already named after its outcome. */}
+                {/* Decorative: the link is already named after the case. */}
                 <Visual id={caseCovers[id]} decorative />
-                {/* A sentence, so the reading voice, not mono: small and
-                    quiet, so the outcome reads first. */}
-                <p
+                <h2
                   id={cardId(id, "title")}
-                  className="case-row-muted text-small"
+                  className="case-row-title text-heading font-semibold tracking-(--tracking-heading)"
                 >
                   {title}
-                </p>
-                <h2
-                  id={cardId(id, "outcome")}
-                  className="case-row-title mt-2 text-heading-sm font-semibold"
-                >
-                  {outcome}
                 </h2>
                 {/* Context and duration in one line; only colour sets them apart. */}
                 <p id={cardId(id, "context")} className="mt-2 text-small">

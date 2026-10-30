@@ -16,8 +16,6 @@ export const caseFrontmatter = z
     id: z.enum(caseIds),
     order: z.number().int().positive(),
     title: z.string().min(1),
-    // The result, in Augusto's first person: the case's name in the lists.
-    outcome: z.string().min(1),
     context: z.string().min(1),
     // How long the work took, in months, written as copy ("4 meses"): it
     // starts with the number, which the page turns into an ISO duration.
