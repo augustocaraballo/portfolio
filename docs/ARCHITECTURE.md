@@ -952,12 +952,11 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
 
 **Header persistente** (en todas las páginas):
 - Logo y nombre, un solo enlace al inicio del idioma activo. El logo es un SVG en línea,
-  `components/layout/logo.tsx`: dos trazados con tokens, el cuadro en `--color-field` y
-  las letras en `--color-on-field` (`fill-field`, `fill-on-field`), igual en los dos
-  temas. Es decorativo (`aria-hidden`); el
+  `components/layout/logo.tsx`: un trazado en `currentColor` con las letras caladas, así
+  que toma la tinta y sigue al tema como el nombre. Es decorativo (`aria-hidden`); el
   nombre da el nombre accesible. Por debajo de 640 px solo se ve el logo y el nombre
-  queda para lectores de pantalla (`max-sm:sr-only`). Cambiar el logo es reemplazar los
-  trazados de ese archivo (cuadrícula de 32 × 32). Solo vive en el header: ni footer, ni
+  queda para lectores de pantalla (`max-sm:sr-only`). Cambiar el logo es reemplazar el
+  trazado de ese archivo (cuadrícula de 32 × 32). Solo vive en el header: ni footer, ni
   favicon, ni Open Graph.
 - Una `<nav>` con `aria-label` ("Principal" / "Main") y tres enlaces:
   - **Casos de estudio / Work** lleva al inicio (`/es`, `/en`), donde está el índice de
