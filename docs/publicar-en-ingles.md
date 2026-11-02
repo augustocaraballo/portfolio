@@ -9,6 +9,7 @@ Lo que tiene que estar listo el día que publique la versión en inglés. Hasta 
       `case-3.mdx` y `content/en/about.mdx`.
 - [ ] Traducir los rótulos de los grupos (`<Part label="…">`, propios de cada caso: tres
       por caso) junto con los casos.
+- [ ] Poner los títulos en inglés (abajo, ya aprobados) en el `title` de cada caso.
 - [ ] Escribir las descriptions en inglés (campo `description` del frontmatter) y revisar
       las de español junto con ellas.
 - [ ] Textos de interfaz en inglés, sin pendientes: ningún `pending()` en
@@ -21,6 +22,15 @@ Lo que tiene que estar listo el día que publique la versión en inglés. Hasta 
       `content/site.ts`.
 - [ ] Cambiar `entryLocale` a `"en"` en `content/locales.ts`. Esto también muestra el
       selector de idioma.
+
+## Títulos de los casos en inglés
+
+Aprobados por Augusto: van al campo `title` del frontmatter de cada caso en inglés
+cuando exista su MDX.
+
+- **case-1:** Reusable templates to ship banking apps without starting over
+- **case-2:** A Claude skill that turns a bank's brand into a design theme in hours
+- **case-3:** A configurator that lets PMs set up each back office without engineering
 
 ## Borradores de las descriptions en inglés
 
