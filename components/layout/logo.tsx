@@ -2,10 +2,10 @@ type LogoProps = { className?: string };
 
 /**
  * The site's logo, in two colours (drawn on a 32 × 32 grid): a square in the
- * colour field's blue, the same in both themes, inside a frame with corner
- * marks in currentColor, which takes the ink of the text around it and
- * follows the theme like the name. It is decorative: the link that holds it
- * carries the name. To change the logo, replace the paths.
+ * rule's grey, inside a frame with corner marks in currentColor, which takes
+ * the ink of the text around it. Both follow the theme, like the name. It
+ * is decorative: the link that holds it carries the name. To change the
+ * logo, replace the paths.
  */
 export function Logo({ className }: LogoProps) {
   return (
@@ -16,7 +16,7 @@ export function Logo({ className }: LogoProps) {
       className={className}
     >
       <path
-        className="fill-(--color-field)"
+        className="fill-(--color-rule)"
         d="M5.81119 5.81119H26.1888V26.1888H5.81119V5.81119Z"
       />
       <path
