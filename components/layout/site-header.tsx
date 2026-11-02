@@ -46,7 +46,8 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
             href={home}
             className="inline-flex items-center gap-(--spacing-inline) font-semibold no-underline hover:underline"
           >
-            <Logo className="size-(--header-link-height) shrink-0" />
+            {/* 28 px (7 base units), centred on the name's 24 px line. */}
+            <Logo className="size-7 shrink-0" />
             <span className="max-sm:sr-only">{site.name}</span>
           </Link>
           <nav aria-label={dict.navLabel}>
