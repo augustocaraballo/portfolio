@@ -195,7 +195,7 @@ const pieces = {
   "c3-origen-de-los-datos": {
     kind: "image",
     source: c3OrigenDeLosDatos,
-    mobile: { ratio: "45/94", source: c3OrigenDeLosDatosMobile },
+    mobile: { ratio: "180/353", source: c3OrigenDeLosDatosMobile },
   },
   "c3-backoffice-chile": { kind: "image", source: c3BackofficeChile },
   "c3-panel-de-columna": {
