@@ -1338,17 +1338,20 @@
       align-self: start;
     }
   }
-  /* From 1024 px: the case's column, text and pieces edge to edge. It
-     starts on read-start and is as wide as the case's read column: at most
-     --container-column, and less where the window is narrower, with the
-     rail's width and its two gaps still free at the right. */
+  /* From 1024 px: a column as wide as the case's read column (at most
+     --container-column, and less where the window is narrower: the frame
+     less the margin column, the rail and their three gaps), but centred on
+     the page, since the About has no section index. Equal padding on each
+     side: half of what the column leaves free. */
   @media (width >= 64rem) {
     .about-body {
-      padding-left: calc(var(--container-margin) + var(--spacing-column));
-      padding-right: max(
-        var(--container-rail) + 2 * var(--spacing-column),
-        100% - var(--container-margin) - var(--spacing-column) -
-          var(--container-column)
+      padding-inline: max(
+        (100% - var(--container-column)) / 2,
+        (
+            var(--container-margin) + var(--container-rail) + 3 *
+              var(--spacing-column)
+          ) /
+          2
       );
     }
   }
