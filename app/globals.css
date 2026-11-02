@@ -1072,39 +1072,57 @@
   }
 
   /* --------------------------------------------------------------------
-   * Results: in every case, a large label (an h3) and its text below, in
-   * muted ink, between rules. Scoped by the section's meaning, not by its
+   * Results: in every case, rows between rules, each a large label (an h3)
+   * and its text in muted ink. Scoped by the section's meaning, not by its
    * heading or the Markdown's shape: every block inside <Results> carries
-   * data-section="results" (remarkResults), in any language. Temporary
-   * until the Results component (phase 8).
+   * data-section="results", and each label with its text is a .result-row
+   * (remarkResults), in any language. On a phone the text sits under its
+   * label; from 640 px they sit side by side, label ~40 % and text ~60 %,
+   * so the rows compare at a glance. Temporary until the Results
+   * component (phase 8).
    * ------------------------------------------------------------------ */
-  .case-body > p[data-section="results"] {
-    font-family: var(--font-sans);
-    font-size: var(--text-lead);
-    line-height: var(--text-ui--line-height);
-  }
-  /* Each label is a short heading, set large. */
-  .case-body > h3[data-section="results"] {
+  .case-body > .result-row {
     margin-top: var(--spacing-group);
     padding-top: var(--spacing-stack);
     border-top: var(--border-hairline) solid var(--color-rule);
+  }
+  /* The first row: no rule, and a module under the section's title, about
+     the space between one row and the next, so the title heads all of them
+     and does not read as part of the first. */
+  .case-body > h2[data-section="results"] + .result-row {
+    margin-top: var(--spacing-module);
+    border-top: 0;
+    padding-top: 0;
+  }
+  /* Each label is a short heading, set large. */
+  .result-row > h3 {
     font-size: var(--text-stat);
     line-height: var(--text-stat--line-height);
     letter-spacing: var(--tracking-display);
     font-weight: var(--font-weight-semibold);
     font-variant-numeric: tabular-nums;
   }
-  /* The first label: no rule, and a module under the section's title,
-     about the space between one label and the next, so the title heads
-     all of them and does not read as part of the first. */
-  .case-body > h2[data-section="results"] + h3 {
-    margin-top: var(--spacing-module);
-    border-top: 0;
-    padding-top: 0;
-  }
-  .case-body > h3[data-section="results"] + p {
+  .result-row > p {
     margin-top: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-lead);
+    line-height: var(--text-ui--line-height);
     color: var(--color-ink-muted);
+  }
+  @media (width >= 40rem) {
+    .result-row {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      column-gap: var(--spacing-column);
+      align-items: start;
+    }
+    /* The boxes share a top, but the label's half-leading is smaller, so
+       its letters start 1.8 px higher than the text's (32 px at 1.05
+       against 20 px at 1.4). The text rises that much, so the tops of the
+       letters line up. */
+    .result-row > p {
+      margin-top: -0.09em;
+    }
   }
   /* Whatever follows the results closes them a section below, the same in
      every case: summary and results are the recruiter's block, and the
