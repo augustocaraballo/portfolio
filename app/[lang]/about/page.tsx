@@ -17,9 +17,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // The About's pieces sit in pairs (DESIGN.md): each one is drawn at most
 // half the body wide from 640 px, and the image it loads is sized to that.
+// The portrait sits beside the first paragraph, four tenths of the body.
 const aboutComponents = {
   ...mdxComponents,
-  Visual: (props: VisualProps) => <Visual {...props} sizes={sizes.aboutPair} />,
+  Visual: (props: VisualProps) => (
+    <Visual
+      {...props}
+      sizes={
+        props.id === "about-retrato" ? sizes.aboutPortrait : sizes.aboutPair
+      }
+    />
+  ),
 };
 
 export default async function AboutPage() {

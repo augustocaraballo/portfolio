@@ -237,6 +237,10 @@ const pieces = {
       },
     },
   },
+  // About: the portrait beside the first paragraph, 4:5 and cropped from the
+  // centre (object-fit: cover). Provisional: the gallery's first photo, until
+  // the final one arrives.
+  "about-retrato": { kind: "image", ratio: "4/5", source: aboutGaleria01 },
   // About: the two screenshots side by side, with their own ratio (no
   // ratio here: it comes from the file).
   "about-mapa-total-war": { kind: "image", source: aboutMapaTotalWar },

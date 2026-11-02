@@ -1246,7 +1246,9 @@
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
   }
-  .about-body > p:first-child {
+  /* The first paragraph, after the portrait (first in the source, so on a
+     phone it sits above the paragraph). */
+  .about-body > figure:first-child + p {
     margin-top: var(--spacing-module);
     font-size: var(--text-lead);
     line-height: var(--text-lead--line-height);
@@ -1254,18 +1256,22 @@
   .about-body > figure {
     margin-top: var(--spacing-module);
   }
-  /* After pieces, text keeps a module; a heading keeps its own margin. */
+  /* After pieces, text keeps a module; a heading keeps its own margin. The
+     portrait's paragraph too: on a phone it sits a module below the photo,
+     and from 640 px both start a module below the title, top-aligned. */
   .about-body > figure + :not(figure, h2) {
     margin-top: var(--spacing-module);
   }
-  /* From 640 px the body is a two-column grid: everything spans both, but
-     two pieces in a row share one, side by side. A grid keeps every margin
-     (nothing floats, so nothing is cleared), so what follows the pair is
-     spaced like anywhere else. */
+  /* From 640 px the body is a grid of ten columns: everything spans them
+     all, but two pieces in a row take five each, side by side, and the
+     first paragraph and the portrait share the first row, six columns and
+     four (about 60 and 40 %), top-aligned. A grid keeps every margin
+     (nothing floats, so nothing is cleared), so what follows is spaced like
+     anywhere else. */
   @media (width >= 40rem) {
     .about-body {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(10, minmax(0, 1fr));
       column-gap: var(--spacing-column);
       align-items: start;
     }
@@ -1273,10 +1279,18 @@
       grid-column: 1 / -1;
     }
     .about-body > figure:has(+ figure) {
-      grid-column: 1;
+      grid-column: 1 / span 5;
     }
     .about-body > figure:has(+ figure) + figure {
-      grid-column: 2;
+      grid-column: 6 / span 5;
+    }
+    .about-body > figure:first-child {
+      grid-row: 1;
+      grid-column: 7 / -1;
+    }
+    .about-body > figure:first-child + p {
+      grid-row: 1;
+      grid-column: 1 / span 6;
     }
   }
   /* From 1024 px: the case's column, text and pieces edge to edge. It

@@ -69,6 +69,17 @@ function aboutPair(viewport: number): number {
 }
 
 /**
+ * The portrait beside the first paragraph: the body's width on a phone; from
+ * 640 px, four of the body's ten grid columns and the three gaps inside them.
+ */
+function aboutPortrait(viewport: number): number {
+  const body = aboutBody(viewport);
+  if (viewport < px("--breakpoint-sm", viewport)) return body;
+  const gap = px("--spacing-column", viewport);
+  return ((body - 9 * gap) / 10) * 4 + 3 * gap;
+}
+
+/**
  * One `sizes` entry: the width as calc(vw + rem), the straight line through
  * its width at the two viewports given. Inside one breakpoint the layout is
  * linear but for a clamp's corner, so the line stays within a pixel or two.
@@ -110,6 +121,8 @@ function aboutGalleryColumn(viewport: number): number {
 export const sizes = {
   /** A piece in the About: full width on a phone, half from 640 px. */
   aboutPair: sizesFor(aboutPair),
+  /** The About's portrait: full width on a phone, 4 of 10 columns from 640 px. */
+  aboutPortrait: sizesFor(aboutPortrait),
   /** A photo of the About's gallery: one of two columns, three from 640 px. */
   aboutGallery: sizesFor(aboutGalleryColumn),
 };
