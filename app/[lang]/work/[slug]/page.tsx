@@ -49,6 +49,15 @@ export default async function CasePage({
   const { frontmatter, Content, sections, contentLang } = page;
   const dict = getDictionaryFor(lang);
   const fellBack = contentLang !== lang;
+  // The facts' last row takes its value from the frontmatter, so the MDX
+  // names the row ("Duración") and the page fills it, with its ISO duration.
+  const { duration } = frontmatter;
+  const components = {
+    ...mdxComponents,
+    CaseDuration: () => (
+      <time dateTime={isoDuration(duration)}>{duration}</time>
+    ),
+  };
 
   return (
     <>
@@ -63,33 +72,18 @@ export default async function CasePage({
       <article lang={fellBack ? contentLang : undefined}>
         {/* The cover runs the window's full width, flush with the header, so
             it sits outside the frame. Below it, one block on the paper, in
-            the same grid as the body and the index: title with its context
-            and duration, then the facts (the MDX's first table). The duration
-            follows the context after a slash, both quieter; the tags stay on
-            the home's index. */}
+            the same grid as the body and the index: title with its context,
+            then the facts (the MDX's first table), which end with the
+            duration; the tags stay on the home's index. */}
         <CaseCover id={caseCovers[id]} alt={frontmatter.coverAlt} />
         <div className="case-layout page-frame page-grid">
           <header className="case-opening">
             <h1 className="opener-title">{frontmatter.title}</h1>
-            <p className="opener-context">
-              {/* One text node with its space: React would separate two with a
-                  comment, and Chrome then drops the space when it reads it. */}
-              {`${frontmatter.context} `}
-              {/* The slash only shows the split; read, the space is enough. */}
-              <span aria-hidden="true" className="text-ink-muted">
-                /{" "}
-              </span>
-              <time
-                dateTime={isoDuration(frontmatter.duration)}
-                className="text-ink-muted"
-              >
-                {frontmatter.duration}
-              </time>
-            </p>
+            <p className="opener-context">{frontmatter.context}</p>
           </header>
           <SectionIndex sections={sections} label={dict.sectionIndexLabel} />
           <div className="case-body">
-            <Content components={mdxComponents} />
+            <Content components={components} />
             {/* Tells the section index the page has reached its end. */}
             <div data-section-end />
           </div>

@@ -381,7 +381,8 @@ componentes, y sin cambiar una palabra del copy.**
 - Las etiquetas visibles ("Rol", "Equipo", "Qué hice yo") salen del
   diccionario de interfaz, copiadas tal cual.
 - Semánticamente es una lista de definiciones (`<dl>`), no una tabla: son tres pares
-  etiqueta–valor de una sola fila. La duración no va en la ficha: ya está junto al contexto.
+  etiqueta–valor de una sola fila. La duración es la cuarta fila (2026-11-02): hoy el MDX
+  la pide con `<CaseDuration />` y la página la llena desde el frontmatter, con su `<time>`.
 - `ownership` incluye lo que no es suyo. Ese límite es parte del dato y nunca se recorta.
 
 **Cómo lo pensé** (casos 1 y 3; el caso 2 no lo tiene y no se le agrega): el caso en
@@ -1008,13 +1009,13 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
   - No actualiza el `#` de la URL al hacer scroll (llenaría el historial) ni anuncia el
     cambio con `aria-live` (sería ruido). La línea queda debajo del header, que es
     pegajoso desde 1024 px: es una constante de `section-index.tsx`.
-- **Al final, los otros dos casos**, según `order`: título, y contexto con duración ("Datamart / 4 meses", la barra decorativa), enlazados.
+- **Al final, los otros dos casos**, según `order`: título y contexto ("Datamart"), enlazados.
   - Van fuera del `<article>`, después de él (y del aviso de procedencia): no son parte
     del caso, son navegación del sitio.
   - Un `<nav aria-labelledby>` que apunta a su `<h2>`, con una `<ul>`. Ese `h2` lo pone
     la página, no el MDX, así que no entra en el índice de secciones.
-  - Cada enlace es el bloque completo (título, contexto y duración). Su nombre accesible es
-    el título (`aria-labelledby`) y "Datamart 4 meses" es su descripción
+  - Cada enlace es el bloque completo (título y contexto). Su nombre accesible es
+    el título (`aria-labelledby`) y "Datamart" es su descripción
     (`aria-describedby`).
     Dentro no hay otro elemento interactivo. Si el caso cae al español, el enlace lleva
     `lang="es"`.
@@ -1216,6 +1217,7 @@ Sale de lo que se repite en los tres casos y en About. Nada fuera de esto.
 | Componente | Dónde aparece hoy | Firma | Reglas |
 | --- | --- | --- | --- |
 | `<Visual>` | Los tres casos y About | `id: VisualId`, `caption?: string`, `alt?: string`, hijos = notas | Ver sección 5. `alt` es obligatorio cuando la pieza tiene fuente. |
+| `<CaseDuration />` | Los tres casos, en la celda de "Duración" de la ficha | ninguna | La define la página del caso con la duración del frontmatter, en un `<time>` con su duración ISO. Fuera de un caso no existe. |
 | `<CaseFacts>` | Los tres casos, tras el título | `role`, `team`, `ownership` (todos `string`) | Una vez por caso. Copy literal. |
 | `<Reasoning>` + `<ReasoningItem>` | Casos 1 y 3, bajo `## Cómo lo pensé` | `kind: "challenge" \| "approach" \| "insight"`, hijos = el texto | Las tres claves, en orden, sin repetir, sin negritas. Opcional por caso. Ver sección 4. |
 | `<Results>` + `<ResultItem>` | Los tres, bajo `## Resultados` | `label: string` (obligatorio) en cada ítem; hijos = el texto | Ver abajo. |
@@ -1347,7 +1349,7 @@ Hay dos tipos de regla:
 | --- | --- | --- |
 | Inicio `/[lang]` | 1. **Espacio de la bienvenida.** El nombre (`h1`), desde `content/site.ts`; un resumen en un solo texto, desde `content/<lang>/home.ts`; y el correo y LinkedIn en texto pequeño, desde `content/site.ts`. El CV no va: ya está en el header. 2. **Índice de casos**, generado del frontmatter: portada (pendiente), título, contexto, duración y etiquetas, en el orden de `order`. Sin título visible: la `<section>` lleva el ancla de `casesAnchor` y se nombra con `aria-label` (`casesHeading`); cada tarjeta es un enlace de bloque completo con el título (`h2`) como nombre y el resto como descripción. | Cada caso, correo y LinkedIn. |
 | About `/[lang]/about` | `h1` desde `title` y el cuerpo MDX con sus piezas. | Header y footer. |
-| Caso `/[lang]/work/[slug]` | `h1`, y contexto con la duración detrás, tras una barra decorativa ("Datamart / 4 meses") desde el frontmatter; las etiquetas no se muestran en el caso, solo en el índice del inicio; la portada a todo el ancho arriba del título (la pinta la página); cuerpo MDX (ficha de rol, secciones); aviso de procedencia. | Índice de secciones, los otros dos casos, header y footer. |
+| Caso `/[lang]/work/[slug]` | `h1` y contexto ("Datamart") desde el frontmatter; la duración, en la ficha (`<CaseDuration />`); las etiquetas no se muestran en el caso, solo en el índice del inicio; la portada a todo el ancho arriba del título (la pinta la página); cuerpo MDX (ficha de rol, secciones); aviso de procedencia. | Índice de secciones, los otros dos casos, header y footer. |
 | CV `/[lang]/cv` | Sin página: redirige al PDF. | — |
 | 404 (cualquier URL desconocida) | Un mensaje y un enlace, en el idioma de entrada (copy pendiente). Sin header ni footer: no pasa por el layout. | Enlace a `/`. |
 

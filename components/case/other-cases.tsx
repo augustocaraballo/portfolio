@@ -37,42 +37,32 @@ export async function OtherCases({ lang, currentId, label }: OtherCasesProps) {
         {label}
       </h2>
       <ul className="mt-(--spacing-group) border-t border-rule lg:col-[read]">
-        {others.map(
-          ({ frontmatter: { id, title, context, duration }, contentLang }) => (
-            <li key={id} className="border-b border-rule">
-              {/* The whole block is the link, so all of it can be tapped. Its
-                name is just the title; context and duration are its description,
-                apart by a slash and colour. */}
-              <Link
-                className="case-row py-(--spacing-group)"
-                href={casePath(lang, id)}
-                aria-labelledby={titleId(id)}
-                aria-describedby={descriptionId(id)}
-                lang={contentLang !== lang ? contentLang : undefined}
+        {others.map(({ frontmatter: { id, title, context }, contentLang }) => (
+          <li key={id} className="border-b border-rule">
+            {/* The whole block is the link, so all of it can be tapped. Its
+                name is just the title; the context is its description. */}
+            <Link
+              className="case-row py-(--spacing-group)"
+              href={casePath(lang, id)}
+              aria-labelledby={titleId(id)}
+              aria-describedby={descriptionId(id)}
+              lang={contentLang !== lang ? contentLang : undefined}
+            >
+              <span
+                id={titleId(id)}
+                className="case-row-title block max-w-[28ch] text-title font-semibold tracking-(--tracking-heading)"
               >
-                <span
-                  id={titleId(id)}
-                  className="case-row-title block max-w-[28ch] text-title font-semibold tracking-(--tracking-heading)"
-                >
-                  {title}
-                </span>
-                <span
-                  id={descriptionId(id)}
-                  className="mt-(--spacing-inline) block text-small"
-                >
-                  {/* One text node with its space, so the description keeps it
-                    (see the case page's opener). */}
-                  {`${context} `}
-                  <span className="case-row-muted">
-                    {/* The slash only shows the split; read, the space is enough. */}
-                    <span aria-hidden="true">/ </span>
-                    {duration}
-                  </span>
-                </span>
-              </Link>
-            </li>
-          ),
-        )}
+                {title}
+              </span>
+              <span
+                id={descriptionId(id)}
+                className="mt-(--spacing-inline) block text-small"
+              >
+                {context}
+              </span>
+            </Link>
+          </li>
+        ))}
       </ul>
     </nav>
   );

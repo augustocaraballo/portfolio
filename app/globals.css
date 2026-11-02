@@ -682,8 +682,7 @@
     line-height: var(--text-title--line-height);
     letter-spacing: var(--tracking-heading);
   }
-  /* The context and duration sit close under the title: they read as its
-     subtitle. */
+  /* The context sits close under the title: it reads as its subtitle. */
   .opener-context {
     margin-top: var(--spacing-inline);
     font-size: var(--text-lead);
@@ -705,7 +704,7 @@
 
   /* --------------------------------------------------------------------
    * The case: the cover band, then one block on the paper (title with its
-   * context and duration, facts), then the body, with the section index beside
+   * context, facts), then the body, with the section index beside
    * it from 1024 px. The block's steps are short (inline and group) so it
    * reads as one. Below 1024 px everything is one column in source order:
    * the body dissolves (display: contents) and the section index does not
@@ -979,7 +978,8 @@
   }
 
   /* --------------------------------------------------------------------
-   * The facts (Rol, Equipo, Qué hice yo): the first table of a case, as
+   * The facts (Rol, Equipo, Qué hice yo, Duración): the first table of a
+   * case, as
    * label/value rows, close under the title and without a rule. At every
    * width, each pair is a row: the label in the technical voice in a fixed
    * column (--container-margin, the page's label column), its value at the
@@ -1020,6 +1020,9 @@
   }
   .case-body > table:first-of-type :is(th, td):nth-child(3) {
     grid-row: 3;
+  }
+  .case-body > table:first-of-type :is(th, td):nth-child(4) {
+    grid-row: 4;
   }
   /* From 1024 px it starts where the title and the text do. */
   @media (width >= 64rem) {
