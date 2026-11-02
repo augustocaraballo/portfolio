@@ -23,14 +23,56 @@ type ImageProps = {
   sizes?: string;
   /** Above the fold (a case's cover): load it first instead of lazily. */
   priority?: boolean;
+  /**
+   * A media query: the image loads only where it matches. Elsewhere the
+   * <img> keeps a 1 px inline GIF, so nothing is downloaded (display: none
+   * alone does not stop a browser from fetching an image).
+   */
+  media?: string;
 };
+
+/** A transparent 1 × 1 GIF, inline: an <img> source that fetches nothing. */
+const emptyImage =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
 /**
  * The only place that uses next/image (docs/ARCHITECTURE.md, section 6). In
  * Next 16 `priority` is deprecated; the docs recommend eager loading with a
  * high fetch priority, which is what `priority` means here.
  */
-export function Image({ asset, alt, sizes = "100vw", priority }: ImageProps) {
+export function Image({
+  asset,
+  alt,
+  sizes = "100vw",
+  priority,
+  media,
+}: ImageProps) {
+  if (media) {
+    // Art direction with one source, as the next/image docs show it: the
+    // optimized srcset only applies where `media` matches.
+    const { props } = getImageProps({
+      src: asset.src,
+      width: asset.width,
+      height: asset.height,
+      alt,
+      sizes,
+    });
+    return (
+      <picture className="block h-full w-full">
+        <source media={media} srcSet={props.srcSet} sizes={props.sizes} />
+        {/* The <img> of the <picture>: its srcset comes from getImageProps. */}
+        <img
+          src={emptyImage}
+          alt={alt}
+          width={asset.width}
+          height={asset.height}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+          className="h-full w-full object-cover"
+        />
+      </picture>
+    );
+  }
   return (
     <NextImage
       src={asset.src}

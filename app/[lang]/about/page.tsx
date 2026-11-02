@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { TranslationNotice } from "@/components/layout/translation-notice";
 import { mdxComponents } from "@/components/mdx";
-import { sizes } from "@/components/visual/sizes";
+import { layoutTokens, sizes } from "@/components/visual/sizes";
 import { Visual, type VisualProps } from "@/components/visual/visual";
 import { getAbout } from "@/lib/content/load";
 import { getDictionaryFor } from "@/lib/i18n/get-dictionary";
@@ -17,17 +17,21 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // The About's pieces sit in pairs (DESIGN.md): each one is drawn at most
 // half the body wide from 640 px, and the image it loads is sized to that.
-// The portrait sits beside the first paragraph, four tenths of the body.
+// The portrait sits beside the title and the first paragraph, four tenths
+// of the body, and only from 1024 px: below, it is hidden and not even
+// downloaded.
 const aboutComponents = {
   ...mdxComponents,
-  Visual: (props: VisualProps) => (
-    <Visual
-      {...props}
-      sizes={
-        props.id === "about-retrato" ? sizes.aboutPortrait : sizes.aboutPair
-      }
-    />
-  ),
+  Visual: (props: VisualProps) =>
+    props.id === "about-retrato" ? (
+      <Visual
+        {...props}
+        sizes={sizes.aboutPortrait}
+        media={`(min-width: ${layoutTokens["--breakpoint-lg"]})`}
+      />
+    ) : (
+      <Visual {...props} sizes={sizes.aboutPair} />
+    ),
 };
 
 export default async function AboutPage() {
@@ -48,11 +52,11 @@ export default async function AboutPage() {
       {/* Not an <article>: the About is the page itself, not one piece among
           others. The wrapper carries the body's language when it fell back. */}
       <div lang={fellBack ? contentLang : undefined}>
-        <div className="opener content-inset page-frame page-grid">
-          <h1 className="opener-title">{frontmatter.title}</h1>
-        </div>
+        {/* The h1 sits in the body's grid, not in an opener of its own, so
+            from 1024 px it shares rows with the portrait (globals.css). */}
         <div className="page-frame">
           <div className="about-body">
+            <h1 className="opener-title">{frontmatter.title}</h1>
             <Content components={aboutComponents} />
           </div>
         </div>

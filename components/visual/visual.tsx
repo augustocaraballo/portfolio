@@ -77,6 +77,11 @@ export type VisualProps = {
    * it, never the MDX: it knows where the piece sits.
    */
   sizes?: string;
+  /**
+   * An image that only shows where this media query matches: elsewhere it
+   * is not downloaded. The page sets it, never the MDX.
+   */
+  media?: string;
   /** Production notes: never copy, never rendered in production. */
   children?: ReactNode;
 };
@@ -93,6 +98,7 @@ export async function Visual({
   alts,
   decorative = false,
   sizes,
+  media,
   children,
 }: VisualProps) {
   if (!isVisualId(id)) {
@@ -122,6 +128,7 @@ export async function Visual({
           alt={decorative ? "" : (alt ?? "")}
           sizes={sizes}
           priority={isCoverId(id) && !decorative}
+          media={media}
         />
       </VisualFrame>
     );
