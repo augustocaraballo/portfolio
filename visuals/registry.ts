@@ -250,7 +250,6 @@ const pieces = {
   "about-galeria-amigos": {
     kind: "gallery",
     source: [
-      { key: "01", image: aboutGaleria01 },
       { key: "02", image: aboutGaleria02 },
       { key: "03", image: aboutGaleria03 },
       { key: "04", image: aboutGaleria04 },
