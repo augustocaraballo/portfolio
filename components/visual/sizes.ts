@@ -99,15 +99,17 @@ function sizesFor(width: (viewport: number) => number): string {
   ].join(", ");
 }
 
-/** The gallery's two columns, at every width: half the body, less the gap. */
+/** The gallery's columns: two on a phone, three from 640 px, less the gaps. */
 function aboutGalleryColumn(viewport: number): number {
-  return (aboutBody(viewport) - px("--spacing-column", viewport)) / 2;
+  const columns = viewport < px("--breakpoint-sm", viewport) ? 2 : 3;
+  const gaps = (columns - 1) * px("--spacing-column", viewport);
+  return (aboutBody(viewport) - gaps) / columns;
 }
 
 /** Each layout's `sizes`, by where the piece sits. */
 export const sizes = {
   /** A piece in the About: full width on a phone, half from 640 px. */
   aboutPair: sizesFor(aboutPair),
-  /** A photo of the About's gallery: one of two columns, at every width. */
+  /** A photo of the About's gallery: one of two columns, three from 640 px. */
   aboutGallery: sizesFor(aboutGalleryColumn),
 };

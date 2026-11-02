@@ -13,8 +13,9 @@ type VisualGalleryProps = {
 /**
  * The About's photos as a list, each one whole: its box reserves the file's
  * own ratio before it loads, so nothing shifts and nothing is cropped. No
- * caption, no link, no hover. Two columns at every width (.gallery in
- * globals.css), so each photo is drawn half the About's body wide.
+ * caption, no link, no hover. Two columns on a phone and three from 640 px
+ * (.gallery in globals.css), so each photo is drawn that share of the
+ * About's body wide.
  */
 export function VisualGallery({ photos, alts }: VisualGalleryProps) {
   return (

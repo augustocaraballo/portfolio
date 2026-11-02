@@ -1322,13 +1322,20 @@
   }
 
   /* --------------------------------------------------------------------
-   * The About's gallery: two stacked columns at every width. Each photo
-   * is the column's width and its own height, whole, in its own ratio
-   * (its box, from VisualGallery), so nothing is cropped or zoomed.
+   * The About's gallery: two stacked columns on a phone, three from
+   * 640 px (where the About's body becomes a grid), so every photo shows
+   * with less scroll. Each photo is the column's width and its own height,
+   * whole, in its own ratio (its box, from VisualGallery), so nothing is
+   * cropped or zoomed.
    * ------------------------------------------------------------------ */
   .gallery {
     columns: 2;
     column-gap: var(--spacing-column);
+  }
+  @media (width >= 40rem) {
+    .gallery {
+      columns: 3;
+    }
   }
   .gallery > li {
     break-inside: avoid;
