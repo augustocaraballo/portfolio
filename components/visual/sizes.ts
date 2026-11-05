@@ -61,6 +61,26 @@ function aboutBody(viewport: number): number {
   );
 }
 
+/**
+ * A case's cover: below 1024 px, the window less the gutter on each side
+ * (the site's margins, like a card in the home's index); from 1024 px, from
+ * the title's column to the section index's (read-start to rail-end): the
+ * frame less the margin column and its gap.
+ */
+function caseCover(viewport: number): number {
+  const gutter = px("--spacing-gutter", viewport);
+  const frame = Math.min(
+    px("--container-frame", viewport),
+    viewport - 2 * gutter,
+  );
+  if (viewport < px("--breakpoint-lg", viewport)) return frame;
+  return (
+    frame -
+    px("--container-margin", viewport) -
+    px("--spacing-column", viewport)
+  );
+}
+
 /** Two pieces in a row side by side from 640 px, the column between them. */
 function aboutPair(viewport: number): number {
   const body = aboutBody(viewport);
@@ -121,6 +141,8 @@ function aboutGalleryColumn(viewport: number): number {
 export const sizes = {
   /** A piece in the About: full width on a phone, half from 640 px. */
   aboutPair: sizesFor(aboutPair),
+  /** A case's cover, from the title's left edge to the index's right edge. */
+  caseCover: sizesFor(caseCover),
   /** The About's portrait: 4 of the body's 10 columns, from 1024 px. */
   aboutPortrait: sizesFor(aboutPortrait),
   /** A photo of the About's gallery: one of two columns, three from 640 px. */

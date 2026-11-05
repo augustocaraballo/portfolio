@@ -111,9 +111,9 @@ type WithSource<Entry> = Entry extends { source?: infer Source }
 /**
  * A cover is pending, or a piece with its file plus CoverFields: once it
  * has a source, placeholder and still are required, and so is its ratio
- * (16:9). One file for both uses: whole in the home's index, and cropped
- * to a band of the window's height on its case page, where only its safe
- * area is sure to show (docs/ARCHITECTURE.md, Portadas).
+ * (16:9). One file for both uses, whole in both: the home's index and the
+ * cover's box on its case page, which takes this ratio and never crops
+ * (docs/ARCHITECTURE.md, Portadas).
  */
 export type CoverEntry =
   | PendingEntry

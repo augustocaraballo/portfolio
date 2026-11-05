@@ -51,10 +51,10 @@ import type { CoverEntry, VisualEntry } from "./types";
 // produced, or by DESIGN.md.
 
 /** The cover of each case. With a source, CoverFields become required. */
-// One 16:9 file per case, for two uses: whole in the home's index, and on
-// its case page the full-width cover, cropped to a share of the window's
-// height from 1024 px (CaseCover; safe area in docs/ARCHITECTURE.md,
-// Portadas).
+// One 16:9 file per case, for two uses, whole in both: the home's index,
+// and on its case page the cover's box, from the title to the section
+// index (CaseCover; docs/ARCHITECTURE.md, Portadas). The ratio sets the
+// box: it never crops.
 //
 // QA files: the three covers are exported at 1x (1280 × 720) from Figma
 // Motion to review them on the site. They are replaced by the 2x export

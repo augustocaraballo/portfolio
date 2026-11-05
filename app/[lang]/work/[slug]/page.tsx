@@ -70,13 +70,14 @@ export default async function CasePage({
       )}
       {/* A body that fell back keeps its own language, for screen readers. */}
       <article lang={fellBack ? contentLang : undefined}>
-        {/* The cover runs the window's full width, flush with the header, so
-            it sits outside the frame. Below it, one block on the paper, in
-            the same grid as the body and the index: title with its context,
-            then the facts (the MDX's first table), which end with the
-            duration; the tags stay on the home's index. */}
-        <CaseCover id={caseCovers[id]} alt={frontmatter.coverAlt} />
+        {/* The cover is the grid's first row, a box from the title's left
+            edge to the index's right edge in the file's own ratio. Below it,
+            one block on the paper, in the same grid as the body and the
+            index: title with its context, then the facts (the MDX's first
+            table), which end with the duration; the tags stay on the home's
+            index. */}
         <div className="case-layout page-frame page-grid">
+          <CaseCover id={caseCovers[id]} alt={frontmatter.coverAlt} />
           <header className="case-opening">
             <h1 className="opener-title">{frontmatter.title}</h1>
             <p className="opener-context">{frontmatter.context}</p>

@@ -1,7 +1,9 @@
+import { sizes } from "@/components/visual/sizes";
 import { CoverMedia } from "@/components/visual/cover-media";
 import { Image } from "@/lib/platform/image";
 import { getLocale } from "@/lib/platform/locale";
 import { resolveLocalized } from "@/visuals/localized";
+import { cssRatio } from "@/visuals/ratio";
 import { getCover, type CoverId } from "@/visuals/registry";
 
 type CaseCoverProps = {
@@ -12,15 +14,16 @@ type CaseCoverProps = {
 
 /**
  * The cover at the top of a case page, above its title: the page draws it,
- * not the MDX. The same 16:9 file as in the home's index, the window's full
- * width and flush with the header: whole below 1024 px, and from 1024 px
- * cropped from its centre to a share of the window's height (globals.css),
- * so only its safe area is sure to show. Pending, it is a block of colour,
- * hidden from screen readers. In video, its poster loads first and the
- * video right after the page (CoverMedia).
+ * not the MDX. The same 16:9 file as in the home's index, in a box with the
+ * file's own ratio, never cropped and with no maximum height: from the
+ * title's left edge to the section index's right edge from 1024 px, and
+ * between the site's margins below (globals.css). Pending, it is a block of
+ * colour, hidden from screen readers. In video, its poster loads first and
+ * the video right after the page (CoverMedia).
  */
 export async function CaseCover({ id, alt }: CaseCoverProps) {
   const entry = getCover(id);
+  const style = { aspectRatio: cssRatio(entry.ratio ?? "16/9") };
 
   if (entry.kind === "image" && entry.source) {
     if (!alt) {
@@ -30,8 +33,8 @@ export async function CaseCover({ id, alt }: CaseCoverProps) {
     }
     const image = resolveLocalized(entry.source, await getLocale());
     return (
-      <figure className="case-cover">
-        <Image asset={image} alt={alt} priority />
+      <figure className="case-cover" style={style}>
+        <Image asset={image} alt={alt} sizes={sizes.caseCover} priority />
       </figure>
     );
   }
@@ -44,16 +47,17 @@ export async function CaseCover({ id, alt }: CaseCoverProps) {
     }
     const video = resolveLocalized(entry.source, await getLocale());
     return (
-      <figure className="case-cover">
+      <figure className="case-cover" style={style}>
         <CoverMedia
           video={video}
           placeholder={entry.placeholder}
           alt={alt}
+          sizes={sizes.caseCover}
           eager
         />
       </figure>
     );
   }
 
-  return <div aria-hidden className="case-cover piece-pending" />;
+  return <div aria-hidden className="case-cover piece-pending" style={style} />;
 }

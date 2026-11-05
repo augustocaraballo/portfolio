@@ -222,18 +222,6 @@
   --header-link-height: 2rem;
   /* The section rail's distance from the sticky header. */
   --rail-offset: 2rem;
-  /* A case's cover from 1024 px (CaseCover): 70 % of the window's height,
-     from 420 px up to the file's own 16:9 at the window's width (56.25vw),
-     so it never crops the sides to grow taller than the file; and never so
-     tall that the title (a module below it) shows less than a section above
-     the window's bottom edge. In svh, the height with the browser's bars
-     shown: it does not jump when they hide, and the title shows even then. */
-  --cover-height: min(
-    clamp(26.25rem, 70svh, 56.25vw),
-    100svh - var(--header-height) - var(--spacing-module) -
-      var(--spacing-section)
-  );
-
   /* The colour field never sits exactly on the line: it is shifted by this. */
   --field-shift-x: 6px;
   --field-shift-y: 5px;
@@ -704,9 +692,9 @@
   }
 
   /* --------------------------------------------------------------------
-   * The case: the cover band, then one block on the paper (title with its
-   * context, facts), then the body, with the section index beside
-   * it from 1024 px. The block's steps are short (inline and group) so it
+   * The case: the cover's box, then one block on the paper (title with its
+   * context, facts), then the body, with the section index beside it from
+   * 1024 px, from the title's row on. The block's steps are short (inline and group) so it
    * reads as one. Below 1024 px everything is one column in source order:
    * the body dissolves (display: contents) and the section index does not
    * exist.
@@ -715,23 +703,18 @@
     display: flex;
     flex-direction: column;
   }
-  /* The cover: the window's full width, flush with the header's line.
-     Below 1024 px it is whole, 16:9 as in the home's index; from 1024 px it
-     takes --cover-height and its file fills it from the centre
-     (object-fit: cover, the image adapter). Pending, it is a block of sunk
-     paper, without the frame and its corner marks, which would run off the
-     window. The step under it is its own margin, so the title's row (and
-     the rail) starts exactly at the title. */
+  /* The cover (CaseCover): a box in the file's own ratio (its inline
+     aspect-ratio), never cropped and with no maximum height, like a card
+     in the home's index and without its corner marks: on c3 the file's
+     background has to blend into the paper. Below 1024 px it spans the
+     site's margins (the frame's gutter); from 1024 px it is the grid's
+     first row, from the title's column to the index's. A group below the
+     header's line, a module above the title. Pending, it is a block of
+     sunk paper. */
   .case-cover {
-    aspect-ratio: 16 / 9;
     overflow: hidden;
+    margin-top: var(--spacing-group);
     margin-bottom: var(--spacing-module);
-  }
-  @media (width >= 64rem) {
-    .case-cover {
-      aspect-ratio: auto;
-      height: var(--cover-height);
-    }
   }
   .case-cover.piece-pending {
     border: 0;
@@ -753,11 +736,11 @@
     position: absolute;
     inset: 0;
   }
+  /* The box has the file's ratio, so the file fills it as is. */
   .cover-media :is(img, video) {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
   }
   .cover-media-video {
     opacity: 0;
@@ -802,11 +785,16 @@
     .case-layout {
       display: grid;
     }
-    /* Row 1 is the title: the rail starts on its row, so the summary's
+    /* Row 1 is the cover, across the title's column and the rail's. */
+    .case-cover {
+      grid-column: read-start / rail-end;
+      grid-row: 1;
+    }
+    /* Row 2 is the title: the rail starts on its row, so the summary's
        link and the h1 share a top. */
     .case-opening {
       grid-column: read;
-      grid-row: 1;
+      grid-row: 2;
     }
     :is(.case-body, .case-part) > * {
       grid-column: read;
@@ -817,7 +805,7 @@
     .case-index-rail {
       display: block;
       grid-column: rail;
-      grid-row: 1 / span 400;
+      grid-row: 2 / span 400;
       position: sticky;
       top: calc(var(--header-height) + var(--rail-offset));
       max-height: calc(100dvh - var(--header-height) - 2 * var(--rail-offset));

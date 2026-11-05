@@ -542,97 +542,39 @@ va en el MDX: la pinta la página. Un solo archivo 16:9 por caso sirve para los 
 usos, y con fuente declara tres campos más.
 
 - **Un archivo, dos usos.** La misma entrada (`ratio: "16/9"` y `source`) la pintan el
-  índice del inicio, completa en 16:9, y `CaseCover` (`components/case/case-cover.tsx`)
-  en la página del caso, recortada. No hay un segundo archivo ni un segundo campo: el
-  recorte lo hace el CSS. *Por qué: un solo diseño de portada por caso.*
-- **La pinta la página, arriba del título, a todo el ancho.** `CaseCover` la busca con
-  `caseCovers` y la pone antes del bloque del título, fuera del marco de la página: va
-  de borde a borde de la ventana, pegada a la línea del header. Un `<Visual>` con el id
-  de una portada en un MDX hace fallar `content:check` y el build.
-- **Alto según la pantalla, no por proporción.** Por debajo de 1024 px, la portada se
-  ve completa en 16:9, como en el índice. Desde 1024 px mide `--cover-height` (en
-  `globals.css`): `min(clamp(420px, 70svh, 56.25vw), 100svh − header − 40 − 64)`. Es
-  decir, 70 % del alto de la ventana, desde 420 px y hasta el 16:9 del archivo al ancho
-  de la ventana (56,25vw), con un tope que deja asomar el título al menos 64 px
-  (`--spacing-section`) sobre el borde inferior, a `--spacing-module` (40 px) del cover.
-  *Por qué 56,25vw y no el antiguo tope fijo de 760 px: el tope fijo recortaba los lados
-  en una tablet de 1024 px (760 px es más alto que su 16:9, de 576) y en una pantalla de
-  2560 dejaba el cover bajo para su ancho. Con 56,25vw el cover nunca es más alto que el
-  archivo a ese ancho, así que nunca recorta los lados.* El archivo la llena desde el centro (`object-fit: cover`,
-  `object-position` por defecto). Carga primero (`loading="eager"`,
-  `fetchPriority="high"`) y con `sizes="100vw"`.
-- **Por qué `svh`:** es el alto de la ventana con las barras del navegador visibles, el
-  más chico. No cambia cuando las barras se esconden al hacer scroll (`dvh` sí, y el
-  cover saltaría), y como es el peor caso, el título asoma también con las barras
-  visibles. En escritorio `svh`, `dvh` y `vh` miden lo mismo; la diferencia está en
-  tablets de 1024 px o más.
+  índice del inicio y `CaseCover` (`components/case/case-cover.tsx`) en la página del
+  caso, los dos completos, en la proporción del archivo. No hay un segundo archivo ni un
+  segundo campo. *Por qué: un solo diseño de portada por caso.*
+- **La pinta la página, arriba del título, en una caja.** `CaseCover` la busca con
+  `caseCovers` y la pone como primera fila de la retícula del caso (`.case-layout`). Un
+  `<Visual>` con el id de una portada en un MDX hace fallar `content:check` y el build.
+- **La caja:** va del borde izquierdo del título del caso al borde derecho del índice de
+  contenidos (`grid-column: read-start / rail-end`, desde 1024 px; el título y el índice
+  pasan a la fila 2). Por debajo de 1024 px va entre los márgenes del sitio (el gutter
+  del marco), como la tarjeta del índice del inicio. Respeta siempre la proporción del
+  archivo (`aspect-ratio` en línea, sacado del `ratio` del registro): sin recorte y sin
+  alto máximo, así que el archivo se ve entero y no hay área segura. Mismo tratamiento
+  que la tarjeta del inicio y sin marco de esquinas: en c3 el fondo del archivo tiene
+  que confundirse con el papel. Arriba, `--spacing-group` (24 px) desde la línea del
+  header; abajo, `--spacing-module` (40 px) hasta el título.
+- **Ancho medido:** de 1070 a 1075 px en todas las ventanas de escritorio, porque el
+  marco tiene un ancho máximo; en 16:9, unos 603 px de alto. En 390 × 844, 358 × 201.
+- **El título asoma al menos 64 px (`--spacing-section`) en ventanas de 760 px de alto o
+  más.** Medido: 74 px a 1280 × 800, 171 a 1440 × 900, 228 a 1470 × 956, 353 a
+  1920 × 1080 y 713 a 2560 × 1440. **Excepción aceptada:** por debajo de 760 px de
+  alto la caja puede ocupar la primera pantalla y el título queda a un scroll (a
+  1440 × 700 queda 29 px por debajo del borde). *Por qué: con la caja y sin alto máximo,
+  el título solo depende del alto de la ventana; poner un tope volvería a recortar.*
+- **Carga:** el póster primero (`loading="eager"`, `fetchPriority="high"`) y con el
+  `sizes` del ancho real de la caja (`sizes.caseCover`, en
+  `components/visual/sizes.ts`): a 1280 × 800 en 1x baja la versión de 1080 px, no
+  la de la ventana.
 - **Su `alt` vive en el frontmatter del caso (`coverAlt`)**, por idioma, porque es copy.
   Es opcional mientras la portada está pendiente y obligatorio cuando tiene `source`,
   como el `alt` de una pieza: si falta, fallan el build y `content:check`.
-- **Pendiente:** el bloque de color, papel hundido (`--color-paper-sunk`), con el mismo
-  alto que tendrá el cover; sin marco ni marcas de esquina, que se saldrían de la
-  ventana.
+- **Pendiente:** el bloque de color, papel hundido (`--color-paper-sunk`), en la misma
+  caja y sin marco ni marcas de esquina, como el cover con archivo.
 - **La imagen Open Graph** sale de `og` o del `still` de la portada (sección 9, SEO).
-
-**Medido** (Playwright, ventana interior; el título es el `h1`; 2026-11-05, sin el tope de
-760 px):
-
-| Ventana | Alto del cover | El título asoma | Se ve del 16:9 (ancho × alto) |
-| --- | --- | --- | --- |
-| 1024 × 768 | 538 px (tope del título) | 130 px | 100 % × 93,3 % |
-| 1280 × 800 | 560 px (70 %) | 140 px | 100 % × 77,8 % |
-| 1440 × 900 | 630 px (70 %) | 170 px | 100 % × 77,8 % |
-| 1440 × 790 (laptop con barras) | 553 px | 137 px | 100 % × 68,3 % |
-| 1920 × 1080 | 756 px (70 %) | 224 px | 100 % × 70,0 % |
-| 2560 × 1440 | 1008 px (70 %) | 332 px | 100 % × 70,0 % |
-| 2560 × 1300 | 910 px (70 %) | 290 px | 100 % × 63,2 % |
-| 2560 × 950 (21:9 con barras) | 665 px | 185 px | 100 % × 46,2 % |
-| 1024 × 1366 (tablet vertical) | 576 px (16:9, 56,25vw) | 690 px | 100 % × 100 % |
-| 390 × 844 y 768 × 1024 | 16:9 completo | — | 100 % × 100 % |
-
-#### Área segura de la portada
-
-Lo que se ve siempre del 16:9, en cualquier ventana que soportamos: de 1024 a 2560 px
-de ancho, de 600 px de alto o más y no más ancha que 2,7:1 (un monitor 21:9 con las
-barras del navegador).
-
-- **Ancho: todo.** El cover nunca es más alto que el 16:9 del archivo al ancho de la
-  ventana (56,25vw), así que nunca recorta los lados.
-- **Alto:** el peor caso es la ventana más ancha y baja, 2,7:1 (por ejemplo,
-  2560 × 950): el cover mide 70 % del alto y muestra el **46 %** central del alto del
-  archivo.
-
-Con un margen de redondeo, el área segura es una franja centrada de **100 % del ancho ×
-45 % del alto**:
-
-| Sobre el archivo | Área segura | Desde la izquierda | Desde arriba |
-| --- | --- | --- | --- |
-| Porcentaje | 100 % × 45 % | 0 | 27,5 % |
-| 2560 × 1440 (exportación) | 2560 × 648 px | 0 | 396 px |
-| 1280 × 720 (archivos de QA) | 1280 × 324 px | 0 | 198 px |
-
-```
-┌──────────────────────────── 2560 ─────────────────────────────┐
-│                       solo fondo                     ↑ 396    │
-├───────────────────────────────────────────────────────────────┤
-│                                                               │
-│   área segura: la animación, el texto y lo que identifica     │ 648
-│   el caso, de borde a borde                                   │
-├───────────────────────────────────────────────────────────────┤
-│                       solo fondo                     ↑ 396    │
-└───────────────────────────────────────────────────────────────┘ 1440
-```
-
-- **Adentro:** la animación, el texto, las interfaces y lo que identifica el caso.
-- **Afuera:** solo fondo, que puede continuar el del área segura (color, textura,
-  degradado suave), porque según la ventana se ve o se recorta. En el índice del inicio
-  y en celular se ve completo, así que tiene que verse bien, aunque no diga nada.
-- **Fuera del rango:** en una ventana más ancha que 2,7:1 o de menos de 600 px de alto,
-  el recorte entra en el área segura (a 2560 × 600 se vería el 29 % del alto). Se acepta:
-  son ventanas raras en escritorio.
-- Antes del 2026-11-05 el cover tenía un tope de 760 px y el área segura era de 75 % ×
-  45 %: el ancho se recortaba en una tablet de 1024 px. Una portada diseñada para esa
-  área sigue cabiendo en la nueva, que la contiene.
 
 #### Exportación de la portada
 
@@ -650,10 +592,9 @@ Con un margen de redondeo, el área segura es una franja centrada de **100 % del
   sacar los pósters en el mismo `posterTime` y revisar los `placeholder`. Ninguna regla
   bloquea 1280 px: el presupuesto solo pone un máximo de ancho. Están anotadas así en
   `visuals/registry.ts` y en `DECISIONS.md`.
-- **Por qué 2560:** a todo el ancho, una laptop de 1440 px a 2× pide 2880 px de imagen;
-  un monitor de 1920 a 1×, 1920. Con 1600 px el cover se estira 1,8× en una laptop
-  retina y la interfaz se ve borrosa; con 1920, 1,5×, todavía blando en el texto. 2560
-  queda a 1,1× en la laptop retina y cubre 1920 y 2560 a 1×.
+- **Por qué 2560:** se decidió cuando el cover iba a todo el ancho. Desde el
+  2026-11-05 va en una caja de unos 1075 px, que a 2× pide unos 2150 px: 2560 la
+  cubre con margen y el índice usa el mismo archivo. No se cambia la exportación.
 - **Peso estimado:** los videos de interfaz del caso 3 a 1600 px pesan entre 17 y 23 KB
   por segundo. A 2560 × 1440 (2,7 veces los píxeles) serían unos 50 a 90 KB/s: 0,5 a
   0,9 MB para 10 s, dentro de los 150 KB/s y los 6 MB. Una portada con degradados,
@@ -1381,7 +1322,7 @@ Hay dos tipos de regla:
 | --- | --- | --- |
 | Duración | ≤ 45 s. El más largo de los storyboards, el del caso 2, suma unos 40 s. | Advertencia |
 | Peso | ≤ 150 KB por segundo de video, con un tope de 6 MB por archivo. | Advertencia |
-| Resolución | Ancho máximo de 1600 px, 30 fps. Las portadas, hasta 2560 px: van a todo el ancho (sección 5, Exportación de la portada). | Advertencia |
+| Resolución | Ancho máximo de 1600 px, 30 fps. Las portadas, hasta 2560 px (sección 5, Exportación de la portada). | Advertencia |
 | Formato | MP4 H.264 como base; WebM/AV1 opcional como primera `<source>`. | Obligatoria (`VideoAsset` exige el MP4) |
 | Audio | Sin pista de audio: se elimina al exportar. Aunque la tenga, `<VisualVideo>` siempre lo reproduce en `muted`. | Advertencia |
 | Atributos | `muted`, `loop`, `playsInline`, `preload="none"`. | Obligatoria |
@@ -1681,9 +1622,9 @@ Nada de esto se rellena sin Augusto.
 **Por decidir con las portadas producidas**
 - ¿Se quita la portada en celular para leer más rápido? Se decide con las portadas
   producidas.
-- Alto final del cover del caso (`--cover-height`, 70 % del alto de la ventana): se
-  revisa con una portada real. Desde el 2026-11-05 su tope es el 16:9 del archivo
-  (56,25vw), no 760 px; se revisa con los archivos de 2x.
+- ~~**Alto final del cover del caso**~~ Resuelto el 2026-11-05: el cover es una caja en
+  la proporción del archivo, del título al índice de contenidos, sin recorte ni alto
+  máximo; `--cover-height` ya no existe (sección 5, Portadas; DECISIONS.md).
 
 **Por decidir al diseñar las piezas visuales**
 - Estilos del campo sin uso tras quitarlo de las aperturas (field, field-bleed,
