@@ -16,6 +16,14 @@ export const videoBudget = {
   maxCoverWidth: 2560,
 } as const;
 
+/** Every MP4 of a video asset: its own and, for a cover per theme, the dark one. */
+export function videoFiles(video: {
+  mp4: string;
+  dark?: { mp4: string };
+}): string[] {
+  return video.dark ? [video.mp4, video.dark.mp4] : [video.mp4];
+}
+
 /** From this length on, a video that starts on its own needs a pause button (WCAG 2.2.2). */
 export const pauseAfterSeconds = 5;
 

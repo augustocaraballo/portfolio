@@ -14,7 +14,22 @@ export type ImageAsset = {
   blurDataURL?: string;
 };
 
-export type VideoAsset = { mp4: string; webm?: string; poster: ImageAsset };
+/** One video file and the frame that stands in for it. */
+export type VideoFile = { mp4: string; webm?: string; poster: ImageAsset };
+
+export type VideoAsset = VideoFile & {
+  /**
+   * Seconds into the video where the poster was taken (0 by default). A
+   * cover starts playing there, so the switch from poster to video does not
+   * jump; it then loops from the start as usual. Covers only.
+   */
+  posterTime?: number;
+  /**
+   * The dark-theme version, picked by prefers-color-scheme: same length,
+   * same posterTime. Covers only (today, c3-portada).
+   */
+  dark?: VideoFile;
+};
 
 /** One source, or one per language for pieces with text (falls back to es). */
 export type Localized<T> = T | { es: T; en?: T };
@@ -76,8 +91,12 @@ export type VisualEntry =
 
 /** What a case cover adds to its piece (docs/ARCHITECTURE.md, Portadas). */
 export type CoverFields = {
-  /** Dominant color: the block shown while the cover loads. */
-  placeholder: `#${string}`;
+  /**
+   * The block shown while the cover loads: its poster's dominant colour, or
+   * "paper", the theme's paper token, for a cover that opens and closes on
+   * the paper and must look transparent in both themes.
+   */
+  placeholder: `#${string}` | "paper";
   /** A still frame in PNG or JPG: fallback for motion and base of the OG image. */
   still: Localized<ImageAsset>;
   /** Adaptation for Open Graph; without it, the cover (or its still) is used. */

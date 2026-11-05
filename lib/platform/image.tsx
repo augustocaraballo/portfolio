@@ -16,6 +16,36 @@ export function imageUrl(asset: ImageAsset): string {
   return props.src;
 }
 
+/** An optimized image as plain attributes, for an <img> or a <source>. */
+export type ImageSet = {
+  src: string;
+  srcSet?: string;
+  sizes?: string;
+  width: number;
+  height: number;
+};
+
+/**
+ * The optimized attributes of an image, for a component that draws its own
+ * <img> (a cover's poster, which must know when it has loaded).
+ */
+export function imageSet(asset: ImageAsset, sizes = "100vw"): ImageSet {
+  const { props } = getImageProps({
+    src: asset.src,
+    width: asset.width,
+    height: asset.height,
+    alt: "",
+    sizes,
+  });
+  return {
+    src: props.src,
+    srcSet: props.srcSet,
+    sizes: props.sizes,
+    width: asset.width,
+    height: asset.height,
+  };
+}
+
 type ImageProps = {
   asset: ImageAsset;
   /** "" for a decorative image. */

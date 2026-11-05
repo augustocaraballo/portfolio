@@ -9,6 +9,7 @@ import aboutGaleria07 from "./assets/about/about-galeria-07.jpg";
 import aboutGaleria08 from "./assets/about/about-galeria-08.jpg";
 import aboutMapaTotalWar from "./assets/about/about-mapa-total-war.jpg";
 import aboutTurinDarkSouls from "./assets/about/about-turin-dark-souls.jpg";
+import c1PortadaPoster from "./assets/case-1/c1-portada-poster.png";
 import c1ComponentesDeFigma from "./assets/case-1/c1-componentes-de-figma.png";
 import c1ComponentesDeFigmaMobile from "./assets/case-1/c1-componentes-de-figma-mobile.png";
 import c1DiagramaDeLaReunion from "./assets/case-1/c1-diagrama-de-la-reunion.svg";
@@ -24,12 +25,15 @@ import c1ArbolEspejoDeLayersPoster from "./assets/case-1/c1-arbol-espejo-de-laye
 import c1OtpComoNodoPoster from "./assets/case-1/c1-otp-como-nodo-poster.png";
 import c1ModalInstanciarPoster from "./assets/case-1/c1-modal-instanciar-poster.png";
 import c1DosVersionesPlantilla from "./assets/case-1/c1-dos-versiones-plantilla.png";
+import c2PortadaPoster from "./assets/case-2/c2-portada-poster.png";
 import c2CadenaDePublicacionPoster from "./assets/case-2/c2-cadena-de-publicacion-poster.png";
 import c2CadenaDePublicacionMobilePoster from "./assets/case-2/c2-cadena-de-publicacion-mobile-poster.png";
 import c2ContextoDeLaSkillPoster from "./assets/case-2/c2-contexto-de-la-skill-poster.png";
 import c2ContextoDeLaSkillMobilePoster from "./assets/case-2/c2-contexto-de-la-skill-mobile-poster.png";
 import c2Restricciones from "./assets/case-2/c2-restricciones.svg";
 import c2RestriccionesMobile from "./assets/case-2/c2-restricciones-mobile.svg";
+import c3PortadaPoster from "./assets/case-3/c3-portada-poster.png";
+import c3PortadaDarkPoster from "./assets/case-3/c3-portada-dark-poster.png";
 import c3BackofficeChile from "./assets/case-3/c3-backoffice-chile.png";
 import c3EtapasYEstadosPoster from "./assets/case-3/c3-etapas-y-estados-poster.png";
 import c3EtapasYEstadosMobilePoster from "./assets/case-3/c3-etapas-y-estados-mobile-poster.png";
@@ -51,10 +55,54 @@ import type { CoverEntry, VisualEntry } from "./types";
 // its case page the full-width cover, cropped to a share of the window's
 // height from 1024 px (CaseCover; safe area in docs/ARCHITECTURE.md,
 // Portadas).
+//
+// QA files: the three covers are exported at 1x (1280 × 720) from Figma
+// Motion to review them on the site. They are replaced by the 2x export
+// (2560 × 1440, docs/ARCHITECTURE.md, Exportación de la portada) in the
+// month of Figma Pro, with the same names: re-take the posters at the same
+// posterTime and check the placeholders (DECISIONS.md, 2026-11-05).
 const covers = {
-  "c1-portada": { ratio: "16/9" },
-  "c2-portada": { ratio: "16/9" },
-  "c3-portada": { ratio: "16/9" },
+  "c1-portada": {
+    kind: "video",
+    ratio: "16/9",
+    source: {
+      mp4: "/media/case-1/c1-portada.mp4",
+      poster: c1PortadaPoster,
+      posterTime: 0,
+    },
+    placeholder: "#2c5566",
+    still: c1PortadaPoster,
+  },
+  // The poster is the finished piece at 5.5 s: frame 1 is the empty ochre
+  // background, so the video starts there too (posterTime).
+  "c2-portada": {
+    kind: "video",
+    ratio: "16/9",
+    source: {
+      mp4: "/media/case-2/c2-portada.mp4",
+      poster: c2PortadaPoster,
+      posterTime: 5.5,
+    },
+    placeholder: "#b86d32",
+    still: c2PortadaPoster,
+  },
+  // A video per theme: it opens and closes on the paper so it looks
+  // transparent, hence the paper token as placeholder, not a fixed hex.
+  "c3-portada": {
+    kind: "video",
+    ratio: "16/9",
+    source: {
+      mp4: "/media/case-3/c3-portada.mp4",
+      poster: c3PortadaPoster,
+      posterTime: 0,
+      dark: {
+        mp4: "/media/case-3/c3-portada-dark.mp4",
+        poster: c3PortadaDarkPoster,
+      },
+    },
+    placeholder: "paper",
+    still: c3PortadaPoster,
+  },
 } as const satisfies Record<`${string}-portada`, CoverEntry>;
 
 const pieces = {

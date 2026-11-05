@@ -10,6 +10,8 @@ Lo que tiene que estar listo el día que publique la versión en inglés. Hasta 
 - [ ] Traducir los rótulos de los grupos (`<Part label="…">`, propios de cada caso: tres
       por caso) junto con los casos.
 - [ ] Poner los títulos en inglés (abajo, ya aprobados) en el `title` de cada caso.
+- [ ] Traducir el `coverAlt` de los tres casos (el texto alternativo de la portada, en
+      el frontmatter): hoy solo existe en español.
 - [ ] Escribir las descriptions en inglés (campo `description` del frontmatter) y revisar
       las de español junto con ellas.
 - [ ] Textos de interfaz en inglés, sin pendientes: ningún `pending()` en

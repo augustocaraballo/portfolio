@@ -5,6 +5,7 @@ import { getLocale } from "@/lib/platform/locale";
 import { allLocalized, resolveLocalized } from "@/visuals/localized";
 import { ratioOf } from "@/visuals/ratio";
 import {
+  getCover,
   getVisual,
   isCoverId,
   isVisualId,
@@ -16,7 +17,9 @@ import {
   budgetWarnings,
   pauseAfterSeconds,
   videoFacts,
+  videoFiles,
 } from "@/visuals/video-budget";
+import { CoverMedia } from "./cover-media";
 import { VisualFrame } from "./visual-frame";
 import { VisualGallery } from "./visual-gallery";
 import { VisualVideo } from "./visual-video";
@@ -32,10 +35,11 @@ const development = process.env.NODE_ENV === "development";
 
 // Checked once, when any page loads <Visual>. Recreations render with
 // ScaledRecreation, which arrives in phase 9: until then a source for one
-// must fail the build, not render nothing in silence. A cover's video has
-// rules of its own (section 5, Portadas) that VisualVideo does not follow.
-// A video over its budget is only a warning, in the build's output; a cover
-// may be wider than a body video.
+// must fail the build, not render nothing in silence. A start time and a
+// version per theme are cover rules (section 5, Portadas): VisualVideo
+// ignores them, so a body video with either fails instead. A video over
+// its budget is only a warning, in the build's output; a cover may be
+// wider than a body video.
 for (const [id, entry] of Object.entries(registry) as [string, VisualEntry][]) {
   if (entry.kind === "component" && entry.source) {
     throw new Error(
@@ -44,17 +48,18 @@ for (const [id, entry] of Object.entries(registry) as [string, VisualEntry][]) {
   }
   if (entry.kind !== "video" || !entry.source) continue;
   const cover = isCoverId(id as VisualId);
-  if (cover) {
-    throw new Error(
-      `visuals/registry.ts: "${id}" es una portada en video, y VisualVideo solo sigue las reglas de los videos del cuerpo. Deja la portada sin source de video.`,
-    );
-  }
   const sources = [entry.source, entry.mobile?.source].flatMap((source) =>
     source ? allLocalized(source) : [],
   );
-  for (const { mp4 } of sources) {
-    for (const warning of budgetWarnings(mp4, videoFacts(mp4), { cover }))
-      console.warn(`Presupuesto de video: ${warning}`);
+  for (const video of sources) {
+    if (!cover && (video.dark || video.posterTime)) {
+      throw new Error(
+        `visuals/registry.ts: "${id}": dark y posterTime son solo de las portadas; VisualVideo no los usa. Quítalos de la pieza.`,
+      );
+    }
+    for (const mp4 of videoFiles(video))
+      for (const warning of budgetWarnings(mp4, videoFacts(mp4), { cover }))
+        console.warn(`Presupuesto de video: ${warning}`);
   }
 }
 
@@ -141,8 +146,28 @@ export async function Visual({
       );
     }
     const lang = await getLocale();
-    const dict = getDictionaryFor(lang);
     const video = resolveLocalized(entry.source, lang);
+    // A cover in a card of the home's index: its own rules (section 5,
+    // Portadas), with no controls.
+    if (isCoverId(id)) {
+      const cover = getCover(id);
+      if (!("placeholder" in cover)) throw new Error(`${id}: sin placeholder.`);
+      return (
+        <VisualFrame
+          ratio={entry.ratio}
+          caption={shownCaption}
+          decorative={decorative}
+        >
+          <CoverMedia
+            video={video}
+            placeholder={cover.placeholder}
+            alt={decorative ? undefined : alt}
+            sizes={sizes}
+          />
+        </VisualFrame>
+      );
+    }
+    const dict = getDictionaryFor(lang);
     // Read from the file when the page is built, so the button is there
     // from the first paint instead of after the video loads.
     const pausable = videoFacts(video.mp4).seconds > pauseAfterSeconds;

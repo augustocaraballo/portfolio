@@ -223,12 +223,13 @@
   /* The section rail's distance from the sticky header. */
   --rail-offset: 2rem;
   /* A case's cover from 1024 px (CaseCover): 70 % of the window's height,
-     between 420 and 760 px, and never so tall that the title (a module
-     below it) shows less than a section above the window's bottom edge. In
-     svh, the height with the browser's bars shown: it does not jump when
-     they hide, and the title shows even then. */
+     from 420 px up to the file's own 16:9 at the window's width (56.25vw),
+     so it never crops the sides to grow taller than the file; and never so
+     tall that the title (a module below it) shows less than a section above
+     the window's bottom edge. In svh, the height with the browser's bars
+     shown: it does not jump when they hide, and the title shows even then. */
   --cover-height: min(
-    clamp(26.25rem, 70svh, 47.5rem),
+    clamp(26.25rem, 70svh, 56.25vw),
     100svh - var(--header-height) - var(--spacing-module) -
       var(--spacing-section)
   );
@@ -735,6 +736,48 @@
   .case-cover.piece-pending {
     border: 0;
     background-color: var(--color-paper-sunk);
+  }
+  /* A cover in video (CoverVideo), in the case and in the home's index:
+     three layers in one box. The placeholder's colour (the box's
+     background), the poster over it, and the video over the poster. Each
+     fades in when it has something to show; the fade sits on a wrapper, so
+     the rows' hover scale on the img and the video stays theirs. Without
+     JavaScript the poster shows at once: nothing would fade it in. */
+  .cover-media {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  .cover-media-poster,
+  .cover-media-video {
+    position: absolute;
+    inset: 0;
+  }
+  .cover-media :is(img, video) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cover-media-video {
+    opacity: 0;
+  }
+  .cover-media[data-video="shown"] .cover-media-video {
+    opacity: 1;
+  }
+  @media (scripting: enabled) {
+    .cover-media-poster {
+      opacity: 0;
+    }
+    .cover-media[data-poster="shown"] .cover-media-poster {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cover-media-poster,
+    .cover-media-video {
+      transition: opacity var(--duration-scale) ease-out;
+    }
   }
   .case-body {
     display: contents;

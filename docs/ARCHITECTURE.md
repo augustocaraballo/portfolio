@@ -449,7 +449,11 @@ archivo no toca el copy.
 // visuals/types.ts — sin imports de Next (solo ComponentType de React)
 type Ratio = `${number}/${number}`;
 type ImageAsset = { src: string; width: number; height: number; blurDataURL?: string };
-type VideoAsset = { mp4: string; webm?: string; poster: ImageAsset };
+type VideoFile = { mp4: string; webm?: string; poster: ImageAsset };
+type VideoAsset = VideoFile & {
+  posterTime?: number; // segundos donde se tomó el póster; solo portadas, 0 por defecto
+  dark?: VideoFile;    // versión para el tema oscuro; solo portadas (hoy, c3)
+};
 type Localized<T> = T | { es: T; en?: T };
 type RecreationProps = Record<string, never>; // se decide con ScaledRecreation
 type Mobile<S> = { ratio: Ratio; source: Localized<S> }; // solo tipo, ver abajo
@@ -547,10 +551,14 @@ usos, y con fuente declara tres campos más.
   de una portada en un MDX hace fallar `content:check` y el build.
 - **Alto según la pantalla, no por proporción.** Por debajo de 1024 px, la portada se
   ve completa en 16:9, como en el índice. Desde 1024 px mide `--cover-height` (en
-  `globals.css`): `min(clamp(420px, 70svh, 760px), 100svh − header − 40 − 64)`. Es decir,
-  70 % del alto de la ventana, entre 420 y 760 px, con un tope que deja asomar el título
-  al menos 64 px (`--spacing-section`) sobre el borde inferior, a `--spacing-module`
-  (40 px) del cover. El archivo la llena desde el centro (`object-fit: cover`,
+  `globals.css`): `min(clamp(420px, 70svh, 56.25vw), 100svh − header − 40 − 64)`. Es
+  decir, 70 % del alto de la ventana, desde 420 px y hasta el 16:9 del archivo al ancho
+  de la ventana (56,25vw), con un tope que deja asomar el título al menos 64 px
+  (`--spacing-section`) sobre el borde inferior, a `--spacing-module` (40 px) del cover.
+  *Por qué 56,25vw y no el antiguo tope fijo de 760 px: el tope fijo recortaba los lados
+  en una tablet de 1024 px (760 px es más alto que su 16:9, de 576) y en una pantalla de
+  2560 dejaba el cover bajo para su ancho. Con 56,25vw el cover nunca es más alto que el
+  archivo a ese ancho, así que nunca recorta los lados.* El archivo la llena desde el centro (`object-fit: cover`,
   `object-position` por defecto). Carga primero (`loading="eager"`,
   `fetchPriority="high"`) y con `sizes="100vw"`.
 - **Por qué `svh`:** es el alto de la ventana con las barras del navegador visibles, el
@@ -566,48 +574,52 @@ usos, y con fuente declara tres campos más.
   ventana.
 - **La imagen Open Graph** sale de `og` o del `still` de la portada (sección 9, SEO).
 
-**Medido** (Playwright, ventana interior; el título es el `h1`):
+**Medido** (Playwright, ventana interior; el título es el `h1`; 2026-11-05, sin el tope de
+760 px):
 
 | Ventana | Alto del cover | El título asoma | Se ve del 16:9 (ancho × alto) |
 | --- | --- | --- | --- |
+| 1024 × 768 | 538 px (tope del título) | 130 px | 100 % × 93,3 % |
 | 1280 × 800 | 560 px (70 %) | 140 px | 100 % × 77,8 % |
 | 1440 × 900 | 630 px (70 %) | 170 px | 100 % × 77,8 % |
-| 1920 × 1080 | 756 px (70 %) | 224 px | 100 % × 70,0 % |
 | 1440 × 790 (laptop con barras) | 553 px | 137 px | 100 % × 68,3 % |
-| 2560 × 1300 | 760 px (tope) | 440 px | 100 % × 52,8 % |
+| 1920 × 1080 | 756 px (70 %) | 224 px | 100 % × 70,0 % |
+| 2560 × 1440 | 1008 px (70 %) | 332 px | 100 % × 70,0 % |
+| 2560 × 1300 | 910 px (70 %) | 290 px | 100 % × 63,2 % |
 | 2560 × 950 (21:9 con barras) | 665 px | 185 px | 100 % × 46,2 % |
-| 1024 × 1366 (tablet vertical) | 760 px (tope) | 506 px | 75,8 % × 100 % |
+| 1024 × 1366 (tablet vertical) | 576 px (16:9, 56,25vw) | 690 px | 100 % × 100 % |
 | 390 × 844 y 768 × 1024 | 16:9 completo | — | 100 % × 100 % |
 
 #### Área segura de la portada
 
 Lo que se ve siempre del 16:9, en cualquier ventana que soportamos: de 1024 a 2560 px
 de ancho, de 600 px de alto o más y no más ancha que 2,7:1 (un monitor 21:9 con las
-barras del navegador). Los dos peores casos:
+barras del navegador).
 
-- **Alto:** la ventana más ancha y baja, 2,7:1 (por ejemplo, 2560 × 950): el cover
-  mide 70 % del alto y muestra el **46 %** central del alto del archivo.
-- **Ancho:** la más angosta y alta, 1024 px de ancho con el cover en su tope de 760 px:
-  muestra el **75,8 %** central del ancho.
+- **Ancho: todo.** El cover nunca es más alto que el 16:9 del archivo al ancho de la
+  ventana (56,25vw), así que nunca recorta los lados.
+- **Alto:** el peor caso es la ventana más ancha y baja, 2,7:1 (por ejemplo,
+  2560 × 950): el cover mide 70 % del alto y muestra el **46 %** central del alto del
+  archivo.
 
-Con un margen de redondeo, el área segura es un rectángulo centrado de **75 % del
-ancho × 45 % del alto**:
+Con un margen de redondeo, el área segura es una franja centrada de **100 % del ancho ×
+45 % del alto**:
 
 | Sobre el archivo | Área segura | Desde la izquierda | Desde arriba |
 | --- | --- | --- | --- |
-| Porcentaje | 75 % × 45 % | 12,5 % | 27,5 % |
-| 2560 × 1440 (exportación) | 1920 × 648 px | 320 px | 396 px |
-| 1920 × 1080 | 1440 × 486 px | 240 px | 297 px |
+| Porcentaje | 100 % × 45 % | 0 | 27,5 % |
+| 2560 × 1440 (exportación) | 2560 × 648 px | 0 | 396 px |
+| 1280 × 720 (archivos de QA) | 1280 × 324 px | 0 | 198 px |
 
 ```
 ┌──────────────────────────── 2560 ─────────────────────────────┐
 │                       solo fondo                     ↑ 396    │
-│        ┌──────────────── 1920 ────────────────┐      ↓        │
-│  320   │                                      │               │
-│ ←────→ │   área segura: la animación, el      │ 648           │
-│        │   texto y lo que identifica el caso  │               │
-│        └──────────────────────────────────────┘      ↑        │
-│                       solo fondo                     ↓ 396    │
+├───────────────────────────────────────────────────────────────┤
+│                                                               │
+│   área segura: la animación, el texto y lo que identifica     │ 648
+│   el caso, de borde a borde                                   │
+├───────────────────────────────────────────────────────────────┤
+│                       solo fondo                     ↑ 396    │
 └───────────────────────────────────────────────────────────────┘ 1440
 ```
 
@@ -618,6 +630,9 @@ ancho × 45 % del alto**:
 - **Fuera del rango:** en una ventana más ancha que 2,7:1 o de menos de 600 px de alto,
   el recorte entra en el área segura (a 2560 × 600 se vería el 29 % del alto). Se acepta:
   son ventanas raras en escritorio.
+- Antes del 2026-11-05 el cover tenía un tope de 760 px y el área segura era de 75 % ×
+  45 %: el ancho se recortaba en una tablet de 1024 px. Una portada diseñada para esa
+  área sigue cabiendo en la nueva, que la contiene.
 
 #### Exportación de la portada
 
@@ -626,8 +641,15 @@ ancho × 45 % del alto**:
 | Tamaño | 2560 × 1440 px (16:9) |
 | Video | MP4 H.264, 30 fps, sin audio, con `faststart`; 10 s o menos sugerido |
 | Póster y `still` | El mismo tamaño, PNG si es plana, JPG si es fotográfica, en sRGB |
-| Nombres | `cN-portada.mp4` en `public/media/case-N/`; `cN-portada-poster.png` en `visuals/assets/case-N/` |
+| Nombres | `cN-portada.mp4` en `public/media/case-N/`; `cN-portada-poster.png` en `visuals/assets/case-N/`. La versión oscura: `cN-portada-dark.mp4` y `cN-portada-dark-poster.png` |
+| Fondo de una portada por tema | Plano y exactamente el `--color-paper` del tema (`#F4F4F1` claro, `#1A1816` oscuro), sin degradado: cualquier diferencia se ve como un rectángulo |
 
+- **Archivos de QA, hoy (2026-11-05):** las tres portadas están exportadas a 1x
+  (1280 × 720) desde Figma Motion para revisarlas en el sitio. Se reemplazan por las de
+  2x (2560 × 1440) en el mes de Figma Pro, con los mismos nombres: hay que volver a
+  sacar los pósters en el mismo `posterTime` y revisar los `placeholder`. Ninguna regla
+  bloquea 1280 px: el presupuesto solo pone un máximo de ancho. Están anotadas así en
+  `visuals/registry.ts` y en `DECISIONS.md`.
 - **Por qué 2560:** a todo el ancho, una laptop de 1440 px a 2× pide 2880 px de imagen;
   un monitor de 1920 a 1×, 1920. Con 1600 px el cover se estira 1,8× en una laptop
   retina y la interfaz se ve borrosa; con 1920, 1,5×, todavía blando en el texto. 2560
@@ -645,7 +667,7 @@ Con fuente, la portada declara tres campos además de su tipo y su fuente:
 
 ```ts
 type CoverFields = {
-  placeholder: `#${string}`;      // color dominante: el bloque que se ve mientras carga
+  placeholder: `#${string}` | "paper"; // el bloque que se ve mientras carga
   still: Localized<ImageAsset>;   // fotograma fijo en PNG o JPG
   og?: Localized<ImageAsset>;     // adaptación para Open Graph (sección 9, SEO)
 };
@@ -653,6 +675,14 @@ type CoverFields = {
 // still son obligatorios.
 ```
 
+- **`placeholder`** es el color dominante del póster, en hex, o `"paper"`: el token de
+  papel del tema (`--color-paper`), para una portada que abre y cierra en papel y tiene
+  que verse transparente en los dos temas (hoy, c3).
+- **`posterTime`** (en `VideoAsset`) es el segundo del video donde se tomó el póster, 0
+  por defecto. La portada arranca ahí, para que el paso del póster al video no salte, y
+  después sigue el bucle completo desde el principio. Vive en el registro junto al
+  póster, así que sirve igual cuando se reemplazan los archivos (c2: 5,5 s, porque su
+  primer cuadro es el fondo ocre vacío; c1 y c3: 0).
 - **Puede ser cualquier tipo de pieza:** imagen, SVG, video o componente animado. Sin GIF:
   para ese efecto, video.
 - **`still`** es obligatorio para toda portada con fuente. En un video es el mismo
@@ -670,23 +700,62 @@ type CoverFields = {
   - Mientras carga se ve el bloque de `placeholder`, con un fundido al aparecer.
   - Con `prefers-reduced-motion`, sin JavaScript o sin WebGL se muestra `still`, sin
     reproducción.
-  - WCAG 2.2.2: cada animación dura 5 s o menos y se queda en el último cuadro, o, si es
-    en bucle, hay un solo control de pausa para todas las portadas del inicio. Cuál de las
-    dos se decide al diseñar las tarjetas (sección 11).
+  - **Bucle infinito y sin botón de pausa**, en el índice y en el cover (decisión del
+    2026-11-05). Es un incumplimiento consciente de WCAG 2.2.2 y un riesgo aceptado (ver
+    sección 11), con dos mitigaciones: bucles cortos, de 5 a 7 s, y con
+    `prefers-reduced-motion` el póster quieto, sin cargar el video.
 - **Lo que cambia en el cover del caso:**
   - **No espera a acercarse:** está arriba de todo, así que el póster carga primero
-    (`fetchPriority="high"`) y el video arranca al cargar la página, no con
-    IntersectionObserver. Se pausa al salir de la pantalla, como el resto.
-  - **Botón de pausa propio:** arranca solo, en bucle y es lo primero que se ve, así que
-    lleva su botón visible de pausa (WCAG 2.2.2), el mismo de `VisualVideo` en su esquina,
-    aunque las portadas del inicio compartan uno solo. Si la animación dura 5 s o menos y
-    se queda en el último cuadro, no hace falta.
-  - **El botón va dentro del área segura**, o en una esquina que se vea siempre: con el
-    recorte, la esquina del archivo puede quedar fuera de la ventana, así que el botón se
-    ancla al cover, no al archivo.
-  - Con movimiento reducido, `still`, sin reproducción, como en el índice.
-  - Hoy una portada en video hace fallar el build (`components/visual/visual.tsx`):
-    estas reglas se implementan cuando llegue el primer video de portada.
+    (`loading="eager"`, `fetchPriority="high"`) y el video empieza a cargar en cuanto la
+    página se hidrata, no con IntersectionObserver. Se pausa al salir de la pantalla,
+    como el resto.
+  - Sin botón de pausa, como en el índice.
+  - Con movimiento reducido, el póster, sin reproducción, como en el índice.
+
+#### Cómo se pinta: `<CoverVideo>`
+
+`components/visual/cover-video.tsx` (cliente), con `CoverMedia`
+(`cover-media.tsx`, servidor) que traduce la entrada del registro. Lo usan `<Visual>`
+para la tarjeta del índice y `CaseCover` para el cover. Son tres capas en la misma caja:
+
+1. **El placeholder:** el fondo de la caja, en el color del registro.
+2. **El póster:** un `<picture>` con las URLs optimizadas (`imageSet()` del adaptador de
+   imagen). Aparece con un fundido cuando carga; sin JavaScript se ve de inmediato
+   (`@media (scripting: enabled)`).
+3. **El video:** `muted`, `loop`, `playsInline`, `preload="none"`, `aria-hidden` (el
+   nombre lo lleva el póster, con `coverAlt`). Sin `src` hasta acercarse. Al cargar se
+   para en `posterTime` y aparece con un fundido sobre el póster cuando reproduce su
+   primer cuadro: como el póster es ese mismo cuadro, el cambio no se ve.
+
+- **Una sola se mueve a la vez:** de las portadas que se ven al menos a la mitad, la que
+  más se ve. Lo decide un registro compartido por todas las instancias, en el mismo
+  módulo.
+- **El fundido** va en un envoltorio de cada capa, no en el `<img>` ni en el `<video>`,
+  para no pisar la escala de la fila del inicio al pasar el puntero.
+
+#### Video por tema
+
+Una portada puede tener una versión para el tema oscuro (`dark` en `VideoAsset`, con su
+propio MP4 y su póster, misma duración y mismo `posterTime`). Hoy solo la usa c3, que
+abre y cierra en papel. El sitio sigue al sistema y no tiene botón de tema.
+
+- **El póster es un `<picture>` con `<source media="(prefers-color-scheme: dark)">`.**
+  *Por qué no el atributo `poster` del `<video>`: no cambia con `<source media>`, y un
+  `<source media>` dentro de un `<video>` solo se evalúa al cargar.* El `<picture>` lo
+  resuelve el navegador antes de pintar y vuelve a evaluarlo si cambia el tema, sin
+  JavaScript: no hay parpadeo en ninguno de los dos temas y solo se descarga el póster
+  del tema.
+- **Un solo `<video>`, y su `src` lo elige el JavaScript** con `matchMedia` justo antes
+  de cargarlo. Nunca se descarga el MP4 del otro tema. Si el tema cambia, carga el otro
+  archivo de la misma forma (en `posterTime`, con fundido sobre el póster nuevo).
+  *Por qué no dos `<video>` ocultos con CSS: funcionaría, pero dos elementos que se
+  cargan y se pausan por separado son el doble de estado para el mismo resultado.*
+- **El `placeholder` es `"paper"`**, el token del tema, no un hex.
+- **Límite:** el override de tema de `content/site.ts` (solo en desarrollo) no mueve el
+  `<picture>` ni el `matchMedia`, que siguen al sistema. Para revisar los dos temas se
+  emula `prefers-color-scheme` (Playwright o las herramientas del navegador).
+- Una pieza del cuerpo con `dark` o `posterTime` hace fallar el build: `VisualVideo` no
+  los usa.
 
 ### Versión para celular
 
@@ -776,7 +845,7 @@ decorativa (respaldo de `remarkVisuals`).
 | Sin `source` | `<VisualFrame pending>`. En desarrollo muestra el rótulo ("Pieza pendiente", la proporción si ya la tiene, el id), las notas y el caption aparte. En producción, un bloque neutro (`aria-hidden`) con el caption. Sin caption (por ejemplo, las portadas), muestra el marco vacío: lo decide el interruptor `pendingWithoutCaption` (`"block"` desde la fase 5; `"hide"` no lo renderiza), en `components/visual/visual.tsx`. Ver sección 11. |
 | `gallery` | `<VisualGallery>` (`components/visual/visual-gallery.tsx`): un `<figure>` sin pie con una lista (`<ul role="list">`) de fotos. Cada `<li>` reserva la proporción de su archivo y lleva la imagen con su alt, `loading="lazy"`, el blur del import y `sizes.aboutGallery`. Sin enlace, hover ni lightbox. Dos columnas en todos los anchos (`.gallery` en `globals.css`). |
 | `image` | `<VisualFrame>` + imagen optimizada (adaptador `lib/platform/image.tsx`) con `alt`, en la proporción del registro o, sin ella, la del archivo. Con `media` (lo pone la página, nunca el MDX), el adaptador pinta un `<picture>` con un solo `<source media>` y un `<img>` con un GIF de 1 px en línea: la imagen solo se descarga donde la consulta se cumple (hoy, el retrato del About desde 1024 px). La portada de un caso carga primero (`loading="eager"`, `fetchPriority="high"`; en Next 16, `priority` está deprecado). |
-| `video` | `<VisualFrame>` + `<VisualVideo>` (adelantado de la fase 9, el 2026-10-18), con el `alt` como `aria-label`. El póster sale optimizado por el adaptador (`imageUrl` en `lib/platform/image.tsx`). La duración se lee del MP4 al compilar, para decidir el botón de pausa. Una portada con `source` de video hace fallar el build: sus reglas (sección 5, Portadas) no son las de `VisualVideo`. |
+| `video` | `<VisualFrame>` + `<VisualVideo>` (adelantado de la fase 9, el 2026-10-18), con el `alt` como `aria-label`. El póster sale optimizado por el adaptador (`imageUrl` en `lib/platform/image.tsx`). La duración se lee del MP4 al compilar, para decidir el botón de pausa. Una portada en video (la tarjeta del índice) va con `<CoverVideo>`, con sus propias reglas (sección 5, Portadas). |
 | `component` | `<VisualFrame>` + `<ScaledRecreation>` con la recreación cargada bajo demanda (fase 9). Hasta entonces, una entrada `component` con `source` hace fallar el build con un mensaje claro. |
 
 **`<VisualFrame ratio mobileRatio? caption? pending?>`.** Contenedor con proporción fija
@@ -807,7 +876,13 @@ de diseño fijo (por ejemplo, 1440 px) y lo escala al ancho del contenedor con
 
 **`<VisualVideo>`.** Video de cliente con las reglas de la sección 9 (presupuesto de
 video), en `components/visual/visual-video.tsx`. Es lo único de la pieza que necesita
-JavaScript: el IntersectionObserver, la preferencia de movimiento y el botón.
+JavaScript: el IntersectionObserver, la preferencia de movimiento y el botón. Es solo
+para los videos del cuerpo: no usa `posterTime` ni `dark`, y una pieza del cuerpo con
+alguno de los dos hace fallar el build.
+
+**`<CoverVideo>`.** El video de las portadas, en el índice y en el cover del caso
+(sección 5, Portadas: "Cómo se pinta"). Sin botones, con `posterTime` y un archivo por
+tema.
 
 ### Notas de producción
 
@@ -881,6 +956,8 @@ atributo de HTML y se lee antes que el CSS, así que no puede usar `var(--…)`.
 - **Videos:** `preload="none"`. Se cargan y se reproducen cuando entran en pantalla
   (IntersectionObserver) y se pausan al salir. Cuenta como en pantalla cuando se ve al
   menos la mitad del video, o la mitad de la ventana si el video es más alto que ella.
+  Las portadas del índice empiezan a cargar una pantalla antes (`rootMargin: 100%`), y
+  el cover del caso, al cargar la página (sección 5, Portadas).
 - **Recreaciones:** `source` es un `import()` dinámico, así que solo se carga el código
   de las que la página usa. Como son HTML de servidor, el marco usa
   `content-visibility: auto` para que el navegador no las pinte hasta acercarse a ellas.
@@ -1309,9 +1386,9 @@ Hay dos tipos de regla:
 | Audio | Sin pista de audio: se elimina al exportar. Aunque la tenga, `<VisualVideo>` siempre lo reproduce en `muted`. | Advertencia |
 | Atributos | `muted`, `loop`, `playsInline`, `preload="none"`. | Obligatoria |
 | Póster | Imagen estática de un fotograma representativo, importada (en `visuals/assets/`). | Obligatoria |
-| Movimiento reducido | Sin autoplay. Se muestra el póster con un control para reproducir, salvo las portadas del inicio (fila Portadas). | Obligatoria |
-| Pausa (WCAG 2.2.2) | Todo video que dura más de 5 s y arranca solo lleva un botón visible de pausa, salvo las portadas del inicio (fila Portadas). | Obligatoria |
-| Portadas del inicio | Video MP4 corto. Se carga al acercarse a la pantalla (`preload="none"` + IntersectionObserver), se pausa al salir y solo se reproduce uno a la vez. Mientras carga, el bloque de `placeholder` con fundido. Con movimiento reducido, `still`. WCAG 2.2.2 según la opción que se elija (sección 11). | Obligatoria |
+| Movimiento reducido | Sin autoplay. Se muestra el póster con un control para reproducir, salvo las portadas (fila Portadas). | Obligatoria |
+| Pausa (WCAG 2.2.2) | Todo video que dura más de 5 s y arranca solo lleva un botón visible de pausa, salvo las portadas (fila Portadas). | Obligatoria |
+| Portadas | Video MP4 corto (5 a 7 s), en bucle infinito y sin botón de pausa: incumplimiento consciente de WCAG 2.2.2 (sección 11). En el índice se carga al acercarse a la pantalla (`preload="none"` + IntersectionObserver); en el cover, al cargar la página, con el póster primero. Se pausa al salir y solo se mueve una a la vez. Mientras carga, el bloque de `placeholder` con fundido. Arranca en `posterTime`. Con movimiento reducido, el póster quieto y sin cargar el video. Pueden tener una versión por tema (sección 5, Video por tema). | Obligatoria |
 | Exportación | MP4 con `faststart`: los metadatos van al inicio del archivo, para que empiece a reproducirse antes de descargarse completo. | Obligatoria |
 | Texto alternativo | `alt` del MDX como `aria-label`. El `caption` acompaña. | Obligatoria |
 
@@ -1553,6 +1630,10 @@ Coincido con el corte propuesto, con tres ajustes:
   adelantado, con los avisos de presupuesto en `content:check` y el build)
 - `feat: agrega aviso de consentimiento y Hotjar`
 - `feat: agrega tipo gallery` (hecho el 2026-10-11, con la galería del About)
+- `feat: portadas en video con póster, bucle y versión por tema` (hecho el 2026-11-05,
+  adelantado, con archivos de QA a 1280 × 720: `CoverVideo`, `posterTime`, `dark`,
+  cover sin el tope de 760 px) ✍️ *tres capas con fundido y una sola portada en
+  movimiento.*
 - Al final, después de todas las piezas visuales: las portadas de los casos (que son
   también su imagen Open Graph) y la bienvenida del inicio, con su `description` e
   imagen Open Graph.
@@ -1575,10 +1656,13 @@ Nada de esto se rellena sin Augusto.
   en `components/visual/visual.tsx`; DECISIONS.md). La otra opción era no renderizarla
   hasta tener archivo, con la página más limpia pero revisada sin el lugar de la pieza.
 
-**Por decidir al diseñar las tarjetas del inicio**
-- **WCAG 2.2.2 en las portadas animadas:** o cada animación dura 5 s o menos y se queda en
-  el último cuadro, o se repite en bucle con un solo control de pausa para todas las
-  portadas del inicio.
+**Riesgos aceptados**
+- **WCAG 2.2.2 en las portadas animadas: incumplimiento consciente** (2026-11-05). Las
+  portadas, en el índice y en el cover, se repiten en bucle infinito, arrancan solas y
+  no tienen botón de pausa, aunque duran más de 5 s; PRODUCT.md promete AA. Mitigaciones:
+  bucles cortos (de 5 a 7 s) y, con `prefers-reduced-motion`, el póster quieto sin
+  cargar el video. Las dos opciones que cumplían (5 s o menos y quedarse en el último
+  cuadro, o un control de pausa para todas) se descartaron (DECISIONS.md).
 
 **Por decidir cuando exista el inicio** (con su bienvenida y su índice de casos)
 - ~~**¿"Casos de estudio" / "Work" se queda en la navegación o se quita?**~~ Resuelto el
@@ -1598,7 +1682,8 @@ Nada de esto se rellena sin Augusto.
 - ¿Se quita la portada en celular para leer más rápido? Se decide con las portadas
   producidas.
 - Alto final del cover del caso (`--cover-height`, 70 % del alto de la ventana): se
-  revisa con una portada real.
+  revisa con una portada real. Desde el 2026-11-05 su tope es el 16:9 del archivo
+  (56,25vw), no 760 px; se revisa con los archivos de 2x.
 
 **Por decidir al diseñar las piezas visuales**
 - Estilos del campo sin uso tras quitarlo de las aperturas (field, field-bleed,

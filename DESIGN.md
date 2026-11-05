@@ -192,6 +192,8 @@ Los contrastes de tinta, texto secundario, texto sobre el campo y ocre son los d
 ### Named Rules
 **The One Warm Point Rule.** El ocre solo marca dónde estás, el foco, la selección y la confirmación de una acción. Nunca decora, nunca es un botón, nunca es texto: en papel claro mide 4,0:1, suficiente para una marca y no para leer.
 
+Excepción: la portada del caso 2 (c2-portada) usa el ocre (mark, #B0642C) como fondo a cuadro completo. Es la única pieza donde el ocre decora. Por qué: cada portada tiene su propio mundo de color (c1 field, c2 mark, c3 on-field-muted) y el caso 2 es el del ocre. Al ser un video, el fondo no cambia con el tema: queda #B0642C también en oscuro.
+
 **The Same Field Rule.** El campo es `#2a5263` en los dos temas. El tema cambia el papel y la tinta; la capa de color no cambia.
 
 **The Mark-Off-The-Field Rule.** Dentro del campo el ocre no llega a 3:1 (1,8:1 / 2,9:1), así que ahí el foco y los contornos pasan a `--color-on-field`.
@@ -344,7 +346,7 @@ El h1 de la página en tinta sobre `--color-paper`, sin campo y sin líneas prop
 ### Apertura del caso
 La portada a todo el ancho y, debajo, un solo bloque sobre `--color-paper`, sin campo y sin filetes a sangre propios: título, contexto y la ficha, en ese orden en todos los anchos. La única línea a sangre que queda arriba es la del header, sobre la que se apoya la portada (y, en /en, la del aviso de traducción); la ficha va sin filetes, y "Resumen" cierra el bloque.
 - **Espacios:** la portada pegada a la línea del header, sin espacio; `--spacing-module` (40 px) de la portada al título; `--spacing-group` (24 px) del contexto a la ficha; `--spacing-inline` (12 px) del título al contexto. "Resumen" sigue a `--spacing-module` (40 px) de la ficha, como todo lo que sigue a una tabla o a una pieza.
-- **Portada:** la pinta la página (no el MDX), de borde a borde de la ventana en todos los anchos, fuera del marco y de la retícula, con el mismo archivo 16:9 que el índice del inicio. Por debajo de 1024 px se ve completa, en 16:9. Desde 1024 px mide `--cover-height`: 70 % del alto de la ventana (`70svh`), entre 420 y 760 px, y nunca tan alta que el título no asome al menos 64 px (`--spacing-section`) en el borde inferior; el archivo se recorta desde el centro y solo su área segura (75 % del ancho × 45 % del alto, centrada) se ve siempre (`docs/ARCHITECTURE.md`, Portadas). Pendiente: un bloque de papel hundido (`--color-paper-sunk`) con ese mismo alto, sin marco ni marcas de esquina, que se saldrían de la ventana.
+- **Portada:** la pinta la página (no el MDX), de borde a borde de la ventana en todos los anchos, fuera del marco y de la retícula, con el mismo archivo 16:9 que el índice del inicio. Por debajo de 1024 px se ve completa, en 16:9. Desde 1024 px mide `--cover-height`: 70 % del alto de la ventana (`70svh`), desde 420 px y hasta el 16:9 del archivo a ese ancho (`56.25vw`), y nunca tan alta que el título no asome al menos 64 px (`--spacing-section`) en el borde inferior; el archivo se recorta desde el centro, nunca por los lados, y solo su área segura (todo el ancho × 45 % del alto, centrada) se ve siempre (`docs/ARCHITECTURE.md`, Portadas). En video: el póster primero, el video encima con un fundido, en bucle y sin botón de pausa; con movimiento reducido, el póster quieto. Pendiente: un bloque de papel hundido (`--color-paper-sunk`) con ese mismo alto, sin marco ni marcas de esquina, que se saldrían de la ventana.
 - **Título y contexto:** los mismos tamaños de siempre (título a `--text-title`, un paso debajo de los otros openers, a todo el ancho, sin límite de caracteres, con `text-wrap: balance`; contexto a `--text-lead`, a la medida desde 1024 px y a todo el ancho por debajo). Título y contexto en `--color-ink`; el contexto va solo ("Datamart"): la duración está en la ficha. Sin etiquetas. Desde 1024 px van en la columna `read`, y la columna de margen queda libre.
 - **Primera pantalla:** desde 1024 px el cover ocupa casi toda la primera pantalla y se acepta el scroll para pasarlo, pero el título asoma siempre en el borde inferior: 140 px a 1280×800, 170 a 1440×900 y 224 a 1920×1080. En celular, portada, título, contexto y ficha siguen entrando en la primera pantalla a 390×844.
 
@@ -465,7 +467,7 @@ Lo que Figma no expresa directamente:
 ### Don't:
 - **Don't** usar en el sitio el vocabulario del grabado (matriz, plancha, prueba, registro ni equivalentes): ni en copy, etiquetas, `aria-*`, metadatos, interfaz ni nombres de clases.
 - **Don't** poner sombras, esquinas redondeadas ni tarjetas.
-- **Don't** usar el ocre como color de texto sobre papel claro (4,0:1) ni como decoración o botón.
+- **Don't** usar el ocre como color de texto sobre papel claro (4,0:1) ni como decoración o botón (salvo el fondo de c2-portada: ver The One Warm Point Rule).
 - **Don't** cambiar el campo entre temas ni animarlo en bucle; no hay entradas animadas por sección.
 - **Don't** agregar una tercera transición: las únicas son la de la fila de caso y la del header headroom.
 - **Don't** dibujar iconos con glifos; se dibujan con líneas.
