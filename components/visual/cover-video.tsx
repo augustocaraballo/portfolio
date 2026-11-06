@@ -10,8 +10,12 @@ import {
 import type { ImageSet } from "@/lib/platform/image";
 
 type CoverVideoProps = {
-  /** The light poster and, for a cover with a video per theme, the dark one. */
-  poster: { light: ImageSet; dark?: ImageSet };
+  /**
+   * The light poster and, for a cover with a video per theme, the dark one.
+   * `still` is the cover's still when it is not the poster (c2): shown
+   * instead of the poster with reduced motion or without JavaScript.
+   */
+  poster: { light: ImageSet; dark?: ImageSet; still?: ImageSet };
   mp4: { light: string; dark?: string };
   /** Seconds where the poster was taken: the video starts there. */
   posterTime: number;
@@ -37,6 +41,8 @@ const subscribeTo = (query: string) => (onChange: () => void) => {
   return () => list.removeEventListener("change", onChange);
 };
 const darkQuery = "(prefers-color-scheme: dark)";
+// Where the cover never moves: the still stands in for the poster there.
+const stillQuery = "(prefers-reduced-motion: reduce), (scripting: none)";
 const reducedQuery = "(prefers-reduced-motion: reduce)";
 const subscribeDark = subscribeTo(darkQuery);
 const subscribeReduced = subscribeTo(reducedQuery);
@@ -86,7 +92,8 @@ const thresholds = Array.from({ length: 21 }, (_, step) => step / 20);
  * looping, with no pause button (DECISIONS.md, 2026-11-05). It plays while
  * at least half of it is on screen (half the window, if taller), and only
  * the most visible cover plays. With reduced motion, or without
- * JavaScript, the poster stays and the video never loads.
+ * JavaScript, the still (or the poster, when they are the same) stays and
+ * the video never loads.
  */
 export function CoverVideo({
   poster,
@@ -197,6 +204,17 @@ export function CoverVideo({
       data-video={videoShown ? "shown" : undefined}
     >
       <picture className="cover-media-poster">
+        {/* First, so it wins: the browser picks it before painting and
+            downloads only the image it shows. */}
+        {poster.still && (
+          <source
+            media={stillQuery}
+            srcSet={poster.still.srcSet ?? poster.still.src}
+            sizes={poster.still.sizes}
+            width={poster.still.width}
+            height={poster.still.height}
+          />
+        )}
         {poster.dark && (
           <source
             media={darkQuery}

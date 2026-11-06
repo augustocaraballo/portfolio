@@ -161,6 +161,7 @@ export async function Visual({
           <CoverMedia
             video={video}
             placeholder={cover.placeholder}
+            still={resolveLocalized(cover.still, lang)}
             alt={decorative ? undefined : alt}
             sizes={sizes}
           />

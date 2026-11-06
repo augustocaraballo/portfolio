@@ -26,6 +26,7 @@ import c1OtpComoNodoPoster from "./assets/case-1/c1-otp-como-nodo-poster.png";
 import c1ModalInstanciarPoster from "./assets/case-1/c1-modal-instanciar-poster.png";
 import c1DosVersionesPlantilla from "./assets/case-1/c1-dos-versiones-plantilla.png";
 import c2PortadaPoster from "./assets/case-2/c2-portada-poster.png";
+import c2PortadaStill from "./assets/case-2/c2-portada-still.png";
 import c2CadenaDePublicacionPoster from "./assets/case-2/c2-cadena-de-publicacion-poster.png";
 import c2CadenaDePublicacionMobilePoster from "./assets/case-2/c2-cadena-de-publicacion-mobile-poster.png";
 import c2ContextoDeLaSkillPoster from "./assets/case-2/c2-contexto-de-la-skill-poster.png";
@@ -74,19 +75,21 @@ const covers = {
     placeholder: "#2a5262",
     still: c1PortadaPoster,
   },
-  // The poster is the finished piece at 6.05 s (frame 181), in the still
-  // stretch just before the exit fades it out: frame 1 is the empty ochre
-  // background, so the video starts there too (posterTime) and moves at once.
+  // The story starts with the chat, so the poster is frame 1, the empty
+  // ochre background (the placeholder's colour): the chat rises 150 ms in.
+  // The still is another file: the finished Figma piece at 6.05 s (frame
+  // 181, in the still stretch before the exit), for reduced motion, no
+  // JavaScript and Open Graph.
   "c2-portada": {
     kind: "video",
     ratio: "19/9",
     source: {
       mp4: "/media/case-2/c2-portada.mp4",
       poster: c2PortadaPoster,
-      posterTime: 6.05,
+      posterTime: 0,
     },
     placeholder: "#b0632c",
-    still: c2PortadaPoster,
+    still: c2PortadaStill,
   },
   // A video per theme: it opens and closes on the paper so it looks
   // transparent, hence the paper token as placeholder, not a fixed hex.

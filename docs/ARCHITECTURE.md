@@ -587,7 +587,7 @@ usos, y con fuente declara tres campos más.
 | Tamaño | Export de Figma Motion a 2x: 3040 × 1440 px (19:9). Se baja a 2560 × 1212 al codificar (`encode-cover`, en el repo de recreaciones) |
 | Video | MP4 H.264, 30 fps, sin audio, con `faststart`; 10 s o menos sugerido |
 | Póster y `still` | El tamaño del video codificado (2560 × 1212), PNG si es plana, JPG si es fotográfica, en sRGB |
-| Nombres | `cN-portada.mp4` en `public/media/case-N/`; `cN-portada-poster.png` en `visuals/assets/case-N/`. La versión oscura: `cN-portada-dark.mp4` y `cN-portada-dark-poster.png` |
+| Nombres | `cN-portada.mp4` en `public/media/case-N/`; `cN-portada-poster.png` en `visuals/assets/case-N/`. La versión oscura: `cN-portada-dark.mp4` y `cN-portada-dark-poster.png`. El `still`, si no es el póster: `cN-portada-still.png` |
 | Fondo de una portada por tema | Plano y exactamente el `--color-paper` del tema (`#F4F4F1` claro, `#1A1816` oscuro), sin degradado: cualquier diferencia se ve como un rectángulo |
 
 - **Archivos de QA, hoy (2026-11-05):** las tres portadas están exportadas a 1x
@@ -628,19 +628,29 @@ type CoverFields = {
 - **`posterTime`** (en `VideoAsset`) es el segundo del video donde se tomó el póster, 0
   por defecto. La portada arranca ahí, para que el paso del póster al video no salte, y
   después sigue el bucle completo desde el principio. Vive en el registro junto al
-  póster, así que sirve igual cuando se reemplazan los archivos (c2: 6,05 s, el tramo
-  quieto justo antes de la salida, porque su primer cuadro es el fondo ocre vacío; c1 y
-  c3: 0).
+  póster, así que sirve igual cuando se reemplazan los archivos. Hoy es 0 en las tres:
+  c2 empieza en el fondo ocre vacío porque el relato empieza con el chat (antes arrancaba
+  en la pieza completa, a los 6,05 s).
 - **El póster es un cuadro entero, no un instante:** a 30 fps cada cuadro dura 33 ms, y
   al ir a `posterTime` el navegador muestra el cuadro que contiene ese instante (6,05 s
-  es el cuadro 181, de 6,033 a 6,067 s). El póster se saca de ese mismo cuadro por
-  número, no por tiempo, y conviene que `posterTime` caiga en medio de un tramo quieto:
-  el cuadro de 6,15 s ya era el primero de la salida de c2.
+  es el cuadro 181, de 6,033 a 6,067 s). El póster y el `still` se sacan por número de
+  cuadro, no por tiempo, y conviene que caigan en medio de un tramo quieto: en c2, el
+  cuadro de 6,15 s ya es el primero de la salida.
 - **Puede ser cualquier tipo de pieza:** imagen, SVG, video o componente animado. Sin GIF:
   para ese efecto, video.
-- **`still`** es obligatorio para toda portada con fuente. En un video es el mismo
-  póster; en un SVG o un componente animado, la imagen de respaldo. Es también la base
-  de la imagen Open Graph.
+- **`still`** es obligatorio para toda portada con fuente: la imagen que se ve cuando la
+  portada no se mueve (movimiento reducido o sin JavaScript) y la base de la imagen
+  Open Graph. En un video suele ser el mismo archivo que el póster (c1 y c3); si el
+  cuadro donde arranca no cuenta la pieza, es otro archivo, `cN-portada-still.png` (c2:
+  el póster es el ocre vacío del cuadro 0 y el `still`, la pieza completa en el cuadro
+  181, a los 6,05 s). En un SVG o un componente animado, la imagen de respaldo.
+- **Cómo se elige, sin JavaScript:** cuando el `still` es otro archivo, el `<picture>`
+  del póster suma una primera `<source media="(prefers-reduced-motion: reduce),
+  (scripting: none)">` con el `still`. El navegador la elige antes de pintar y baja solo
+  la imagen que muestra: con movimiento, el póster; sin movimiento o sin JavaScript, el
+  `still`. Cuando son el mismo archivo no se agrega. Límite: el `still` no tiene versión
+  oscura, así que una portada por tema necesita `still` igual al póster (como c3) o un
+  `still` por tema, que hoy no existe.
 - **`og`** es opcional y por idioma, como el resto de las fuentes. Si existe,
   `generateMetadata` lo usa; si no, usa la portada (su `still`, si la portada se mueve).
 - **Formato de archivo:** una portada fija o un `still` se guardan en PNG o JPG;
@@ -656,7 +666,7 @@ type CoverFields = {
   - **Bucle infinito y sin botón de pausa**, en el índice y en el cover (decisión del
     2026-11-05). Es un incumplimiento consciente de WCAG 2.2.2 y un riesgo aceptado (ver
     sección 11), con dos mitigaciones: bucles cortos, de 5 a 7 s, y con
-    `prefers-reduced-motion` el póster quieto, sin cargar el video.
+    `prefers-reduced-motion` el `still` quieto, sin cargar el video.
 - **Lo que cambia en el cover del caso:**
   - **No espera a acercarse:** está arriba de todo, así que el póster carga primero
     (`loading="eager"`, `fetchPriority="high"`) y el video empieza a cargar en cuanto la
@@ -1341,7 +1351,7 @@ Hay dos tipos de regla:
 | Póster | Imagen estática de un fotograma representativo, importada (en `visuals/assets/`). | Obligatoria |
 | Movimiento reducido | Sin autoplay. Se muestra el póster con un control para reproducir, salvo las portadas (fila Portadas). | Obligatoria |
 | Pausa (WCAG 2.2.2) | Todo video que dura más de 5 s y arranca solo lleva un botón visible de pausa, salvo las portadas (fila Portadas). | Obligatoria |
-| Portadas | Video MP4 corto (5 a 7 s), en bucle infinito y sin botón de pausa: incumplimiento consciente de WCAG 2.2.2 (sección 11). En el índice se carga al acercarse a la pantalla (`preload="none"` + IntersectionObserver); en el cover, al cargar la página, con el póster primero. Se pausa al salir y solo se mueve una a la vez. Mientras carga, el bloque de `placeholder` con fundido. Arranca en `posterTime`. Con movimiento reducido, el póster quieto y sin cargar el video. Pueden tener una versión por tema (sección 5, Video por tema). | Obligatoria |
+| Portadas | Video MP4 corto (5 a 7 s), en bucle infinito y sin botón de pausa: incumplimiento consciente de WCAG 2.2.2 (sección 11). En el índice se carga al acercarse a la pantalla (`preload="none"` + IntersectionObserver); en el cover, al cargar la página, con el póster primero. Se pausa al salir y solo se mueve una a la vez. Mientras carga, el bloque de `placeholder` con fundido. Arranca en `posterTime`. Con movimiento reducido, el `still` quieto y sin cargar el video. Pueden tener una versión por tema (sección 5, Video por tema). | Obligatoria |
 | Exportación | MP4 con `faststart`: los metadatos van al inicio del archivo, para que empiece a reproducirse antes de descargarse completo. | Obligatoria |
 | Texto alternativo | `alt` del MDX como `aria-label`. El `caption` acompaña. | Obligatoria |
 
@@ -1613,7 +1623,7 @@ Nada de esto se rellena sin Augusto.
 - **WCAG 2.2.2 en las portadas animadas: incumplimiento consciente** (2026-11-05). Las
   portadas, en el índice y en el cover, se repiten en bucle infinito, arrancan solas y
   no tienen botón de pausa, aunque duran más de 5 s; PRODUCT.md promete AA. Mitigaciones:
-  bucles cortos (de 5 a 7 s) y, con `prefers-reduced-motion`, el póster quieto sin
+  bucles cortos (de 5 a 7 s) y, con `prefers-reduced-motion`, el `still` quieto sin
   cargar el video. Las dos opciones que cumplían (5 s o menos y quedarse en el último
   cuadro, o un control de pausa para todas) se descartaron (DECISIONS.md).
 

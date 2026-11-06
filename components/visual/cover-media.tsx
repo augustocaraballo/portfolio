@@ -1,10 +1,12 @@
 import { imageSet } from "@/lib/platform/image";
-import type { CoverFields, VideoAsset } from "@/visuals/types";
+import type { CoverFields, ImageAsset, VideoAsset } from "@/visuals/types";
 import { CoverVideo } from "./cover-video";
 
 type CoverMediaProps = {
   video: VideoAsset;
   placeholder: CoverFields["placeholder"];
+  /** The cover's still, resolved for the language. */
+  still: ImageAsset;
   /** The cover's alt; none when decorative (a card in the home's index). */
   alt?: string;
   /** The case page's cover: poster first, video on load. */
@@ -14,12 +16,14 @@ type CoverMediaProps = {
 
 /**
  * A cover in video, from its registry entry: the optimized posters, the
- * files per theme and the placeholder as a CSS colour. "paper" is the
+ * still when it is another file than the poster, the files per theme and
+ * the placeholder as a CSS colour. "paper" is the
  * theme's paper token, so the block matches the page in both themes.
  */
 export function CoverMedia({
   video,
   placeholder,
+  still,
   alt,
   eager,
   sizes = "100vw",
@@ -29,6 +33,8 @@ export function CoverMedia({
       poster={{
         light: imageSet(video.poster, sizes),
         dark: video.dark && imageSet(video.dark.poster, sizes),
+        still:
+          still.src === video.poster.src ? undefined : imageSet(still, sizes),
       }}
       mp4={{ light: video.mp4, dark: video.dark?.mp4 }}
       posterTime={video.posterTime ?? 0}

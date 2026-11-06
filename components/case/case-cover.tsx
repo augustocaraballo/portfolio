@@ -45,12 +45,14 @@ export async function CaseCover({ id, alt }: CaseCoverProps) {
         `${id}: la portada ya tiene source y le falta coverAlt en el frontmatter del caso.`,
       );
     }
-    const video = resolveLocalized(entry.source, await getLocale());
+    const lang = await getLocale();
+    const video = resolveLocalized(entry.source, lang);
     return (
       <figure className="case-cover" style={style}>
         <CoverMedia
           video={video}
           placeholder={entry.placeholder}
+          still={resolveLocalized(entry.still, lang)}
           alt={alt}
           sizes={sizes.caseCover}
           eager
