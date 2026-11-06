@@ -74,15 +74,16 @@ const covers = {
     placeholder: "#2a5262",
     still: c1PortadaPoster,
   },
-  // The poster is the finished piece at 5.5 s: frame 1 is the empty ochre
-  // background, so the video starts there too (posterTime).
+  // The poster is the finished piece at 6.05 s (frame 181), in the still
+  // stretch just before the exit fades it out: frame 1 is the empty ochre
+  // background, so the video starts there too (posterTime) and moves at once.
   "c2-portada": {
     kind: "video",
     ratio: "19/9",
     source: {
       mp4: "/media/case-2/c2-portada.mp4",
       poster: c2PortadaPoster,
-      posterTime: 5.5,
+      posterTime: 6.05,
     },
     placeholder: "#b0632c",
     still: c2PortadaPoster,

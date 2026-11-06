@@ -628,8 +628,14 @@ type CoverFields = {
 - **`posterTime`** (en `VideoAsset`) es el segundo del video donde se tomó el póster, 0
   por defecto. La portada arranca ahí, para que el paso del póster al video no salte, y
   después sigue el bucle completo desde el principio. Vive en el registro junto al
-  póster, así que sirve igual cuando se reemplazan los archivos (c2: 5,5 s, porque su
-  primer cuadro es el fondo ocre vacío; c1 y c3: 0).
+  póster, así que sirve igual cuando se reemplazan los archivos (c2: 6,05 s, el tramo
+  quieto justo antes de la salida, porque su primer cuadro es el fondo ocre vacío; c1 y
+  c3: 0).
+- **El póster es un cuadro entero, no un instante:** a 30 fps cada cuadro dura 33 ms, y
+  al ir a `posterTime` el navegador muestra el cuadro que contiene ese instante (6,05 s
+  es el cuadro 181, de 6,033 a 6,067 s). El póster se saca de ese mismo cuadro por
+  número, no por tiempo, y conviene que `posterTime` caiga en medio de un tramo quieto:
+  el cuadro de 6,15 s ya era el primero de la salida de c2.
 - **Puede ser cualquier tipo de pieza:** imagen, SVG, video o componente animado. Sin GIF:
   para ese efecto, video.
 - **`still`** es obligatorio para toda portada con fuente. En un video es el mismo
