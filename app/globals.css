@@ -542,6 +542,33 @@
       height: var(--header-height);
     }
   }
+  /* Logo (components/layout/logo.tsx): its four rules end on the frame's
+     corners at rest (26.05 of their 31.10 units) and grow out of them when
+     the link (logo and name) is hovered or focused. Each scales along its
+     own axis from its own centre, so its thickness never changes. */
+  .logo-rule {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .logo-rule-x {
+    transform: scale(0.83767, 1);
+  }
+  .logo-rule-y {
+    transform: scale(1, 0.83767);
+  }
+  .logo-link:focus-visible .logo-rule {
+    transform: none;
+  }
+  @media (hover: hover) {
+    .logo-link:hover .logo-rule {
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-rule {
+      transition: transform 200ms ease-out;
+    }
+  }
   /* Header links: the current one carries the warm bar, not only a colour. */
   .site-nav a {
     display: inline-block;
