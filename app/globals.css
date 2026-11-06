@@ -1542,15 +1542,11 @@
       text-decoration-line: underline;
     }
   }
-  /* A row's cover: on top of its text at every width, 16:9. The cover
-     invites the reading, so it never sits beside it. */
+  /* A row's cover: on top of its text at every width, in its file's ratio
+     and as wide as its column, like the title under it. The cover invites
+     the reading, so it never sits beside it. */
   .case-row > figure {
     margin-bottom: var(--spacing-inline);
-  }
-  @media (width >= 40rem) and (width < 64rem) {
-    .case-row > figure {
-      max-width: 28rem;
-    }
   }
 
   /* --------------------------------------------------------------------
