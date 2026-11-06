@@ -1495,6 +1495,22 @@
     left: calc(-1 * (2 * var(--spacing-inline) + var(--border-mark-width)));
   }
 
+  /* The header's logo: its fills (the hills in field, the sun in mark)
+     start hidden and appear on hover and on keyboard focus of the link that
+     holds the logo and the name. A 150 ms fade, none with reduced motion.
+     Touch screens need nothing special. */
+  .logo-fill {
+    opacity: 0;
+  }
+  .logo-link:is(:hover, :focus-visible) .logo-fill {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-fill {
+      transition: opacity 150ms ease-out;
+    }
+  }
+
   /* --------------------------------------------------------------------
    * Case rows: a case in a list (the home index and "other cases"). The
    * whole row is one link, with the site's focus ring around it. On hover

@@ -44,10 +44,10 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
             flex box, with no text baseline of its own to align by. */}
           <Link
             href={home}
-            className="inline-flex items-center gap-(--spacing-inline) font-semibold no-underline hover:underline"
+            className="logo-link inline-flex items-center gap-(--spacing-inline) font-semibold no-underline hover:underline"
           >
-            {/* 28 px (7 base units), centred on the name's 24 px line. */}
-            <Logo className="size-7 shrink-0" />
+            {/* 32 px (8 base units), centred on the name's 24 px line. */}
+            <Logo className="size-8 shrink-0" />
             <span className="max-sm:sr-only">{site.name}</span>
           </Link>
           <nav aria-label={dict.navLabel}>
