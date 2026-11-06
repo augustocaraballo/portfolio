@@ -625,20 +625,26 @@
  * ======================================================================== */
 
 /*
- * The grid every page shares from 1024 px: a margin column for labels, the
+ * The case's grid from 1024 px (the case and its "other cases"): the
  * reading column, open space, and the rail. Openers and bodies use the same
- * lines, so a title, a label and a piece start where the text does.
+ * lines, so a title, a label and a piece start where the text does. It is
+ * centred in the frame, like the About: where a margin column used to sit
+ * (--container-margin and its gap), half of it pads each side, on top of
+ * the frame's gutter. Same widths as before, symmetric.
  */
 @utility page-grid {
   @media (width >= 64rem) {
     display: grid;
     grid-template-columns:
-      [margin-start] var(--container-margin)
-      [margin-end read-start] minmax(0, var(--container-column))
+      [read-start] minmax(0, var(--container-column))
       [read-end space-start] minmax(0, 1fr)
       [space-end rail-start] var(--container-rail)
       [rail-end];
     column-gap: var(--spacing-column);
+    padding-inline: calc(
+      var(--spacing-gutter) +
+        (var(--container-margin) + var(--spacing-column)) / 2
+    );
     align-items: start;
   }
 }
@@ -1371,7 +1377,7 @@
   }
   /* From 1024 px: a column as wide as the case's read column (at most
      --container-column, and less where the window is narrower: the frame
-     less the margin column, the rail and their three gaps), but centred on
+     less the case's side padding, the rail and their gaps), but centred on
      the page, since the About has no section index. Equal padding on each
      side: half of what the column leaves free. */
   @media (width >= 64rem) {

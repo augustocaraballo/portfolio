@@ -42,7 +42,8 @@ function px(token: Token, viewport: number): number {
 /**
  * The About body's width: below 1024 px, the window less the content inset
  * on each side; from 1024 px, the case's read column: the frame less the
- * margin column, the rail and their gaps, at most --container-column.
+ * case's side padding (--container-margin and a gap), the rail and their
+ * gaps, at most --container-column.
  */
 function aboutBody(viewport: number): number {
   if (viewport < px("--breakpoint-lg", viewport))
@@ -65,7 +66,8 @@ function aboutBody(viewport: number): number {
  * A case's cover: below 1024 px, the window less the gutter on each side
  * (the site's margins, like a card in the home's index); from 1024 px, from
  * the title's column to the section index's (read-start to rail-end): the
- * frame less the margin column and its gap.
+ * frame less the case's side padding, which adds up to --container-margin
+ * and one column gap (page-grid, globals.css).
  */
 function caseCover(viewport: number): number {
   const gutter = px("--spacing-gutter", viewport);

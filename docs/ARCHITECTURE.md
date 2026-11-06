@@ -550,7 +550,10 @@ usos, y con fuente declara tres campos más.
   `<Visual>` con el id de una portada en un MDX hace fallar `content:check` y el build.
 - **La caja:** va del borde izquierdo del título del caso al borde derecho del índice de
   contenidos (`grid-column: read-start / rail-end`, desde 1024 px; el título y el índice
-  pasan a la fila 2). Por debajo de 1024 px va entre los márgenes del sitio (el gutter
+  pasan a la fila 2). La retícula del caso (`page-grid`) va centrada en el marco, sin
+  columna `margin`: lo que ocupaban la columna y su separación es relleno, la mitad a
+  cada lado, así que la caja, el título, el índice y "Otros casos" tienen el mismo aire a
+  izquierda y derecha (unos 66 px más adentro que el logo y "CV" a 1440). Por debajo de 1024 px va entre los márgenes del sitio (el gutter
   del marco), como la tarjeta del índice del inicio. Respeta siempre la proporción del
   archivo (`aspect-ratio` en línea, sacado del `ratio` del registro): sin recorte y sin
   alto máximo, así que el archivo se ve entero y no hay área segura. Mismo tratamiento
@@ -880,7 +883,7 @@ que descargue un archivo de ese tamaño y no uno tan ancho como la pantalla. Es 
 atributo de HTML y se lee antes que el CSS, así que no puede usar `var(--…)`.
 
 - `components/visual/sizes.ts` copia los tokens de los que depende el ancho
-  (`layoutTokens`: puntos de corte, marco, columna de margen, riel, gutter y columna)
+  (`layoutTokens`: puntos de corte, marco, margen del caso, riel, gutter y columna)
   tal como los escribe `app/globals.css`, calcula con ellos el ancho de la pieza en cada
   tramo y lo escribe como `calc(…vw + …rem)`.
 - `content:check` compara cada token con `globals.css` y falla si alguno no coincide:
