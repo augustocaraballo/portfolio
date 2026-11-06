@@ -693,8 +693,7 @@ para la tarjeta del índice y `CaseCover` para el cover. Son tres capas en la mi
 - **Una sola se mueve a la vez:** de las portadas que se ven al menos a la mitad, la que
   más se ve. Lo decide un registro compartido por todas las instancias, en el mismo
   módulo.
-- **El fundido** va en un envoltorio de cada capa, no en el `<img>` ni en el `<video>`,
-  para no pisar la escala de la fila del inicio al pasar el puntero.
+- **El fundido** va en un envoltorio de cada capa, no en el `<img>` ni en el `<video>`.
 
 #### Video por tema
 
@@ -1651,8 +1650,7 @@ Nada de esto se rellena sin Augusto.
 **Por decidir al diseñar las piezas visuales**
 - Estilos del campo sin uso tras quitarlo de las aperturas (field, field-bleed,
   line-frame, on-field-links, --spacing-field-inset, --color-on-field-muted):
-  decidir al diseñar las piezas visuales si se reutilizan o se borran. `--ease-shift`
-  vuelve a usarse en la escala de las portadas del inicio.
+  decidir al diseñar las piezas visuales si se reutilizan o se borran.
 - **Render de la versión para celular:** el campo `mobile` existe en el registro, pero
   todavía no se pinta; hoy se escala la versión de escritorio. Falta `<picture>` con
   `<source media>` para imágenes y videos, y la recreación para celular, con el punto de

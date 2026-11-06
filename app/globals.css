@@ -193,8 +193,9 @@
   /* Motion ----------------------------------------------------------------- */
   --ease-shift: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-shift: 180ms;
-  /* The home's cover scaling on hover or focus: long enough to read as a
-     slow approach, not a jump, on a 3% scale. */
+  /* The covers' fade-in (placeholder → poster → video): long enough to
+     read as an arrival, not a jump. Named after the hover scale it used to
+     time, removed on 2026-11-05. */
   --duration-scale: 320ms;
 }
 
@@ -1496,12 +1497,9 @@
 
   /* --------------------------------------------------------------------
    * Case rows: a case in a list (the home index and "other cases"). The
-   * whole row is one link, with the site's focus ring around it. In the
-   * home, hovering or focusing it scales the cover's image or video a
-   * little from its centre, clipped inside its box: the box, its frame and
-   * marks, and the text never change. A pending cover has nothing to
-   * scale. In both, the title is underlined like a link (case-row-title).
-   * Without motion, no scale; the underline stays.
+   * whole row is one link, with the site's focus ring around it. On hover
+   * and on keyboard focus the title is underlined like a link
+   * (case-row-title); the cover never moves or scales.
    * ------------------------------------------------------------------ */
   .case-row {
     display: block;
@@ -1511,19 +1509,6 @@
      marks outside its box, and clipping would cut them. */
   .case-row > figure > div:not(.piece-pending) {
     overflow: hidden;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .case-row > figure :is(img, video) {
-      transition: transform var(--duration-scale) var(--ease-shift);
-    }
-    .case-row:focus-visible > figure :is(img, video) {
-      transform: scale(1.03);
-    }
-    @media (hover: hover) {
-      .case-row:hover > figure :is(img, video) {
-        transform: scale(1.03);
-      }
-    }
   }
   .case-row-muted {
     color: var(--color-ink-muted);
