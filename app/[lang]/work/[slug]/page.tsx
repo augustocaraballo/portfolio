@@ -49,15 +49,7 @@ export default async function CasePage({
   const { frontmatter, Content, sections, contentLang } = page;
   const dict = getDictionaryFor(lang);
   const fellBack = contentLang !== lang;
-  // The facts' last row takes its value from the frontmatter, so the MDX
-  // names the row ("Duración") and the page fills it, with its ISO duration.
   const { duration } = frontmatter;
-  const components = {
-    ...mdxComponents,
-    CaseDuration: () => (
-      <time dateTime={isoDuration(duration)}>{duration}</time>
-    ),
-  };
 
   return (
     <>
@@ -73,18 +65,27 @@ export default async function CasePage({
         {/* The cover is the grid's first row, a box from the title's left
             edge to the index's right edge in the file's own ratio. Below it,
             one block on the paper, in the same grid as the body and the
-            index: title with its context, then the facts (the MDX's first
-            table), which end with the duration; the tags stay on the home's
-            index. */}
+            index: title with its context and duration, then the facts (the
+            MDX's first table); the tags stay on the home's index. */}
         <div className="case-layout page-frame page-grid">
           <CaseCover id={caseCovers[id]} alt={frontmatter.coverAlt} />
           <header className="case-opening">
             <h1 className="opener-title">{frontmatter.title}</h1>
-            <p className="opener-context">{frontmatter.context}</p>
+            {/* As on the home's index: the duration beside the context,
+                muted, a text space and 4 px apart, with no slash. */}
+            <p className="opener-context">
+              {frontmatter.context}{" "}
+              <time
+                dateTime={isoDuration(duration)}
+                className="ms-1 text-(--color-ink-muted)"
+              >
+                {duration}
+              </time>
+            </p>
           </header>
           <SectionIndex sections={sections} label={dict.sectionIndexLabel} />
           <div className="case-body">
-            <Content components={components} />
+            <Content components={mdxComponents} />
             {/* Tells the section index the page has reached its end. */}
             <div data-section-end />
           </div>

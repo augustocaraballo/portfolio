@@ -1040,7 +1040,7 @@
   }
 
   /* --------------------------------------------------------------------
-   * The facts (Rol, Equipo, Qué hice yo, Duración): the first table of a
+   * The facts (Rol, Equipo, Qué hice yo): the first table of a
    * case, as
    * label/value rows, close under the title and without a rule. At every
    * width, each pair is a row: the label in the technical voice in a fixed
@@ -1082,9 +1082,6 @@
   }
   .case-body > table:first-of-type :is(th, td):nth-child(3) {
     grid-row: 3;
-  }
-  .case-body > table:first-of-type :is(th, td):nth-child(4) {
-    grid-row: 4;
   }
   /* From 1024 px it starts where the title and the text do. */
   @media (width >= 64rem) {
