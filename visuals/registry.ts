@@ -27,7 +27,7 @@ import c1FlujoEnFleetUiPoster from "./assets/case-1/c1-flujo-en-fleet-ui-poster.
 import c1ArbolEspejoDeLayersPoster from "./assets/case-1/c1-arbol-espejo-de-layers-poster.png";
 import c1OtpComoNodoPoster from "./assets/case-1/c1-otp-como-nodo-poster.png";
 import c1ModalInstanciarPoster from "./assets/case-1/c1-modal-instanciar-poster.png";
-import c1DosVersionesPlantilla from "./assets/case-1/c1-dos-versiones-plantilla.png";
+import c1DosVersionesPlantilla from "./assets/case-1/c1-dos-versiones-plantilla.svg";
 import c2PortadaPoster from "./assets/case-2/c2-portada-poster.png";
 import c2PortadaStill from "./assets/case-2/c2-portada-still.png";
 import c2CadenaDePublicacionPoster from "./assets/case-2/c2-cadena-de-publicacion-poster.png";
