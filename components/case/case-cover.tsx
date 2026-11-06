@@ -14,7 +14,7 @@ type CaseCoverProps = {
 
 /**
  * The cover at the top of a case page, above its title: the page draws it,
- * not the MDX. The same 16:9 file as in the home's index, in a box with the
+ * not the MDX. The same file as in the home's index, in a box with the
  * file's own ratio, never cropped and with no maximum height: from the
  * title's left edge to the section index's right edge from 1024 px, and
  * between the site's margins below (globals.css). Pending, it is a block of

@@ -111,7 +111,7 @@ type WithSource<Entry> = Entry extends { source?: infer Source }
 /**
  * A cover is pending, or a piece with its file plus CoverFields: once it
  * has a source, placeholder and still are required, and so is its ratio
- * (16:9). One file for both uses, whole in both: the home's index and the
+ * (today 19:9). One file for both uses, whole in both: the home's index and the
  * cover's box on its case page, which takes this ratio and never crops
  * (docs/ARCHITECTURE.md, Portadas).
  */

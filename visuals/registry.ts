@@ -51,46 +51,47 @@ import type { CoverEntry, VisualEntry } from "./types";
 // produced, or by DESIGN.md.
 
 /** The cover of each case. With a source, CoverFields become required. */
-// One 16:9 file per case, for two uses, whole in both: the home's index,
+// One 19:9 file per case, for two uses, whole in both: the home's index,
 // and on its case page the cover's box, from the title to the section
 // index (CaseCover; docs/ARCHITECTURE.md, Portadas). The ratio sets the
 // box: it never crops.
 //
-// QA files: the three covers are exported at 1x (1280 × 720) from Figma
+// QA files: the three covers are exported at 1x (1520 × 720) from Figma
 // Motion to review them on the site. They are replaced by the 2x export
-// (2560 × 1440, docs/ARCHITECTURE.md, Exportación de la portada) in the
-// month of Figma Pro, with the same names: re-take the posters at the same
-// posterTime and check the placeholders (DECISIONS.md, 2026-11-05).
+// (3040 × 1440, encoded down to 2560 × 1212; docs/ARCHITECTURE.md,
+// Exportación de la portada) in the month of Figma Pro, with the same
+// names: re-take the posters at the same posterTime and check the
+// placeholders (DECISIONS.md, 2026-11-05).
 const covers = {
   "c1-portada": {
     kind: "video",
-    ratio: "16/9",
+    ratio: "19/9",
     source: {
       mp4: "/media/case-1/c1-portada.mp4",
       poster: c1PortadaPoster,
       posterTime: 0,
     },
-    placeholder: "#2c5566",
+    placeholder: "#2a5262",
     still: c1PortadaPoster,
   },
   // The poster is the finished piece at 5.5 s: frame 1 is the empty ochre
   // background, so the video starts there too (posterTime).
   "c2-portada": {
     kind: "video",
-    ratio: "16/9",
+    ratio: "19/9",
     source: {
       mp4: "/media/case-2/c2-portada.mp4",
       poster: c2PortadaPoster,
       posterTime: 5.5,
     },
-    placeholder: "#b86d32",
+    placeholder: "#b0632c",
     still: c2PortadaPoster,
   },
   // A video per theme: it opens and closes on the paper so it looks
   // transparent, hence the paper token as placeholder, not a fixed hex.
   "c3-portada": {
     kind: "video",
-    ratio: "16/9",
+    ratio: "19/9",
     source: {
       mp4: "/media/case-3/c3-portada.mp4",
       poster: c3PortadaPoster,

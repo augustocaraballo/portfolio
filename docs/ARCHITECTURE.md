@@ -469,12 +469,12 @@ type VisualEntry =
   | { kind?: undefined; ratio?: Ratio; source?: undefined }; // pendiente, tipo por decidir
 
 // Una portada es pendiente, o una pieza con source obligatorio + CoverFields. Un solo
-// archivo 16:9 para el índice del inicio y para el cover de la página del caso.
+// archivo 19:9 para el índice del inicio y para el cover de la página del caso.
 type CoverEntry = Pendiente | (PiezaConSource & CoverFields & { ratio: Ratio });
 
 // visuals/registry.ts
 const covers = {
-  "c1-portada": { ratio: "16/9" },
+  "c1-portada": { ratio: "19/9", /* source, placeholder, still */ },
   // …
 } as const satisfies Record<`${string}-portada`, CoverEntry>;
 
@@ -497,7 +497,7 @@ export function getVisual(id: VisualId): VisualEntry | CoverEntry { return regis
   `ratio` es opcional: sin él, `<Visual>` reserva el ancho y el alto reales de la imagen
   (`ratioOf()`, en `visuals/ratio.ts`), así que nunca se recorta ni puede quedar con
   otra proporción. Las portadas con archivo sí declaran `ratio` (`CoverEntry` lo exige),
-  porque el índice del inicio las recorta a 16:9 a propósito.
+  porque la caja del índice y la del cover toman esa proporción (hoy, 19:9).
 - **`satisfies` y no una anotación de tipo:** `satisfies` revisa cada entrada sin
   convertir las claves en `string`, así que `VisualId` es la unión de los ids exactos y
   `getVisual("c1-portda")` no compila.
@@ -538,10 +538,10 @@ export function getVisual(id: VisualId): VisualEntry | CoverEntry { return regis
 ### Portadas
 
 La portada de cada caso es una entrada más del registro (`c1-portada`, etc.), pero no
-va en el MDX: la pinta la página. Un solo archivo 16:9 por caso sirve para los dos
+va en el MDX: la pinta la página. Un solo archivo 19:9 por caso sirve para los dos
 usos, y con fuente declara tres campos más.
 
-- **Un archivo, dos usos.** La misma entrada (`ratio: "16/9"` y `source`) la pintan el
+- **Un archivo, dos usos.** La misma entrada (`ratio: "19/9"` y `source`) la pintan el
   índice del inicio y `CaseCover` (`components/case/case-cover.tsx`) en la página del
   caso, los dos completos, en la proporción del archivo. No hay un segundo archivo ni un
   segundo campo. *Por qué: un solo diseño de portada por caso.*
@@ -561,13 +561,14 @@ usos, y con fuente declara tres campos más.
   que confundirse con el papel. Arriba, `--spacing-group` (24 px) desde la línea del
   header; abajo, `--spacing-module` (40 px) hasta el título.
 - **Ancho medido:** de 1070 a 1075 px en todas las ventanas de escritorio, porque el
-  marco tiene un ancho máximo; en 16:9, unos 603 px de alto. En 390 × 844, 358 × 201.
-- **El título asoma al menos 64 px (`--spacing-section`) en ventanas de 760 px de alto o
-  más.** Medido: 74 px a 1280 × 800, 171 a 1440 × 900, 228 a 1470 × 956, 353 a
-  1920 × 1080 y 713 a 2560 × 1440. **Excepción aceptada:** por debajo de 760 px de
-  alto la caja puede ocupar la primera pantalla y el título queda a un scroll (a
-  1440 × 700 queda 29 px por debajo del borde). *Por qué: con la caja y sin alto máximo,
-  el título solo depende del alto de la ventana; poner un tope volvería a recortar.*
+  marco tiene un ancho máximo; en 19:9, de 507 a 509 px de alto. En 390 × 844, 358 × 169.
+- **Proporción 19:9** (2026-11-05). *Por qué: con la caja de alto fijo por proporción,
+  16:9 (unos 603 px) dejaba el título bajo el pliegue en ventanas bajas.*
+- **El título asoma al menos 64 px (`--spacing-section`).** Medido: 169 px a 1280 × 800,
+  267 a 1440 × 900, 323 a 1470 × 956, 448 a 1920 × 1080, 808 a 2560 × 1440 y 67 a
+  1440 × 700. Como la caja no cambia de alto con la ventana, la regla se cumple en
+  ventanas de unos 697 px de alto o más (60 del header + 24 + 509 de la caja + 40 + 64);
+  más bajas que eso, el título queda por debajo de 64 px.
 - **Carga:** el póster primero (`loading="eager"`, `fetchPriority="high"`) y con el
   `sizes` del ancho real de la caja (`sizes.caseCover`, en
   `components/visual/sizes.ts`): a 1280 × 800 en 1x baja la versión de 1080 px, no
@@ -583,24 +584,26 @@ usos, y con fuente declara tres campos más.
 
 | | Valor |
 | --- | --- |
-| Tamaño | 2560 × 1440 px (16:9) |
+| Tamaño | Export de Figma Motion a 2x: 3040 × 1440 px (19:9). Se baja a 2560 × 1212 al codificar (`encode-cover`, en el repo de recreaciones) |
 | Video | MP4 H.264, 30 fps, sin audio, con `faststart`; 10 s o menos sugerido |
-| Póster y `still` | El mismo tamaño, PNG si es plana, JPG si es fotográfica, en sRGB |
+| Póster y `still` | El tamaño del video codificado (2560 × 1212), PNG si es plana, JPG si es fotográfica, en sRGB |
 | Nombres | `cN-portada.mp4` en `public/media/case-N/`; `cN-portada-poster.png` en `visuals/assets/case-N/`. La versión oscura: `cN-portada-dark.mp4` y `cN-portada-dark-poster.png` |
 | Fondo de una portada por tema | Plano y exactamente el `--color-paper` del tema (`#F4F4F1` claro, `#1A1816` oscuro), sin degradado: cualquier diferencia se ve como un rectángulo |
 
 - **Archivos de QA, hoy (2026-11-05):** las tres portadas están exportadas a 1x
-  (1280 × 720) desde Figma Motion para revisarlas en el sitio. Se reemplazan por las de
-  2x (2560 × 1440) en el mes de Figma Pro, con los mismos nombres: hay que volver a
-  sacar los pósters en el mismo `posterTime` y revisar los `placeholder`. Ninguna regla
-  bloquea 1280 px: el presupuesto solo pone un máximo de ancho. Están anotadas así en
+  (1520 × 720, 19:9) desde Figma Motion para revisarlas en el sitio. Se reemplazan por
+  las de 2x (3040 × 1440, codificadas a 2560 × 1212) en el mes de Figma Pro, con los
+  mismos nombres: hay que volver a sacar los pósters en el mismo `posterTime` y revisar
+  los `placeholder`. Ninguna regla bloquea 1520 px: el presupuesto solo pone un máximo
+  de ancho. Están anotadas así en
   `visuals/registry.ts` y en `DECISIONS.md`.
-- **Por qué 2560:** se decidió cuando el cover iba a todo el ancho. Desde el
-  2026-11-05 va en una caja de unos 1075 px, que a 2× pide unos 2150 px: 2560 la
-  cubre con margen y el índice usa el mismo archivo. No se cambia la exportación.
+- **Por qué 2560 de ancho:** la caja mide unos 1075 px, que a 2× pide unos 2150 px:
+  2560 la cubre con margen, el índice usa el mismo archivo y es el máximo de
+  `videoBudget.maxCoverWidth`. El export a 2x de 19:9 mide 3040, así que se baja a
+  2560 × 1212 al codificar (1212 es el alto par más cercano a 2560 × 9 / 19).
 - **Peso estimado:** los videos de interfaz del caso 3 a 1600 px pesan entre 17 y 23 KB
-  por segundo. A 2560 × 1440 (2,7 veces los píxeles) serían unos 50 a 90 KB/s: 0,5 a
-  0,9 MB para 10 s, dentro de los 150 KB/s y los 6 MB. Una portada con degradados,
+  por segundo. A 2560 × 1212 (2,3 veces los píxeles) serían unos 40 a 80 KB/s: 0,4 a
+  0,8 MB para 10 s, dentro de los 150 KB/s y los 6 MB. Una portada con degradados,
   fotos o mucho movimiento puede pasar de 150 KB/s; el build lo avisa.
 - **Presupuesto:** las portadas tienen una excepción solo de ancho, hasta 2560 px
   (`videoBudget.maxCoverWidth`, en `visuals/video-budget.ts`; la aplican
@@ -1389,7 +1392,7 @@ Desde 1024 px el inicio es una retícula propia (`home-layout`, dentro de `page-
 `--spacing-column`. La página envuelve `<WelcomeSlot>` y `<CaseIndex>` en ese contenedor;
 la bienvenida queda en `welcome`, pegada (`position: sticky`, solo con la variante de alto
 `welcome-sticky`, centrada en vertical en el alto visible), y los casos en `cases`, uno
-debajo del otro, sin filetes, cada uno con la portada 16:9 arriba. Por debajo de 1024 px es una columna, como antes. *Por qué: los casos se ven al
+debajo del otro, sin filetes, cada uno con la portada arriba, en su proporción (hoy, 19:9). Por debajo de 1024 px es una columna, como antes. *Por qué: los casos se ven al
 entrar, sin scroll, y la portada invita a leer, así que nunca va al lado del texto.*
 
 ### Analítica
