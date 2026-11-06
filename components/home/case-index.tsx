@@ -2,6 +2,7 @@ import { Visual } from "@/components/visual/visual";
 import type { Locale } from "@/content/locales";
 import { casesAnchor, type CaseId } from "@/content/routes";
 import { getCases } from "@/lib/content/load";
+import { isoDuration } from "@/lib/content/schemas";
 import { casePath } from "@/lib/i18n/paths";
 import { Link } from "@/lib/platform/link";
 import { caseCovers } from "@/visuals/registry";
@@ -17,9 +18,9 @@ const cardId = (id: CaseId, part: string) => `case-card-${id}-${part}`;
  * by aria-label, and each case title is an h2, right under the page's h1.
  * Each case is a row, not a card: its cover on top (the cover invites the
  * reading, so it never sits beside the text), then the title, the context
- * and the tags, at every width, separated by air, without
- * rules. On hover or focus its cover's image scales a little inside its box
- * and its title is underlined, like in "other cases" (case-row and
+ * with the case's duration beside it, and the tags, at every width,
+ * separated by air, without rules. On hover or focus its title is
+ * underlined, like in "other cases"; the cover never moves (case-row and
  * case-row-title, globals.css).
  */
 export async function CaseIndex({ lang, label }: CaseIndexProps) {
@@ -34,7 +35,7 @@ export async function CaseIndex({ lang, label }: CaseIndexProps) {
     >
       <ul>
         {cases.map(({ frontmatter, contentLang }) => {
-          const { id, title, context, tags } = frontmatter;
+          const { id, title, context, duration, tags } = frontmatter;
           return (
             <li key={id} className="mt-(--spacing-module) first:mt-0">
               {/* The whole row is the link. Its name is just the title;
@@ -56,8 +57,19 @@ export async function CaseIndex({ lang, label }: CaseIndexProps) {
                 >
                   {title}
                 </h2>
+                {/* The duration beside the context, after a small gap and no
+                    slash, in the muted ink: a secondary fact. Inside the
+                    same paragraph, so the link's description reads both;
+                    the text space keeps them apart when read aloud, and
+                    ms-1 widens it to about 8 px. */}
                 <p id={cardId(id, "context")} className="mt-2 text-small">
-                  {context}
+                  {context}{" "}
+                  <time
+                    dateTime={isoDuration(duration)}
+                    className="case-row-muted ms-1"
+                  >
+                    {duration}
+                  </time>
                 </p>
                 <ul
                   id={cardId(id, "tags")}
