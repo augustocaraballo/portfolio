@@ -44,7 +44,7 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
             flex box, with no text baseline of its own to align by. */}
           <Link
             href={home}
-            className="logo-link inline-flex items-center gap-(--spacing-inline) font-semibold no-underline hover:underline"
+            className="inline-flex items-center gap-(--spacing-inline) font-semibold no-underline hover:underline"
           >
             {/* 36 px (9 base units), centred on the name's 24 px line. */}
             <Logo className="size-9 shrink-0" />
