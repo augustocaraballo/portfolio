@@ -162,6 +162,9 @@ export async function Visual({
             video={video}
             placeholder={cover.placeholder}
             still={resolveLocalized(cover.still, lang)}
+            stillDark={
+              cover.stillDark && resolveLocalized(cover.stillDark, lang)
+            }
             alt={decorative ? undefined : alt}
             sizes={sizes}
           />

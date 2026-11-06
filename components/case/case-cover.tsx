@@ -53,6 +53,7 @@ export async function CaseCover({ id, alt }: CaseCoverProps) {
           video={video}
           placeholder={entry.placeholder}
           still={resolveLocalized(entry.still, lang)}
+          stillDark={entry.stillDark && resolveLocalized(entry.stillDark, lang)}
           alt={alt}
           sizes={sizes.caseCover}
           eager

@@ -12,10 +12,16 @@ import type { ImageSet } from "@/lib/platform/image";
 type CoverVideoProps = {
   /**
    * The light poster and, for a cover with a video per theme, the dark one.
-   * `still` is the cover's still when it is not the poster (c2): shown
-   * instead of the poster with reduced motion or without JavaScript.
+   * `still` and `stillDark` are the cover's stills when they are not the
+   * posters: shown instead of them with reduced motion or without
+   * JavaScript, each in its theme.
    */
-  poster: { light: ImageSet; dark?: ImageSet; still?: ImageSet };
+  poster: {
+    light: ImageSet;
+    dark?: ImageSet;
+    still?: ImageSet;
+    stillDark?: ImageSet;
+  };
   mp4: { light: string; dark?: string };
   /** Seconds where the poster was taken: the video starts there. */
   posterTime: number;
@@ -43,6 +49,9 @@ const subscribeTo = (query: string) => (onChange: () => void) => {
 const darkQuery = "(prefers-color-scheme: dark)";
 // Where the cover never moves: the still stands in for the poster there.
 const stillQuery = "(prefers-reduced-motion: reduce), (scripting: none)";
+// The same, in the dark theme: each branch of the list adds the theme.
+const stillDarkQuery =
+  "(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark), (scripting: none) and (prefers-color-scheme: dark)";
 const reducedQuery = "(prefers-reduced-motion: reduce)";
 const subscribeDark = subscribeTo(darkQuery);
 const subscribeReduced = subscribeTo(reducedQuery);
@@ -92,8 +101,8 @@ const thresholds = Array.from({ length: 21 }, (_, step) => step / 20);
  * looping, with no pause button (DECISIONS.md, 2026-11-05). It plays while
  * at least half of it is on screen (half the window, if taller), and only
  * the most visible cover plays. With reduced motion, or without
- * JavaScript, the still (or the poster, when they are the same) stays and
- * the video never loads.
+ * JavaScript, the theme's still (or its poster, when they are the same)
+ * stays and the video never loads.
  */
 export function CoverVideo({
   poster,
@@ -204,8 +213,19 @@ export function CoverVideo({
       data-video={videoShown ? "shown" : undefined}
     >
       <picture className="cover-media-poster">
-        {/* First, so it wins: the browser picks it before painting and
-            downloads only the image it shows. */}
+        {/* The stills first, so they win: the browser takes the first
+            source that matches, before painting, and downloads only the
+            image it shows. The dark still goes before the light one,
+            whose query also matches in the dark theme. */}
+        {poster.stillDark && (
+          <source
+            media={stillDarkQuery}
+            srcSet={poster.stillDark.srcSet ?? poster.stillDark.src}
+            sizes={poster.stillDark.sizes}
+            width={poster.stillDark.width}
+            height={poster.stillDark.height}
+          />
+        )}
         {poster.still && (
           <source
             media={stillQuery}

@@ -26,7 +26,7 @@ export type VideoAsset = VideoFile & {
   posterTime?: number;
   /**
    * The dark-theme version, picked by prefers-color-scheme: same length,
-   * same posterTime. Covers only (today, c3-portada).
+   * same posterTime. Covers only (today, c1-portada and c3-portada).
    */
   dark?: VideoFile;
 };
@@ -97,8 +97,13 @@ export type CoverFields = {
    * the paper and must look transparent in both themes.
    */
   placeholder: `#${string}` | "paper";
-  /** A still frame in PNG or JPG: fallback for motion and base of the OG image. */
+  /**
+   * A still frame in PNG or JPG: fallback for motion and base of the OG
+   * image. For a cover with a video per theme, the light one.
+   */
   still: Localized<ImageAsset>;
+  /** The dark theme's still, for a cover with a video per theme. */
+  stillDark?: Localized<ImageAsset>;
   /** Adaptation for Open Graph; without it, the cover (or its still) is used. */
   og?: Localized<ImageAsset>;
 };

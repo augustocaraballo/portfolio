@@ -587,14 +587,16 @@ usos, y con fuente declara tres campos más.
 | Tamaño | Export de Figma Motion a 2x: 3040 × 1440 px (19:9). Se baja a 2560 × 1212 al codificar (`encode-cover`, en el repo de recreaciones) |
 | Video | MP4 H.264, 30 fps, sin audio, con `faststart`; 10 s o menos sugerido |
 | Póster y `still` | El tamaño del video codificado (2560 × 1212), PNG si es plana, JPG si es fotográfica, en sRGB |
-| Nombres | `cN-portada.mp4` en `public/media/case-N/`; `cN-portada-poster.png` en `visuals/assets/case-N/`. La versión oscura: `cN-portada-dark.mp4` y `cN-portada-dark-poster.png`. El `still`, si no es el póster: `cN-portada-still.png` |
+| Nombres | `cN-portada.mp4` en `public/media/case-N/`; `cN-portada-poster.png` en `visuals/assets/case-N/`. La versión oscura: `cN-portada-dark.mp4` y `cN-portada-dark-poster.png`. El `still`, si no es el póster: `cN-portada-still.png`, y el del tema oscuro, `cN-portada-dark-still.png` |
 | Fondo de una portada por tema | Plano y exactamente el `--color-paper` del tema (`#F4F4F1` claro, `#1A1816` oscuro), sin degradado: cualquier diferencia se ve como un rectángulo |
 
 - **Archivos de QA, hoy (2026-11-05):** las tres portadas están exportadas a 1x
   (1520 × 720, 19:9) desde Figma Motion para revisarlas en el sitio. Se reemplazan por
   las de 2x (3040 × 1440, codificadas a 2560 × 1212) en el mes de Figma Pro, con los
-  mismos nombres: hay que volver a sacar los pósters en el mismo `posterTime` y revisar
-  los `placeholder`. Ninguna regla bloquea 1520 px: el presupuesto solo pone un máximo
+  mismos nombres: hay que volver a sacar los pósters y los `still` en los mismos cuadros
+  y revisar los `placeholder`. Desde el 2026-11-06, c1 y c3 tienen un archivo por tema
+  y abren y cierran en el papel de su tema; c2 tiene uno solo para los dos temas y abre y
+  cierra en el ocre. Ninguna regla bloquea 1520 px: el presupuesto solo pone un máximo
   de ancho. Están anotadas así en
   `visuals/registry.ts` y en `DECISIONS.md`.
 - **Por qué 2560 de ancho:** la caja mide unos 1075 px, que a 2× pide unos 2150 px:
@@ -615,7 +617,8 @@ Con fuente, la portada declara tres campos además de su tipo y su fuente:
 ```ts
 type CoverFields = {
   placeholder: `#${string}` | "paper"; // el bloque que se ve mientras carga
-  still: Localized<ImageAsset>;   // fotograma fijo en PNG o JPG
+  still: Localized<ImageAsset>;   // fotograma fijo en PNG o JPG (el claro, si hay dos)
+  stillDark?: Localized<ImageAsset>; // el del tema oscuro, en una portada por tema
   og?: Localized<ImageAsset>;     // adaptación para Open Graph (sección 9, SEO)
 };
 // Una portada pendiente no tiene fuente ni estos campos; con fuente, placeholder y
@@ -624,13 +627,14 @@ type CoverFields = {
 
 - **`placeholder`** es el color dominante del póster, en hex, o `"paper"`: el token de
   papel del tema (`--color-paper`), para una portada que abre y cierra en papel y tiene
-  que verse transparente en los dos temas (hoy, c3).
+  que verse transparente en los dos temas (hoy, c1 y c3; c2 abre en ocre y usa
+  `#b0632c`).
 - **`posterTime`** (en `VideoAsset`) es el segundo del video donde se tomó el póster, 0
   por defecto. La portada arranca ahí, para que el paso del póster al video no salte, y
   después sigue el bucle completo desde el principio. Vive en el registro junto al
   póster, así que sirve igual cuando se reemplazan los archivos. Hoy es 0 en las tres:
-  c2 empieza en el fondo ocre vacío porque el relato empieza con el chat (antes arrancaba
-  en la pieza completa, a los 6,05 s).
+  c1 y c3 empiezan en el papel vacío y c2 en el fondo ocre vacío, porque su relato empieza
+  con el chat (antes arrancaba en la pieza completa, a los 6,05 s).
 - **El póster es un cuadro entero, no un instante:** a 30 fps cada cuadro dura 33 ms, y
   al ir a `posterTime` el navegador muestra el cuadro que contiene ese instante (6,05 s
   es el cuadro 181, de 6,033 a 6,067 s). El póster y el `still` se sacan por número de
@@ -640,17 +644,23 @@ type CoverFields = {
   para ese efecto, video.
 - **`still`** es obligatorio para toda portada con fuente: la imagen que se ve cuando la
   portada no se mueve (movimiento reducido o sin JavaScript) y la base de la imagen
-  Open Graph. En un video suele ser el mismo archivo que el póster (c1 y c3); si el
-  cuadro donde arranca no cuenta la pieza, es otro archivo, `cN-portada-still.png` (c2:
-  el póster es el ocre vacío del cuadro 0 y el `still`, la pieza completa en el cuadro
-  181, a los 6,05 s). En un SVG o un componente animado, la imagen de respaldo.
+  Open Graph. En un video puede ser el mismo archivo que el póster; si el cuadro donde
+  arranca no cuenta la pieza, es otro archivo, `cN-portada-still.png`. Hoy es otro
+  archivo en las tres, porque las tres arrancan en un fondo vacío: c1 a los 1,2 s
+  (cuadro 36, en Default, antes del primer repintado), c2 a los 6,03 s (cuadro 181, la
+  pieza de Figma completa) y c3 a los 4,0 s (cuadro 120, la tabla completa). Una portada
+  por tema tiene también `stillDark` (`cN-portada-dark-still.png`), el mismo cuadro del
+  video oscuro; la imagen Open Graph usa el claro. En un SVG o un componente animado, la
+  imagen de respaldo.
 - **Cómo se elige, sin JavaScript:** cuando el `still` es otro archivo, el `<picture>`
   del póster suma una primera `<source media="(prefers-reduced-motion: reduce),
   (scripting: none)">` con el `still`. El navegador la elige antes de pintar y baja solo
   la imagen que muestra: con movimiento, el póster; sin movimiento o sin JavaScript, el
-  `still`. Cuando son el mismo archivo no se agrega. Límite: el `still` no tiene versión
-  oscura, así que una portada por tema necesita `still` igual al póster (como c3) o un
-  `still` por tema, que hoy no existe.
+  `still`. Cuando son el mismo archivo no se agrega. Con `stillDark` va otra antes,
+  `<source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark),
+  (scripting: none) and (prefers-color-scheme: dark)">`: primero, porque la del `still`
+  claro también se cumple en el tema oscuro y el navegador toma la primera que se
+  cumple.
 - **`og`** es opcional y por idioma, como el resto de las fuentes. Si existe,
   `generateMetadata` lo usa; si no, usa la portada (su `still`, si la portada se mueve).
 - **Formato de archivo:** una portada fija o un `still` se guardan en PNG o JPG;
@@ -698,8 +708,10 @@ para la tarjeta del índice y `CaseCover` para el cover. Son tres capas en la mi
 #### Video por tema
 
 Una portada puede tener una versión para el tema oscuro (`dark` en `VideoAsset`, con su
-propio MP4 y su póster, misma duración y mismo `posterTime`). Hoy solo la usa c3, que
-abre y cierra en papel. El sitio sigue al sistema y no tiene botón de tema.
+propio MP4 y su póster, misma duración y mismo `posterTime`) y su `still` (`stillDark`
+en la entrada). Hoy la usan c1 y c3, que abren y cierran en el papel de su tema; c2 es
+un solo archivo para los dos temas, sobre su ocre. El sitio sigue al sistema y no tiene
+botón de tema.
 
 - **El póster es un `<picture>` con `<source media="(prefers-color-scheme: dark)">`.**
   *Por qué no el atributo `poster` del `<video>`: no cambia con `<source media>`, y un
