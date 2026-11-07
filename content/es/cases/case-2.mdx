@@ -15,9 +15,9 @@ coverAlt: "Animación: se le pide a Claude «Banco Cardinal, Chile»; del sitio 
 
 ## Resumen
 
-Datamart desarrollaba aplicaciones que los bancos publican en su web para que sus clientes pidan crédito o abran cuentas. Para venderle una a un banco nuevo, presentábamos el flujo completo con los colores y la tipografía exactas de su marca. Adaptar esa propuesta podía tomar dos días de trabajo manual en Figma, escribiendo a mano más de cien valores. Antes de que las pantallas fueran componentes reutilizables, era una semana.
+Datamart desarrollaba aplicaciones que los bancos integran en su sitio web para que sus clientes soliciten productos financieros. Para venderle una a un banco nuevo, presentábamos el flujo completo en Figma con los colores y la tipografía exactas de su marca. Adaptar esa propuesta podía tomar días de trabajo manual, editando a mano más de cien valores.
 
-Además, muchas oportunidades de venta llegaban con muy poco margen: había que tener la propuesta lista, a veces para el día siguiente.
+Además, muchas oportunidades de venta llegaban con muy poco margen. Había que tener la propuesta lista, a veces para el día siguiente.
 
 Construí una skill de Claude que analizaba el sitio del banco y generaba los valores necesarios para crear su modo de variables en Figma. El trabajo pasó de dos días a dos o tres horas.
 
@@ -48,17 +48,17 @@ Dos zooms en cuarenta segundos. Ni uno más.
 
 ## Resultados
 
-### 1 semana
+### Antes
 
-Rediseñando el flujo entero en Figma, pantalla por pantalla
+**Dos días** por banco, escribiendo a mano más de cien valores en Figma.
 
-### 2 días
+### Después
 
-Instanciando los componentes ya creados y escribiendo a mano los valores del nuevo modo del banco
+**Dos o tres horas** con la skill, entre generar el modo, importarlo y revisarlo.
 
-### 2-3 horas
+### Con el tiempo
 
-Ejecutando la skill, importando el modo y propagando los cambios entre archivos
+**Cinco propuestas** armadas con la skill. Dos terminaron en contrato.
 
 </Results>
 
@@ -66,7 +66,7 @@ Ejecutando la skill, importando el modo y propagando los cambios entre archivos
 
 ## Cien valores a mano
 
-En 2025 propuse la arquitectura de plantillas que cambió cómo se construían estas aplicaciones. De ahí nació el sistema de diseño multimarca que construyó otro diseñador: las pantallas pasaron a ser componentes reutilizables, y los colores, tipografías y textos de cada banco se volvieron variables dentro de un archivo central con un modo por banco. Ese archivo se publicaba como librería y los archivos de cada proyecto lo consumían, así que al cambiar un valor cambiaban todos los diseños que lo usaban. Entre propuestas y proyectos llegué a crear alrededor de ocho modos.
+En 2025 propuse la arquitectura de plantillas que cambió cómo se construían estas aplicaciones. De ahí nació el sistema de diseño multimarca en Figma que construyó otro diseñador. Las pantallas pasaron a ser componentes reutilizables, y los estilos y textos de cada banco se volvieron variables en un archivo central con un modo por banco. Ese archivo se publicaba como librería y los archivos de cada proyecto lo consumían, así que al cambiar un valor cambiaban todos los diseños que lo usaban. Entre propuestas y proyectos llegué a crear alrededor de ocho modos.
 
 Para armar una propuesta había que crear el modo de cada banco en el archivo central, y eso me tocaba a mí. Significaba duplicar un modo existente y traducir el sistema visual del banco, sus fundamentos, componentes y tokens, a la arquitectura del nuestro. Más de cien valores entre colores, tipografías, radios y otros estilos. En eso se iba un día entero. El otro se iba en dejar la propuesta como si ya estuviera lista para producción, revisando la localización campo por campo.
 

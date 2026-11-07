@@ -19,29 +19,11 @@ Cuando una empresa solicita un producto financiero, un ejecutivo del banco tiene
 
 Diseñé un configurador para que un PM pudiera armar el Backoffice de cada cliente sin escribir una línea de código, en vez de construirlo de nuevo cada vez.
 
-<Visual id="c3-tres-paneles" alt="El configurador del Listado, con la lista de columnas a la izquierda y la tabla con las claves al centro. Se arrastra stage una posición hacia arriba y la columna Etapa cambia de lugar en la tabla. Luego se selecciona Solicitante, que recibe un borde azul, y se abre su panel de configuración a la derecha." caption="Recreación del configurador del Listado. Al mover una columna en la lista la tabla cambia, y al seleccionarla se abre su configuración.">
+<Visual id="c3-tres-paneles" alt="El configurador del Listado, con la lista de columnas a la izquierda y la tabla con las claves al centro. Se arrastra stage una posición hacia arriba y la columna Etapa cambia de lugar en la tabla. Luego se selecciona Solicitante, que recibe un borde azul, y se abre su panel de configuración a la derecha." caption="El PM arma el listado del Backoffice sobre la misma tabla. Mueve una columna y la tabla cambia. Al seleccionarla se abre su configuración.">
 
 Recreación final: repo recreaciones, docs/pieces/c3-tres-paneles.md
 
 </Visual>
-
-<Results>
-
-## Resultados
-
-### Antes
-
-Cada nuevo producto requería un Backoffice construido desde cero.
-
-### Después
-
-Todos los Backoffice posteriores se construyeron con el configurador, sin tener que empezar de cero.
-
-### Con el tiempo
-
-Salió a producción y creció durante dos años: los PM lo configuraban y los ejecutivos de los bancos lo usaban.
-
-</Results>
 
 <Reasoning>
 
@@ -60,6 +42,24 @@ No empecé diseñando, sino auditando los Backoffice que la empresa ya había co
 No todo se podía estandarizar, y eso definió el alcance. Cada banco extrae la información de fuentes distintas, así que el detalle de cada solicitud se armó a la medida de cada cliente.
 
 </Reasoning>
+
+<Results>
+
+## Resultados
+
+### Antes
+
+Cada nuevo producto requería un Backoffice construido desde cero.
+
+### Después
+
+Todos los Backoffice posteriores se construyeron con el configurador, sin tener que empezar de cero.
+
+### Con el tiempo
+
+Salió a producción y creció durante dos años: los PM lo configuraban y los ejecutivos de los bancos lo usaban.
+
+</Results>
 
 <Part label="Un Backoffice por producto">
 
@@ -103,7 +103,7 @@ Cada filtro se comporta según el tipo de dato que se le asigne. Un rango para u
 
 Los nombres de esos datos, sin embargo, no los entendía un ejecutivo. En el modelo cada dato tenía su clave, por eso funcionaba sin importar el negocio o el país, pero era nuestro modelo, no el suyo. Propuse que cada dato tuviera además un nombre visible y editable. En Perú la identidad de una empresa es el RUC y en Chile es el RUT, y cada Backoffice podía llamar a los datos como los llamaba su ejecutivo.
 
-<Visual id="c3-backoffice-chile" alt="Recreación del Backoffice: la lista de solicitudes con las columnas N° de solicitud, Solicitante, Producto, Etapa y Estado, y el filtro Fecha de creación abierto en un calendario de marzo con el rango del 4 al 15." caption="Recreación del Backoffice de un cliente en Chile, tal como lo ve su ejecutivo. Las columnas llevan los nombres del cliente y el filtro de fecha se abre como calendario.">
+<Visual id="c3-backoffice-chile" alt="Recreación del Backoffice: la lista de solicitudes con las columnas N° de solicitud, Solicitante, Producto, Etapa y Estado, y el filtro Fecha de creación abierto en un calendario de marzo con el rango del 4 al 15." caption="El Backoffice de un cliente en Chile como lo ve su ejecutivo. Las columnas usan los nombres de ese cliente y el filtro de fecha se abre como calendario.">
 
 Recreación final: repo recreaciones, docs/pieces/c3-backoffice-chile.md
 
@@ -117,7 +117,7 @@ Antes de diseñar revisé patrones de productos enterprise, especialmente de tab
 
 Diseñé la columna como un contenedor de datos y no como un dato. Al seleccionarla se abre a la derecha su panel de configuración, donde el PM decide cuáles lleva, en qué orden van y cómo se muestra cada uno. Así se arma la columna Solicitante, con el nombre y el documento uno debajo del otro.
 
-<Visual id="c3-panel-de-columna" alt="El panel de configuración de la columna Solicitante, con las cards applicantName y applicantDocument cerradas. Se abre applicantDocument y muestra su clave, el texto Sin datos y los selects Gris y 14 px." caption="Recreación del panel de configuración de la columna Solicitante. Cada dato es una card que se expande para elegir su clave, qué mostrar si el dato falta y su color y tamaño.">
+<Visual id="c3-panel-de-columna" alt="El panel de configuración de la columna Solicitante, con las cards applicantName y applicantDocument cerradas. Se abre applicantDocument y muestra su clave, el texto Sin datos y los selects Gris y 14 px." caption="Cada dato de la columna Solicitante es una card. Se abre para elegir su clave, qué mostrar si falta y su color y tamaño.">
 
 Recreación final: repo recreaciones, docs/pieces/c3-panel-de-columna.md
 
@@ -127,7 +127,7 @@ El detalle no se podía estandarizar como el listado. Cada banco pedía pestaña
 
 Cada pestaña se alimenta de dos formas. La firma y las reglas de riesgo se veían siempre igual, así que una API entregaba esa vista ya armada y la pestaña solo la mostraba. Todo lo que cambiaba de un banco a otro se maquetaba en un HTML a la medida, que recibía los datos dinámicos.
 
-<Visual id="c3-pestanas-del-detalle" alt="El detalle de la solicitud de Panadería Los Almendros con la pestaña Información general. Se abre el modal de pestañas, se añade una pestaña Riesgo de tipo API y se elige la API Riesgo. Al guardar, Riesgo aparece junto a Información general, que sigue activa." caption="Recreación del modal de pestañas. Riesgo se conecta a la API que entrega su vista, y al guardar la pestaña activa no cambia.">
+<Visual id="c3-pestanas-del-detalle" alt="El detalle de la solicitud de Panadería Los Almendros con la pestaña Información general. Se abre el modal de pestañas, se añade una pestaña Riesgo de tipo API y se elige la API Riesgo. Al guardar, Riesgo aparece junto a Información general, que sigue activa." caption="El PM añade al detalle la pestaña Riesgo y la conecta a la API que entrega su vista ya armada.">
 
 Recreación final: repo recreaciones, docs/pieces/c3-pestanas-del-detalle.md
 
@@ -139,7 +139,7 @@ El configurador salió a producción. Seguí diseñando funcionalidades que lo a
 
 Ahí decidí cómo se verían las etapas y los estados en el Backoffice. El PM elegía una jerarquía visual entre cuatro y un color entre siete, y veía el resultado mientras lo elegía. Con dos clics tenía veintiocho combinaciones, y podía aplicar el mismo estilo a varias etapas a la vez.
 
-<Visual id="c3-estilos-de-etapa" alt="La vista Etapas y estados, con cada etapa y estado y su muestra de estilo. Se selecciona otp y se abre su panel. Se elige relleno oscuro y después el color royal, y cambian a la vez la vista previa y la muestra de otp en la lista." caption="Recreación del diseño de una subetapa. Cada clic cambia la vista previa y su muestra en la lista, antes de guardar.">
+<Visual id="c3-estilos-de-etapa" alt="La vista Etapas y estados, con cada etapa y estado y su muestra de estilo. Se selecciona otp y se abre su panel. Se elige relleno oscuro y después el color royal, y cambian a la vez la vista previa y la muestra de otp en la lista." caption="El PM le da estilo a la subetapa otp. Cada clic cambia la vista previa y su muestra en la lista antes de guardar.">
 
 Recreación final: repo recreaciones, docs/pieces/c3-estilos-de-etapa.md
 

@@ -15,13 +15,11 @@ coverAlt: "Animación: un selector de modo pasa por Default, Banco Norte y Banco
 
 ## Resumen
 
-Datamart desarrolla aplicaciones que los bancos publican en su web para que sus clientes pidan crédito, abran cuentas o firmen contratos.
-
-En 2025 tuvimos dos proyectos para dos bancos distintos, cada uno con su propio equipo de desarrollo. El recorrido, las pantallas y la lógica eran esencialmente los mismos. Cambiaban principalmente el branding y algunos textos. Aun así, cada equipo tenía que desarrollar la aplicación completa por separado.
+En 2025 tuvimos en Datamart dos proyectos para dos bancos distintos, cada uno con su propio equipo de desarrollo. El recorrido del usuario, las interfaces y la lógica eran muy parecidos. Cambiaban principalmente el branding y algunos textos. Aun así, cada equipo tenía que desarrollar la aplicación completa por separado.
 
 Propuse convertir una aplicación terminada en una plantilla reutilizable, para que el segundo equipo pudiera instanciarla en lugar de reconstruirla.
 
-<Visual id="c1-instanciar-y-cambiar-banco" alt="El listado de componentes de Fleet en el espacio de Banco Cardinal. Se abre Cuenta corriente para empresas, con plantilla de origen de Banco Norte, y se pasa a la pestaña Variables, con una tabla de colores y tipografías junto a ocho pantallas en verde. Al cambiar el modo de Banco Norte a Banco Cardinal, la tabla y todas las pantallas pasan a magenta y cambian de tipografía." caption="Recreación de cómo un equipo instancia una aplicación entera que hizo otro equipo, y la adapta a otro banco cambiando estilos y textos.">
+<Visual id="c1-instanciar-y-cambiar-banco" alt="El listado de componentes de Fleet en el espacio de Banco Cardinal. Se abre Cuenta corriente para empresas, con plantilla de origen de Banco Norte, y se pasa a la pestaña Variables, con una tabla de colores y tipografías junto a ocho pantallas en verde. Al cambiar el modo de Banco Norte a Banco Cardinal, la tabla y todas las pantallas pasan a magenta y cambian de tipografía." caption="El segundo equipo de desarrollo parte de la aplicación ya hecha para el primer banco, y solo elige el suyo. Todas las pantallas cambian de estilo a la vez.">
 
 **Pieza visual.**
 **Uno. El listado.** 2,5 s Estás dentro del espacio de un equipo, creando un flujo nuevo. En vez de empezar en blanco, aparece el listado de plantillas disponibles. Tres o cuatro filas, cada una con su nombre, una descripción de una línea y, debajo, la procedencia: de qué cuenta viene y de qué espacio. Esa línea es la que hay que cuidar, porque es lo que le dice al lector que esto lo hizo otro equipo. El cursor recorre la lista y elige **Solicitud de cuenta corriente**. Clic.
@@ -37,31 +35,13 @@ Propuse convertir una aplicación terminada en una plantilla reutilizable, para 
 
 </Visual>
 
-<Results>
-
-## Resultados
-
-### Antes
-
-Dos equipos construían el mismo producto en paralelo.
-
-### Después
-
-Las dos aplicaciones salieron como instancias de una misma plantilla.
-
-### Con el tiempo
-
-Las plantillas ayudaron a producir aplicaciones plug and play más rápido. De ellas nació un design system multimarca en Figma.
-
-</Results>
-
 <Reasoning>
 
 ## Cómo lo pensé
 
 ### El reto
 
-La dirección de tecnología propuso construir un editor de temas dentro de nuestra herramienta, con el reloj corriendo y cada semana sin resolverlo costando dinero.
+Dos equipos desarrollaban en paralelo la misma aplicación para dos bancos. La entrega era en pocas semanas y mantener a los dos equipos haciendo lo mismo costaba dinero. Para resolverlo, la dirección de tecnología propuso construir un editor de temas dentro de nuestra herramienta.
 
 ### Qué hice
 
@@ -69,19 +49,37 @@ Partí del problema de negocio y no de la referencia que nos dieron, y llevé un
 
 ### Qué descubrimos
 
-Un sistema de temas no quitaba trabajo, lo sumaba. Había que construirlo, mantenerlo y aplicarlo a experiencias que cambian de banco a banco. Y lo repetido nunca fueron los colores y textos. Era volver a escribir la lógica dentro de la herramienta low-code.
+Un sistema de temas no quitaba trabajo, lo sumaba. Había que construirlo, mantenerlo y aplicarlo de nuevo en cada banco. Lo repetido nunca fueron los colores y textos. Era volver a escribir la lógica dentro de la herramienta low-code.
 
 </Reasoning>
+
+<Results>
+
+## Resultados
+
+### Antes
+
+La misma aplicación se desarrollaba dos veces, una por banco.
+
+### Después
+
+Se desarrolló una sola vez, como plantilla, y de ella salieron las dos aplicaciones.
+
+### Con el tiempo
+
+Las plantillas ayudaron a producir aplicaciones más rápido y con menos coste. De ellas nació un sistema de diseño white-label y modular.
+
+</Results>
 
 <Part label="La misma app dos veces">
 
 ## La herramienta
 
-Fleet era la herramienta interna con la que Datamart construía la lógica de las aplicaciones. La parte visual la generaba Quest, un proveedor que convertía los diseños de Figma en código React. Quest quebró y anunció el cierre del servicio, así que Datamart construyó su reemplazo. Se llamó Fleet UI.
+Fleet era la herramienta con la que Datamart construía la lógica de las aplicaciones. La parte visual la generaba Quest, un proveedor que convertía los diseños de Figma en código React. Quest quebró y anunció el cierre del servicio, así que Datamart construyó su reemplazo. Se llamó Fleet UI.
 
 Dentro de Fleet UI una aplicación no era un conjunto de pantallas sueltas sino un flujo, un lienzo donde cada pantalla se conectaba con la siguiente según lo que hacía el usuario.
 
-<Visual id="c1-flujo-en-fleet-ui" alt="El canvas de Fleet con el flujo Cuenta corriente para empresas, que se recorre de izquierda a derecha. Las pantallas van unidas por conexiones desde la Entrada hasta la Salida, y en el medio un nodo de decisión abre dos caminos, uno hacia la oferta y otro hacia un modal de rechazo." caption="Recreación de una aplicación en Fleet UI. Cada nodo es una pantalla y las conexiones son lo que hace el usuario para pasar de una pantalla a otra.">
+<Visual id="c1-flujo-en-fleet-ui" alt="El canvas de Fleet con el flujo Cuenta corriente para empresas, que se recorre de izquierda a derecha. Las pantallas van unidas por conexiones desde la Entrada hasta la Salida, y en el medio un nodo de decisión abre dos caminos, uno hacia la oferta y otro hacia un modal de rechazo." caption="Una aplicación en Fleet UI. Cada pantalla es extraída desde Figma y añadida como un nodo, y las conexiones definen cómo pasa el usuario de una a otra.">
 
 **Pieza visual.** El canvas con una aplicación entera, vista desde lejos. Seis o siete nodos de pantalla conectados con cables, de izquierda a derecha, y una bifurcación en algún punto con un nodo de decisión que abre dos caminos.
 **Nombres genéricos en los nodos.**  es **solicitud de cuenta corriente para persona natural**, Registro, OTP, Evaluación y Firma, en ese orden y con ese aspecto. El OTP cerrado, igual que los demás. En la unidad 3 el lector todavía no sabe qué es una plantilla, y así debe ser.
@@ -92,9 +90,9 @@ Dentro de Fleet UI una aplicación no era un conjunto de pantallas sueltas sino 
 
 </Visual>
 
-Fleet UI tenía que clasificar lo que llegaba desde Figma y esa clasificación no existía. Abrí archivos de aplicaciones que ya estaban en producción y audité sus layers hasta que apareció el patrón. Quest había impuesto una nomenclatura estricta, así que la misma jerarquía se repetía en todos los archivos. De ahí salieron los tres tipos de componente de Fleet UI. Screen, Compuesto y Basic.
+Fleet UI tenía que clasificar lo que se extraía desde Figma y esa clasificación no existía. Abrí en Figma archivos de aplicaciones hechas con Quest y audité sus componentes. Quest había impuesto una nomenclatura estricta basada en diseño atómico, y la convertí en la clasificación de componentes de Fleet.
 
-<Visual id="c1-auditoria-de-layers" caption="Recreación de la auditoría de los archivos en producción: los nombres que Quest obligaba a usar en Figma se convirtieron en los tipos de componente de Fleet UI.">
+<Visual id="c1-auditoria-de-layers" caption="Los componentes de Figma con la nomenclatura de Quest pasan a Fleet como tres tipos. Basic para los átomos, Compuesto para grupos como formularios y Screen para las pantallas.">
 
 **Pieza visual.** Dos columnas y unas líneas que las cruzan. A la izquierda, un fragmento del panel de layers de Figma con un árbol pequeño y nombres monoespaciados, del estilo `ScreenRegistro` conteniendo `FormRegistro`, y dentro de ese los elementos sueltos. A la derecha, el listado de componentes de Fleet UI con esos mismos nombres, cada uno con su badge de tipo (screen, compuesto, basic) y su icono. Las líneas conectan cada layer con el tipo que le tocó.
 
@@ -102,7 +100,7 @@ Fleet UI tenía que clasificar lo que llegaba desde Figma y esa clasificación n
 
 Lo que Fleet UI generaba lo miraban dos personas con perspectivas distintas. El diseñador, que sabía cómo había hecho sus componentes en Figma, y el desarrollador, que iba a ponerle lógica encima. Diseñé el árbol de nodos de Fleet como un espejo de los layers de Figma, para que los dos vieran la misma estructura y se refirieran a lo mismo.
 
-<Visual id="c1-arbol-espejo-de-layers" alt="El editor de ScreenRegister en Fleet, en tres paneles, con el árbol de nodos a la izquierda, la pantalla de registro al centro y sus props, hooks y ciclos de vida a la derecha. Al pasar el cursor por el árbol, cada nodo se marca con un borde azul en la pantalla. Al elegir ButtonContinue, el botón Continuar queda marcado y el panel muestra sus props y sus triggers." caption="Recreación de la herramienta. Al seleccionar un nodo en el árbol el visualizador lo señala y el panel de la derecha muestra lo que se le puede configurar.">
+<Visual id="c1-arbol-espejo-de-layers" alt="El editor de ScreenRegister en Fleet, en tres paneles, con el árbol de nodos a la izquierda, la pantalla de registro al centro y sus props, hooks y ciclos de vida a la derecha. Al pasar el cursor por el árbol, cada nodo se marca con un borde azul en la pantalla. Al elegir ButtonContinue, el botón Continuar queda marcado y el panel muestra sus props y sus triggers." caption="Al seleccionar un nodo en el árbol el visualizador lo señala y el panel de la derecha muestra lo que se puede configurar.">
 
 **Pieza visual.** Un vídeo mudo, en bucle, del editor. Tres paneles. A la izquierda el árbol de nodos, en el centro el visualizador con el componente renderizado, a la derecha el panel de propiedades. El cursor toca un nodo en el árbol. Ese nodo se resalta con un contorno en el visualizador y el panel de la derecha cambia y pasa a mostrar lo que se puede editar de ese nodo.
 
@@ -121,7 +119,7 @@ La dirección de tecnología nos propuso copiarnos de una plataforma que permite
 
 Estuve en desacuerdo. Fleet UI existía para que el desarrollador dejara de ajustar estilos y se concentrara en la lógica. Un editor de temas era devolverle exactamente ese trabajo y eso fue lo que no me cuadró.
 
-<Visual id="c1-estilos-vs-logica" alt='Un iceberg: sobre el agua, "Estilos"; bajo el agua, "Lógica", con código de React que se desplaza sin parar.'>
+<Visual id="c1-estilos-vs-logica" caption="Un editor de temas solo cambia los estilos. Es la punta del iceberg." alt='Un iceberg: sobre el agua, "Estilos"; bajo el agua, "Lógica", con código de React que se desplaza sin parar.'>
 
 **Pieza visual.** **Qué muestra.** Dos bloques enfrentados, del mismo tamaño, sin que ninguno parezca el correcto.A la izquierda, lo que resolvía la propuesta que llegó: los estilos de un producto ya construido. Colores, tipografías, radios. Poco, y fácil de ver de un vistazo.A la derecha, lo que de verdad costaba: construir la aplicación entera dos veces. El flujo, sus pantallas, sus eventos, sus condiciones.**Lo que tiene que entenderse.** Que la propuesta atacaba una parte pequeña del gasto. No que fuera mala, sino que no era ahí.
 
@@ -151,13 +149,13 @@ La inspiración para resolverlo estaba en dos cosas que ya usaba a diario, los c
 
 </Visual>
 
-De ahí salió la idea para una primera propuesta. Que una instancia trajera la construcción ya hecha y que solo cambiaran los valores guardados en variables. Sin volver a montar el flujo ni su lógica, sin desarrollar funcionalidad nueva en Fleet, y sin devolverle trabajo de diseño a los desarrolladores.
+Las dos tienen algo en común. Una instancia hereda todo de su componente maestro y una variable guarda un valor que después se reemplaza. En cuanto a Fleet, pensé en aplicaciones ya construidas que se pudieran instanciar, y que los equipos solo cambiaran sus valores y se desentendieran del resto.
 
-## Equivocarme en dos días
+## Cuando todos dijeron que no
 
-Llevé la propuesta como un modelo de objetos y relaciones, al estilo de OOUX, porque lo que tenía que explicar era cómo un flujo construido en Fleet UI se compartía como plantilla y qué pasaba cuando otro equipo la instanciaba. No llevé ni una pantalla ni un flujo bonito en FigJam. No estaba validando una interfaz, estaba validando si el modelo de plantilla podía funcionar dentro de la arquitectura existente de Fleet. Si la idea no convencía prefería que el error saliera barato.
+Tuvimos una reunión en donde llevé mi propuesta como un modelo de objetos y relaciones. Tenía que explicar cómo un flujo construido en Fleet UI se compartía como plantilla y qué pasaba cuando otro equipo la instanciaba. No estaba validando una interfaz, estaba validando si el modelo de plantilla podía funcionar dentro de la arquitectura de Fleet. Si la idea no convencía, prefería fallar barato.
 
-<Visual id="c1-diagrama-de-la-reunion" alt="Diagrama de tablas relacionadas en dos espacios. En el del equipo A, Flujo, Screen, Componente y Variable, encadenados de uno a muchos. Al centro, Plantilla. En el del equipo B, Instancia y Valor, con una línea punteada de Variable a Valor." caption="Recreación del diagrama que llevé a la reunión. Un flujo se marca como plantilla, otros equipos la instancian y solo cambian sus valores.">
+<Visual id="c1-diagrama-de-la-reunion" alt="Diagrama de tablas relacionadas en dos espacios. En el del equipo A, Flujo, Screen, Componente y Variable, encadenados de uno a muchos. Al centro, Plantilla. En el del equipo B, Instancia y Valor, con una línea punteada de Variable a Valor." caption="El diagrama que llevé a la reunión. Un flujo del equipo A se marca como plantilla. El equipo B la instancia y solo cambia los valores de sus variables.">
 
 **Pieza visual.
 Qué muestra.**
@@ -167,7 +165,7 @@ El diagrama de tablas relacionales que llevé a la reunión, sin pulir. Un flujo
 
 </Visual>
 
-Eso fue lo que llevé a la reunión. Hubo un silencio largo y después estas reacciones:
+Hubo un silencio largo y después estas reacciones:
 
 | Quién | Cómo reaccionó. |
 | --- | --- |
@@ -176,19 +174,17 @@ Eso fue lo que llevé a la reunión. Hubo un silencio largo y después estas rea
 | Arquitecto front | Dijo que no, que estaba "bien raro” |
 | Dirección de tecnología | Un no rotundo. Y a los pocos minutos, "espera” |
 
-Ese "espera" fue lo único que no era un no. La dirección de tecnología empezó a razonarlo en voz alta, sobre todo por los dos equipos desarrollando el mismo producto en paralelo. Y quiso llevarlo a discutir con otros roles.
-
-Al día siguiente volví a explicar la propuesta delante de más personas. La dirección de tecnología la defendió con mejores palabras que las mías y a partir de ahí avanzó. 
+Ese "espera" fue lo único que no era un no. La dirección de tecnología empezó a razonarlo en voz alta y quiso discutirlo con otros roles. Al día siguiente volví a explicar la propuesta delante de más personas. La dirección de tecnología la defendió mejor que yo y a partir de ahí avanzó. 
 
 ## La plantilla es un flujo
 
-Durante las semanas siguientes diseñé cómo se marcaba una plantilla, cómo se publicaba y cómo otro equipo la instanciaba. La primera pregunta era qué clase de entidad sería una plantilla. Fleet ya tenía las suyas, el flujo, la screen y el componente compuesto o basic, y se podía añadir una más. Defendí no añadir ninguna. Que una plantilla fuera el mismo flujo con la capacidad de compartirse con otros equipos.
+Durante las semanas siguientes diseñé cómo se creaba una plantilla, cómo se publicaba y cómo otro equipo la instanciaba. La primera pregunta era qué clase de entidad sería una plantilla. Fleet ya tenía las suyas, el flujo, la screen y el componente compuesto o basic, y se podía añadir una más. Defendí no añadir ninguna. Que una plantilla fuera el mismo flujo con la capacidad de compartirse con otros equipos.
 
-Por eso una plantilla funcionaba como una pieza de Lego que podía ir dentro de otra o tener otras dentro. Se colocaba como un nodo más en otro flujo o reunía dentro otras plantillas como pasos de una aplicación más grande.
+Por eso una plantilla funcionaba como una pieza de Lego que podía ir dentro de otra o tener otras dentro. Se colocaba como un nodo más en otro flujo o reunía dentro otras plantillas.
 
-A los arquitectos les costó verlo, pero significaba que un equipo podía convertir en plantilla un flujo pequeño y bien iterado, y reutilizarlo dentro de aplicaciones distintas. Eso es lo que hacía escalable la producción.
+A los arquitectos les costó verlo al inicio, pero significaba que un equipo podía convertir en plantilla un flujo pequeño y bien iterado, y reutilizarlo dentro de aplicaciones distintas. Eso permitía una producción de aplicaciones escalable y modular.
 
-<Visual id="c1-otp-como-nodo" alt="El canvas de Fleet con un espacio vacío entre ScreenRegister y ScreenEvaluation. Se agrega un nodo vacío y un panel a la derecha pide elegir un componente, con un error y dos advertencias. Al elegir OTP por SMS, el nodo se llena con ScreenOtp y ModalOtpError y se conecta con las pantallas de cada lado. Al final la vista se aleja y muestra el flujo completo." caption="Recreación de cómo un flujo de OTP hecho por otro equipo entra como un nodo más dentro de otro flujo.">
+<Visual id="c1-otp-como-nodo" alt="El canvas de Fleet con un espacio vacío entre ScreenRegister y ScreenEvaluation. Se agrega un nodo vacío y un panel a la derecha pide elegir un componente, con un error y dos advertencias. Al elegir OTP por SMS, el nodo se llena con ScreenOtp y ModalOtpError y se conecta con las pantallas de cada lado. Al final la vista se aleja y muestra el flujo completo." caption="El desarrollador añade el OTP que hizo otro equipo como un nodo más de la aplicación. Llega con su pantalla y su modal de error ya resueltos.">
 
 **Pieza visual.**
 
@@ -220,13 +216,9 @@ Que alguien toque algo dentro del OTP.** Se abre para mirar, no para editar.
 
 ## Confiar en otro equipo
 
-Reutilizar solo funciona si el equipo que instancia una plantilla confía en ella.
+Convertir un flujo en plantilla permitía editar sus estilos y textos y publicarla. Al publicar había que elegir una versión, y cada una llevaba su propia descripción en Markdown. Esa parte la propuso el equipo. Así, quien instanciaba la plantilla sabía exactamente qué estaba eligiendo. Las versiones también lo protegían. Si el equipo que creó la plantilla publicaba una nueva, su instancia no cambiaba.
 
-Marcar un flujo como plantilla desbloqueaba una descripción propia, la pestaña donde se cambian sus estilos y textos, y un botón de publicar. Al publicar había que elegir una versión, y cada una llevaba su propia descripción en Markdown para que el equipo que la fuera a usar pudiera revisarla. Esa parte la propuso el equipo. Se podían publicar varias versiones de la misma plantilla, cada una con su propia descripción.
-
-El equipo que quería instanciar una plantilla la seleccionaba desde el listado de plantillas publicadas, elegía la versión que necesitaba leyendo su descripción y la instanciaba en su espacio. Si después el equipo que construyó la plantilla publicaba una versión nueva, esa instancia no cambiaba.
-
-<Visual id="c1-modal-instanciar" alt="El listado de componentes de Fleet en el espacio Squad Cuentas de Banco Cardinal. En el modal Crear componente se elige Instanciar plantilla, luego la plantilla Cuenta corriente para empresas de Banco Norte y después su versión v2.0, con la descripción de la versión a la derecha. Tras un aviso de carga, la plantilla aparece primera en el listado." caption="Recreación del modal para instanciar una plantilla. Cada versión publicada trae su propia descripción.">
+<Visual id="c1-modal-instanciar" alt="El listado de componentes de Fleet en el espacio Squad Cuentas de Banco Cardinal. En el modal Crear componente se elige Instanciar plantilla, luego la plantilla Cuenta corriente para empresas de Banco Norte y después su versión v2.0, con la descripción de la versión a la derecha. Tras un aviso de carga, la plantilla aparece primera en el listado." caption="Un equipo de Banco Cardinal instancia una plantilla que hizo un equipo de Banco Norte. Elige la versión y la aplicación aparece en su listado.">
 
 **Pieza visual.**
 
@@ -240,21 +232,19 @@ El equipo que quería instanciar una plantilla la seleccionaba desde el listado 
 
 </Visual>
 
-## Lo que vino después
+## Dos bancos, una plantilla
 
-Mientras la arquitectura de plantillas estaba en desarrollo, el equipo que iba a construir la aplicación del primer banco estaba detenido esperándola, y en varias reuniones preguntaron cuándo iba a estar lista. Cuando lo estuvo, ese equipo instanció la plantilla para el primer banco y la aplicación trabajada por el segundo equipo salió como otra instancia de la misma plantilla.
+Mientras se desarrollaba la arquitectura de plantillas, un equipo estaba detenido esperándola. En varias reuniones preguntaron cuándo iba a estar lista. Faltaba resolver cómo cambiaban los estilos y textos de una plantilla para que cada instancia saliera con el branding de su banco. Fleet UI ya se sincronizaba con Figma para generar los componentes, así que lo natural era probar si también podía leer sus variables. Las primeras pruebas se hicieron con un flujo de OTP. Otro diseñador creó dos colecciones de variables, data y styles, con un modo por banco.
 
-## Los estilos pasan a variables
+Para reflejarlo en Fleet diseñé la pestaña de variables con un selector de modo como espejo de Figma. Cuando todo se sincronizó las dos aplicaciones salieron como instancias de la misma plantilla y cada una llevaba la marca de su banco.
 
-Para que la segunda instancia saliera con el branding de su banco, había que resolver cómo cambiaban los estilos y textos de una plantilla. Fleet UI ya se sincronizaba con Figma para generar los componentes, así que lo natural era probar si también podía leer sus variables. Las primeras pruebas se hicieron con un flujo de OTP, y a partir de ahí esos estilos y textos quedaron en colecciones de variables con un modo por banco. Yo diseñé en Fleet la pestaña de variables y el selector de modo como espejo de lo que había en Figma. Otro diseñador convirtió esa misma estructura en el sistema de diseño multimarca de la empresa, donde adaptar una aplicación a otro banco era crear su modo en Figma y elegirlo en Fleet.
-
-<Visual id="c1-espejo-de-variables" caption="Recreación de las colecciones de variables en Figma y la pestaña en Fleet con los mismos nombres. Diseñé la pestaña de Fleet como espejo de las de Figma.">
+<Visual id="c1-espejo-de-variables" caption="La misma colección de variables en Figma y en Fleet. Figma muestra todos los modos a la vez. Fleet muestra uno y deja el valor por defecto como referencia.">
 
 ![u8_espejo_variables_figma_fleet_boceto.svg](case-1/u8_espejo_variables_figma_fleet_boceto.svg)
 
 </Visual>
 
-Durante el año siguiente la arquitectura de plantillas se volvió la base para la producción. Los nuevos proyectos de clientes se armaban con plantillas y se empezaron a vender como aplicaciones plug and play, casi listas para instalar y adaptar a cada banco.
+Durante el año siguiente la arquitectura de plantillas se volvió la base para la producción. Las variables de esas primeras pruebas terminaron siendo el sistema de diseño multimarca de la empresa. Los nuevos proyectos de clientes se armaban con plantillas y se empezaron a vender como aplicaciones plug and play, casi listas para instalar y adaptar a cada banco.
 
 No lo planeé así. Resolví el problema que teníamos delante, que la empresa se volcara a esa arquitectura fue un resultado que no anticipé.
 
@@ -270,13 +260,13 @@ No lo planeé así. Resolví el problema que teníamos delante, que la empresa s
 
 ## Elegir qué contratar
 
-Para solicitudes digitales de productos financieros hay pasos que son iguales en cualquier banco. Registrarte como empresa, o que te evalúen para saber si aplicas. Cada uno de esos pasos era una plantilla y servía para cada banco nuevo sin rediseñar nada.
+Para solicitudes digitales de productos financieros hay pasos que son iguales en cualquier banco, como el registro o la evaluación de una empresa. Cada paso era una plantilla y servía para cada banco nuevo sin rediseñar nada.
 
-El paso de elegir qué producto contratar dependía de cada banco. La plantilla que lo resolvía se construyó para uno que vendía terminales de punto de venta, donde seleccionas varios y el precio se recalcula. Para un banco que ofrece una cuenta corriente, ese paso es leer una sola oferta y aceptarla.
+Sin embargo, el paso de elegir qué contratar dependía de cada banco. La plantilla que lo resolvía se construyó para uno que vendía terminales de punto de venta, donde seleccionas varios y el precio se recalcula. Para un banco que ofrece una cuenta corriente, ese paso es leer una sola oferta y aceptarla.
 
-Cuando tuvimos que desarrollar una aplicación para un banco nuevo, la plantilla de selección de productos ya estaba construida y en producción. Lo natural era intentar aprovecharla, porque la aplicación se había vendido como plug and play. Pero una de sus piezas estaba hecha a la medida del banco que vendía terminales. Los diseñadores del banco nuevo querían cambiarla entera y tenían razón. Terminamos manteniendo dos versiones que se parecían tan poco que eran casi dos plantillas distintas.
+Cuando llegó un banco nuevo, la plantilla de selección de productos ya estaba en producción. Lo natural era intentar aprovecharla, porque la aplicación se había vendido como plug and play. Pero una de sus piezas estaba hecha a la medida del banco que vendía terminales. Los diseñadores del banco nuevo querían cambiarla entera y tenían razón. Terminamos manteniendo dos versiones que se parecían tan poco que eran casi dos plantillas distintas.
 
-<Visual id="c1-dos-versiones-plantilla" alt="Dos pantallas lado a lado. A la izquierda, Terminales para comercios de Banco Cardinal, con tres terminales que se eligen por cantidad, cada uno con su arriendo mensual, un total y un botón Continuar magenta. A la derecha, Cuenta corriente para empresas de Banco Norte, con una sola oferta, Cuenta Corriente Pyme, y un botón Continuar verde." caption="Recreación del paso de elegir qué contratar en dos bancos. La misma plantilla terminó en dos versiones que no se parecían.">
+<Visual id="c1-dos-versiones-plantilla" alt="Dos pantallas lado a lado. A la izquierda, Terminales para comercios de Banco Cardinal, con tres terminales que se eligen por cantidad, cada uno con su arriendo mensual, un total y un botón Continuar magenta. A la derecha, Cuenta corriente para empresas de Banco Norte, con una sola oferta, Cuenta Corriente Pyme, y un botón Continuar verde." caption="Diferencias entre contratar terminales para comercios y una cuenta corriente para empresas. En uno se eligen varios productos y en el otro se acepta una sola oferta.">
 
 ![p11_misma_plantilla_dos_versiones_boceto.svg](case-1/p11_misma_plantilla_dos_versiones_boceto.svg)
 
