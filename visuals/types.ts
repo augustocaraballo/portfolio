@@ -26,7 +26,7 @@ export type VideoAsset = VideoFile & {
   posterTime?: number;
   /**
    * The dark-theme version, picked by prefers-color-scheme: same length,
-   * same posterTime. Covers only (today, c1-portada and c3-portada).
+   * same posterTime. Covers only (today, c3-portada).
    */
   dark?: VideoFile;
 };

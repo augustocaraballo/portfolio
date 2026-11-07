@@ -10,9 +10,6 @@ import aboutGaleria08 from "./assets/about/about-galeria-08.jpg";
 import aboutMapaTotalWar from "./assets/about/about-mapa-total-war.jpg";
 import aboutTurinDarkSouls from "./assets/about/about-turin-dark-souls.jpg";
 import c1PortadaPoster from "./assets/case-1/c1-portada-poster.png";
-import c1PortadaDarkPoster from "./assets/case-1/c1-portada-dark-poster.png";
-import c1PortadaStill from "./assets/case-1/c1-portada-still.png";
-import c1PortadaDarkStill from "./assets/case-1/c1-portada-dark-still.png";
 import c1ComponentesDeFigma from "./assets/case-1/c1-componentes-de-figma.png";
 import c1ComponentesDeFigmaMobile from "./assets/case-1/c1-componentes-de-figma-mobile.png";
 import c1DiagramaDeLaReunion from "./assets/case-1/c1-diagrama-de-la-reunion.svg";
@@ -69,14 +66,9 @@ import type { CoverEntry, VisualEntry } from "./types";
 // names: re-take the posters and stills at the same frames and check the
 // placeholders (DECISIONS.md, 2026-11-05 and 2026-11-06).
 const covers = {
-  // A video per theme (c1 and c3): each opens and closes on its theme's
-  // paper so it looks transparent, hence the paper token as placeholder,
-  // not a fixed hex. The poster is frame 0, the empty paper, and the stills
-  // are a frame with the piece, one per theme: the light one is also the
-  // base of the Open Graph image.
-  //
-  // c1: the still is at 1.2 s (frame 36): Default, before the first
-  // repaint.
+  // One file for both themes, always on the field: its placeholder is the
+  // field's colour in frame 0. Frame 0 is already the whole piece in
+  // Default, so it is both the poster and the still.
   "c1-portada": {
     kind: "video",
     ratio: "19/9",
@@ -84,14 +76,9 @@ const covers = {
       mp4: "/media/case-1/c1-portada.mp4",
       poster: c1PortadaPoster,
       posterTime: 0,
-      dark: {
-        mp4: "/media/case-1/c1-portada-dark.mp4",
-        poster: c1PortadaDarkPoster,
-      },
     },
-    placeholder: "paper",
-    still: c1PortadaStill,
-    stillDark: c1PortadaDarkStill,
+    placeholder: "#2a5262",
+    still: c1PortadaPoster,
   },
   // One file for both themes: it opens and closes on ochre, not on the
   // paper, so its placeholder is that ochre. The story starts with the
@@ -109,7 +96,11 @@ const covers = {
     placeholder: "#b0632c",
     still: c2PortadaStill,
   },
-  // c3: the still is at 4.0 s (frame 120): the whole table.
+  // A video per theme: it opens and closes on its theme's paper so it
+  // looks transparent, hence the paper token as placeholder, not a fixed
+  // hex. The poster is frame 0, the empty paper, and the stills are a frame
+  // with the piece, one per theme: the light one is also the base of the
+  // Open Graph image. The still is at 4.0 s (frame 120): the whole table.
   "c3-portada": {
     kind: "video",
     ratio: "19/9",
