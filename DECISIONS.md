@@ -228,3 +228,21 @@
 - 2026-11-06 · c1-dos-versiones-plantilla, reexportada otra vez: el SVG pasa de 1040 × 720 a 768 × 463 (proporción 1,44 → 1,66), suma una línea entre las dos columnas y corrige los títulos de las columnas, ahora más grandes. Sigue con el texto en contornos, sin fuentes ni imágenes incrustadas, y sin `ratio` en el registro: toma la del archivo. Por qué: nueva exportación de Augusto.
 - 2026-11-07 · c1-portada vuelve a un solo video para los dos temas, siempre sobre el field: el MP4 nuevo (1520 × 720, 30 fps, 7,23 s, sin audio, con `faststart`, copiado tal cual) reemplaza a `c1-portada.mp4`, y se quitan `c1-portada-dark.mp4`, su póster y los dos stills. El cuadro 0 ya es la pieza completa en Default, así que es póster y `still` a la vez (`posterTime` 0; el `<picture>` no suma la `<source>` del still porque es el mismo archivo). Placeholder `#2a5262`, el field medido en el cuadro 0. Primer y último cuadro: la misma imagen en Default, con diferencias puntuales en el resplandor detrás de la tarjeta (máximo 120 en luminancia, en un área chica). Reemplaza el video por tema de c1 (2026-11-06); c3 sigue con uno por tema. Por qué: "no me gustó que cambie el fondo a paper, lo dejo siempre field".
 - 2026-11-07 · En los casos 1 y 3, "Resultados" pasa después de "Cómo lo pensé": Resumen → Cómo lo pensé → Resultados → la narración. El caso 2 no cambia (no tiene "Cómo lo pensé"). No toca CSS: el espacio de cierre se aplica a lo que siga a Resultados, sea lo que sea, y el índice sigue el orden del MDX. Por qué: narrativamente, primero el problema y cómo lo pensé, y después lo que salió; los resultados se leen como consecuencia y separan el bloque de resumen de la narración.
+- 2026-11-08 · Portadas finales a 2x: reemplazan los archivos de QA con los mismos nombres. Son el export de Figma Motion a 3040 × 1440, codificado a 2560 × 1212 con `npm run encode-cover` (recreaciones, 8e3a389): `lanczos`, H.264 `-preset slow`, 30 fps, yuv420p, sin audio, con `faststart` y etiquetas sRGB. El CRF parte de 20 y sube de 2 en 2 hasta entrar en 150 KB/s y 6 MB. Los pósters (cuadro 0) y los stills salen del MP4 codificado, a 2560 × 1212. Cuatro videos: un solo video para los dos temas en c1 y c2, y uno por tema solo en c3, como el 2026-11-07. Duraciones: c1 7,23 s, c2 6,53 s y c3 5,30 s.
+
+  | Video | CRF | KB/s | MB |
+  | --- | --- | --- | --- |
+  | `c1-portada` | 20 | 107 | 0,77 |
+  | `c2-portada` | 22 | 136 | 0,89 |
+  | `c3-portada` | 22 | 143 | 0,76 |
+  | `c3-portada-dark` | 22 | 138 | 0,73 |
+
+  (KB = 1000 B, como en recreaciones; `content:check` usa 1024 y da un poco menos). Registro: `ratio: "640/303"`, la proporción exacta de 2560 × 1212 (2,112, a 0,05 % de 19:9), para que la caja coincida con el archivo; `posterTime` 0 en las tres; placeholders sin cambios (c1 `#2a5262`, c2 `#b0632c`, c3 `"paper"`). Stills: c1 usa su póster; c2, el de 6,03 s (cuadro 181); c3, el de 4,0 s (cuadro 120), en claro y en oscuro. Se quita la nota de archivos de QA del registro y de ARCHITECTURE §5. El build y `content:check` ya no avisan por peso ni por ancho en las portadas. QA con Playwright en Chrome, en claro y oscuro, a 1440 × 900, 1280 × 800, 1440 × 700, 2560 × 1440 y 390 × 844, en el índice del inicio y en el cover:
+  - **Póster contra el cuadro 0 del MP4:** idénticos en los cuatro (PSNR infinito con ffmpeg). En el navegador, el póster que sirve `next/image` difiere del cuadro 0 en más de 16 puntos en el 0,046 % de los píxeles de c1 (máximo 41, por la compresión) y en 6 como máximo en c2 y c3.
+  - **Placeholder contra el borde del póster:** 4 como máximo.
+  - **La caja:** no cambia de alto entre placeholder, póster y video, y respeta 640/303 con un error de 0,01 px o menos.
+  - **Movimiento reducido:** se ven los stills de cada tema y no se pide ningún MP4.
+  - **El título:** asoma 267 px a 1440 × 900, 169 a 1280 × 800, 67 a 1440 × 700, 808 a 2560 × 1440 y 551 a 390 × 844.
+  - **El inicio a 2560 × 1440:** las tres tarjetas se ven enteras a la vez y solo se reproduce la más visible, como estaba previsto.
+
+  Reemplaza los archivos de QA de las entradas del 2026-11-05 y 2026-11-06. Por qué: "Ya están las portadas finales a 2x, codificadas en recreaciones."

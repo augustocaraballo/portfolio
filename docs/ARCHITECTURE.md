@@ -590,15 +590,12 @@ usos, y con fuente declara tres campos más.
 | Nombres | `cN-portada.mp4` en `public/media/case-N/`; `cN-portada-poster.png` en `visuals/assets/case-N/`. La versión oscura: `cN-portada-dark.mp4` y `cN-portada-dark-poster.png`. El `still`, si no es el póster: `cN-portada-still.png`, y el del tema oscuro, `cN-portada-dark-still.png` |
 | Fondo de una portada por tema | Plano y exactamente el `--color-paper` del tema (`#F4F4F1` claro, `#1A1816` oscuro), sin degradado: cualquier diferencia se ve como un rectángulo |
 
-- **Archivos de QA, hoy (2026-11-05):** las tres portadas están exportadas a 1x
-  (1520 × 720, 19:9) desde Figma Motion para revisarlas en el sitio. Se reemplazan por
-  las de 2x (3040 × 1440, codificadas a 2560 × 1212) en el mes de Figma Pro, con los
-  mismos nombres: hay que volver a sacar los pósters y los `still` en los mismos cuadros
-  y revisar los `placeholder`. Desde el 2026-11-06, c1 y c3 tienen un archivo por tema
-  y abren y cierran en el papel de su tema; c2 tiene uno solo para los dos temas y abre y
-  cierra en el ocre. Ninguna regla bloquea 1520 px: el presupuesto solo pone un máximo
-  de ancho. Están anotadas así en
-  `visuals/registry.ts` y en `DECISIONS.md`.
+- **Archivos finales (2026-11-08):** las tres portadas son el export a 2x de Figma
+  Motion, codificado a 2560 × 1212 con `npm run encode-cover` (repo de recreaciones),
+  que también saca los pósters (cuadro 0) y los `still`. El `ratio` del registro es el
+  del archivo, `640/303` (unos 19:9). c1 y c2 tienen un solo video para los dos temas
+  (c1 sobre el field, c2 sobre el ocre); solo c3 tiene uno por tema y abre y cierra en
+  el papel de su tema. CRF y peso de cada uno, en `DECISIONS.md` (2026-11-08).
 - **Por qué 2560 de ancho:** la caja mide unos 1075 px, que a 2× pide unos 2150 px:
   2560 la cubre con margen, el índice usa el mismo archivo y es el máximo de
   `videoBudget.maxCoverWidth`. El export a 2x de 19:9 mide 3040, así que se baja a

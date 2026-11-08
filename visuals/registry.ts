@@ -54,24 +54,21 @@ import type { CoverEntry, VisualEntry } from "./types";
 // produced, or by DESIGN.md.
 
 /** The cover of each case. With a source, CoverFields become required. */
-// One 19:9 file per case, for two uses, whole in both: the home's index,
-// and on its case page the cover's box, from the title to the section
-// index (CaseCover; docs/ARCHITECTURE.md, Portadas). The ratio sets the
-// box: it never crops.
+// One file per case (2560 × 1212, about 19:9), for two uses, whole in both:
+// the home's index, and on its case page the cover's box, from the title to
+// the section index (CaseCover; docs/ARCHITECTURE.md, Portadas). The ratio
+// is the file's own, 640/303, and sets the box: it never crops.
 //
-// QA files: the three covers are exported at 1x (1520 × 720) from Figma
-// Motion to review them on the site. They are replaced by the 2x export
-// (3040 × 1440, encoded down to 2560 × 1212; docs/ARCHITECTURE.md,
-// Exportación de la portada) in the month of Figma Pro, with the same
-// names: re-take the posters and stills at the same frames and check the
-// placeholders (DECISIONS.md, 2026-11-05 and 2026-11-06).
+// Final files: Figma Motion's 2x export (3040 × 1440), encoded down to
+// 2560 × 1212 by `npm run encode-cover` in the recreaciones repo, which also
+// takes the posters and stills (DECISIONS.md, 2026-11-08).
 const covers = {
   // One file for both themes, always on the field: its placeholder is the
   // field's colour in frame 0. Frame 0 is already the whole piece in
   // Default, so it is both the poster and the still.
   "c1-portada": {
     kind: "video",
-    ratio: "19/9",
+    ratio: "640/303",
     source: {
       mp4: "/media/case-1/c1-portada.mp4",
       poster: c1PortadaPoster,
@@ -87,7 +84,7 @@ const covers = {
   // (frame 181, in the still stretch before the exit).
   "c2-portada": {
     kind: "video",
-    ratio: "19/9",
+    ratio: "640/303",
     source: {
       mp4: "/media/case-2/c2-portada.mp4",
       poster: c2PortadaPoster,
@@ -103,7 +100,7 @@ const covers = {
   // Open Graph image. The still is at 4.0 s (frame 120): the whole table.
   "c3-portada": {
     kind: "video",
-    ratio: "19/9",
+    ratio: "640/303",
     source: {
       mp4: "/media/case-3/c3-portada.mp4",
       poster: c3PortadaPoster,
