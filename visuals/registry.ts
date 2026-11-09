@@ -17,9 +17,11 @@ import c1DiagramaDeLaReunionEn from "./assets/case-1/en/c1-diagrama-de-la-reunio
 import c1EstilosVsLogicaPoster from "./assets/case-1/c1-estilos-vs-logica-poster.png";
 import c1EstilosVsLogicaEnPoster from "./assets/case-1/en/c1-estilos-vs-logica-poster.png";
 import c1EstilosVsLogicaMobilePoster from "./assets/case-1/c1-estilos-vs-logica-mobile-poster.png";
-import c1PlugAndPlayPoster from "./assets/case-1/c1-plug-and-play-poster.png";
-import c1PlugAndPlayMobilePoster from "./assets/case-1/c1-plug-and-play-mobile-poster.png";
 import c1EstilosVsLogicaMobileEnPoster from "./assets/case-1/en/c1-estilos-vs-logica-mobile-poster.png";
+import c1PlugAndPlay from "./assets/case-1/c1-plug-and-play.png";
+import c1PlugAndPlayEn from "./assets/case-1/en/c1-plug-and-play.png";
+import c1PlugAndPlayMobile from "./assets/case-1/c1-plug-and-play-mobile.png";
+import c1PlugAndPlayMobileEn from "./assets/case-1/en/c1-plug-and-play-mobile.png";
 import c1VariablesDeJavascript from "./assets/case-1/c1-variables-de-javascript.svg";
 import c1VariablesDeJavascriptEn from "./assets/case-1/en/c1-variables-de-javascript.svg";
 import c1VariablesDeJavascriptMobile from "./assets/case-1/c1-variables-de-javascript-mobile.svg";
@@ -269,18 +271,11 @@ const pieces = {
   },
   "c1-espejo-de-variables": {},
   "c1-plug-and-play": {
-    kind: "video",
-    ratio: "383/256",
-    source: {
-      mp4: "/media/case-1/c1-plug-and-play.mp4",
-      poster: c1PlugAndPlayPoster,
-    },
+    kind: "image",
+    source: { es: c1PlugAndPlay, en: c1PlugAndPlayEn },
     mobile: {
       ratio: "45/64",
-      source: {
-        mp4: "/media/case-1/c1-plug-and-play-mobile.mp4",
-        poster: c1PlugAndPlayMobilePoster,
-      },
+      source: { es: c1PlugAndPlayMobile, en: c1PlugAndPlayMobileEn },
     },
   },
   "c1-dos-versiones-plantilla": {

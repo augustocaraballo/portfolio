@@ -44,6 +44,10 @@ Lo que tiene que estar listo el día que publique la versión en inglés. Hasta 
         `c2-contexto-de-la-skill`, `c2-restricciones`, `c3-etapas-y-estados` y
         `c3-origen-de-los-datos`. `c1-plug-and-play` pasó de video a imagen estática
         (2026-11-08), en los dos idiomas.
+      - Pendiente en Figma: la versión de celular de `c1-plug-and-play` dice "Sistema de
+        diseño" / "Design system", sin "multimarca" / "Multi-brand" como la de escritorio
+        y el alt. Augusto la corrige más adelante; hoy el sitio muestra en celular la de
+        escritorio.
       - Sin archivo todavía (nacen en los dos idiomas): `c1-auditoria-de-layers`,
         `c1-espejo-de-variables` y `c2-skill-a-modo-figma`.
 - [ ] Cambiar `entryLocale` a `"en"` en `content/locales.ts`. Esto también muestra el
