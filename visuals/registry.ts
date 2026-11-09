@@ -38,6 +38,8 @@ import c1ModalInstanciarPoster from "./assets/case-1/c1-modal-instanciar-poster.
 import c1ModalInstanciarEnPoster from "./assets/case-1/en/c1-modal-instanciar-poster.png";
 import c1EspejoDeVariables from "./assets/case-1/c1-espejo-de-variables.png";
 import c1EspejoDeVariablesEn from "./assets/case-1/en/c1-espejo-de-variables.png";
+import c1EspejoDeVariablesMobile from "./assets/case-1/c1-espejo-de-variables-mobile.png";
+import c1EspejoDeVariablesMobileEn from "./assets/case-1/en/c1-espejo-de-variables-mobile.png";
 import c1DosVersionesPlantilla from "./assets/case-1/c1-dos-versiones-plantilla.svg";
 import c1DosVersionesPlantillaEn from "./assets/case-1/en/c1-dos-versiones-plantilla.svg";
 import c2PortadaPoster from "./assets/case-2/c2-portada-poster.png";
@@ -275,6 +277,13 @@ const pieces = {
   "c1-espejo-de-variables": {
     kind: "image",
     source: { es: c1EspejoDeVariables, en: c1EspejoDeVariablesEn },
+    mobile: {
+      ratio: "360/667",
+      source: {
+        es: c1EspejoDeVariablesMobile,
+        en: c1EspejoDeVariablesMobileEn,
+      },
+    },
   },
   "c1-plug-and-play": {
     kind: "image",
