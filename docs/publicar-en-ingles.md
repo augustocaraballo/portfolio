@@ -25,6 +25,17 @@ Lo que tiene que estar listo el día que publique la versión en inglés. Hasta 
       las que otros construyen."
 - [ ] Subir el PDF en inglés a `public/cv/` y declararlo en `cv.en` de
       `content/site.ts`.
+- [ ] Piezas en inglés. Donde falta la versión en inglés, `/en` muestra el archivo en
+      español; el caption y el alt en inglés ya describen el texto traducido.
+      - Sin versión en inglés (hay que producirla): portadas `c1-portada`, `c2-portada` y
+        `c3-portada`.
+      - [x] En inglés en `/en` (2026-11-07), desde `recreaciones/exports/en`:
+        `c1-instanciar-y-cambiar-banco`, `c1-flujo-en-fleet-ui`,
+        `c1-arbol-espejo-de-layers`, `c1-otp-como-nodo`, `c1-modal-instanciar`,
+        `c3-tres-paneles`, `c3-backoffice-chile`, `c3-panel-de-columna`,
+        `c3-pestanas-del-detalle` y `c3-estilos-de-etapa`.
+      - Sin archivo todavía (nacen en los dos idiomas): `c1-auditoria-de-layers`,
+        `c1-espejo-de-variables` y `c2-skill-a-modo-figma`.
 - [ ] Cambiar `entryLocale` a `"en"` en `content/locales.ts`. Esto también muestra el
       selector de idioma.
 

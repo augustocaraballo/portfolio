@@ -899,9 +899,11 @@ visuals/
   registry.ts
   types.ts
   assets/<case-id>/          imágenes y pósters (se importan: Next calcula tamaño y blur)
+  assets/<case-id>/en/       versión en inglés de las piezas con texto, si la tienen
   recreations/<case-id>/     componentes React de las recreaciones
 public/
   media/<case-id>/           videos (no se pueden importar; se sirven por URL)
+  media/<case-id>/en/        versión en inglés de los videos con texto, si la tienen
   cv/                        PDF del CV, uno por idioma, sin teléfono
 ```
 
@@ -915,11 +917,19 @@ El archivo se llama como el id de la pieza en el registro.
 | Video | `public/media/case-N/<id>.mp4`, por ejemplo `public/media/case-1/c1-plug-and-play.mp4`. |
 | Póster del video | `visuals/assets/case-N/<id>-poster.png`. |
 | Versión para celular | Sufijo `-mobile`, siempre antes de `-poster`: `<id>-mobile.png`, `<id>-mobile.mp4` y `<id>-mobile-poster.png`, en las mismas carpetas que la de escritorio. |
+| Versión en inglés | Subcarpeta `en/` dentro de la carpeta del caso, con el mismo nombre que la española: `visuals/assets/case-N/en/<id>.png`, `public/media/case-N/en/<id>.mp4` y `visuals/assets/case-N/en/<id>-poster.png` (y `-mobile`, si la tiene). |
 
 - **PNG y no JPG** en diagramas y piezas de colores planos, pósters incluidos. *Por
   qué: el JPG ensucia los bordes y los planos de color con artefactos de compresión.*
 - **La versión para celular** se declara en el campo `mobile` de la pieza en el
   registro, con su propia proporción (ver "Versión para celular").
+- **La versión en inglés** se declara en el registro con `source: { es, en }` (y lo
+  mismo en `mobile.source`). La elige el idioma de la página (`getLocale()`, el segmento
+  `[lang]` de la ruta), no `contentLang`: en `/en` la pieza sale en inglés aunque el
+  cuerpo sea español de respaldo. Sin `en`, se usa la española. Los dos idiomas comparten
+  la proporción de la entrada, así que se exportan al mismo tamaño. *Por qué una carpeta
+  y no un sufijo: el archivo sigue llamándose como el id, y un sufijo `-en` se confunde
+  con ids que ya llevan "-en-" (`c1-flujo-en-fleet-ui`).*
 
 ### `sizes`: cuánto ocupa cada pieza
 

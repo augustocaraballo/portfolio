@@ -20,10 +20,15 @@ import c1PlugAndPlayMobilePoster from "./assets/case-1/c1-plug-and-play-mobile-p
 import c1VariablesDeJavascript from "./assets/case-1/c1-variables-de-javascript.svg";
 import c1VariablesDeJavascriptMobile from "./assets/case-1/c1-variables-de-javascript-mobile.svg";
 import c1InstanciarYCambiarBancoPoster from "./assets/case-1/c1-instanciar-y-cambiar-banco-poster.png";
+import c1InstanciarYCambiarBancoEnPoster from "./assets/case-1/en/c1-instanciar-y-cambiar-banco-poster.png";
 import c1FlujoEnFleetUiPoster from "./assets/case-1/c1-flujo-en-fleet-ui-poster.png";
+import c1FlujoEnFleetUiEnPoster from "./assets/case-1/en/c1-flujo-en-fleet-ui-poster.png";
 import c1ArbolEspejoDeLayersPoster from "./assets/case-1/c1-arbol-espejo-de-layers-poster.png";
+import c1ArbolEspejoDeLayersEnPoster from "./assets/case-1/en/c1-arbol-espejo-de-layers-poster.png";
 import c1OtpComoNodoPoster from "./assets/case-1/c1-otp-como-nodo-poster.png";
+import c1OtpComoNodoEnPoster from "./assets/case-1/en/c1-otp-como-nodo-poster.png";
 import c1ModalInstanciarPoster from "./assets/case-1/c1-modal-instanciar-poster.png";
+import c1ModalInstanciarEnPoster from "./assets/case-1/en/c1-modal-instanciar-poster.png";
 import c1DosVersionesPlantilla from "./assets/case-1/c1-dos-versiones-plantilla.svg";
 import c2PortadaPoster from "./assets/case-2/c2-portada-poster.png";
 import c2PortadaStill from "./assets/case-2/c2-portada-still.png";
@@ -38,12 +43,17 @@ import c3PortadaDarkPoster from "./assets/case-3/c3-portada-dark-poster.png";
 import c3PortadaStill from "./assets/case-3/c3-portada-still.png";
 import c3PortadaDarkStill from "./assets/case-3/c3-portada-dark-still.png";
 import c3BackofficeChile from "./assets/case-3/c3-backoffice-chile.png";
+import c3BackofficeChileEn from "./assets/case-3/en/c3-backoffice-chile.png";
 import c3EtapasYEstadosPoster from "./assets/case-3/c3-etapas-y-estados-poster.png";
 import c3EtapasYEstadosMobilePoster from "./assets/case-3/c3-etapas-y-estados-mobile-poster.png";
 import c3EstilosDeEtapaPoster from "./assets/case-3/c3-estilos-de-etapa-poster.png";
+import c3EstilosDeEtapaEnPoster from "./assets/case-3/en/c3-estilos-de-etapa-poster.png";
 import c3PanelDeColumnaPoster from "./assets/case-3/c3-panel-de-columna-poster.png";
+import c3PanelDeColumnaEnPoster from "./assets/case-3/en/c3-panel-de-columna-poster.png";
 import c3PestanasDelDetallePoster from "./assets/case-3/c3-pestanas-del-detalle-poster.png";
+import c3PestanasDelDetalleEnPoster from "./assets/case-3/en/c3-pestanas-del-detalle-poster.png";
 import c3TresPanelesPoster from "./assets/case-3/c3-tres-paneles-poster.png";
+import c3TresPanelesEnPoster from "./assets/case-3/en/c3-tres-paneles-poster.png";
 import c3OrigenDeLosDatos from "./assets/case-3/c3-origen-de-los-datos.svg";
 import c3OrigenDeLosDatosMobile from "./assets/case-3/c3-origen-de-los-datos-mobile.svg";
 import type { CoverEntry, VisualEntry } from "./types";
@@ -52,6 +62,12 @@ import type { CoverEntry, VisualEntry } from "./types";
 // them. Ids stay in Spanish like the content they name (see DECISIONS.md).
 // No source yet means pending: each kind and ratio is set when the piece is
 // produced, or by DESIGN.md.
+//
+// A piece with text can have one source per language, { es, en }: the page's
+// language picks it and a missing English one falls back to Spanish
+// (resolveLocalized). The English files live in an en/ folder next to the
+// Spanish ones, named like the id (docs/ARCHITECTURE.md, section 5). Both
+// languages share the entry's ratio, so they are exported at the same size.
 
 /** The cover of each case. With a source, CoverFields become required. */
 // One file per case (2560 × 1212, about 19:9), for two uses, whole in both:
@@ -122,16 +138,28 @@ const pieces = {
     kind: "video",
     ratio: "20/13",
     source: {
-      mp4: "/media/case-1/c1-instanciar-y-cambiar-banco.mp4",
-      poster: c1InstanciarYCambiarBancoPoster,
+      es: {
+        mp4: "/media/case-1/c1-instanciar-y-cambiar-banco.mp4",
+        poster: c1InstanciarYCambiarBancoPoster,
+      },
+      en: {
+        mp4: "/media/case-1/en/c1-instanciar-y-cambiar-banco.mp4",
+        poster: c1InstanciarYCambiarBancoEnPoster,
+      },
     },
   },
   "c1-flujo-en-fleet-ui": {
     kind: "video",
     ratio: "20/13",
     source: {
-      mp4: "/media/case-1/c1-flujo-en-fleet-ui.mp4",
-      poster: c1FlujoEnFleetUiPoster,
+      es: {
+        mp4: "/media/case-1/c1-flujo-en-fleet-ui.mp4",
+        poster: c1FlujoEnFleetUiPoster,
+      },
+      en: {
+        mp4: "/media/case-1/en/c1-flujo-en-fleet-ui.mp4",
+        poster: c1FlujoEnFleetUiEnPoster,
+      },
     },
   },
   "c1-auditoria-de-layers": {},
@@ -139,8 +167,14 @@ const pieces = {
     kind: "video",
     ratio: "20/13",
     source: {
-      mp4: "/media/case-1/c1-arbol-espejo-de-layers.mp4",
-      poster: c1ArbolEspejoDeLayersPoster,
+      es: {
+        mp4: "/media/case-1/c1-arbol-espejo-de-layers.mp4",
+        poster: c1ArbolEspejoDeLayersPoster,
+      },
+      en: {
+        mp4: "/media/case-1/en/c1-arbol-espejo-de-layers.mp4",
+        poster: c1ArbolEspejoDeLayersEnPoster,
+      },
     },
   },
   "c1-estilos-vs-logica": {
@@ -173,16 +207,28 @@ const pieces = {
     kind: "video",
     ratio: "20/13",
     source: {
-      mp4: "/media/case-1/c1-otp-como-nodo.mp4",
-      poster: c1OtpComoNodoPoster,
+      es: {
+        mp4: "/media/case-1/c1-otp-como-nodo.mp4",
+        poster: c1OtpComoNodoPoster,
+      },
+      en: {
+        mp4: "/media/case-1/en/c1-otp-como-nodo.mp4",
+        poster: c1OtpComoNodoEnPoster,
+      },
     },
   },
   "c1-modal-instanciar": {
     kind: "video",
     ratio: "20/13",
     source: {
-      mp4: "/media/case-1/c1-modal-instanciar.mp4",
-      poster: c1ModalInstanciarPoster,
+      es: {
+        mp4: "/media/case-1/c1-modal-instanciar.mp4",
+        poster: c1ModalInstanciarPoster,
+      },
+      en: {
+        mp4: "/media/case-1/en/c1-modal-instanciar.mp4",
+        poster: c1ModalInstanciarEnPoster,
+      },
     },
   },
   "c1-espejo-de-variables": {},
@@ -247,8 +293,14 @@ const pieces = {
     kind: "video",
     ratio: "800/517",
     source: {
-      mp4: "/media/case-3/c3-tres-paneles.mp4",
-      poster: c3TresPanelesPoster,
+      es: {
+        mp4: "/media/case-3/c3-tres-paneles.mp4",
+        poster: c3TresPanelesPoster,
+      },
+      en: {
+        mp4: "/media/case-3/en/c3-tres-paneles.mp4",
+        poster: c3TresPanelesEnPoster,
+      },
     },
   },
   "c3-origen-de-los-datos": {
@@ -256,29 +308,50 @@ const pieces = {
     source: c3OrigenDeLosDatos,
     mobile: { ratio: "180/353", source: c3OrigenDeLosDatosMobile },
   },
-  "c3-backoffice-chile": { kind: "image", source: c3BackofficeChile },
+  "c3-backoffice-chile": {
+    kind: "image",
+    source: { es: c3BackofficeChile, en: c3BackofficeChileEn },
+  },
   "c3-panel-de-columna": {
     kind: "video",
     ratio: "1040/728",
     source: {
-      mp4: "/media/case-3/c3-panel-de-columna.mp4",
-      poster: c3PanelDeColumnaPoster,
+      es: {
+        mp4: "/media/case-3/c3-panel-de-columna.mp4",
+        poster: c3PanelDeColumnaPoster,
+      },
+      en: {
+        mp4: "/media/case-3/en/c3-panel-de-columna.mp4",
+        poster: c3PanelDeColumnaEnPoster,
+      },
     },
   },
   "c3-pestanas-del-detalle": {
     kind: "video",
     ratio: "40/21",
     source: {
-      mp4: "/media/case-3/c3-pestanas-del-detalle.mp4",
-      poster: c3PestanasDelDetallePoster,
+      es: {
+        mp4: "/media/case-3/c3-pestanas-del-detalle.mp4",
+        poster: c3PestanasDelDetallePoster,
+      },
+      en: {
+        mp4: "/media/case-3/en/c3-pestanas-del-detalle.mp4",
+        poster: c3PestanasDelDetalleEnPoster,
+      },
     },
   },
   "c3-estilos-de-etapa": {
     kind: "video",
     ratio: "80/43",
     source: {
-      mp4: "/media/case-3/c3-estilos-de-etapa.mp4",
-      poster: c3EstilosDeEtapaPoster,
+      es: {
+        mp4: "/media/case-3/c3-estilos-de-etapa.mp4",
+        poster: c3EstilosDeEtapaPoster,
+      },
+      en: {
+        mp4: "/media/case-3/en/c3-estilos-de-etapa.mp4",
+        poster: c3EstilosDeEtapaEnPoster,
+      },
     },
   },
   "c3-etapas-y-estados": {
