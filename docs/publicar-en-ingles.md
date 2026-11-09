@@ -48,8 +48,10 @@ Lo que tiene que estar listo el día que publique la versión en inglés. Hasta 
         diseño" / "Design system", sin "multimarca" / "Multi-brand" como la de escritorio
         y el alt. Augusto la corrige más adelante; hoy el sitio muestra en celular la de
         escritorio.
-      - Sin archivo todavía (nacen en los dos idiomas): `c1-auditoria-de-layers`,
-        `c1-espejo-de-variables` y `c2-skill-a-modo-figma`.
+      - [x] En inglés en `/en` (2026-11-09): `c1-espejo-de-variables`, que nació en los
+        dos idiomas.
+      - Sin archivo todavía (nacen en los dos idiomas): `c1-auditoria-de-layers` y
+        `c2-skill-a-modo-figma`.
 - [ ] Cambiar `entryLocale` a `"en"` en `content/locales.ts`. Esto también muestra el
       selector de idioma.
 

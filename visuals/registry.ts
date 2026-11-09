@@ -36,7 +36,10 @@ import c1OtpComoNodoPoster from "./assets/case-1/c1-otp-como-nodo-poster.png";
 import c1OtpComoNodoEnPoster from "./assets/case-1/en/c1-otp-como-nodo-poster.png";
 import c1ModalInstanciarPoster from "./assets/case-1/c1-modal-instanciar-poster.png";
 import c1ModalInstanciarEnPoster from "./assets/case-1/en/c1-modal-instanciar-poster.png";
+import c1EspejoDeVariables from "./assets/case-1/c1-espejo-de-variables.png";
+import c1EspejoDeVariablesEn from "./assets/case-1/en/c1-espejo-de-variables.png";
 import c1DosVersionesPlantilla from "./assets/case-1/c1-dos-versiones-plantilla.svg";
+import c1DosVersionesPlantillaEn from "./assets/case-1/en/c1-dos-versiones-plantilla.svg";
 import c2PortadaPoster from "./assets/case-2/c2-portada-poster.png";
 import c2PortadaStill from "./assets/case-2/c2-portada-still.png";
 import c2CadenaDePublicacionPoster from "./assets/case-2/c2-cadena-de-publicacion-poster.png";
@@ -269,7 +272,10 @@ const pieces = {
       },
     },
   },
-  "c1-espejo-de-variables": {},
+  "c1-espejo-de-variables": {
+    kind: "image",
+    source: { es: c1EspejoDeVariables, en: c1EspejoDeVariablesEn },
+  },
   "c1-plug-and-play": {
     kind: "image",
     source: { es: c1PlugAndPlay, en: c1PlugAndPlayEn },
@@ -280,7 +286,7 @@ const pieces = {
   },
   "c1-dos-versiones-plantilla": {
     kind: "image",
-    source: c1DosVersionesPlantilla,
+    source: { es: c1DosVersionesPlantilla, en: c1DosVersionesPlantillaEn },
   },
   // Case 2
   "c2-skill-a-modo-figma": {},
