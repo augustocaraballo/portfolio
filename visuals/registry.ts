@@ -278,7 +278,7 @@ const pieces = {
     kind: "image",
     source: { es: c1EspejoDeVariables, en: c1EspejoDeVariablesEn },
     mobile: {
-      ratio: "9/17",
+      ratio: "90/171",
       source: {
         es: c1EspejoDeVariablesMobile,
         en: c1EspejoDeVariablesMobileEn,
