@@ -5,6 +5,7 @@ export const ui: Dictionary = {
   skipLink: "Skip to content",
   navLabel: "Main",
   navWork: "Work",
+  navWorkShort: "Work",
   navAbout: "About",
   navCv: "Resume",
   languageLabel: "Language",

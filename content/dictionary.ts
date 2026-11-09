@@ -6,6 +6,11 @@ export type Dictionary = {
   skipLink: string;
   navLabel: string;
   navWork: string;
+  /**
+   * navWork as shown on a phone, where the header row is short; navWork stays
+   * its accessible name, so this must be how navWork starts (WCAG 2.5.3).
+   */
+  navWorkShort: string;
   navAbout: string;
   navCv: string;
   /** Accessible name of the language selector. */

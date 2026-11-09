@@ -23,7 +23,8 @@ export function hasLocale(value: string): value is Locale {
  * The language selector, in a fixed order on every page so it never moves:
  * English first, the future entry locale. Each name is written in itself.
  */
-export const languageNames: { lang: Locale; name: string }[] = [
-  { lang: "en", name: "English" },
-  { lang: "es", name: "Español" },
+export const languageNames: { lang: Locale; name: string; short: string }[] = [
+  // short: shown on a phone; name stays the accessible name (WCAG 2.5.3).
+  { lang: "en", name: "English", short: "EN" },
+  { lang: "es", name: "Español", short: "ES" },
 ];

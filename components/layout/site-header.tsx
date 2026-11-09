@@ -8,6 +8,7 @@ import { Headroom } from "./headroom";
 import { LanguageToggle } from "./language-toggle";
 import { Logo } from "./logo";
 import { NavLink } from "./nav-link";
+import { ShortLabel } from "./short-label";
 
 type SiteHeaderProps = { lang: Locale; dict: Dictionary };
 
@@ -28,15 +29,19 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
     // welcome follow that height. The bar carries the paper, so
     // nothing shows through, and the line under it, edge to edge; the page
     // starts below it. The logo goes before the name; under 640 px it stands
-    // alone, set apart from the links by a wider gap than theirs: both lead
-    // home, so the mark and the navigation read as two groups. The language selector,
-    // when shown, takes its own line there.
+    // alone, set apart from the links by a wider gap than theirs (16 px of
+    // row gap plus 24 of margin, 40 in all): both lead home, so the mark and
+    // the navigation read as two groups. The language selector, when shown,
+    // ends the row there, pushed right, at least 16 px from the links. Where
+    // it does not fit (measured: under 342 px in Spanish, 350 in English) it
+    // wraps to its own line, still at the right. Below 700 px the menu's
+    // "Casos de estudio" and the language names shorten (ShortLabel).
     <Headroom
       retractsWithin={`${home}/work/`}
       className="site-header lg:sticky lg:top-0 lg:z-20"
     >
       <div className="rule-bleed bg-paper">
-        <div className="site-header-row page-frame flex flex-wrap items-center justify-between gap-x-8 gap-y-1 pt-4 pb-3 max-sm:justify-start max-sm:gap-x-(--spacing-module) sm:py-5 lg:content-center lg:py-0">
+        <div className="site-header-row page-frame flex flex-wrap items-center justify-between gap-x-8 gap-y-1 pt-4 pb-3 max-sm:justify-start max-sm:gap-x-(--spacing-stack) sm:py-5 lg:content-center lg:py-0">
           {/* The name is the site's identity, never marked as current. The
             logo is decorative; the name gives the link its name at every
             width, and on a phone, where only the logo shows, it is there
@@ -44,7 +49,7 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
             flex box, with no text baseline of its own to align by. */}
           <Link
             href={home}
-            className="logo-link inline-flex items-center gap-(--spacing-inline) font-semibold no-underline hover:underline"
+            className="logo-link inline-flex items-center gap-(--spacing-inline) font-semibold no-underline hover:underline max-sm:me-6"
           >
             {/* The frame is 32 px (8 base units), centred on the name's
                 24 px line; its rules grow outside that box on hover. */}
@@ -52,10 +57,10 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
             <span className="max-sm:sr-only">{site.name}</span>
           </Link>
           <nav aria-label={dict.navLabel}>
-            <ul className="site-nav flex flex-wrap gap-x-(--spacing-stack) gap-y-1 sm:gap-x-7">
+            <ul className="site-nav">
               <li>
                 <NavLink href={home} page={home} section={`${home}/work/`}>
-                  {dict.navWork}
+                  <ShortLabel short={dict.navWorkShort} full={dict.navWork} />
                 </NavLink>
               </li>
               <li>
@@ -77,7 +82,7 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
             </ul>
           </nav>
           {showLanguageToggle && (
-            <div className="max-sm:basis-full max-sm:text-right">
+            <div className="max-sm:ms-auto">
               <LanguageToggle
                 current={lang}
                 equivalents={

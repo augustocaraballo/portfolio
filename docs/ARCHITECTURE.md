@@ -198,14 +198,32 @@ versión original queda declarada como canónica.*
 ### Toggle de idioma
 
 - **Qué muestra.** Los dos idiomas, en orden fijo: "English · Español", igual en `/es`
-  y en `/en`. Nombres completos y escritos en su propio idioma, sin siglas ni banderas.
-  Los nombres y el orden viven en `languageNames` de `content/locales.ts`.
+  y en `/en`, escritos en su propio idioma y sin banderas. Nombres completos desde
+  700 px; por debajo, siglas ("EN", "ES"), porque los nombres completos no caben en la
+  fila del header (medido: en español no caben de 640 a 680 px). Los nombres, las siglas
+  y el orden viven en `languageNames` de `content/locales.ts`.
+- **Siglas accesibles** (`ShortLabel`, `components/layout/short-label.tsx`): la sigla es
+  un `<span aria-hidden="true">` y el nombre completo sigue en el HTML, oculto solo a la
+  vista por debajo de 700 px (`.short-label` / `.full-label` en `globals.css`). El nombre
+  accesible es siempre "English" o "Español", con su `lang`. Como la sigla es el inicio
+  del nombre, cumple 2.5.3 Label in Name. El mismo componente acorta "Casos de estudio" a
+  "Casos" en el menú (`navWorkShort` en `ui.ts`; en inglés, "Work" no cambia).
 - **El actual** no es enlace: es texto con `aria-current="true"`. **El otro** es un
   enlace a la misma página en ese idioma, en la misma pestaña, con `hreflang` y `lang`.
   Cada nombre lleva su `lang` (`"en"` o `"es"`), para que el lector de pantalla lo
-  pronuncie bien. El punto que los separa es decorativo (`aria-hidden`).
+  pronuncie bien.
+- **Se ve como la navegación principal**, con la misma clase `.site-nav` (`globals.css`).
+  El actual lleva la barra ocre del ítem activo (`--color-mark`, `--border-mark-width`,
+  a 0,45 em del texto). El otro va sin subrayado en reposo y con el subrayado en
+  `currentColor` con puntero o con foco de teclado, además del contorno ocre del foco.
+  Sin separador: los separa un gap propio, `--spacing-inline` (12 px), más corto que el
+  del menú y el mismo en todos los anchos. Cada uno mide al menos 24 px de ancho
+  (2.5.8). Por debajo de 640 px cierra la fila del header, a la derecha y a 16 px como
+  mínimo del menú; donde no cabe (por debajo de 342 px en español y de 350 en inglés)
+  baja a su propia línea, alineado a la derecha.
 - **Contenedor.** Un `<nav>` con nombre accesible ("Idioma" / "Language", clave
-  `languageLabel` de `ui.ts`). Va en el `<header>`, después de la navegación principal.
+  `languageLabel` de `ui.ts`), con una lista (`<ul class="site-nav">`) de dos ítems. Va
+  en el `<header>`, después de la navegación principal.
 - **Destino.** Se calcula con `content/routes.ts` y la ruta actual. En un caso,
   `/es/work/plantillas` ↔ `/en/work/templates`. Como el respaldo al español garantiza que
   la página equivalente siempre existe, el toggle nunca lleva a un 404. Si una ruta no

@@ -569,11 +569,30 @@
       transition: transform 200ms ease-out;
     }
   }
-  /* Header links: the current one carries the warm bar, not only a colour. */
-  .site-nav a {
+  /* The header's lists: the main navigation and the language selector, one
+     pattern for both. The current item carries the warm bar, not only a
+     colour; the others, no underline at rest and the ink underline with the
+     pointer or the keyboard (the ochre focus ring stays). The current
+     language is text, not a link, so the rules take a span too. */
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--spacing-stack);
+    row-gap: 0.25rem;
+  }
+  @media (width >= 40rem) {
+    .site-nav {
+      column-gap: 1.75rem;
+    }
+  }
+  .site-nav :is(a, span[aria-current]) {
     display: inline-block;
     padding-block: 0.25rem;
     text-decoration-line: none;
+  }
+  .site-nav a:focus-visible {
+    text-decoration-line: underline;
+    text-decoration-color: currentColor;
   }
   @media (hover: hover) {
     .site-nav a:hover {
@@ -581,7 +600,45 @@
       text-decoration-color: currentColor;
     }
   }
-  .site-nav a[aria-current] {
+  /* The language selector: the same pattern, its two names closer than the
+     menu's links, at every width. Each at least 24 px wide, so a code like
+     EN meets the target size on its own (WCAG 2.5.8). */
+  .site-nav.language-list {
+    column-gap: var(--spacing-inline);
+  }
+  .language-list :is(a, span[aria-current]) {
+    min-inline-size: 1.5rem;
+    text-align: center;
+  }
+  /* Header labels that shorten (ShortLabel): below 700 px the short text
+     shows and the full one stays only for screen readers, as the accessible
+     name. Measured with the full labels: the Spanish row ("Casos de estudio"
+     and "English · Español") overflows from 640 px, where the name appears
+     beside the logo, up to 680 px, and fits from 684 px with 3 px to spare;
+     700 px leaves 18, for fonts that render a little wider. English fits
+     from 412 px; one breakpoint keeps a single rule for both languages. */
+  .short-label {
+    display: none;
+  }
+  @media (width < 43.75rem) {
+    .short-label {
+      display: inline;
+    }
+    .full-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border-width: 0;
+    }
+  }
+  /* :is(a, span) keeps this rule as specific as a:hover, and it comes
+     later, so hovering the current item never turns its bar to ink. */
+  .site-nav :is(a, span)[aria-current] {
     text-decoration-line: underline;
     text-decoration-color: var(--color-mark);
     text-decoration-thickness: var(--border-mark-width);
