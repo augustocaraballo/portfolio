@@ -1,0 +1,283 @@
+---
+id: case-1
+order: 1
+title: "Reusable templates to ship banking apps without starting over"
+context: "Datamart"
+duration: "4 months"
+tags: ["Product architecture", "Design systems", "OOUX"]
+description: "I proposed turning a finished banking app into a template so it wouldn't be built twice. That architecture gave rise to a multi-brand design system."
+coverAlt: "Animation of a mode selector moving through Default, Banco Norte and Banco Cardinal while a banking app screen repaints with each bank's brand."
+---
+
+| Role | Team | My part |
+| --- | --- | --- |
+| Product Designer | Two designers and the development team | Feature design. The Figma variables aren't my work |
+
+## Summary
+
+In 2025, Datamart had two projects for two different banks, each with its own development team. The user journey, the interfaces and the logic were nearly the same. What changed was mainly the branding and some copy. Even so, each team had to build the whole app separately.
+
+I proposed turning a finished app into a reusable template, so the second team could instantiate it instead of rebuilding it.
+
+<Visual id="c1-instanciar-y-cambiar-banco" alt="The Fleet component list in Banco Cardinal's space. Business checking account opens, with a source template from Banco Norte, and switches to the Variables tab, with a table of colors and typefaces next to eight green screens. When the mode changes from Banco Norte to Banco Cardinal, the table and every screen turn magenta and change typeface." caption="The second development team starts from the app already built for the first bank and only picks its own. Every screen changes style at once.">
+
+**Pieza visual.**
+**Uno. El listado.** 2,5 s Estás dentro del espacio de un equipo, creando un flujo nuevo. En vez de empezar en blanco, aparece el listado de plantillas disponibles. Tres o cuatro filas, cada una con su nombre, una descripción de una línea y, debajo, la procedencia: de qué cuenta viene y de qué espacio. Esa línea es la que hay que cuidar, porque es lo que le dice al lector que esto lo hizo otro equipo. El cursor recorre la lista y elige **Solicitud de cuenta corriente**. Clic.
+**Dos. Llega entera.** 2 s El canvas se llena. Aparecen las pantallas de la aplicación conectadas entre sí, con sus cables. Entre Registro y Evaluación hay un nodo cerrado, con el mismo aspecto que los demás. Es el OTP. Nadie lo nota todavía. No es un esqueleto ni un punto de partida. Es una aplicación terminada, con su lógica dentro. Pausa de dos segundos para que el ojo registre que llegó completa.
+**Tres. Cambia de banco.** 3 s Cambia el encuadre, el único cambio de vista del vídeo. De los cables a la galería: las pantallas en cuadrícula, grandes, todas visibles. A un lado, el panel de variables. El cursor abre el selector de modo, donde se lee el nombre del banco actual, y elige el otro. Toda la cuadrícula se repinta a la vez. Colores y textos cambian en todas las pantallas al mismo tiempo, sin que nadie abra ninguna. Medio segundo de reposo al final para que el ojo confirme que cambiaron todas.
+
+**Punch-in**
+**Momento uno, el listado.** Un punch-in suave sobre la tarjeta que el cursor elige, justo en el clic. Lo que tiene que quedar legible es la línea de procedencia, porque es lo que dice que la plantilla la hizo otro equipo. Sin ese zoom, esa línea es texto pequeño que nadie lee.
+**Momento dos, el flujo llega entero.** Sin zoom. Aquí lo importante es ver el conjunto, y ampliar destruiría el golpe.
+**Momento tres, el cambio de marca.** Tampoco. El cambio de encuadre del canvas a la galería ya es el zoom, hecho en el diseño. Si encima amplías, pierdes la cuadrícula completa y el lector deja de ver que cambiaron todas.
+
+![p1_storyboard_aplicacion_entera_y_cambio_de_banco.svg](case-1/p1_storyboard_aplicacion_entera_y_cambio_de_banco.svg)
+
+</Visual>
+
+<Reasoning>
+
+## How I approached it
+
+### The challenge
+
+Two teams were building the same app in parallel for two banks. Delivery was a few weeks away, and keeping both teams on the same work cost money. To fix it, tech leadership proposed building a theme editor inside our tool.
+
+### What I did
+
+I started from the business problem, not from the reference we were given. I brought an object and relationship model so the first conversation was about architecture, not interfaces.
+
+### What we found
+
+A theming system didn't remove work. It added work. It had to be built, maintained and applied again for every bank. The repeated work was never the colors and copy. It was rewriting the logic inside the low-code tool.
+
+</Reasoning>
+
+<Results>
+
+## Results
+
+### Before
+
+The same app was built twice, once per bank.
+
+### After
+
+It was built once, as a template, and both apps came from it.
+
+### Over time
+
+Templates helped ship apps faster and at lower cost. They gave rise to a modular, white-label design system.
+
+</Results>
+
+<Part label="The same app twice">
+
+## The tool
+
+Fleet was the tool Datamart used to build the logic of its apps. The visual layer came from Quest, a vendor that turned Figma designs into React code. Quest went bankrupt and announced it was shutting down the service, so Datamart built a replacement. It was called Fleet UI.
+
+In Fleet UI, an app wasn't a set of loose screens. It was a flow, a canvas where each screen connected to the next based on what the user did.
+
+<Visual id="c1-flujo-en-fleet-ui" alt="The Fleet canvas with the Business checking account flow, panning from left to right. Connections link the screens from Start to End, and in the middle a decision node opens two paths, one to the offer and one to a decline modal." caption="An app in Fleet UI. Each screen is pulled from Figma and added as a node, and the connections define how the user moves from one to the next.">
+
+**Pieza visual.** El canvas con una aplicación entera, vista desde lejos. Seis o siete nodos de pantalla conectados con cables, de izquierda a derecha, y una bifurcación en algún punto con un nodo de decisión que abre dos caminos.
+**Nombres genéricos en los nodos.**  es **solicitud de cuenta corriente para persona natural**, Registro, OTP, Evaluación y Firma, en ese orden y con ese aspecto. El OTP cerrado, igual que los demás. En la unidad 3 el lector todavía no sabe qué es una plantilla, y así debe ser.
+**Zoom lejano a propósito.** Nada de detalle dentro de los nodos. Lo que tiene que quedar es la topología, los cables y la bifurcación. Si se ve el contenido de las pantallas, el lector mira las pantallas en vez de las conexiones.
+**Ahora es un video.** La vista recorre el flujo de izquierda a derecha, de la Entrada a la Salida.
+
+![p0_flujo_solicitud_cuenta_corriente_en_fleet_ui.svg](case-1/p0_flujo_solicitud_cuenta_corriente_en_fleet_ui.svg)
+
+</Visual>
+
+Fleet UI had to classify what it pulled from Figma, and that classification didn't exist. I opened Figma files of apps built with Quest and audited their components. Quest had enforced a strict naming convention based on atomic design, and I turned it into Fleet's component classification.
+
+<Visual id="c1-auditoria-de-layers" caption="Figma components named with Quest's convention come into Fleet as three types. Basic for atoms, Composite for groups like forms and Screen for screens.">
+
+**Pieza visual.** Dos columnas y unas líneas que las cruzan. A la izquierda, un fragmento del panel de layers de Figma con un árbol pequeño y nombres monoespaciados, del estilo `ScreenRegistro` conteniendo `FormRegistro`, y dentro de ese los elementos sueltos. A la derecha, el listado de componentes de Fleet UI con esos mismos nombres, cada uno con su badge de tipo (screen, compuesto, basic) y su icono. Las líneas conectan cada layer con el tipo que le tocó.
+
+</Visual>
+
+Two people with different perspectives looked at what Fleet UI generated. The designer, who knew how they had built their components in Figma, and the developer, who would add logic on top. I designed Fleet's node tree as a mirror of the Figma layers, so both saw the same structure and meant the same thing.
+
+<Visual id="c1-arbol-espejo-de-layers" alt="The ScreenRegister editor in Fleet, in three panels, with the node tree on the left, the sign-up screen in the center and its props, hooks and lifecycle on the right. As the cursor moves over the tree, each node gets a blue outline on the screen. When ButtonContinue is selected, the Continue button is highlighted and the panel shows its props and triggers." caption="Selecting a node in the tree highlights it in the viewer, and the right panel shows what can be configured.">
+
+**Pieza visual.** Un vídeo mudo, en bucle, del editor. Tres paneles. A la izquierda el árbol de nodos, en el centro el visualizador con el componente renderizado, a la derecha el panel de propiedades. El cursor toca un nodo en el árbol. Ese nodo se resalta con un contorno en el visualizador y el panel de la derecha cambia y pasa a mostrar lo que se puede editar de ese nodo.
+
+**punch-in**
+**Uno solo, sobre el panel derecho**,
+El clic ocurre y los tres paneles reaccionan a la vez. Ahí no se toca nada: encuadre completo, alrededor de un segundo de reposo para que el ojo registre las dos reacciones.Después, con la selección ya hecha y quieta, entra el zoom sobre el panel derecho. Un segundo y medio. Y vuelve al encuadre completo antes de que el bucle reinicie.
+Si vas a hacer punch-in sobre ese panel, el panel tiene que existir con contenido suficiente. No basta con un rectángulo gris con dos líneas: necesita etiquetas reconocibles, y `onClick` entre ellas. Es de las pocas cosas del prototipo del caso 1 que conviene dibujar con detalle, precisamente porque hay un zoom que la va a enseñar de cerca.
+
+</Visual>
+
+## What was asked for wasn't the problem
+
+Fleet UI generated the code, but it still didn't solve the cost of building the same app twice with two different teams.
+
+Tech leadership suggested we copy a platform that applies visual themes to an already built product, and asked us to build something similar inside Fleet.
+
+I disagreed. Fleet UI existed so developers could stop tweaking styles and focus on logic. A theme editor would hand them back exactly that work, and that's what didn't add up for me.
+
+<Visual id="c1-estilos-vs-logica" caption="A theme editor only changes the styles. It's the tip of the iceberg." alt="An iceberg with “Styles” above the water and “Logic” below it, with React code scrolling nonstop.">
+
+**Pieza visual.** **Qué muestra.** Dos bloques enfrentados, del mismo tamaño, sin que ninguno parezca el correcto.A la izquierda, lo que resolvía la propuesta que llegó: los estilos de un producto ya construido. Colores, tipografías, radios. Poco, y fácil de ver de un vistazo.A la derecha, lo que de verdad costaba: construir la aplicación entera dos veces. El flujo, sus pantallas, sus eventos, sus condiciones.**Lo que tiene que entenderse.** Que la propuesta atacaba una parte pequeña del gasto. No que fuera mala, sino que no era ahí.
+
+![p4_bancos_estilos_vs_componentes_logica_eventos.svg](case-1/p4_bancos_estilos_vs_componentes_logica_eventos.svg)
+
+</Visual>
+
+</Part>
+
+<Part label="The template">
+
+## The real work
+
+I spent the next two days understanding the problem. I found that the work in Fleet UI wasn't generating the components. It was the interaction between them. The scripts, the events, the conditions. That was what got rebuilt from scratch every time.
+
+The inspiration came from two things I already used every day, Figma components and JavaScript variables.
+
+<Visual id="c1-componentes-de-figma" caption="Figma components and their instances." alt="In Figma, the layers panel and three cards that read “Abre tu cuenta corriente” (Open your checking account). The main component and two instances that change the color, the typeface and the button text.">
+
+![Screenshot 2026-09-19 at 1.04.20 PM.png](case-1/Screenshot_2026-09-19_at_1.04.20_PM.png)
+
+</Visual>
+
+<Visual id="c1-variables-de-javascript" caption="JavaScript variables." alt="JavaScript code that stores a button's text and color for Banco Norte in two variables, then replaces them with Banco Cardinal's.">
+
+![Screenshot 2026-09-19 at 1.04.27 PM.png](case-1/Screenshot_2026-09-19_at_1.04.27_PM.png)
+
+</Visual>
+
+Both have something in common. An instance inherits everything from its main component, and a variable holds a value that gets replaced later. For Fleet, I pictured already built apps that could be instantiated, where teams only changed their values and didn't have to worry about the rest.
+
+## When everyone said no
+
+We had a meeting where I brought my proposal as an object and relationship model. I had to explain how a flow built in Fleet UI was shared as a template and what happened when another team instantiated it. I wasn't validating an interface. I was validating whether the template model could work inside Fleet's architecture. If the idea didn't land, I wanted to fail cheap.
+
+<Visual id="c1-diagrama-de-la-reunion" alt="A diagram of related tables in two spaces. In team A's, Flow, Screen, Component and Variable, chained one to many. In the middle, Template. In team B's, Instance and Value, with a dotted line from Variable to Value." caption="The diagram I brought to the meeting. A flow from team A is marked as a template. Team B instantiates it and only changes the values of its variables.">
+
+**Pieza visual.
+Qué muestra.**
+El diagrama de tablas relacionales que llevé a la reunión, sin pulir. Un flujo marcado como plantilla, otros equipos instanciándola, y los valores que cambian en cada instancia. Lo que tiene que entenderse: que es un diagrama de relaciones, no una pantalla. El error tenía que salir barato.
+
+![p5_diagrama_feo_con_composabilidad.svg](case-1/p5_diagrama_feo_con_composabilidad.svg)
+
+</Visual>
+
+There was a long silence, then these reactions.
+
+| Who | How they reacted |
+| --- | --- |
+| Enterprise architect | The kindest one. "We'd have to think about it" |
+| PO | I couldn't get it across to them |
+| Front-end architect | Said no, that it was "really weird" |
+| Tech leadership | A flat no. A few minutes later, "wait" |
+
+That "wait" was the only thing that wasn't a no. Tech leadership started reasoning through it out loud and wanted to discuss it with other roles. The next day I explained the proposal again in front of more people. Tech leadership defended it better than I did, and from there it moved forward.
+
+## The template is a flow
+
+Over the following weeks I designed how a template was created, how it was published and how another team instantiated it. The first question was what kind of entity a template would be. Fleet already had its own, the flow, the screen and the composite or basic component, and one more could be added. I argued for adding none. A template would be the same flow, with the ability to be shared with other teams.
+
+That's why a template worked like a Lego brick that could go inside another or hold others inside it. It could sit as one more node in another flow, or bring other templates together inside it.
+
+The architects struggled to see it at first, but it meant a team could turn a small, well-iterated flow into a template and reuse it inside different apps. That made app production scalable and modular.
+
+<Visual id="c1-otp-como-nodo" alt="The Fleet canvas with a gap between ScreenRegister and ScreenEvaluation. An empty node is added, and a panel on the right asks to choose a component, with one error and two warnings. When SMS OTP is chosen, the node fills with ScreenOtp and ModalOtpError and connects to the screens on each side. At the end the view zooms out to show the whole flow." caption="The developer adds the OTP another team built as one more node in the app. It arrives with its screen and error modal already solved.">
+
+**Pieza visual.**
+
+**Diferencias con P1**
+En P1 la plantilla **es** la aplicación. En P8 la plantilla es **un paso** de esa aplicación.
+En P1 cambias de encuadre. Aquí la cámara no se mueve.
+En P1 el protagonista es el color. Aquí son los cables.
+
+**Uno. El flujo en construcción.** 2,5 s
+El canvas del equipo que está armando la Solicitud de cuenta corriente. Registro de empresa a la izquierda, Evaluación a la derecha, sin conectar. El cursor usa añadir nodo y elige la plantilla de OTP. El nodo aparece en el hueco, con el mismo aspecto que los otros dos.
+**Dos. Se abre y es un flujo.** 2 s
+Doble clic. El nodo se expande y se ve lo que trae: la pantalla de ingresar el código, una salida de éxito, y otra de demasiados intentos que pide volver a intentarlo más tarde. Un segundo quieto. Lo que el lector tiene que entender: ese nodo es un flujo entero, con sus errores ya resueltos por otro equipo.
+**Tres. Se cierra.** 1 s
+**Cuatro. Se conecta.** 2,5 s
+Un cable sale de Registro y entra en el OTP. Otro sale de la salida de éxito del OTP y llega a Evaluación. Se dibujan despacio, uno después del otro. Lo que el lector tiene que entender: un paso completo de la aplicación se resolvió con dos cables.
+**Reposo.** 1,5 s.
+
+**Lo que arruina esta pieza**
+**Que el nodo del OTP se vea distinto a los demás.
+Que alguien toque algo dentro del OTP.** Se abre para mirar, no para editar.
+**Que los cables aparezcan de golpe.** Son el protagonista del momento cuatro.
+**Que la salida de error se conecte a algo.** Termina dentro del OTP.
+**Que las pantallas no sean las mismas de P1.** Mismos nombres, mismo estilo, mismos bancos ficticios. Si el lector no reconoce la aplicación, pierdes el eco entre los dos
+**usar punch ins**
+
+![p8_storyboard_otp_como_nodo.svg](case-1/p8_storyboard_otp_como_nodo.svg)
+
+</Visual>
+
+## Trusting another team
+
+Turning a flow into a template let you edit its styles and copy and publish it. Publishing meant choosing a version, and each one carried its own description in Markdown. The team proposed that part. That way, whoever instantiated the template knew exactly what they were choosing. Versions also protected them. If the team that created the template published a new one, their instance didn't change.
+
+<Visual id="c1-modal-instanciar" alt="The Fleet component list in Banco Cardinal's Squad Cuentas space. In the Create component modal, Instantiate template is chosen, then Banco Norte's Business checking account template and then its v2.0 version, with the version description on the right. After a loading message, the template appears first in the list." caption="A Banco Cardinal team instantiates a template built by a Banco Norte team. It picks the version, and the app appears in its list.">
+
+**Pieza visual.**
+
+**Tres columnas dentro de un modal.** Plantillas a la izquierda, versiones en el centro, descripción a la derecha. Se lee de izquierda a derecha en el mismo orden en que se decide.
+**Plantillas.** Tres filas con nombre y procedencia. Seleccionada, la Solicitud de cuenta corriente, para que el lector la reconozca de P1, P0 y P8.
+**Versiones.** Solo las publicadas, con número y fecha. Una seleccionada, no la más reciente. Eso dice sin palabras que elegir versión es una decisión y no un automatismo.
+**Descripción.** El Markdown renderizado: un título y una lista corta de lo que incluye esa versión. Con que se lean tres o cuatro líneas basta.
+**Botón de instanciar**, abajo a la derecha, sin pulsar.
+
+![p9_modal_instanciar_plantilla_boceto.svg](case-1/p9_modal_instanciar_plantilla_boceto.svg)
+
+</Visual>
+
+## Two banks, one template
+
+While the template architecture was being built, a team sat blocked waiting for it. In several meetings they asked when it would be ready. What was left was how a template's styles and copy changed so each instance shipped with its bank's branding. Fleet UI already synced with Figma to generate the components, so the natural step was to test whether it could also read its variables. The first tests used an OTP flow. Another designer created two variable collections, data and styles, with one mode per bank.
+
+To reflect that in Fleet, I designed the variables tab with a mode selector that mirrored Figma. Once everything synced, the two apps shipped as instances of the same template, each with its bank's brand.
+
+<Visual id="c1-espejo-de-variables" caption="The same variable collection in Figma and in Fleet. Figma shows every mode at once. Fleet shows one and keeps the default value as a reference.">
+
+![u8_espejo_variables_figma_fleet_boceto.svg](case-1/u8_espejo_variables_figma_fleet_boceto.svg)
+
+</Visual>
+
+Over the following year, the template architecture became the foundation for production. The variables from those first tests ended up as the company's multi-brand design system. New client projects were assembled from templates and started selling as plug-and-play apps, nearly ready to install and adapt to each bank.
+
+I didn't plan it that way. I solved the problem in front of us. The company going all in on that architecture was an outcome I didn't anticipate.
+
+<Visual id="c1-plug-and-play" alt="A top-to-bottom diagram. “Two nearly identical apps” leads to “Template architecture”, which reaches “Plug-and-play apps” by two paths, one direct and one through “Figma variables” and “Multi-brand design system”.">
+
+![p10_version_vertical_movil.svg](case-1/p10_version_vertical_movil.svg)
+
+</Visual>
+
+</Part>
+
+<Part label="Every product is different">
+
+## Choosing what to sign up for
+
+In digital applications for financial products, some steps are the same at any bank, like sign-up or underwriting a business. Each step was a template and worked for every new bank without redesigning anything.
+
+The step of choosing what to sign up for, though, depended on each bank. The template that handled it was built for one that sold point-of-sale terminals, where you pick several and the price recalculates. For a bank offering a business checking account, that step is reading a single offer and accepting it.
+
+When a new bank came in, the product selection template was already in production. The natural move was to reuse it, since the app had been sold as plug and play. But one of its pieces was tailored to the bank that sold terminals. The new bank's designers wanted to replace it entirely, and they were right. We ended up maintaining two versions so different they were almost two separate templates.
+
+<Visual id="c1-dos-versiones-plantilla" alt="Two screens side by side. On the left, Banco Cardinal's Card terminals for merchants, with three terminals chosen by quantity, each with its monthly rent, a total and a magenta Continue button. On the right, Banco Norte's Business checking account, with a single offer, Business Checking Account, and a green Continue button." caption="The difference between signing up for merchant card terminals and for a business checking account. In one you choose several products. In the other you accept a single offer.">
+
+![p11_misma_plantilla_dos_versiones_boceto.svg](case-1/p11_misma_plantilla_dos_versiones_boceto.svg)
+
+</Visual>
+
+Today, before turning the choice of what to sign up for into a template, I'd run a comparative analysis of how signing up works across several banks, to start from what they have in common and not from one bank's rules.
+
+A white-label system can standardize what's the same at any bank, but not what each one sells. Signing up, being evaluated and getting an answer is the same experience everywhere. Choosing what to sign up for isn't, and the template for that choice was built on the rules and user experience of a single bank.
+
+</Part>
+
+---
+
+The images in this case study are recreations built from scratch with fictional data and brands. I don't keep files from my work at Datamart. By my own choice, I didn't take any company material with me.

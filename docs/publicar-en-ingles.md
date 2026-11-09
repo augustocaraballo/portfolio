@@ -5,21 +5,21 @@ Lo que tiene que estar listo el día que publique la versión en inglés. Hasta 
 
 - [ ] Practicar los tres casos por escrito y en voz alta hasta poder explicarlos y
       defenderlos en inglés.
-- [ ] Traducir los tres casos y el About: `content/en/cases/case-1.mdx`, `case-2.mdx`,
+- [x] Traducir los tres casos y el About: `content/en/cases/case-1.mdx`, `case-2.mdx`,
       `case-3.mdx` y `content/en/about.mdx`.
-- [ ] Traducir los rótulos de los grupos (`<Part label="…">`, propios de cada caso: tres
+- [x] Traducir los rótulos de los grupos (`<Part label="…">`, propios de cada caso: tres
       por caso) junto con los casos.
-- [ ] Poner los títulos en inglés (abajo, ya aprobados) en el `title` de cada caso.
-- [ ] Escribir la duración en inglés en el frontmatter de cada caso (`duration`, hoy
+- [x] Poner los títulos en inglés (abajo, ya aprobados) en el `title` de cada caso.
+- [x] Escribir la duración en inglés en el frontmatter de cada caso (`duration`, hoy
       "4 meses", "2 meses" y "4 meses"): se ve en la ficha y junto al contexto en el
       índice del inicio. Por ejemplo, "4 months".
-- [ ] Traducir el `coverAlt` de los tres casos (el texto alternativo de la portada, en
+- [x] Traducir el `coverAlt` de los tres casos (el texto alternativo de la portada, en
       el frontmatter): hoy solo existe en español.
-- [ ] Escribir las descriptions en inglés (campo `description` del frontmatter) y revisar
+- [x] Escribir las descriptions en inglés (campo `description` del frontmatter) y revisar
       las de español junto con ellas.
 - [ ] Textos de interfaz en inglés, sin pendientes: ningún `pending()` en
-      `content/en/ui.ts`.
-- [ ] La bienvenida en inglés, sin pendientes en `content/en/home.ts`: el rótulo, el
+      `content/en/ui.ts`. Solo queda `consentNotice`, pendiente también en español.
+- [x] La bienvenida en inglés, sin pendientes en `content/en/home.ts`: el rótulo, el
       título y el resumen. En español: "Te doy la bienvenida", "Soy Augusto, Product
       Designer" y "Cinco años en fintech B2B me llevaron a diseñar las herramientas con
       las que otros construyen."
@@ -34,7 +34,9 @@ Aprobados por Augusto: van al campo `title` del frontmatter de cada caso en ingl
 cuando exista su MDX.
 
 - **case-1:** Reusable templates to ship banking apps without starting over
-- **case-2:** A Claude skill that turns a bank's brand into a design theme in hours
+- **case-2:** A skill that turns a bank's styles into Figma variables (2026-11-07: traduce el
+  título actual en español; reemplaza "A Claude skill that turns a bank's brand into a design
+  theme in hours", que traducía el título anterior)
 - **case-3:** A configurator that lets PMs set up each back office without engineering
 
 ## Borradores de las descriptions en inglés

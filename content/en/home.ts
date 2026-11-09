@@ -1,11 +1,8 @@
 import type { Home } from "../home";
-import { pending } from "../pending";
 
 export const home: Home = {
-  eyebrow: pending("rótulo de la bienvenida, encima del título"),
-  title: {
-    name: pending("nombre en el título de la bienvenida (el h1 del inicio)"),
-    role: pending("rol en el título de la bienvenida, en su propia línea"),
-  },
-  summary: pending("resumen de la bienvenida, un párrafo"),
+  eyebrow: "Hi!",
+  title: { name: "I'm Augusto Caraballo,", role: "Product Designer" },
+  summary:
+    "Five years in B2B fintech led me to design the tools others build with.",
 };
