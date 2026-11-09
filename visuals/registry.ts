@@ -278,7 +278,7 @@ const pieces = {
     kind: "image",
     source: { es: c1EspejoDeVariables, en: c1EspejoDeVariablesEn },
     mobile: {
-      ratio: "360/667",
+      ratio: "9/17",
       source: {
         es: c1EspejoDeVariablesMobile,
         en: c1EspejoDeVariablesMobileEn,
@@ -301,7 +301,7 @@ const pieces = {
   "c2-skill-a-modo-figma": {},
   "c2-contexto-de-la-skill": {
     kind: "video",
-    ratio: "383/210",
+    ratio: "383/196",
     source: {
       es: {
         mp4: "/media/case-2/c2-contexto-de-la-skill.mp4",
@@ -336,7 +336,7 @@ const pieces = {
   },
   "c2-cadena-de-publicacion": {
     kind: "video",
-    ratio: "383/210",
+    ratio: "766/409",
     source: {
       es: {
         mp4: "/media/case-2/c2-cadena-de-publicacion.mp4",
@@ -432,7 +432,7 @@ const pieces = {
   },
   "c3-etapas-y-estados": {
     kind: "video",
-    ratio: "383/150",
+    ratio: "766/297",
     source: {
       es: {
         mp4: "/media/case-3/c3-etapas-y-estados.mp4",
