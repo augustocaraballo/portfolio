@@ -13,12 +13,17 @@ import c1PortadaPoster from "./assets/case-1/c1-portada-poster.png";
 import c1ComponentesDeFigma from "./assets/case-1/c1-componentes-de-figma.png";
 import c1ComponentesDeFigmaMobile from "./assets/case-1/c1-componentes-de-figma-mobile.png";
 import c1DiagramaDeLaReunion from "./assets/case-1/c1-diagrama-de-la-reunion.svg";
+import c1DiagramaDeLaReunionEn from "./assets/case-1/en/c1-diagrama-de-la-reunion.svg";
 import c1EstilosVsLogicaPoster from "./assets/case-1/c1-estilos-vs-logica-poster.png";
+import c1EstilosVsLogicaEnPoster from "./assets/case-1/en/c1-estilos-vs-logica-poster.png";
 import c1EstilosVsLogicaMobilePoster from "./assets/case-1/c1-estilos-vs-logica-mobile-poster.png";
 import c1PlugAndPlayPoster from "./assets/case-1/c1-plug-and-play-poster.png";
 import c1PlugAndPlayMobilePoster from "./assets/case-1/c1-plug-and-play-mobile-poster.png";
+import c1EstilosVsLogicaMobileEnPoster from "./assets/case-1/en/c1-estilos-vs-logica-mobile-poster.png";
 import c1VariablesDeJavascript from "./assets/case-1/c1-variables-de-javascript.svg";
+import c1VariablesDeJavascriptEn from "./assets/case-1/en/c1-variables-de-javascript.svg";
 import c1VariablesDeJavascriptMobile from "./assets/case-1/c1-variables-de-javascript-mobile.svg";
+import c1VariablesDeJavascriptMobileEn from "./assets/case-1/en/c1-variables-de-javascript-mobile.svg";
 import c1InstanciarYCambiarBancoPoster from "./assets/case-1/c1-instanciar-y-cambiar-banco-poster.png";
 import c1InstanciarYCambiarBancoEnPoster from "./assets/case-1/en/c1-instanciar-y-cambiar-banco-poster.png";
 import c1FlujoEnFleetUiPoster from "./assets/case-1/c1-flujo-en-fleet-ui-poster.png";
@@ -33,11 +38,17 @@ import c1DosVersionesPlantilla from "./assets/case-1/c1-dos-versiones-plantilla.
 import c2PortadaPoster from "./assets/case-2/c2-portada-poster.png";
 import c2PortadaStill from "./assets/case-2/c2-portada-still.png";
 import c2CadenaDePublicacionPoster from "./assets/case-2/c2-cadena-de-publicacion-poster.png";
+import c2CadenaDePublicacionEnPoster from "./assets/case-2/en/c2-cadena-de-publicacion-poster.png";
 import c2CadenaDePublicacionMobilePoster from "./assets/case-2/c2-cadena-de-publicacion-mobile-poster.png";
+import c2CadenaDePublicacionMobileEnPoster from "./assets/case-2/en/c2-cadena-de-publicacion-mobile-poster.png";
 import c2ContextoDeLaSkillPoster from "./assets/case-2/c2-contexto-de-la-skill-poster.png";
+import c2ContextoDeLaSkillEnPoster from "./assets/case-2/en/c2-contexto-de-la-skill-poster.png";
 import c2ContextoDeLaSkillMobilePoster from "./assets/case-2/c2-contexto-de-la-skill-mobile-poster.png";
+import c2ContextoDeLaSkillMobileEnPoster from "./assets/case-2/en/c2-contexto-de-la-skill-mobile-poster.png";
 import c2Restricciones from "./assets/case-2/c2-restricciones.svg";
+import c2RestriccionesEn from "./assets/case-2/en/c2-restricciones.svg";
 import c2RestriccionesMobile from "./assets/case-2/c2-restricciones-mobile.svg";
+import c2RestriccionesMobileEn from "./assets/case-2/en/c2-restricciones-mobile.svg";
 import c3PortadaPoster from "./assets/case-3/c3-portada-poster.png";
 import c3PortadaDarkPoster from "./assets/case-3/c3-portada-dark-poster.png";
 import c3PortadaStill from "./assets/case-3/c3-portada-still.png";
@@ -45,7 +56,9 @@ import c3PortadaDarkStill from "./assets/case-3/c3-portada-dark-still.png";
 import c3BackofficeChile from "./assets/case-3/c3-backoffice-chile.png";
 import c3BackofficeChileEn from "./assets/case-3/en/c3-backoffice-chile.png";
 import c3EtapasYEstadosPoster from "./assets/case-3/c3-etapas-y-estados-poster.png";
+import c3EtapasYEstadosEnPoster from "./assets/case-3/en/c3-etapas-y-estados-poster.png";
 import c3EtapasYEstadosMobilePoster from "./assets/case-3/c3-etapas-y-estados-mobile-poster.png";
+import c3EtapasYEstadosMobileEnPoster from "./assets/case-3/en/c3-etapas-y-estados-mobile-poster.png";
 import c3EstilosDeEtapaPoster from "./assets/case-3/c3-estilos-de-etapa-poster.png";
 import c3EstilosDeEtapaEnPoster from "./assets/case-3/en/c3-estilos-de-etapa-poster.png";
 import c3PanelDeColumnaPoster from "./assets/case-3/c3-panel-de-columna-poster.png";
@@ -55,7 +68,9 @@ import c3PestanasDelDetalleEnPoster from "./assets/case-3/en/c3-pestanas-del-det
 import c3TresPanelesPoster from "./assets/case-3/c3-tres-paneles-poster.png";
 import c3TresPanelesEnPoster from "./assets/case-3/en/c3-tres-paneles-poster.png";
 import c3OrigenDeLosDatos from "./assets/case-3/c3-origen-de-los-datos.svg";
+import c3OrigenDeLosDatosEn from "./assets/case-3/en/c3-origen-de-los-datos.svg";
 import c3OrigenDeLosDatosMobile from "./assets/case-3/c3-origen-de-los-datos-mobile.svg";
+import c3OrigenDeLosDatosMobileEn from "./assets/case-3/en/c3-origen-de-los-datos-mobile.svg";
 import type { CoverEntry, VisualEntry } from "./types";
 
 // Every <Visual> in the MDX has one entry here, in the order the pages use
@@ -181,14 +196,26 @@ const pieces = {
     kind: "video",
     ratio: "383/224",
     source: {
-      mp4: "/media/case-1/c1-estilos-vs-logica.mp4",
-      poster: c1EstilosVsLogicaPoster,
+      es: {
+        mp4: "/media/case-1/c1-estilos-vs-logica.mp4",
+        poster: c1EstilosVsLogicaPoster,
+      },
+      en: {
+        mp4: "/media/case-1/en/c1-estilos-vs-logica.mp4",
+        poster: c1EstilosVsLogicaEnPoster,
+      },
     },
     mobile: {
       ratio: "1/1",
       source: {
-        mp4: "/media/case-1/c1-estilos-vs-logica-mobile.mp4",
-        poster: c1EstilosVsLogicaMobilePoster,
+        es: {
+          mp4: "/media/case-1/c1-estilos-vs-logica-mobile.mp4",
+          poster: c1EstilosVsLogicaMobilePoster,
+        },
+        en: {
+          mp4: "/media/case-1/en/c1-estilos-vs-logica-mobile.mp4",
+          poster: c1EstilosVsLogicaMobileEnPoster,
+        },
       },
     },
   },
@@ -199,10 +226,19 @@ const pieces = {
   },
   "c1-variables-de-javascript": {
     kind: "image",
-    source: c1VariablesDeJavascript,
-    mobile: { ratio: "1/1", source: c1VariablesDeJavascriptMobile },
+    source: { es: c1VariablesDeJavascript, en: c1VariablesDeJavascriptEn },
+    mobile: {
+      ratio: "1/1",
+      source: {
+        es: c1VariablesDeJavascriptMobile,
+        en: c1VariablesDeJavascriptMobileEn,
+      },
+    },
   },
-  "c1-diagrama-de-la-reunion": { kind: "image", source: c1DiagramaDeLaReunion },
+  "c1-diagrama-de-la-reunion": {
+    kind: "image",
+    source: { es: c1DiagramaDeLaReunion, en: c1DiagramaDeLaReunionEn },
+  },
   "c1-otp-como-nodo": {
     kind: "video",
     ratio: "20/13",
@@ -257,34 +293,61 @@ const pieces = {
     kind: "video",
     ratio: "383/210",
     source: {
-      mp4: "/media/case-2/c2-contexto-de-la-skill.mp4",
-      poster: c2ContextoDeLaSkillPoster,
+      es: {
+        mp4: "/media/case-2/c2-contexto-de-la-skill.mp4",
+        poster: c2ContextoDeLaSkillPoster,
+      },
+      en: {
+        mp4: "/media/case-2/en/c2-contexto-de-la-skill.mp4",
+        poster: c2ContextoDeLaSkillEnPoster,
+      },
     },
     mobile: {
       ratio: "360/683",
       source: {
-        mp4: "/media/case-2/c2-contexto-de-la-skill-mobile.mp4",
-        poster: c2ContextoDeLaSkillMobilePoster,
+        es: {
+          mp4: "/media/case-2/c2-contexto-de-la-skill-mobile.mp4",
+          poster: c2ContextoDeLaSkillMobilePoster,
+        },
+        en: {
+          mp4: "/media/case-2/en/c2-contexto-de-la-skill-mobile.mp4",
+          poster: c2ContextoDeLaSkillMobileEnPoster,
+        },
       },
     },
   },
   "c2-restricciones": {
     kind: "image",
-    source: c2Restricciones,
-    mobile: { ratio: "180/203", source: c2RestriccionesMobile },
+    source: { es: c2Restricciones, en: c2RestriccionesEn },
+    mobile: {
+      ratio: "180/203",
+      source: { es: c2RestriccionesMobile, en: c2RestriccionesMobileEn },
+    },
   },
   "c2-cadena-de-publicacion": {
     kind: "video",
     ratio: "383/210",
     source: {
-      mp4: "/media/case-2/c2-cadena-de-publicacion.mp4",
-      poster: c2CadenaDePublicacionPoster,
+      es: {
+        mp4: "/media/case-2/c2-cadena-de-publicacion.mp4",
+        poster: c2CadenaDePublicacionPoster,
+      },
+      en: {
+        mp4: "/media/case-2/en/c2-cadena-de-publicacion.mp4",
+        poster: c2CadenaDePublicacionEnPoster,
+      },
     },
     mobile: {
       ratio: "45/53",
       source: {
-        mp4: "/media/case-2/c2-cadena-de-publicacion-mobile.mp4",
-        poster: c2CadenaDePublicacionMobilePoster,
+        es: {
+          mp4: "/media/case-2/c2-cadena-de-publicacion-mobile.mp4",
+          poster: c2CadenaDePublicacionMobilePoster,
+        },
+        en: {
+          mp4: "/media/case-2/en/c2-cadena-de-publicacion-mobile.mp4",
+          poster: c2CadenaDePublicacionMobileEnPoster,
+        },
       },
     },
   },
@@ -305,8 +368,11 @@ const pieces = {
   },
   "c3-origen-de-los-datos": {
     kind: "image",
-    source: c3OrigenDeLosDatos,
-    mobile: { ratio: "180/353", source: c3OrigenDeLosDatosMobile },
+    source: { es: c3OrigenDeLosDatos, en: c3OrigenDeLosDatosEn },
+    mobile: {
+      ratio: "180/353",
+      source: { es: c3OrigenDeLosDatosMobile, en: c3OrigenDeLosDatosMobileEn },
+    },
   },
   "c3-backoffice-chile": {
     kind: "image",
@@ -358,14 +424,26 @@ const pieces = {
     kind: "video",
     ratio: "383/150",
     source: {
-      mp4: "/media/case-3/c3-etapas-y-estados.mp4",
-      poster: c3EtapasYEstadosPoster,
+      es: {
+        mp4: "/media/case-3/c3-etapas-y-estados.mp4",
+        poster: c3EtapasYEstadosPoster,
+      },
+      en: {
+        mp4: "/media/case-3/en/c3-etapas-y-estados.mp4",
+        poster: c3EtapasYEstadosEnPoster,
+      },
     },
     mobile: {
       ratio: "45/59",
       source: {
-        mp4: "/media/case-3/c3-etapas-y-estados-mobile.mp4",
-        poster: c3EtapasYEstadosMobilePoster,
+        es: {
+          mp4: "/media/case-3/c3-etapas-y-estados-mobile.mp4",
+          poster: c3EtapasYEstadosMobilePoster,
+        },
+        en: {
+          mp4: "/media/case-3/en/c3-etapas-y-estados-mobile.mp4",
+          poster: c3EtapasYEstadosMobileEnPoster,
+        },
       },
     },
   },

@@ -34,6 +34,16 @@ Lo que tiene que estar listo el día que publique la versión en inglés. Hasta 
         `c1-arbol-espejo-de-layers`, `c1-otp-como-nodo`, `c1-modal-instanciar`,
         `c3-tres-paneles`, `c3-backoffice-chile`, `c3-panel-de-columna`,
         `c3-pestanas-del-detalle` y `c3-estilos-de-etapa`.
+      - [x] Se queda en español a propósito (2026-11-08): `c1-componentes-de-figma`
+        ("Abre tu cuenta corriente"). Es una captura de Figma; el alt en inglés cita el
+        texto en español y lo traduce entre paréntesis.
+      - [x] En inglés en `/en` (2026-11-08), exportados de Figma con el mismo tamaño que
+        el español (escritorio y celular): `c1-diagrama-de-la-reunion`,
+        `c1-dos-versiones-plantilla`, `c1-estilos-vs-logica`, `c1-plug-and-play`,
+        `c1-variables-de-javascript`, `c2-cadena-de-publicacion`,
+        `c2-contexto-de-la-skill`, `c2-restricciones`, `c3-etapas-y-estados` y
+        `c3-origen-de-los-datos`. `c1-plug-and-play` pasó de video a imagen estática
+        (2026-11-08), en los dos idiomas.
       - Sin archivo todavía (nacen en los dos idiomas): `c1-auditoria-de-layers`,
         `c1-espejo-de-variables` y `c2-skill-a-modo-figma`.
 - [ ] Cambiar `entryLocale` a `"en"` en `content/locales.ts`. Esto también muestra el
