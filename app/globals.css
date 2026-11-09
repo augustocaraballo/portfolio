@@ -755,6 +755,19 @@
   .opener > .opener-title {
     max-width: 20ch;
   }
+  /* The home's name from 1024 px, in two lines in every language: "Soy
+     Augusto" / "I'm Augusto" (9.8 and 9.1ch) fit in 12ch, the whole name
+     (18.5 and 17.75ch) never does. ch grows with the clamp()'d size, so the
+     break is the same at every width. A block, because max-width does
+     nothing to an inline box; the space between the spans stays in the
+     HTML, so the h1 still reads as one sentence. Below 1024 px the welcome
+     spans the page and the name breaks where it must. */
+  @media (width >= 64rem) {
+    .home-welcome .welcome-name {
+      display: block;
+      max-width: 12ch;
+    }
+  }
   /* A case's title a step below the other openers: the next step down the
      scale, so the case's own content weighs more. */
   .case-opening > .opener-title {

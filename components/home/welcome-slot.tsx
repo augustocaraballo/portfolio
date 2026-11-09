@@ -18,10 +18,10 @@ export function WelcomeSlot({ home, dict }: WelcomeSlotProps) {
       {/* A sentence, not a label: the reading voice, not mono. */}
       <p className="text-small text-ink-muted">{home.eyebrow}</p>
       {/* One h1, read as one. A case's title size: the name in regular,
-          breaking where it must; the role in semibold, on its own line and
-          never broken. */}
+          from 1024 px always broken before the surname (.welcome-name); the
+          role in semibold, on its own line and never broken. */}
       <h1 className="opener-title mt-(--spacing-inline)">
-        <span className="font-regular">{home.title.name}</span>{" "}
+        <span className="welcome-name font-regular">{home.title.name}</span>{" "}
         <span className="block whitespace-nowrap">{home.title.role}</span>
       </h1>
       <p className="mt-(--spacing-group) max-w-measure text-lead lg:max-w-welcome">
