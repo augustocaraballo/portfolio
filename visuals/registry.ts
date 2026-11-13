@@ -458,10 +458,9 @@ const pieces = {
       },
     },
   },
-  // About: the portrait beside the first paragraph. Square, so its height
-  // matches the title and the two paragraphs beside it at 1280 px; the file
-  // is cropped from the bottom to that ratio, so nothing more is cut.
-  "about-retrato": { kind: "image", ratio: "1/1", source: aboutRetrato },
+  // About: the portrait beside the first paragraph, whole, with the ratio of
+  // its file (no ratio here), like the screenshots below.
+  "about-retrato": { kind: "image", source: aboutRetrato },
   // About: the two screenshots side by side, with their own ratio (no
   // ratio here: it comes from the file).
   "about-mapa-total-war": { kind: "image", source: aboutMapaTotalWar },
