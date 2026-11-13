@@ -36,6 +36,7 @@ import c1OtpComoNodoPoster from "./assets/case-1/c1-otp-como-nodo-poster.png";
 import c1OtpComoNodoEnPoster from "./assets/case-1/en/c1-otp-como-nodo-poster.png";
 import c1ModalInstanciarPoster from "./assets/case-1/c1-modal-instanciar-poster.png";
 import c1ModalInstanciarEnPoster from "./assets/case-1/en/c1-modal-instanciar-poster.png";
+import c1AuditoriaDeLayers from "./assets/case-1/c1-auditoria-de-layers.png";
 import c1EspejoDeVariables from "./assets/case-1/c1-espejo-de-variables.png";
 import c1EspejoDeVariablesEn from "./assets/case-1/en/c1-espejo-de-variables.png";
 import c1EspejoDeVariablesMobile from "./assets/case-1/c1-espejo-de-variables-mobile.png";
@@ -184,7 +185,7 @@ const pieces = {
       },
     },
   },
-  "c1-auditoria-de-layers": {},
+  "c1-auditoria-de-layers": { kind: "image", source: c1AuditoriaDeLayers },
   "c1-arbol-espejo-de-layers": {
     kind: "video",
     ratio: "20/13",
