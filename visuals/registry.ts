@@ -1,5 +1,5 @@
 import type { CaseId } from "@/content/routes";
-import aboutGaleria01 from "./assets/about/about-galeria-01.jpg";
+import aboutRetrato from "./assets/about/about-retrato.jpg";
 import aboutGaleria02 from "./assets/about/about-galeria-02.jpg";
 import aboutGaleria03 from "./assets/about/about-galeria-03.jpg";
 import aboutGaleria04 from "./assets/about/about-galeria-04.jpg";
@@ -460,7 +460,7 @@ const pieces = {
   // About: the portrait beside the first paragraph, 4:5 and cropped from the
   // centre (object-fit: cover). Provisional: the gallery's first photo, until
   // the final one arrives.
-  "about-retrato": { kind: "image", ratio: "4/5", source: aboutGaleria01 },
+  "about-retrato": { kind: "image", ratio: "4/5", source: aboutRetrato },
   // About: the two screenshots side by side, with their own ratio (no
   // ratio here: it comes from the file).
   "about-mapa-total-war": { kind: "image", source: aboutMapaTotalWar },
