@@ -1447,11 +1447,13 @@
       grid-column: 6 / span 5;
     }
   }
-  /* From 1024 px the title and the first two paragraphs are one block in
-     six columns, and the portrait sits beside it in four (about 60 and
-     40 %). The block takes the three middle rows of five; the portrait spans
-     all five, and the two empty 1fr rows around the block share its extra
-     height evenly, so the block is centred on the photo. The paragraphs keep
+  /* From 1024 px the portrait takes the first four of the ten columns and
+     the title and the first two paragraphs are one block in the last six
+     (about 40 and 60 %). The photo is 98 % of its four columns wide, on
+     their left edge, so it stays on the grid. The block takes the three
+     middle rows of five; the portrait spans all five, and the two empty 1fr
+     rows around the block share its extra height evenly, so the block is
+     centred on the photo. The paragraphs keep
      the body's spacing between them (--spacing-stack). */
   @media (width >= 64rem) {
     .about-body {
@@ -1459,21 +1461,24 @@
     }
     .about-body > h1 {
       grid-row: 2;
-      grid-column: 1 / span 6;
+      grid-column: 5 / -1;
     }
     .about-body > h1 + figure {
       grid-row: 1 / span 5;
-      grid-column: 7 / -1;
+      grid-column: 1 / span 4;
       align-self: center;
       margin-top: 0;
     }
+    .about-body > h1 + figure > div {
+      width: 98%;
+    }
     .about-body > h1 + figure + p {
       grid-row: 3;
-      grid-column: 1 / span 6;
+      grid-column: 5 / -1;
     }
     .about-body > h1 + figure + p + p {
       grid-row: 4;
-      grid-column: 1 / span 6;
+      grid-column: 5 / -1;
     }
   }
   /* From 1024 px: a column as wide as the case's read column (at most
