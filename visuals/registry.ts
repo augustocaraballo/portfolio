@@ -458,8 +458,8 @@ const pieces = {
       },
     },
   },
-  // About: the portrait beside the first paragraph, whole, with the ratio of
-  // its file (no ratio here), like the screenshots below.
+  // About: the portrait beside the first paragraph, a square file (no ratio
+  // here: it comes from the file) that globals.css cuts to a circle.
   "about-retrato": { kind: "image", source: aboutRetrato },
   // About: the two screenshots side by side, with their own ratio (no
   // ratio here: it comes from the file).

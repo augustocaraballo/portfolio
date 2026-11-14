@@ -1447,38 +1447,41 @@
       grid-column: 6 / span 5;
     }
   }
-  /* From 1024 px the portrait takes the first four of the ten columns and
-     the title and the first two paragraphs are one block in the last six
-     (about 40 and 60 %). The photo is 96 % of its four columns wide, on
-     their left edge, so it stays on the grid. The block takes the three
-     middle rows of five; the portrait spans all five, and the two empty 1fr
-     rows around the block share its extra height evenly, so the block is
-     centred on the photo. The paragraphs keep the body's spacing between
-     them (--spacing-stack). */
+  /* From 1024 px the portrait takes the first three of the ten columns and
+     the title and the first two paragraphs are one block in the last seven
+     (about 30 and 70 %). The photo is 90 % of its three columns wide, on
+     their left edge, so it stays on the grid, cut to a circle (the file is
+     square), without a border. Photo and block start at the same top: the
+     block takes the first three rows, the portrait those and a last empty
+     1fr row, which takes whatever the photo has beyond the block, so the
+     paragraphs never drift apart. The paragraphs keep the body's spacing
+     between them (--spacing-stack). */
   @media (width >= 64rem) {
     .about-body {
-      grid-template-rows: 1fr auto auto auto 1fr;
+      grid-template-rows: auto auto auto 1fr;
     }
     .about-body > h1 {
-      grid-row: 2;
-      grid-column: 5 / -1;
+      grid-row: 1;
+      grid-column: 4 / -1;
     }
     .about-body > h1 + figure {
-      grid-row: 1 / span 5;
-      grid-column: 1 / span 4;
-      align-self: center;
+      grid-row: 1 / span 4;
+      grid-column: 1 / span 3;
+      align-self: start;
       margin-top: 0;
     }
     .about-body > h1 + figure > div {
-      width: 96%;
+      width: 90%;
+      border-radius: 50%;
+      overflow: clip;
     }
     .about-body > h1 + figure + p {
-      grid-row: 3;
-      grid-column: 5 / -1;
+      grid-row: 2;
+      grid-column: 4 / -1;
     }
     .about-body > h1 + figure + p + p {
-      grid-row: 4;
-      grid-column: 5 / -1;
+      grid-row: 3;
+      grid-column: 4 / -1;
     }
   }
   /* From 1024 px: a column as wide as the case's read column (at most

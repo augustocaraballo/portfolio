@@ -92,13 +92,13 @@ function aboutPair(viewport: number): number {
 
 /**
  * The portrait beside the title and the first paragraph, from 1024 px only
- * (it is not loaded below): four of the body's ten grid columns and the
- * three gaps inside them.
+ * (it is not loaded below): 90 % of three of the body's ten grid columns
+ * and the two gaps inside them.
  */
 function aboutPortrait(viewport: number): number {
   const body = aboutBody(viewport);
   const gap = px("--spacing-column", viewport);
-  return ((body - 9 * gap) / 10) * 4 + 3 * gap;
+  return (((body - 9 * gap) / 10) * 3 + 2 * gap) * 0.9;
 }
 
 /**
@@ -145,7 +145,7 @@ export const sizes = {
   aboutPair: sizesFor(aboutPair),
   /** A case's cover, from the title's left edge to the index's right edge. */
   caseCover: sizesFor(caseCover),
-  /** The About's portrait: 4 of the body's 10 columns, from 1024 px. */
+  /** The About's portrait: 90 % of 3 of the body's 10 columns, from 1024 px. */
   aboutPortrait: sizesFor(aboutPortrait),
   /** A photo of the About's gallery: one of two columns, three from 640 px. */
   aboutGallery: sizesFor(aboutGalleryColumn),
