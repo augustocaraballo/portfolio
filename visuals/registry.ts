@@ -45,6 +45,7 @@ import c1DosVersionesPlantilla from "./assets/case-1/c1-dos-versiones-plantilla.
 import c1DosVersionesPlantillaEn from "./assets/case-1/en/c1-dos-versiones-plantilla.svg";
 import c2PortadaPoster from "./assets/case-2/c2-portada-poster.png";
 import c2PortadaStill from "./assets/case-2/c2-portada-still.png";
+import c2SkillAModoFigmaPoster from "./assets/case-2/c2-skill-a-modo-figma-poster.png";
 import c2CadenaDePublicacionPoster from "./assets/case-2/c2-cadena-de-publicacion-poster.png";
 import c2CadenaDePublicacionEnPoster from "./assets/case-2/en/c2-cadena-de-publicacion-poster.png";
 import c2CadenaDePublicacionMobilePoster from "./assets/case-2/c2-cadena-de-publicacion-mobile-poster.png";
@@ -299,7 +300,15 @@ const pieces = {
     source: { es: c1DosVersionesPlantilla, en: c1DosVersionesPlantillaEn },
   },
   // Case 2
-  "c2-skill-a-modo-figma": {},
+  // One file for es and en: the only text in it is the real interface.
+  "c2-skill-a-modo-figma": {
+    kind: "video",
+    ratio: "1600/906",
+    source: {
+      mp4: "/media/case-2/c2-skill-a-modo-figma.mp4",
+      poster: c2SkillAModoFigmaPoster,
+    },
+  },
   "c2-contexto-de-la-skill": {
     kind: "video",
     ratio: "383/196",
