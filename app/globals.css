@@ -1380,8 +1380,9 @@
   /* --------------------------------------------------------------------
    * The About: one reading column on the page grid's lines, without the
    * rail. Professional first, then the personal part with its pieces. The
-   * h1 opens the body (a section below the header, like an opener), so
-   * from 1024 px it can share rows with the portrait.
+   * h1 is hidden (sr-only, page.tsx): the first paragraph opens the page,
+   * where a title would start, and from 1024 px it shares rows with the
+   * portrait.
    * ------------------------------------------------------------------ */
   .about-body {
     display: flow-root;
@@ -1389,10 +1390,6 @@
   }
   .about-body > * {
     margin-top: var(--spacing-stack);
-  }
-  .about-body > h1 {
-    margin-top: 0;
-    max-width: 20ch;
   }
   @media (width >= 64rem) {
     figcaption {
@@ -1403,23 +1400,22 @@
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
   }
-  /* The first paragraph: after the title and the portrait. */
+  /* The first paragraph opens the page: nothing visible above it (the h1 is
+     hidden, the portrait beside it or hidden), so no margin of its own. */
   .about-body > h1 + figure + p {
-    margin-top: var(--spacing-module);
+    margin-top: 0;
     font-size: var(--text-lead);
     line-height: var(--text-lead--line-height);
   }
   .about-body > figure {
     margin-top: var(--spacing-module);
   }
-  /* After pieces, text keeps a module; a heading keeps its own margin. The
-     first paragraph too: a module below the title, the portrait being
-     hidden or beside it. */
+  /* After pieces, text keeps a module; a heading keeps its own margin. */
   .about-body > figure + :not(figure, h2) {
     margin-top: var(--spacing-module);
   }
   /* The portrait shows only from 1024 px; below, the About opens as it did
-     without it, title and paragraph at the full width. It is not even
+     without it, the paragraphs at the full width. It is not even
      downloaded there (the image adapter's `media`). */
   @media (width < 64rem) {
     .about-body > h1 + figure {
@@ -1451,23 +1447,20 @@
      the title and the first two paragraphs are one block in the last seven
      (about 30 and 70 %). The photo is 90 % of its three columns wide, on
      their left edge, so it stays on the grid, cut to a circle (the file is
-     square), without a border. Photo and block start at the same top: the
-     block takes the first three rows, the portrait those and a last empty
-     1fr row, which takes whatever the photo has beyond the block, so the
-     paragraphs never drift apart. The paragraphs keep the body's spacing
-     between them (--spacing-stack). */
+     square), without a border. The two paragraphs take the two middle rows
+     of four; the portrait spans all four, centred, and the two empty 1fr
+     rows around the paragraphs share any extra height evenly: the photo is
+     centred on the paragraphs, or, if it is ever the taller one, the
+     paragraphs on it, never drifting apart. They keep the body's spacing
+     between them (--spacing-stack). The hidden h1 is out of the flow. */
   @media (width >= 64rem) {
     .about-body {
-      grid-template-rows: auto auto auto 1fr;
-    }
-    .about-body > h1 {
-      grid-row: 1;
-      grid-column: 4 / -1;
+      grid-template-rows: 1fr auto auto 1fr;
     }
     .about-body > h1 + figure {
       grid-row: 1 / span 4;
       grid-column: 1 / span 3;
-      align-self: start;
+      align-self: center;
       margin-top: 0;
     }
     .about-body > h1 + figure > div {

@@ -52,11 +52,14 @@ export default async function AboutPage() {
       {/* Not an <article>: the About is the page itself, not one piece among
           others. The wrapper carries the body's language when it fell back. */}
       <div lang={fellBack ? contentLang : undefined}>
-        {/* The h1 sits in the body's grid, not in an opener of its own, so
-            from 1024 px it shares rows with the portrait (globals.css). */}
+        {/* The h1 is the page's name ("Sobre mí" / "About"), for screen
+            readers and search engines only: the visible opening is the first
+            paragraph, which starts with the greeting. It stays first in the
+            body, so globals.css can still find the portrait and the first
+            paragraph after it. */}
         <div className="page-frame">
           <div className="about-body">
-            <h1 className="opener-title">{frontmatter.title}</h1>
+            <h1 className="sr-only">{frontmatter.title}</h1>
             <Content components={aboutComponents} />
           </div>
         </div>
