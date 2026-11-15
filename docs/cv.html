@@ -3,73 +3,56 @@
 <head>
 <meta charset="utf-8">
 <title>Augusto Caraballo — Product Designer</title>
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="cv.css">
 </head>
 <body>
 
 <div class="hoja">
 
-<div class="nombre">Augusto Caraballo</div>
-
-<div class="rol">
-  Product Designer en fintech B2B. Design systems y front-end.
-</div>
-
-<div class="contacto meta">
-  <span>Bogotá, Colombia</span> <span class="sep">·</span> <span><a href="mailto:augustocaraballo116@gmail.com">augustocaraballo116@gmail.com</a></span> <span class="sep">·</span> <span><a href="https://www.linkedin.com/in/augustocaraballo">linkedin.com/in/augustocaraballo</a></span>
-
-  <!-- 🔴 PORTAFOLIO. Descomentar EL DIA que el despliegue este
-       vivo, y no antes: un enlace que da 404 hace mas dano que la
-       ausencia del enlace.
-       La URL no se puede saber hoy porque la genera el proyecto,
-       no la cuenta. El slug de equipo es "augustocaraballo", asi
-       que si el proyecto se nombra "augustocaraballo" la URL de
-       produccion queda augustocaraballo.vercel.app.
-       La URL va VISIBLE y no escondida detras de la palabra
-       "portafolio": en un PDF el destino del enlace es metadato
-       pegado a un rectangulo y la capa de texto solo contiene las
-       palabras visibles. Muchos ATS rellenan el campo de sitio
-       web buscando patrones de URL en el texto, asi que
-       escondiendola se pierde el campo. Y de largo no sobra:
-       augustocaraballo.vercel.app son 27 caracteres, el correo
-       tiene 29 y el LinkedIn 35.
-  <span><a href="https://augustocaraballo.vercel.app">augustocaraballo.vercel.app</a></span>
-  -->
-</div>
-
-
-<div class="seccion">
-  <div class="rotulo">Perfil</div>
-  <p>
-    Tengo ocho años de experiencia en diseño UX/UI y cinco en fintech B2B para bancos de Chile y Perú. Diseñé experiencias de usuario en productos financieros y las herramientas internas con las que se construían. Esos flujos financieros pasaban por marcos regulatorios distintos en cada país, con verificación de identidad, consentimiento y trazabilidad de cada paso. Diseñé sistemas configurables para ahorrar trabajo manual repetido. Maqueto en HTML, CSS y Tailwind, con código que llegó a producción.
-  </p>
-</div>
-
-<div class="seccion">
-  <div class="rotulo">Aptitudes técnicas</div>
-  <div class="stack">
-    <div><span class="grupo">Diseño.</span> Figma avanzado (componentes, variantes, variables, modos, prototipado con variables), FigJam, <span class="kw">design systems</span>, <span class="kw">design tokens</span>, arquitectura de la información, OOUX, prototipado</div>
-    <div><span class="grupo">Código.</span> HTML, CSS, Tailwind, JSON, MUI, shadcn/ui</div>
-    <div><span class="grupo">IA.</span> Claude, Claude Code, creación de skills, MCP de Figma, Figma Make</div>
-    <div><span class="grupo">En aprendizaje.</span> React, Next.js, gobernanza de design systems con IA</div>
+<header class="cabecera">
+  <div class="nombre">Augusto Caraballo</div>
+  <div class="rol">Product Designer en fintech B2B. Design systems y front-end.</div>
+  <div class="contacto">
+    <span>Bogotá, Colombia</span> <span class="sep">·</span> <span><a href="mailto:augustocaraballo116@gmail.com">augustocaraballo116@gmail.com</a></span> <span class="sep">·</span> <span><a href="https://www.linkedin.com/in/augustocaraballo">linkedin.com/in/augustocaraballo</a></span>
+    <!-- Portfolio link: uncomment the day the deployment is live, not before.
+         The URL stays visible (not hidden behind a word) so ATS parsers can
+         find it in the text layer. Expected: augustocaraballo.vercel.app
+    <span class="sep">·</span> <span><a href="https://augustocaraballo.vercel.app">augustocaraballo.vercel.app</a></span>
+    -->
   </div>
-</div>
+</header>
 
-<div class="seccion">
-  <div class="rotulo">Experiencia</div>
+<section class="seccion">
+  <h2 class="rotulo">Perfil</h2>
+  <p>Ocho años en diseño UX/UI, los últimos cinco en fintech B2B diseñando las herramientas con las que otros construyen. Diseñé flujos financieros para bancos de Chile y Perú, que pasaban por marcos regulatorios distintos en cada país, con verificación de identidad, consentimiento y trazabilidad de cada paso. Convertí trabajo repetido en sistemas, como plantillas de aplicaciones, una herramienta de diseño a código, un configurador de Backoffice y la automatización de propuestas de venta con Claude. Maqueto en HTML, CSS y Tailwind, con código que llegó a producción.</p>
+</section>
+
+<section class="seccion">
+  <h2 class="rotulo">Aptitudes técnicas</h2>
+  <div class="stack">
+    <div><span class="grupo">Diseño.</span> Figma avanzado (componentes, variantes, variables, modos, prototipado con variables), FigJam, <span class="kw">Adobe Photoshop</span>, Illustrator, <span class="kw">After Effects</span> (básico), <span class="kw">Premiere Pro</span> (básico), <span class="kw">design systems</span>, <span class="kw">design tokens</span>, <span class="kw">design-to-code</span>, arquitectura de la información, OOUX, auditoría de diseño, estados y casos borde, prototipado</div>
+    <div><span class="grupo">Código.</span> HTML, CSS, Tailwind, React (lectura), JSON, MUI, shadcn/ui</div>
+    <div><span class="grupo">IA.</span> Claude, Claude Code, creación de skills, MCP de Figma, Figma Make</div>
+    <div><span class="grupo">En aprendizaje.</span> Next.js, gobernanza de design systems con IA</div>
+  </div>
+</section>
+
+<section class="seccion">
+  <h2 class="rotulo">Experiencia</h2>
+
   <div class="puesto">
     <div class="puesto-linea">
       <span class="cargo">Product Designer</span>
       <span class="fecha">may. 2021 – jul. 2026</span>
     </div>
     <div class="empresa"><span class="empresa-nombre">Datamart.</span> Fintech B2B, productos financieros digitales para bancos de Chile y Perú. Bogotá, remoto</div>
-    <div class="marco">Diseñé flujos de onboarding, originación, elegibilidad, contratación y firma digital, y las herramientas internas con las que se construían. Fui el único diseñador de dos de esas herramientas, y las dos salieron a producción.</div>
+    <p class="marco">Diseñé flujos de onboarding, originación, elegibilidad, contratación y firma digital, y las herramientas internas con las que se construían. Fui el único diseñador de la herramienta de diseño a código y del configurador de Backoffice, y los dos salieron a producción.</p>
     <ul class="bullets">
-      <li><b>Configurador de backoffice.</b> Diseñé la herramienta que reemplazó reconstruir un backoffice por cliente, separando lo estable de lo que varía con cada negocio. Los PM lo usaron años sin rediseños.</li>
-      <li><b>Herramienta de diseño a código.</b> Diseñé la herramienta que traduce Figma a componentes de React y con la que los equipos ensamblaban cada aplicación. Sustituyó a la tecnología externa de la que dependía toda la producción.</li>
-      <li><b>Arquitectura de templates.</b> Propuse, en vez de la solución planteada, que un equipo reutilizara la aplicación terminada de otro banco cambiándole solo estilos y contenido. De ahí nació el design system white-label multimarca en MUI, en el que trabajé como contribuidor. Sirvió para las aplicaciones en producción y para propuestas de venta.</li>
-      <li><b>Handoffs para desarrollo.</b> Entregué prototipos de alta fidelidad y un video por interacción que el equipo usaba como criterio de aceptación, sin rondas de revisión.</li>
-      <li><b>Aceleración con IA.</b> Desarrollé una skill de Claude que lee la web pública de un banco y devuelve su identidad visual aplicada en componentes de Figma. Las propuestas comerciales pasaron de días a un par de horas.</li>
+      <li><b>Arquitectura de plantillas.</b> Propuse, en vez de la solución planteada por la dirección de tecnología, convertir la aplicación terminada de un banco en una plantilla que otro equipo pudiera instanciar. Se desarrolló una sola vez y de ella salieron las dos aplicaciones. Durante el año siguiente toda la producción se organizó alrededor de las plantillas, con un equipo que mantenía piezas como registro, evaluación u OTP y dos equipos que las instanciaban para cada banco. Sus variables dieron origen al design system white-label multimarca en MUI, donde creé alrededor de ocho modos de banco.</li>
+      <li><b>Herramienta de diseño a código.</b> Diseñé la herramienta con la que toda la producción convertía los diseños de Figma en componentes de React, cuando cerró el proveedor externo del que dependía. Audité los archivos de ese proveedor y convertí su nomenclatura en la clasificación de componentes. Diseñé el árbol de nodos como espejo de las capas de Figma, para que diseño y desarrollo vieran la misma estructura.</li>
+      <li><b>Configurador de Backoffice.</b> Diseñé la herramienta con la que un PM armaba el Backoffice de cada cliente sin código. Partí de auditar los Backoffice ya construidos para separar los datos estándar de los que dependían del negocio. Desde entonces ningún Backoffice se construyó desde cero. Maqueté en HTML el detalle a la medida de alrededor de ocho clientes, y en sus dos años en producción le sumé permisos por roles y el constructor de etapas y estados.</li>
+      <li><b>Aceleración con IA.</b> Fui el primero del equipo de diseño en construir una skill de Claude. Lee el sitio de un banco y devuelve sus estilos como un modo de variables de Figma. Adaptar una propuesta de venta pasó de dos días a dos o tres horas, y dos de las cinco propuestas que armé con ella terminaron en contrato.</li>
+      <li><b>Handoffs para desarrollo.</b> Entregué prototipos de alta fidelidad y videos de cada interacción, que el equipo usaba como criterio de aceptación, sin rondas de revisión.</li>
     </ul>
   </div>
 
@@ -79,26 +62,42 @@
       <span class="fecha">ago. 2018 – may. 2021</span>
     </div>
     <div class="empresa"><span class="empresa-nombre">321 Agencia Digital.</span> Agencia digital, sitios web y comercio electrónico para pymes. Bogotá, presencial</div>
+    <p class="marco">Diseñé sitios web para pymes de salud, alimentación, retail y automotriz, y cuatro de cada diez proyectos fueron tiendas de comercio electrónico. Entrevisté a los dueños en sus oficinas, y ahí aprendí a traducir una necesidad de negocio en algo que se pueda construir.</p>
+  </div>
+</section>
 
-    <p class="prosa">Diseñé sitios web para pymes de salud, alimentación, retail y automotriz, y cuatro de cada diez proyectos fueron tiendas de comercio electrónico. Entrevisté a los dueños en sus oficinas, y ahí aprendí a traducir una necesidad de negocio en algo que se pueda construir.</p>
+<!-- Published case studies: uncomment the day the deployment is live,
+     with the URL of each case.
+<section class="seccion">
+  <h2 class="rotulo">Casos publicados</h2>
+  <ul class="bullets">
+    <li><b>Plantillas para producir apps bancarias sin empezar de cero.</b> Se desarrolló una sola vez y de ella salieron las dos aplicaciones.</li>
+    <li><b>Una skill para convertir los estilos de un banco a variables de Figma.</b> De dos días a dos o tres horas por banco.</li>
+    <li><b>Un configurador para que los PM armen cada Backoffice sin desarrollo.</b> Desde entonces, ningún Backoffice se construyó desde cero.</li>
+  </ul>
+</section>
+-->
+
+<section class="seccion">
+  <h2 class="rotulo">Formación</h2>
+  <div class="estudio">
+    <span class="que"><b>AI Design Systems</b>, bootcamp <span class="sep">·</span> <span class="donde">Memorisely</span></span>
+    <span class="fecha">2026</span>
   </div>
-  <div class="seccion">
-    <div class="rotulo">Formación</div>
-  
-    <div class="estudio">
-      <span class="que"><strong>AI Design Systems</strong>, bootcamp · <span class="donde">Memorisely</span></span>
-      <span class="fecha">2026</span>
-    </div>
-    <div class="estudio">
-      <span class="que"><strong>Formación continua en UX/UI y front-end</strong> · <span class="donde">Platzi y Udemy</span></span>
-      <span class="fecha">2019 – 2026</span>
-    </div>
-    <div class="estudio">
-      <span class="que"><strong>Licenciado en Artes</strong>, Diseño Gráfico · <span class="donde">Universidad de Margarita</span></span>
-      <span class="fecha">2013 – 2018</span>
-    </div>
+  <div class="estudio">
+    <span class="que"><b>Formación continua en UX/UI y front-end</b> <span class="sep">·</span> <span class="donde">Platzi y Udemy</span></span>
+    <span class="fecha">2019 – 2026</span>
   </div>
-</div>
+  <div class="estudio">
+    <span class="que"><b>Licenciado en Artes</b>, Diseño Gráfico <span class="sep">·</span> <span class="donde">Universidad de Margarita</span></span>
+    <span class="fecha">2013 – 2018</span>
+  </div>
+</section>
+
+<section class="seccion">
+  <h2 class="rotulo">Idiomas</h2>
+  <p>Español nativo <span class="sep">·</span> Inglés básico</p>
+</section>
 
 </div>
 

@@ -1,0 +1,252 @@
+/* ============================================================
+   CV — Augusto Caraballo · cv.css
+   Brand tokens from DESIGN.md (paper, ink, line, mark) on top of
+   the ATS rules measured in September 2026. Those rules win over
+   the brand whenever they conflict.
+
+   HOW TO EXPORT THE PDF (Chrome)
+     Print > Save as PDF · Pages: All · Margins: Default
+     Headers and footers: OFF · Background graphics: ON
+   Background graphics must be ON or the paper tone disappears.
+
+   ATS RULES — DO NOT BREAK
+   1. One column. Flex only for a pair on one line (role | date).
+   2. Zero letter-spacing on any text. Measured: tracking makes
+      extractors return "EXPE R IE N C IA".
+   3. Never word-spacing. Separators are a real U+0020 space in the
+      markup plus a CSS margin on .sep. Spaced items stay inline,
+      never flex, so the space survives into the text layer.
+   4. font-variant-ligatures: none. Hanken has fi/fl ligatures; a
+      broken ToUnicode entry would silently drop "fintech", "perfil".
+   5. @page margin 0, the real margin lives on .hoja. Contact info
+      stays in the body, never in headers/footers.
+   6. No icons, SVG or images. Decoration is CSS borders only.
+   7. Standard section headings. Company on its own line.
+   ============================================================ */
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("fonts/hanken-grotesk-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("fonts/hanken-grotesk-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+}
+
+:root {
+  /* Colors: light values of the site tokens. */
+  --paper: #f4f4f1;
+  --ink: #1f1d1b;        /* 15.2:1 on paper */
+  --ink-muted: #615d57;  /* 5.9:1 on paper */
+  --line: #9e9992;       /* structure, carries no information */
+  --mark: #b0642c;       /* the single warm point */
+
+  --font: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale (print). */
+  --t-name: 20pt;
+  --t-role: 10.5pt;
+  --t-heading: 10.5pt;
+  --t-job: 11pt;
+  --t-body: 9.5pt;
+  --t-meta: 8.6pt;
+
+  /* Vertical rhythm. Lower --gap-section first if a page overflows. */
+  --gap-section: 16pt;
+  --gap-block: 14pt;
+  --gap-line: 4pt;
+
+  --page-x: 17mm;
+  --page-y: 15mm;
+}
+
+@page {
+  size: A4;
+  margin: 0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  font-family: var(--font);
+  font-size: var(--t-body);
+  line-height: 1.45;
+  color: var(--ink);
+  font-variant-ligatures: none;       /* RULE 4. Never remove. */
+  font-kerning: normal;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hoja {
+  padding: var(--page-y) var(--page-x);
+  /* Repeat the top and bottom padding on every printed page, so page 2
+     starts with the same margin as page 1 while @page stays at 0. */
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+b { font-weight: 600; }
+
+/* ---------- Header ---------- */
+
+/* The fixed line: a 1 px bleed rule under the header, like the
+   site header, with a 3 px ochre segment where the text starts.
+   Both are background gradients, not borders or positioned pseudo-
+   elements: position: relative made Chrome paint the header last,
+   and pypdf and PyMuPDF then read the name after the experience. */
+.cabecera {
+  margin: 0 calc(var(--page-x) * -1);
+  padding: 0 var(--page-x) 13pt;
+  background:
+    linear-gradient(var(--mark), var(--mark)) var(--page-x) 100% / 28pt 3px no-repeat,
+    linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat;
+}
+
+.nombre {
+  font-size: var(--t-name);
+  font-weight: 600;
+  line-height: 1.25;   /* measured: below 1.25 name and role merge */
+}
+
+.rol {
+  font-size: var(--t-role);
+  margin-top: 3pt;
+}
+
+.contacto {
+  font-size: var(--t-meta);
+  color: var(--ink-muted);
+  margin-top: 6pt;
+}
+
+.contacto span { display: inline-block; }
+
+.sep {
+  margin: 0 3pt;
+  color: var(--line);
+}
+
+/* ---------- Sections ---------- */
+
+.seccion { margin-top: var(--gap-section); }
+
+.rotulo {
+  font-size: var(--t-heading);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 6pt;
+  break-after: avoid;
+}
+
+/* ---------- Skills ---------- */
+
+.stack div { margin-bottom: 3pt; }
+.stack div:last-child { margin-bottom: 0; }
+
+.grupo {
+  display: inline-block;
+  font-weight: 600;
+  margin-right: 2pt;
+}
+
+.kw { white-space: nowrap; }
+
+/* ---------- Experience ---------- */
+
+.puesto { margin-bottom: var(--gap-block); }
+.puesto:last-child { margin-bottom: 0; }
+
+.puesto-linea {
+  display: flex;
+  align-items: baseline;
+  break-after: avoid;
+}
+
+.cargo {
+  font-size: var(--t-job);
+  font-weight: 600;
+}
+
+.fecha {
+  font-size: var(--t-meta);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+.empresa {
+  font-size: var(--t-meta);
+  color: var(--ink-muted);
+  margin-top: 1pt;
+  break-after: avoid;
+}
+
+.empresa-nombre {
+  display: inline-block;
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 2pt;
+}
+
+.marco { margin-top: var(--gap-line); }
+
+.bullets {
+  list-style: none;
+  margin-top: 6pt;
+}
+
+/* A thin line on the left marks each bullet: structure, not a glyph,
+   so nothing reaches the text layer. */
+.bullets li {
+  padding-left: 9pt;
+  border-left: 1px solid var(--line);
+  margin-bottom: 6pt;
+  break-inside: avoid;
+}
+
+.bullets li:last-child { margin-bottom: 0; }
+
+/* ---------- Education ---------- */
+
+.estudio {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 3pt;
+  break-inside: avoid;
+}
+
+.estudio:last-child { margin-bottom: 0; }
+.estudio .donde { color: var(--ink-muted); }
+
+/* ---------- Screen preview only ---------- */
+
+@media screen {
+  html { background: #d9d8d3; }
+  .hoja {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 28px auto;
+    background: var(--paper);
+  }
+}
