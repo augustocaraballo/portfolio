@@ -29,5 +29,5 @@ export const site: Site = {
     en: null,
   },
   theme: "system",
-  showLanguageToggle: false,
+  showLanguageToggle: true,
 };
