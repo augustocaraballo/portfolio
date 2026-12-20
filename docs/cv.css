@@ -160,7 +160,7 @@ b { font-weight: 600; }
 
 /* ---------- Skills ---------- */
 
-.stack div { margin-bottom: 3pt; }
+.stack div { margin-bottom: 7pt; }
 .stack div:last-child { margin-bottom: 0; }
 
 .grupo {
