@@ -1671,12 +1671,10 @@ Nada de esto se rellena sin Augusto.
   es el camino directo a la lista y marca la sección actual dentro de un caso.
 
 **Antes de hacer público el repo**
-- **El número de celular sigue en el historial de git.** Lo agregó `73de68d` con
-  `docs/cv.html`, y está en el contenido de todos los commits posteriores hasta que se
-  quitó, incluido `4028f27`. Antes de cambiar la visibilidad del repo hay que limpiarlo
-  de todo el historial (por ejemplo, con `git filter-repo --replace-text`) y subir el
-  historial nuevo. Es irreversible: cambian los hashes de todos los commits. Se hace una
-  sola vez, con aprobación explícita de Augusto en ese momento.
+- ~~**El número de celular sigue en el historial de git**~~ Resuelto el 2026-12-23: se
+  borró de todo el historial con `git filter-repo --replace-text` y el repo de GitHub se
+  recreó desde cero con el historial limpio (DECISIONS.md). La visibilidad la cambia
+  Augusto en GitHub.
 
 **Por decidir con las portadas producidas**
 - ¿Se quita la portada en celular para leer más rápido? Se decide con las portadas
