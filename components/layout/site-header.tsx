@@ -4,6 +4,7 @@ import { site } from "@/content/site";
 import { equivalentPaths } from "@/lib/i18n/paths";
 import { languageToggleOverride } from "@/lib/review-overrides";
 import { Link } from "@/lib/platform/link";
+import { ExternalLink } from "./contact-links";
 import { Headroom } from "./headroom";
 import { LanguageToggle } from "./language-toggle";
 import { Logo } from "./logo";
@@ -69,15 +70,16 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
                 </NavLink>
               </li>
               <li>
-                {/* A file, not a page: a plain link. Falls back to the Spanish PDF,
-                and hrefLang tells the visitor the file is in Spanish. */}
-                <a
+                {/* A file, not a page: it opens in the browser's viewer, in a new
+                tab (DECISIONS.md). Falls back to the Spanish PDF, and hrefLang
+                says the file is in Spanish. */}
+                <ExternalLink
                   href={cv}
+                  notice={dict.newTabNotice}
                   hrefLang={cv === site.cv[lang] ? undefined : "es"}
-                  download
                 >
                   {dict.navCv}
-                </a>
+                </ExternalLink>
               </li>
             </ul>
           </nav>
