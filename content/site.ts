@@ -23,7 +23,7 @@ export const site: Site = {
   role: "Product Designer",
   email: "augustocaraballo116@gmail.com",
   linkedin: "https://www.linkedin.com/in/augustocaraballo",
-  source: "https://github.com/augustocaraballo116-code/mi-portafolio",
+  source: "https://github.com/augustocaraballo/portfolio",
   cv: {
     es: "/cv/Augusto-Caraballo-Product-Designer-CV-ES.pdf",
     en: "/cv/Augusto-Caraballo-Product-Designer-CV-EN.pdf",
