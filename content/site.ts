@@ -26,7 +26,7 @@ export const site: Site = {
   source: "https://github.com/augustocaraballo116-code/mi-portafolio",
   cv: {
     es: "/cv/Augusto-Caraballo-Product-Designer-CV-ES.pdf",
-    en: null,
+    en: "/cv/Augusto-Caraballo-Product-Designer-CV-EN.pdf",
   },
   theme: "system",
   showLanguageToggle: false,
