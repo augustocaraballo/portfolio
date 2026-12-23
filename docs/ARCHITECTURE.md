@@ -107,7 +107,7 @@ Reemplaza a `clsx` + `tailwind-merge` sin dependencias y resuelve conflictos:
 /en/work/templates
 /en/work/brand-skill
 /en/work/configurable-backoffice
-/en/cv                    → PDF en inglés; mientras no exista, al de español
+/en/cv                    → redirección al PDF en inglés
 
 /sitemap.xml, /robots.txt
 ```
@@ -170,7 +170,7 @@ app/
 | Datos del sitio (nombre, rol, contactos) | `content/site.ts` | Igual en los dos idiomas. Ver "Datos del sitio" en la sección 4. |
 | Slugs | `content/routes.ts` | Mapa `id → { es, en }`. |
 | Assets con texto | `visuals/registry.ts` | Una fuente por idioma opcional, con respaldo al español. |
-| PDF del CV | `public/cv/` | `content/site.ts` declara el archivo de cada idioma; si falta el inglés, se usa el español. |
+| PDF del CV | `public/cv/` | `content/site.ts` declara el archivo de cada idioma; si el inglés volviera a `null`, se usa el español. |
 
 Nada se traduce automáticamente. Si falta algo en inglés, se usa el original en español
 y se marca, nunca se rellena.
@@ -189,7 +189,8 @@ faltante. En ese caso:
    `content/en/ui.ts` y lo escribe Augusto. Se implementa con la página de caso.
 4. `<link rel="canonical">` apunta a la versión en español. La página no entra en el
    sitemap en inglés ni en el `hreflang`.
-5. `/en/cv` entrega el PDF en español hasta que exista el inglés.
+5. `/en/cv` entrega el PDF en inglés (desde el 2026-12-23). Si `cv.en` volviera a `null`,
+   entregaría el de español.
 
 *Por qué: el sitio en inglés sigue siendo navegable y nunca muestra una página rota ni
 una traducción automática. Para los buscadores no hay contenido duplicado, porque la
@@ -344,7 +345,7 @@ export const site: Site = {
   linkedin: "https://www.linkedin.com/in/augustocaraballo",
   cv: {
     es: "/cv/Augusto-Caraballo-Product-Designer-CV-ES.pdf",
-    en: null, // hasta que exista: "/cv/Augusto-Caraballo-Product-Designer-CV-EN.pdf"
+    en: "/cv/Augusto-Caraballo-Product-Designer-CV-EN.pdf",
   },
   theme: "system", // "system" | "light" | "dark"; ver sección 8
   showLanguageToggle: false, // solo en desarrollo; ver sección 3
@@ -353,7 +354,7 @@ export const site: Site = {
 
 `site` lleva un tipo explícito (`Site`) en vez de `as const`. *Por qué: con `as const`,
 TypeScript fijaría `theme` al literal `"system"` y el layout no podría compararlo con
-`"light"` o `"dark"`; lo mismo con `cv.en`, que pasará de `null` a un texto. El tipo
+`"light"` o `"dark"`; lo mismo con `cv.en`, que puede ser un texto o `null`. El tipo
 explícito admite esos valores y sigue fallando si un campo falta o está mal escrito.*
 
 ### Carga
@@ -1042,18 +1043,19 @@ para las redirecciones de la fase 1), necesita la misma excepción en `ignores` 
   - **Sobre mí / About** lleva al About.
   - **CV / Resume** abre el PDF del idioma activo (o el español, si no existe) en una
     pestaña nueva, en el visor del navegador, que ya tiene su botón de descargar: sin el
-    atributo `download`, con `target="_blank"` y `rel="noopener"`, y `hreflang="es"` cuando
+    atributo `download`, con `target="_blank"` y `rel="noopener noreferrer"` (el componente
+    `ExternalLink`, el de los enlaces externos), y `hreflang="es"` cuando
     cae al español. Lleva, solo para lectores de pantalla, "(se abre en una pestaña nueva)" /
     "(opens in a new tab)": la misma clave `newTabNotice` de `ui.ts` que los enlaces
     externos. El PDF se sirve para verse, no para descargarse: desde `public/` alcanza,
     porque Vercel lo entrega como `application/pdf` sin `Content-Disposition: attachment`,
     y el navegador lo muestra; no hace falta un header en Vercel. Lo único que forzaba la
     descarga era `download`. `/[lang]/cv` existe como URL para compartir y también abre el
-    visor. Rutas, código y eventos usan `cv` en los dos idiomas. Se implementa cuando suba
-    el PDF.
+    visor. Rutas, código y eventos usan `cv` en los dos idiomas.
   - **Un CV por idioma**, con nombre claro: `Augusto-Caraballo-Product-Designer-CV-ES.pdf` y
     `Augusto-Caraballo-Product-Designer-CV-EN.pdf`, en `public/cv/`. Es el nombre que ve
-    quien lo guarda desde el visor.
+    quien lo guarda desde el visor, y el mismo del CV con el que Augusto postula. Sus
+    fuentes son `docs/cv.html` y `docs/cv-en.html`, con `docs/cv.css` en común.
 - Toggle de idioma (sección 3).
 - **Página actual.** En el inicio, Casos de estudio lleva `aria-current="page"`; en un
   caso, `aria-current="true"`, porque se está dentro de la sección pero no en su página.

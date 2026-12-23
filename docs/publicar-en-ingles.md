@@ -23,7 +23,7 @@ Lo que tiene que estar listo el día que publique la versión en inglés. Hasta 
       título y el resumen. En español: "Te doy la bienvenida", "Soy Augusto, Product
       Designer" y "Cinco años en fintech B2B me llevaron a diseñar las herramientas con
       las que otros construyen."
-- [ ] Subir el PDF en inglés a `public/cv/` y declararlo en `cv.en` de
+- [x] Subir el PDF en inglés a `public/cv/` y declararlo en `cv.en` de
       `content/site.ts`.
 - [ ] Piezas en inglés. Donde falta la versión en inglés, `/en` muestra el archivo en
       español; el caption y el alt en inglés ya describen el texto traducido.

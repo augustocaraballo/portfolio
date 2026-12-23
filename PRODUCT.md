@@ -44,7 +44,7 @@ Diseña sistemas antes que pantallas y se mueve entre Figma y el código. Propus
 - Las rutas por idioma (`/es` y `/en`) existen desde la primera versión del sitio, aunque `content/en/` esté vacío. Nunca se construye un sitio monolingüe.
 - Mientras no existan las piezas visuales, el sitio se publica igual: cada `<Visual>` sin archivo muestra un bloque neutro con su caption. Nunca una imagen genérica, de stock ni generada.
 - Tema claro y oscuro: los dos existen siempre y el sitio sigue la configuración del sistema. No hay botón para cambiarlo; para revisar un tema se fuerza en el código.
-- El CV en PDF es un archivo propio, optimizado para ATS, que Augusto audita y sube a mano: uno en español y otro en inglés. El sitio descarga el del idioma activo. El sitio nunca genera el PDF.
+- El CV en PDF es un archivo propio, optimizado para ATS, que Augusto audita y sube a mano: uno en español y otro en inglés. El sitio abre el del idioma activo en una pestaña nueva, y desde ahí se descarga. El sitio nunca genera el PDF.
 - Analítica: Umami, sin cookies, desde el lanzamiento y de forma permanente. Mide las visitas y las tres acciones de éxito (correo, LinkedIn y CV). Después del lanzamiento, Hotjar para mapas de calor y grabaciones; se carga solo si el visitante acepta el aviso de consentimiento.
 - **Sin decidir:** la URL de producción. El enlace al portafolio está comentado en el CV hasta que el despliegue esté vivo.
 
@@ -69,7 +69,7 @@ La fuente de verdad es `docs/esencia-de-marca.md` y gana sobre este archivo. Lo 
 - **En el repo:** el copy en español del About y de los tres casos (`content/es/`), y el CV (`docs/cv.html`). Los archivos en inglés (`content/en/`) existen pero están vacíos: la traducción está pendiente.
 - **Existen, pero aún no están en el proyecto:** fotos reales con amigos y capturas de Total War: Warhammer III y Dark Souls III. Hasta que lleguen al repo se tratan como pendientes.
 - **No existen todavía:** las portadas de los casos, las recreaciones de interfaz y los videos descritos en las notas `<Visual>`. Los storyboards SVG existen pero quedan fuera del repo a propósito: son notas de producción, no material del sitio.
-- **No existen todavía:** los PDF del CV (español e inglés) descargables desde el sitio.
+- **En el sitio:** los PDF del CV en español e inglés (`public/cv/`), sin teléfono. Sus fuentes son `docs/cv.html` y `docs/cv-en.html`.
 - **No hay:** testimonios, logos de clientes ni métricas aparte de las que están escritas en los casos. No se inventan.
 
 ## Product Principles
