@@ -1258,8 +1258,16 @@ Ningún diccionario viaja al cliente.
   los casos, junto con el copy de la bienvenida.
 - `app/sitemap.ts` genera las URLs desde `content/routes.ts` con sus alternos de idioma,
   y excluye las páginas que caen al español.
-- `metadataBase` sale de una variable de entorno (`SITE_URL`), porque la URL de
-  producción aún no está decidida.
+- `metadataBase` sale de la variable de entorno `SITE_URL`
+  (`https://augustocaraballo.co`, sin www). De ella salen también el sitemap, el
+  canonical, el `hreflang` y Open Graph. En producción, el build falla si no existe.
+- **Indexación:** `SITE_INDEXING`. Con `on`, los buscadores pueden indexar. Con cualquier
+  otro valor, o sin ella, `next.config.ts` manda `X-Robots-Tag: noindex` en todo el sitio,
+  también en los PDF del CV. `robots.txt` permite rastrear siempre: un buscador que no
+  puede entrar no lee el noindex.
+- Las dos variables se leen al construir, porque las páginas son estáticas: cambiarlas
+  pide un despliegue nuevo.
+- Todo pasa por `pageMetadata()` (`lib/platform/metadata.ts`), menos el título del 404.
 
 ### Calidad
 
@@ -1457,7 +1465,9 @@ lanzamiento, el porqué (mapas de calor y grabaciones).
 - Es gratis hasta 100 000 eventos al mes, para un sitio, con 6 meses de retención. No usa
   cookies, así que no necesita aviso de consentimiento.
 - Cuenta las visitas y tres eventos: `contact_email`, `contact_linkedin` y
-  `cv_download`, cada uno con la página y el idioma de origen.
+  `cv_download`, cada uno con la página y el idioma de origen. La página la agrega Umami;
+  el idioma va en el evento (`lang`).
+- Las visitas al 404 se reconocen por el título de la página.
 - `contact_email` es la copia del correo al portapapeles (el botón "Email"), no la
   apertura de un `mailto:`. Es una intención, no un correo enviado. El panel debe leerse así.
 - Solo se carga en producción: el id del sitio sale de una variable de entorno
@@ -1592,6 +1602,8 @@ Coincido con el corte propuesto, con tres ajustes:
   `DESIGN.md`.
 
 **Fase 6. SEO básico, analítica y lanzamiento**
+Hecha el 2026-12-30, salvo la revisión manual de accesibilidad y Lighthouse, la imagen
+Open Graph del inicio, el favicon y el id de Umami.
 - `feat: agrega generateMetadata con alternates por idioma`
 - `feat: agrega sitemap y robots` ✍️
 - `feat: agrega Umami y el adaptador de analítica`
@@ -1718,8 +1730,9 @@ Nada de esto se rellena sin Augusto.
   es `--spacing-inline` (12 px).
 
 **Huecos marcados**
-- **Descripción del inicio** para buscadores y Open Graph, una por idioma: la escribe
-  Augusto al final, junto con la bienvenida, en `content/<lang>/`.
+- ~~**Descripción del inicio**~~ Resuelta el 2026-12-30: `description` en
+  `content/<lang>/home.ts`.
+- **Favicon:** `app/favicon.ico` es todavía el de Create Next App.
 - **Textos de interfaz** en los dos idiomas: "otros casos", 404, control de pausa del
   video y aviso de consentimiento.
 - **Imagen Open Graph del inicio:** se decide después de diseñar los casos, junto con
@@ -1728,4 +1741,5 @@ Nada de esto se rellena sin Augusto.
   caption de sus piezas, y las dos piezas quedan seguidas (DECISIONS.md).
 - **Recreaciones en inglés:** tienen datos ficticios en español. ¿Se traducen o se dejan
   en español con datos neutros?
-- **URL de producción:** sin decidir; se resuelve en la fase 6.
+- ~~**URL de producción**~~ Resuelta el 2026-12-30: `https://augustocaraballo.co`
+  (DECISIONS.md).
