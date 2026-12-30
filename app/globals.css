@@ -866,6 +866,31 @@
       transition: opacity var(--duration-scale) ease-out;
     }
   }
+  /* A body video (VisualVideo): its poster fills the box and the video
+     fades in over it once it has painted a frame, like a cover's. */
+  .body-video {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  .body-video > :is(img, video) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .body-video > video {
+    opacity: 0;
+  }
+  .body-video[data-video="shown"] > video {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .body-video > video {
+      transition: opacity var(--duration-scale) ease-out;
+    }
+  }
   .case-body {
     display: contents;
   }

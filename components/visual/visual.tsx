@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { getDictionaryFor } from "@/lib/i18n/get-dictionary";
-import { Image, imageUrl } from "@/lib/platform/image";
+import { Image, imageSet } from "@/lib/platform/image";
 import { getLocale } from "@/lib/platform/locale";
 import { allLocalized, resolveLocalized } from "@/visuals/localized";
 import { ratioOf } from "@/visuals/ratio";
@@ -184,7 +184,7 @@ export async function Visual({
         <VisualVideo
           mp4={video.mp4}
           webm={video.webm}
-          poster={imageUrl(video.poster)}
+          poster={imageSet(video.poster, sizes)}
           label={decorative ? undefined : alt}
           pausable={pausable}
           pauseLabel={dict.videoPause}

@@ -2,13 +2,14 @@
 
 import { RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { ImageSet } from "@/lib/platform/image";
 import { cn } from "@/lib/utils";
 
 type VisualVideoProps = {
   mp4: string;
   webm?: string;
-  /** The poster's URL: shown until the first frame, and with reduced motion. */
-  poster: string;
+  /** Shown under the video until its first frame, and with reduced motion. */
+  poster: ImageSet;
   /** The MDX alt, as the video's accessible name. None when decorative. */
   label?: string;
   /**
@@ -46,7 +47,10 @@ const thresholds = Array.from({ length: 21 }, (_, step) => step / 20);
 
 /**
  * A body video (docs/ARCHITECTURE.md, section 9): muted, looping, loaded
- * only when it is first played. It plays while at least half of it is on
+ * from a screen away. The poster is an <img> under the video, not its
+ * poster attribute: phones drop that one as soon as play() is called, before
+ * there is a frame to show, and the page flashed through the gap. Here the
+ * video fades in over the poster once it has painted a frame. It plays while at least half of it is on
  * screen (half the window, for a video taller than it) and pauses when it
  * leaves. With reduced motion it never starts on its own: the poster stays,
  * with a button to play it.
@@ -68,6 +72,8 @@ export function VisualVideo({
   const [playing, setPlaying] = useState(false);
   // The browser refused to start it (autoplay blocked, power saving).
   const [refused, setRefused] = useState(false);
+  // Has painted at least one frame: it can cover the poster.
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
     const element = video.current;
@@ -86,6 +92,23 @@ export function VisualVideo({
     return () => observer.disconnect();
   }, []);
 
+  // A screen away it starts to load, so it is ready when it arrives. Never
+  // with reduced motion: there it only loads if the visitor plays it.
+  useEffect(() => {
+    const element = video.current;
+    if (!element || motionReduced) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        element.preload = "auto";
+        observer.disconnect();
+      },
+      { rootMargin: "100% 0px" },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [motionReduced]);
+
   const shouldPlay =
     onScreen &&
     (choice === "playing" || (choice === undefined && !motionReduced));
@@ -96,6 +119,16 @@ export function VisualVideo({
     if (shouldPlay) element.play().catch(() => setRefused(true));
     else element.pause();
   }, [shouldPlay]);
+
+  // "playing" can fire before the first frame is on screen; the frame
+  // callback cannot. Browsers without it fall back to the event.
+  function onPlaying() {
+    const element = video.current;
+    if (!element || shown) return;
+    if ("requestVideoFrameCallback" in element)
+      element.requestVideoFrameCallback(() => setShown(true));
+    else setShown(true);
+  }
 
   function toggle() {
     const next = playing ? "paused" : "playing";
@@ -130,22 +163,32 @@ export function VisualVideo({
   const tappable = pausable && !motionReduced;
 
   return (
-    <div className="relative h-full w-full">
+    <div className="body-video" data-video={shown ? "shown" : undefined}>
+      {/* The video carries the name; the poster only fills the wait. */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- its srcset
+          already comes from next/image (lib/platform/image.tsx). */}
+      <img
+        src={poster.src}
+        srcSet={poster.srcSet}
+        sizes={poster.sizes}
+        width={poster.width}
+        height={poster.height}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
       <video
         ref={video}
         aria-label={label}
-        poster={poster}
         muted
         loop
         playsInline
         preload="none"
         onPlay={() => setPlaying(true)}
+        onPlaying={onPlaying}
         onPause={() => setPlaying(false)}
         onClick={tappable ? toggle : undefined}
-        className={cn(
-          "h-full w-full object-cover",
-          tappable && "cursor-pointer",
-        )}
+        className={cn(tappable && "cursor-pointer")}
       >
         {webm && <source src={webm} type="video/webm" />}
         <source src={mp4} type="video/mp4" />
