@@ -7,6 +7,8 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import type { Locale } from "@/content/locales";
+import { track } from "@/lib/platform/analytics";
 
 /**
  * Where the confirmation appears: above the button (from its start, centred
@@ -15,6 +17,7 @@ import {
 type Placement = "above" | "above-center" | "above-end" | "beside-start";
 
 type CopyEmailProps = {
+  lang: Locale;
   email: string;
   /** Visible text ("Email"). */
   label: string;
@@ -66,6 +69,7 @@ const useHydrated = () =>
  * it falls back to mailto:.
  */
 export function CopyEmail({
+  lang,
   email,
   label,
   actionLabel,
@@ -113,6 +117,7 @@ export function CopyEmail({
       window.location.href = mailto;
       return;
     }
+    track("contact_email", { lang });
     setCopies((count) => count + 1);
     setOpen(true);
   };

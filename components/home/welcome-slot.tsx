@@ -1,10 +1,12 @@
 import type { Dictionary } from "@/content/dictionary";
 import type { Home } from "@/content/home";
+import type { Locale } from "@/content/locales";
 import { site } from "@/content/site";
 import { ExternalLink } from "@/components/layout/contact-links";
 import { CopyEmail } from "@/components/layout/copy-email";
+import { trackAttrs } from "@/lib/platform/analytics";
 
-type WelcomeSlotProps = { home: Home; dict: Dictionary };
+type WelcomeSlotProps = { lang: Locale; home: Home; dict: Dictionary };
 
 /**
  * The welcome: a greeting, who Augusto is and what he does, in one quick
@@ -12,7 +14,7 @@ type WelcomeSlotProps = { home: Home; dict: Dictionary };
  * page's opening: title and summary in ink, the label and contacts quieter. A <div>, not a <section>:
  * its heading is the page's h1.
  */
-export function WelcomeSlot({ home, dict }: WelcomeSlotProps) {
+export function WelcomeSlot({ lang, home, dict }: WelcomeSlotProps) {
   return (
     <div className="opener home-welcome">
       {/* A sentence, not a label: the reading voice, not mono. */}
@@ -30,6 +32,7 @@ export function WelcomeSlot({ home, dict }: WelcomeSlotProps) {
       <ul className="mt-(--spacing-group) flex flex-wrap gap-x-(--spacing-group) gap-y-2 text-small text-ink-muted">
         <li>
           <CopyEmail
+            lang={lang}
             email={site.email}
             label={dict.emailLabel}
             actionLabel={dict.emailCopyLabel}
@@ -37,7 +40,11 @@ export function WelcomeSlot({ home, dict }: WelcomeSlotProps) {
           />
         </li>
         <li>
-          <ExternalLink href={site.linkedin} notice={dict.newTabNotice}>
+          <ExternalLink
+            href={site.linkedin}
+            notice={dict.newTabNotice}
+            event={trackAttrs("contact_linkedin", { lang })}
+          >
             {dict.footerLinkedin}
           </ExternalLink>
         </li>

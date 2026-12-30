@@ -3,6 +3,7 @@ import { entryLocale, locales, type Locale } from "@/content/locales";
 import { site } from "@/content/site";
 import { equivalentPaths } from "@/lib/i18n/paths";
 import { languageToggleOverride } from "@/lib/review-overrides";
+import { trackAttrs } from "@/lib/platform/analytics";
 import { Link } from "@/lib/platform/link";
 import { ExternalLink } from "./contact-links";
 import { Headroom } from "./headroom";
@@ -77,6 +78,7 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
                   href={cv}
                   notice={dict.newTabNotice}
                   hrefLang={cv === site.cv[lang] ? undefined : "es"}
+                  event={trackAttrs("cv_download", { lang })}
                 >
                   {dict.navCv}
                 </ExternalLink>

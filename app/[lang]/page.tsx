@@ -32,7 +32,7 @@ export default async function Home() {
       {/* From 1024 px, two columns: the welcome, still at the left, and the
           cases, the only thing that scrolls. */}
       <div className="home-layout page-frame">
-        <WelcomeSlot home={getHomeFor(lang)} dict={dict} />
+        <WelcomeSlot lang={lang} home={getHomeFor(lang)} dict={dict} />
         <CaseIndex lang={lang} label={dict.casesHeading} />
       </div>
     </>

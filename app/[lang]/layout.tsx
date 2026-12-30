@@ -43,7 +43,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         <main id={mainId} className="pb-24 sm:pb-32">
           {children}
         </main>
-        <SiteFooter dict={dict} />
+        <SiteFooter lang={lang} dict={dict} />
         <HashHistory />
         <Analytics />
       </body>

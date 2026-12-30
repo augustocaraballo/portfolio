@@ -1,7 +1,11 @@
 import type { Dictionary } from "@/content/dictionary";
+import type { Locale } from "@/content/locales";
 import { site } from "@/content/site";
+import { trackAttrs } from "@/lib/platform/analytics";
 import { ExternalLink } from "./contact-links";
 import { CopyEmail } from "./copy-email";
+
+type SiteFooterProps = { lang: Locale; dict: Dictionary };
 
 /**
  * The page's close: ink on the paper under a full-bleed line, like the
@@ -11,13 +15,14 @@ import { CopyEmail } from "./copy-email";
  * it, where it fits without crossing the line; on a phone, where it does
  * not, above it.
  */
-export function SiteFooter({ dict }: { dict: Dictionary }) {
+export function SiteFooter({ lang, dict }: SiteFooterProps) {
   return (
     <footer className="rule-bleed rule-bleed-top mt-auto">
       <div className="page-frame py-(--spacing-group)">
         <ul className="flex flex-wrap justify-center gap-x-7 gap-y-2">
           <li>
             <CopyEmail
+              lang={lang}
               email={site.email}
               label={dict.footerEmail}
               actionLabel={dict.footerEmailCopy}
@@ -26,7 +31,11 @@ export function SiteFooter({ dict }: { dict: Dictionary }) {
             />
           </li>
           <li>
-            <ExternalLink href={site.linkedin} notice={dict.newTabNotice}>
+            <ExternalLink
+              href={site.linkedin}
+              notice={dict.newTabNotice}
+              event={trackAttrs("contact_linkedin", { lang })}
+            >
               {dict.footerLinkedin}
             </ExternalLink>
           </li>
