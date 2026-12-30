@@ -18,6 +18,10 @@ No he tenido el cargo de Design Engineer: es hacia donde voy. Nunca me presentes
   Antes de cada commit, resume en una o dos frases qué cambia y por qué. Los diffs los
   reviso en GitHub después del push.
 - No instales dependencias sin decirme para qué sirven.
+- El sitio está en vivo: cada push a main se publica en https://augustocaraballo.co en un
+  minuto. Haz los cambios en local y no hagas push hasta que yo los revise en `npm run dev`
+  y diga "publica". Antes del push corre lint, format:check, typecheck, content:check y
+  build. Si algo falla, no publiques.
 
 ## Fuentes de verdad
 Si dos fuentes se contradicen, manda la primera de su lista.
