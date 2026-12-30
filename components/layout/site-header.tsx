@@ -1,8 +1,7 @@
 import type { Dictionary } from "@/content/dictionary";
-import { entryLocale, locales, type Locale } from "@/content/locales";
+import { locales, type Locale } from "@/content/locales";
 import { site } from "@/content/site";
 import { equivalentPaths } from "@/lib/i18n/paths";
-import { languageToggleOverride } from "@/lib/review-overrides";
 import { trackAttrs } from "@/lib/platform/analytics";
 import { Link } from "@/lib/platform/link";
 import { ExternalLink } from "./contact-links";
@@ -13,10 +12,6 @@ import { NavLink } from "./nav-link";
 import { ShortLabel } from "./short-label";
 
 type SiteHeaderProps = { lang: Locale; dict: Dictionary };
-
-// The selector appears when English is published. Until then, development can
-// force it to review it; any build ignores the override.
-const showLanguageToggle = entryLocale === "en" || languageToggleOverride();
 
 export function SiteHeader({ lang, dict }: SiteHeaderProps) {
   const home = `/${lang}`;
@@ -33,7 +28,7 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
     // starts below it. The logo goes before the name; under 640 px it stands
     // alone, set apart from the links by a wider gap than theirs (16 px of
     // row gap plus 24 of margin, 40 in all): both lead home, so the mark and
-    // the navigation read as two groups. The language selector, when shown,
+    // the navigation read as two groups. The language selector
     // ends the row there, pushed right, at least 16 px from the links. Where
     // it does not fit (measured: under 342 px in Spanish, 350 in English) it
     // wraps to its own line, still at the right. Below 700 px the menu's
@@ -85,19 +80,17 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
               </li>
             </ul>
           </nav>
-          {showLanguageToggle && (
-            <div className="max-sm:ms-auto">
-              <LanguageToggle
-                current={lang}
-                equivalents={
-                  Object.fromEntries(
-                    locales.map((to) => [to, equivalentPaths(lang, to)]),
-                  ) as Record<Locale, Record<string, string>>
-                }
-                label={dict.languageLabel}
-              />
-            </div>
-          )}
+          <div className="max-sm:ms-auto">
+            <LanguageToggle
+              current={lang}
+              equivalents={
+                Object.fromEntries(
+                  locales.map((to) => [to, equivalentPaths(lang, to)]),
+                ) as Record<Locale, Record<string, string>>
+              }
+              label={dict.languageLabel}
+            />
+          </div>
         </div>
       </div>
     </Headroom>

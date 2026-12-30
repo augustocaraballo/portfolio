@@ -1,7 +1,8 @@
 # Lista para publicar en inglés
 
-Lo que tiene que estar listo el día que publique la versión en inglés. Hasta entonces,
-`/` lleva a `/es` (ver `DECISIONS.md` y la sección 2 de `ARCHITECTURE.md`).
+El inglés está publicado desde el 2026-12-30: `/en` se comparte y el selector de idioma se
+muestra siempre. La entrada (`/`) sigue en `/es` (ver `DECISIONS.md`). Esta lista queda
+para lo que falta.
 
 - [ ] Practicar los tres casos por escrito y en voz alta hasta poder explicarlos y
       defenderlos en inglés.
@@ -52,8 +53,7 @@ Lo que tiene que estar listo el día que publique la versión en inglés. Hasta 
         dos idiomas.
       - Sin archivo todavía (nacen en los dos idiomas): `c1-auditoria-de-layers` y
         `c2-skill-a-modo-figma`.
-- [ ] Cambiar `entryLocale` a `"en"` en `content/locales.ts`. Esto también muestra el
-      selector de idioma.
+- [x] Mostrar el selector de idioma (2026-12-30). `entryLocale` se queda en `"es"`.
 
 ## Títulos de los casos en inglés
 

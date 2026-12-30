@@ -3,8 +3,8 @@ export const locales = ["es", "en"] as const;
 export type Locale = (typeof locales)[number];
 
 /**
- * Where "/" redirects. Switch to "en" the day the English version is published
- * (see DECISIONS.md).
+ * Where "/" redirects. English is published too: its links are shared as /en,
+ * and the selector switches (see DECISIONS.md, 2026-12-30).
  */
 export const entryLocale: Locale = "es";
 
@@ -21,7 +21,7 @@ export function hasLocale(value: string): value is Locale {
 
 /**
  * The language selector, in a fixed order on every page so it never moves:
- * English first, the future entry locale. Each name is written in itself.
+ * English first. Each name is written in itself.
  */
 export const languageNames: { lang: Locale; name: string; short: string }[] = [
   // short: shown on a phone; name stays the accessible name (WCAG 2.5.3).

@@ -10,11 +10,6 @@ type Site = {
   cv: { es: string; en: string | null };
   /** Review override (section 8 of ARCHITECTURE.md); only "system" ships. */
   theme: "system" | "light" | "dark";
-  /**
-   * Shows the language selector in development while entryLocale is "es"
-   * (section 3 of ARCHITECTURE.md); builds ignore it.
-   */
-  showLanguageToggle: boolean;
 };
 
 /** Single source for name, role, contacts, CV files and the theme override. */
@@ -29,5 +24,4 @@ export const site: Site = {
     en: "/cv/Augusto-Caraballo-Product-Designer-CV-EN.pdf",
   },
   theme: "system",
-  showLanguageToggle: false,
 };

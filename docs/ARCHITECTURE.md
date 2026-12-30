@@ -94,7 +94,7 @@ Reemplaza a `clsx` + `tailwind-merge` sin dependencias y resuelve conflictos:
 ## 2. Mapa del sitio y rutas
 
 ```
-/                         → redirección al idioma de entrada (hoy /es; /en al publicar el inglés)
+/                         → redirección al idioma de entrada (/es)
 /es                       inicio
 /es/about                 About
 /es/work/plantillas       caso 1  (id interno: case-1)
@@ -233,15 +233,9 @@ versión original queda declarada como canónica.*
   pasa como prop el mapa de rutas ya resuelto (`lib/i18n/paths.ts`), que son unas diez
   entradas. Las páginas se prerenderizan con su ruta, así que el `href` ya está en el
   HTML estático.
-- **Cuándo se muestra.** Solo cuando `entryLocale` es `"en"`, es decir, el día que se
-  publique el inglés. Mientras sea `"es"`, no se renderiza, y el inglés se publica con
-  un solo cambio. *Por qué: mientras el inglés no esté traducido, el toggle llevaría a
-  páginas con el cuerpo en español.*
-- **Override para revisar**, en `content/site.ts`: `showLanguageToggle: false`. Con
-  `true`, el toggle aparece en `npm run dev` aunque `entryLocale` sea `"es"`, para
-  diseñarlo en la fase 5. Tiene los mismos dos candados que `theme` (sección 8):
-  cualquier build lo ignora y manda `entryLocale`, y `content:check` falla en CI si
-  queda en `true`.
+- **Cuándo se muestra.** Siempre, desde el 2026-12-30, en los dos idiomas. La entrada sigue
+  siendo `/es`: cada enlace se comparte en `/es` o en `/en` según a quién va, y el toggle
+  deja cambiar. No depende de `entryLocale` ni tiene override.
 
 ---
 
@@ -348,7 +342,6 @@ export const site: Site = {
     en: "/cv/Augusto-Caraballo-Product-Designer-CV-EN.pdf",
   },
   theme: "system", // "system" | "light" | "dark"; ver sección 8
-  showLanguageToggle: false, // solo en desarrollo; ver sección 3
 };
 ```
 
@@ -806,7 +799,7 @@ de corte de `DESIGN.md` (pendiente en la sección 11).
 | --- | --- | --- |
 | Rutas y contenido coinciden | `validateContent()` | Error |
 | `<Visual>` e imágenes de todos los MDX | `checkVisuals()` | Error |
-| Overrides de revisión en su valor normal (`theme: "system"`, `showLanguageToggle: false`) | `committedOverrides()` de `lib/review-overrides.ts` | Error |
+| Overrides de revisión en su valor normal (`theme: "system"`) | `committedOverrides()` de `lib/review-overrides.ts` | Error |
 | Una portada en un MDX (la pinta la página) | `checkVisuals()` | Error |
 | Frontmatter de los casos contra su esquema (`coverAlt` si la portada tiene `source`) | `caseFrontmatter` | Error |
 | Entradas del registro que ningún MDX usa (salvo las portadas) | los ids que devuelve `checkVisuals()` | Aviso |
@@ -953,8 +946,10 @@ atributo de HTML y se lee antes que el CSS, así que no puede usar `var(--…)`.
 
 - **Imágenes:** `loading="lazy"` por defecto. La portada de cada caso es la única
   prioritaria (`priority`), porque está arriba.
-- **Videos:** `preload="none"`. Se cargan y se reproducen cuando entran en pantalla
-  (IntersectionObserver) y se pausan al salir. Cuenta como en pantalla cuando se ve al
+- **Videos:** `preload="none"` en el HTML. Empiezan a cargar una pantalla antes, se
+  reproducen cuando entran en pantalla (IntersectionObserver) y se pausan al salir. El
+  póster es un `<img>` debajo del video, no el atributo `poster`, y el video aparece encima
+  con un fundido cuando ya pintó un cuadro. Cuenta como en pantalla cuando se ve al
   menos la mitad del video, o la mitad de la ventana si el video es más alto que ella.
   Las portadas del índice empiezan a cargar una pantalla antes (`rootMargin: 100%`), y
   el cover del caso, al cargar la página (sección 5, Portadas).
@@ -1159,12 +1154,10 @@ librería ni botón.
 - **En producción siempre es `"system"`**, por dos candados:
   1. el layout solo aplica el override cuando `NODE_ENV === "development"`; cualquier
      build lo ignora. La regla vive en `themeOverride()` de `lib/review-overrides.ts`,
-     junto con la de `showLanguageToggle`, y la usan el layout y `global-not-found.tsx`,
+     y la usan el layout y `global-not-found.tsx`,
      que no pasa por el layout;
   2. `content:check` falla en CI si `theme` no es `"system"`, para que no se quede
      commiteado por olvido.
-- `showLanguageToggle` (sección 3) tiene los mismos dos candados: solo cuenta en
-  desarrollo, y `content:check` falla si queda en `true`.
 - shadcn traía por defecto una clase `.dark`. En la fase 0 se adaptó a este esquema, para
   que haya un solo mecanismo.
 - **Soporte de navegadores.** `light-dark()` funciona desde Chrome y Edge 123, Firefox 120
