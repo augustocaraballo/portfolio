@@ -5,6 +5,7 @@ import { mainId, SkipLink } from "@/components/layout/skip-link";
 import { locales } from "@/content/locales";
 import { site } from "@/content/site";
 import { getDictionaryFor } from "@/lib/i18n/get-dictionary";
+import { Analytics } from "@/lib/platform/analytics";
 import { fontVariables } from "@/lib/platform/fonts";
 import { HashHistory } from "@/lib/platform/hash-history";
 import { getLocale } from "@/lib/platform/locale";
@@ -44,6 +45,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
         </main>
         <SiteFooter dict={dict} />
         <HashHistory />
+        <Analytics />
       </body>
     </html>
   );

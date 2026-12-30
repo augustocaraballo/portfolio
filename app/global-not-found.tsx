@@ -3,6 +3,7 @@ import Link from "next/link";
 import { entryLocale } from "@/content/locales";
 import { site } from "@/content/site";
 import { getDictionaryFor } from "@/lib/i18n/get-dictionary";
+import { Analytics } from "@/lib/platform/analytics";
 import { fontVariables } from "@/lib/platform/fonts";
 import { themeOverride } from "@/lib/review-overrides";
 import "./globals.css";
@@ -47,6 +48,8 @@ export default function GlobalNotFound() {
             {dict.notFoundAction}
           </Link>
         </main>
+        {/* Counts the visits that end here, told apart by the page title. */}
+        <Analytics />
       </body>
     </html>
   );
