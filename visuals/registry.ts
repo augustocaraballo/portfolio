@@ -9,6 +9,7 @@ import aboutGaleria07 from "./assets/about/about-galeria-07.jpg";
 import aboutGaleria08 from "./assets/about/about-galeria-08.jpg";
 import aboutMapaTotalWar from "./assets/about/about-mapa-total-war.jpg";
 import aboutTurinDarkSouls from "./assets/about/about-turin-dark-souls.jpg";
+import c1PortadaOg from "./assets/case-1/c1-portada-og.png";
 import c1PortadaPoster from "./assets/case-1/c1-portada-poster.png";
 import c1ComponentesDeFigma from "./assets/case-1/c1-componentes-de-figma.png";
 import c1ComponentesDeFigmaMobile from "./assets/case-1/c1-componentes-de-figma-mobile.png";
@@ -41,6 +42,7 @@ import c1EspejoDeVariables from "./assets/case-1/c1-espejo-de-variables.png";
 import c1EspejoDeVariablesEn from "./assets/case-1/en/c1-espejo-de-variables.png";
 import c1DosVersionesPlantilla from "./assets/case-1/c1-dos-versiones-plantilla.svg";
 import c1DosVersionesPlantillaEn from "./assets/case-1/en/c1-dos-versiones-plantilla.svg";
+import c2PortadaOg from "./assets/case-2/c2-portada-og.png";
 import c2PortadaPoster from "./assets/case-2/c2-portada-poster.png";
 import c2PortadaStill from "./assets/case-2/c2-portada-still.png";
 import c2SkillAModoFigmaPoster from "./assets/case-2/c2-skill-a-modo-figma-poster.png";
@@ -56,6 +58,7 @@ import c2Restricciones from "./assets/case-2/c2-restricciones.svg";
 import c2RestriccionesEn from "./assets/case-2/en/c2-restricciones.svg";
 import c2RestriccionesMobile from "./assets/case-2/c2-restricciones-mobile.svg";
 import c2RestriccionesMobileEn from "./assets/case-2/en/c2-restricciones-mobile.svg";
+import c3PortadaOg from "./assets/case-3/c3-portada-og.png";
 import c3PortadaPoster from "./assets/case-3/c3-portada-poster.png";
 import c3PortadaDarkPoster from "./assets/case-3/c3-portada-dark-poster.png";
 import c3PortadaStill from "./assets/case-3/c3-portada-still.png";
@@ -114,6 +117,7 @@ const covers = {
     },
     placeholder: "#2a5262",
     still: c1PortadaPoster,
+    og: c1PortadaOg,
   },
   // One file for both themes: it opens and closes on ochre, not on the
   // paper, so its placeholder is that ochre. The story starts with the
@@ -130,6 +134,7 @@ const covers = {
     },
     placeholder: "#b0632c",
     still: c2PortadaStill,
+    og: c2PortadaOg,
   },
   // A video per theme: it opens and closes on its theme's paper so it
   // looks transparent, hence the paper token as placeholder, not a fixed
@@ -151,6 +156,7 @@ const covers = {
     placeholder: "paper",
     still: c3PortadaStill,
     stillDark: c3PortadaDarkStill,
+    og: c3PortadaOg,
   },
 } as const satisfies Record<`${string}-portada`, CoverEntry>;
 
