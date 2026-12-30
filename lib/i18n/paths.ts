@@ -17,11 +17,17 @@ export function casePath(lang: Locale, id: CaseId): string {
   return `/${lang}/work/${routes.cases[id][lang]}`;
 }
 
+/** The home, the About and a case, each with its path in every language. */
+export const homePaths = inEachLocale((lang) => `/${lang}`);
+export const aboutPaths = inEachLocale(aboutPath);
+export const casePaths = (id: CaseId) =>
+  inEachLocale((lang) => casePath(lang, id));
+
 /** Every page of the site, with its path in each language. */
 export const pagePaths: Record<Locale, string>[] = [
-  inEachLocale((lang) => `/${lang}`),
-  inEachLocale(aboutPath),
-  ...caseIds.map((id) => inEachLocale((lang) => casePath(lang, id))),
+  homePaths,
+  aboutPaths,
+  ...caseIds.map(casePaths),
 ];
 
 /** Maps each path in one language to the same page in another. */

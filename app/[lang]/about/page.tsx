@@ -3,16 +3,23 @@ import { TranslationNotice } from "@/components/layout/translation-notice";
 import { mdxComponents } from "@/components/mdx";
 import { layoutTokens, sizes } from "@/components/visual/sizes";
 import { Visual, type VisualProps } from "@/components/visual/visual";
-import { getAbout } from "@/lib/content/load";
+import { getAbout, translatedLocales } from "@/lib/content/load";
 import { getDictionaryFor } from "@/lib/i18n/get-dictionary";
-import { aboutPath } from "@/lib/i18n/paths";
+import { aboutPath, aboutPaths } from "@/lib/i18n/paths";
 import { getLocale } from "@/lib/platform/locale";
+import { pageMetadata } from "@/lib/platform/metadata";
 
-// Only the title: the About has no description or Open Graph image on
+// The About has no description or Open Graph image on
 // purpose (docs/ARCHITECTURE.md, section 9).
 export async function generateMetadata(): Promise<Metadata> {
-  const { frontmatter } = await getAbout(await getLocale());
-  return { title: frontmatter.title };
+  const lang = await getLocale();
+  const { frontmatter } = await getAbout(lang);
+  return pageMetadata({
+    lang,
+    title: frontmatter.title,
+    paths: aboutPaths,
+    translated: await translatedLocales("about"),
+  });
 }
 
 // The About's pieces sit in pairs (DESIGN.md): each one is drawn at most

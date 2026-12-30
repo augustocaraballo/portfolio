@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { entryLocale } from "@/content/locales";
+import { site } from "@/content/site";
 import { getDictionaryFor } from "@/lib/i18n/get-dictionary";
 import { fontVariables } from "@/lib/platform/fonts";
 import { themeOverride } from "@/lib/review-overrides";
@@ -11,7 +12,8 @@ import "./globals.css";
 const dict = getDictionaryFor(entryLocale);
 
 export const metadata: Metadata = {
-  title: dict.notFoundTitle,
+  // Outside the layout, so it builds the title template on its own.
+  title: `${dict.notFoundTitle} · ${site.name}`,
 };
 
 export default function GlobalNotFound() {

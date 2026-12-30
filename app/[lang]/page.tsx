@@ -3,14 +3,19 @@ import { CaseIndex } from "@/components/home/case-index";
 import { TranslationNotice } from "@/components/layout/translation-notice";
 import { getCases } from "@/lib/content/load";
 import { WelcomeSlot } from "@/components/home/welcome-slot";
-import { site } from "@/content/site";
+import { locales } from "@/content/locales";
 import { getDictionaryFor } from "@/lib/i18n/get-dictionary";
 import { getHomeFor } from "@/lib/i18n/get-home";
+import { homePaths } from "@/lib/i18n/paths";
 import { getLocale } from "@/lib/platform/locale";
+import { pageMetadata } from "@/lib/platform/metadata";
 
-// Only the name for now: the home's description and Open Graph image are
-// decided with the welcome's final design.
-export const metadata: Metadata = { title: site.name };
+// No Open Graph image yet: its piece does not exist (docs/ARCHITECTURE.md,
+// section 11).
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLocale();
+  return pageMetadata({ lang, paths: homePaths, translated: [...locales] });
+}
 
 export default async function Home() {
   const lang = await getLocale();

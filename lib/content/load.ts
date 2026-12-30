@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { cache } from "react";
 import { z } from "zod";
-import { fallbackLocale, type Locale } from "@/content/locales";
+import { fallbackLocale, locales, type Locale } from "@/content/locales";
 import { caseIds, type CaseId } from "@/content/routes";
 import { compileMdx, readFrontmatter, type MDXContent } from "./compile";
 import type { Section } from "./rehype-section-index";
@@ -70,6 +70,17 @@ const readSource = cache(
     return readSource(fallbackLocale, name);
   },
 );
+
+/** The languages in which a page has its own text, not the Spanish one. */
+export async function translatedLocales(
+  page: "about" | CaseId,
+): Promise<Locale[]> {
+  const name = page === "about" ? page : `cases/${page}`;
+  const sources = await Promise.all(
+    locales.map((lang) => readSource(lang, name)),
+  );
+  return locales.filter((lang, i) => sources[i].contentLang === lang);
+}
 
 function parseFrontmatter<T extends z.ZodType>(
   schema: T,

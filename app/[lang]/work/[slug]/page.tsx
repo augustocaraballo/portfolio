@@ -6,12 +6,14 @@ import { TranslationNotice } from "@/components/layout/translation-notice";
 import { mdxComponents } from "@/components/mdx";
 import { hasLocale } from "@/content/locales";
 import { caseIds, routes } from "@/content/routes";
-import { getCase } from "@/lib/content/load";
+import { getCase, translatedLocales } from "@/lib/content/load";
 import { isoDuration } from "@/lib/content/schemas";
 import { getDictionaryFor } from "@/lib/i18n/get-dictionary";
-import { caseIdFor, casePath } from "@/lib/i18n/paths";
+import { caseIdFor, casePath, casePaths } from "@/lib/i18n/paths";
+import { pageMetadata } from "@/lib/platform/metadata";
 import { notFound } from "@/lib/platform/navigation";
-import { caseCovers } from "@/visuals/registry";
+import { resolveLocalized } from "@/visuals/localized";
+import { caseCovers, getCover } from "@/visuals/registry";
 
 // One page per case and locale; the layout already generates each locale.
 export function generateStaticParams({
@@ -33,13 +35,25 @@ async function resolveCase(params: PageProps<"/[lang]/work/[slug]">["params"]) {
   return { lang, id, page: await getCase(lang, id) };
 }
 
-// Only the title for now; alternates, canonical and Open Graph arrive in
-// phase 6 (docs/ARCHITECTURE.md, section 9).
+// The Open Graph image is the cover's adaptation, or its still without one
+// (docs/ARCHITECTURE.md, section 9).
 export async function generateMetadata({
   params,
 }: PageProps<"/[lang]/work/[slug]">): Promise<Metadata> {
-  const { page } = await resolveCase(params);
-  return { title: page.frontmatter.title };
+  const { lang, id, page } = await resolveCase(params);
+  const { title, description, coverAlt } = page.frontmatter;
+  const cover = getCover(caseCovers[id]);
+  return pageMetadata({
+    lang,
+    title,
+    description,
+    paths: casePaths(id),
+    translated: await translatedLocales(id),
+    image: cover.source && {
+      asset: resolveLocalized(cover.og ?? cover.still, lang),
+      alt: coverAlt,
+    },
+  });
 }
 
 export default async function CasePage({
