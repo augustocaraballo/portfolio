@@ -1,10 +1,22 @@
 import type { NextConfig } from "next";
 import { entryLocale, locales } from "./content/locales";
 import { site } from "./content/site";
+import { isIndexable } from "./lib/site-env";
 
 const nextConfig: NextConfig = {
   // Enables app/global-not-found.tsx (see docs/ARCHITECTURE.md, section 2).
   experimental: { globalNotFound: true },
+  // Until launch, no search engine lists the site. A header and not a <meta>,
+  // so it covers the CV's PDFs too. SITE_INDEXING=on removes it.
+  async headers() {
+    if (isIndexable()) return [];
+    return [
+      {
+        source: "/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      },
+    ];
+  },
   async redirects() {
     return [
       {
