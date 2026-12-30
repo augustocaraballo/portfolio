@@ -14,7 +14,12 @@ import { pageMetadata } from "@/lib/platform/metadata";
 // section 11).
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLocale();
-  return pageMetadata({ lang, paths: homePaths, translated: [...locales] });
+  return pageMetadata({
+    lang,
+    description: getHomeFor(lang).description,
+    paths: homePaths,
+    translated: [...locales],
+  });
 }
 
 export default async function Home() {

@@ -12,4 +12,6 @@ export type Home = {
   title: { name: string; role: string };
   /** The welcome's summary: one paragraph. */
   summary: string;
+  /** For search engines and the card of a shared link; not on the page. */
+  description: string;
 };
