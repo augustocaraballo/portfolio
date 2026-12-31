@@ -1725,7 +1725,8 @@ Nada de esto se rellena sin Augusto.
 **Huecos marcados**
 - ~~**Descripción del inicio**~~ Resuelta el 2026-12-30: `description` en
   `content/<lang>/home.ts`.
-- **Favicon:** `app/favicon.ico` es todavía el de Create Next App.
+- ~~**Favicon**~~ Resuelto el 2026-12-31: el paisaje del logo, simplificado (`app/icon.svg`,
+  `favicon.ico` y `apple-icon.png`).
 - **Textos de interfaz** en los dos idiomas: "otros casos", 404, control de pausa del
   video y aviso de consentimiento.
 - **Imagen Open Graph del inicio:** se decide después de diseñar los casos, junto con
