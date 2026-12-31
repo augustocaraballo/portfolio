@@ -4,14 +4,16 @@ import { TranslationNotice } from "@/components/layout/translation-notice";
 import { getCases } from "@/lib/content/load";
 import { WelcomeSlot } from "@/components/home/welcome-slot";
 import { locales } from "@/content/locales";
+import { site } from "@/content/site";
 import { getDictionaryFor } from "@/lib/i18n/get-dictionary";
 import { getHomeFor } from "@/lib/i18n/get-home";
 import { homePaths } from "@/lib/i18n/paths";
 import { getLocale } from "@/lib/platform/locale";
 import { pageMetadata } from "@/lib/platform/metadata";
+import homeOg from "@/visuals/assets/home/inicio-og.png";
 
-// No Open Graph image yet: its piece does not exist (docs/ARCHITECTURE.md,
-// section 11).
+// One Open Graph image for both languages: a name and a role that read the
+// same in each. Its alt is the text it shows.
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLocale();
   return pageMetadata({
@@ -19,6 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: getHomeFor(lang).description,
     paths: homePaths,
     translated: [...locales],
+    image: { asset: homeOg, alt: `${site.name}, ${site.role}` },
   });
 }
 

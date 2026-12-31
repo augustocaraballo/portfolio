@@ -1595,8 +1595,8 @@ Coincido con el corte propuesto, con tres ajustes:
   `DESIGN.md`.
 
 **Fase 6. SEO básico, analítica y lanzamiento**
-Hecha el 2026-12-30, salvo la revisión manual de accesibilidad y Lighthouse, la imagen
-Open Graph del inicio, el favicon y el id de Umami.
+Hecha entre el 2026-12-30 y el 2026-12-31, salvo la revisión manual de accesibilidad y
+Lighthouse y el id de Umami.
 - `feat: agrega generateMetadata con alternates por idioma`
 - `feat: agrega sitemap y robots` ✍️
 - `feat: agrega Umami y el adaptador de analítica`
@@ -1729,8 +1729,9 @@ Nada de esto se rellena sin Augusto.
   `favicon.ico` y `apple-icon.png`).
 - **Textos de interfaz** en los dos idiomas: "otros casos", 404, control de pausa del
   video y aviso de consentimiento.
-- **Imagen Open Graph del inicio:** se decide después de diseñar los casos, junto con
-  la bienvenida. La de cada caso sale de su portada (sección 9, SEO).
+- ~~**Imagen Open Graph del inicio**~~ Resuelta el 2026-12-31:
+  `visuals/assets/home/inicio-og.png`, una sola para los dos idiomas. La de cada caso sale
+  de su portada (sección 9, SEO).
 - ~~**Caso 1, subtítulos `**1 · …**` y `**2 · …**`:**~~ Resuelto el 2026-10-22: pasan a
   caption de sus piezas, y las dos piezas quedan seguidas (DECISIONS.md).
 - **Recreaciones en inglés:** tienen datos ficticios en español. ¿Se traducen o se dejan
